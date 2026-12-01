@@ -14,6 +14,15 @@ function vmApply(){var v=vmGet(),h=document.documentElement,mt=document.querySel
  if(v==='m'&&ph)h.style.zoom=String(Math.round(W/screen.width*100)/100);}
 vmApply();addEventListener('resize',function(){if(vmGet()==='m')vmApply();});
 </script>
+<script>
+(function(){var d=document.documentElement;
+try{var th=localStorage.getItem('dfp_th');if(th)d.dataset.theme=th;}catch(e){}
+if(/^#(pb|lv)=/.test(location.hash)||/[?&]app=c(&|$)/.test(location.search))d.classList.add('nosp');
+function pc(u){try{var l=document.createElement('link');l.rel='preconnect';l.href=u;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
+pc('https://identitytoolkit.googleapis.com');pc('https://securetoken.googleapis.com');
+try{var c=JSON.parse(atob('eyJrIjoiQUl6YVN5RHByQjVoNGZjLXM2dlZjZHlvZ1NsVmdLWVhWUTItRzE0IiwiZCI6Imh0dHBzOi8vZGFpbHktZmluYW5jZS1zeW5jLWRlZmF1bHQtcnRkYi5hc2lhLXNvdXRoZWFzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHAifQ=='));if(c&&c.d)pc(c.d);}catch(e){}
+setTimeout(function(){var s=document.getElementById('splash');if(s)s.classList.add('out');},9000);})();
+</script>
 <meta name="theme-color" content="#166534">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -316,13 +325,69 @@ html.vm-m.vm-wide .float-mic{right:calc(50% - 224px)}
 html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%)}
 .hvm{flex:none;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;border-radius:8px;padding:3px 7px;font-size:15px;line-height:1.2;cursor:pointer}
 #li-vm{margin:14px 0 0}
+/* ===== v3.4 ===== */
+#splash{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--p),var(--pd));color:#fff;transition:opacity .35s ease,visibility .35s}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+html.nosp #splash{display:none}
+.sp-in{text-align:center;padding:24px}
+.sp-logo{width:84px;height:84px;margin:0 auto 14px;border-radius:24px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.sp-logo svg{width:62px;height:62px}
+.sp-nm{font-size:20px;font-weight:800;letter-spacing:.3px;max-width:82vw;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);margin:18px auto 0;overflow:hidden}
+.sp-bar i{display:block;width:40%;height:100%;border-radius:3px;background:#fff;animation:spb 1.1s ease-in-out infinite}
+@keyframes spb{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#lock{position:fixed;inset:0;z-index:1500;background:linear-gradient(160deg,var(--p),var(--pd));color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#lock[hidden]{display:none}
+.lk-in{width:100%;max-width:340px}
+.lk-h{font-size:15px;opacity:.92;margin:8px 0 20px}
+.lk-fp{width:96px;height:96px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.lk-fp svg{width:54px;height:54px}
+.lk-t{font-size:12.5px;opacity:.88;margin-top:14px;line-height:1.5}
+.lk-msg{min-height:20px;font-size:12.5px;color:#fecaca;margin-top:8px;font-weight:700}
+.lk-link{color:#fff;opacity:.92;margin-top:10px;text-decoration:underline;font-size:13px;background:none;border:0;cursor:pointer}
+#lk-pinw{margin-top:12px}
+#lk-pinw input{text-align:center;font-size:18px;letter-spacing:3px}
+body.locked{overflow:hidden}
+body.lgn{background:linear-gradient(165deg,var(--p) 0,var(--pd) 100%) fixed;padding-bottom:20px}
+body.lgn .top{background:transparent;box-shadow:none;position:absolute;left:0;right:0;top:0;justify-content:flex-end}
+body.lgn .top .lg,body.lgn .top h1,body.lgn .top .dt,body.lgn #hdr-lv{display:none}
+.lg-wrap{max-width:420px;margin:0 auto;padding:30px 4px 20px}
+.lg-hero{text-align:center;color:#fff;margin:6px 0 18px}
+.lg-hero .sp-logo{width:76px;height:76px}
+.lg-hero .sp-logo svg{width:56px;height:56px}
+.lg-app{font-size:22px;font-weight:800;letter-spacing:.2px}
+.lg-sub{font-size:12.5px;opacity:.92;margin-top:6px;line-height:1.55;padding:0 14px}
+#t-login .lg-card{margin:0 auto;box-shadow:0 14px 40px rgba(0,0,0,.24);border:0;border-radius:18px;padding:18px 16px}
+#t-login .lg-card .seg{margin-top:0}
+.lg-bio{margin-top:12px}
+.lg-vm{margin:16px auto 0;max-width:300px}
+.lg-vm button{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff}
+.lg-vm button.on{background:#fff;color:var(--pd)}
+.btn.ld{position:relative;color:transparent!important;pointer-events:none}
+.btn.ld::after{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+.sdot{position:relative;flex:none;width:14px;height:14px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.9);margin:0 6px;cursor:pointer;background:#cbd5e1}
+.sdot::before{content:'';position:absolute;inset:-12px}
+.sdot.ok{background:#4ade80}.sdot.wait,.sdot.off{background:#fbbf24}.sdot.err{background:#ef4444;animation:pls 1.4s infinite}
+@media (max-width:520px){.top .dt{display:none}.top .hsel{max-width:116px}}
+.lg-vm{display:flex}
+body[data-tab=set] #float-mic-btn,body[data-tab=agent] #float-mic-btn,body[data-tab=login] #float-mic-btn{display:none!important}
+@keyframes pls{50%{box-shadow:0 0 0 5px rgba(239,68,68,.35)}}
+#a-restore{display:none!important}
+#s-tools .card h2{margin-bottom:8px}
 </style>
 </head>
 <body>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Daily Finance</div><div class="sp-bar"><i></i></div></div></div>
+<script>try{var _b=localStorage.getItem('dfp_biz');if(_b)document.getElementById('sp-nm').textContent=_b;}catch(e){}</script>
+<div id="lock" hidden><div class="lk-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="lk-nm"></div><div class="lk-h" data-i18n="lk_h">App locked</div>
+  <button type="button" class="lk-fp" id="lk-go" data-i18n-aria="lk_btn" aria-label="Unlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3 3 0 0 0-3 3c0 2.2-.4 4-1.2 5.6"/><path d="M12 7a7 7 0 0 0-7 7c0 1.5-.2 3-.7 4.3"/><path d="M15 14c0 3-.5 5.2-1.6 7"/><path d="M12 3a11 11 0 0 1 8.6 4.2"/><path d="M18.4 11.2c.4.9.6 1.8.6 2.8 0 1.2-.1 2.3-.4 3.4"/><path d="M12 14v1.5c0 2-.3 3.8-1 5.5"/></svg></button>
+  <div class="lk-t" data-i18n="lk_touch">Use your fingerprint or screen lock to open</div><div class="lk-msg" id="lk-msg" role="status" aria-live="polite"></div>
+  <button type="button" class="lk-link" id="lk-pinb" data-i18n="lk_pin">Use login PIN instead</button>
+  <div id="lk-pinw" hidden><input id="lk-pin" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password"><button type="button" class="btn btn-p full mt8" id="lk-go2" data-i18n="li_go">🔐 Login</button></div></div></div>
 <header class="top">
   <div class="lg">💰</div>
   <h1><span class="nm" id="hdr-name" dir="auto">Daily Finance</span><small id="hdr-sub" dir="auto"></small></h1>
-  <span id="hdr-lv" hidden role="button" tabindex="0" style="cursor:pointer;font-size:15px;margin:0 6px"></span>
+  <button type="button" id="hdr-lv" class="sdot" hidden aria-label="Status"></button>
   <button type="button" class="hvm" id="hdr-vm" data-i18n-aria="vm_h" aria-label="View">📱</button>
   <select class="hsel" id="lang-sel" aria-label="Language"></select>
   <div class="dt" id="hdr-date"></div>
@@ -403,22 +468,24 @@ html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%
 
   <!-- ============ 0. లాగిన్ (మొబైల్ / Gmail + PIN) ============ -->
   <section id="t-login" class="tab">
-    <div class="card lg-card">
-      <div class="lg-ic">💰</div>
-      <h2 data-i18n="li_h">🔐 Login</h2>
-      <div class="note" data-i18n="li_sub"></div>
-      <div class="seg" id="li-mode"><button type="button" data-m="m" class="on" data-i18n="li_m">📱 Mobile</button><button type="button" data-m="g" data-i18n="li_g">✉️ Gmail</button></div>
-      <input id="li-id" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" autocapitalize="none" spellcheck="false" aria-label="ID">
-      <label for="li-pin" class="mt12" data-i18n="li_pin">Login PIN</label>
-      <input id="li-pin" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password">
-      <button type="button" class="btn btn-p full mt12" id="li-go" data-i18n="li_go">🔐 Login</button>
-      <button type="button" class="lnk lg-forgot" id="li-forgot" data-i18n="li_forgot">Forgot PIN?</button>
-      <div class="lg-or"></div>
-      <button type="button" class="btn btn-sec full" id="li-new" data-i18n="li_new">➕ New account</button>
-      <button type="button" class="lnk lg-off" id="li-off" data-i18n="li_off">Use without account</button>
-      <div class="ag-inst"></div>
-      <div class="seg" id="li-vm" role="group"><button type="button" data-vm="m" data-i18n="vm_m">📱 మొబైల్</button><button type="button" data-vm="d" data-i18n="vm_d">🖥️ డెస్క్‌టాప్</button></div>
+    <div class="lg-wrap">
+      <div class="lg-hero"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="lg-app">Daily Finance</div><div class="lg-sub" data-i18n="li_sub"></div></div>
+      <form class="card lg-card" id="li-form" novalidate autocomplete="on">
+        <div class="seg" id="li-mode"><button type="button" data-m="m" class="on" data-i18n="li_m">📱 Mobile</button><button type="button" data-m="g" data-i18n="li_g">✉️ Gmail</button></div>
+        <input id="li-id" name="username" type="tel" inputmode="numeric" maxlength="14" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="ID">
+        <label for="li-pin" class="mt12" data-i18n="li_pin">Login PIN</label>
+        <input id="li-pin" name="password" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password">
+        <label class="chk lg-bio" id="li-biow" hidden><input type="checkbox" id="li-bio" checked> <span data-i18n="li_bio">🔒 Open the app with fingerprint</span></label>
+        <button type="submit" class="btn btn-p full mt12" id="li-go" data-i18n="li_go">🔐 Login</button>
+        <button type="button" class="btn btn-sec full mt8" id="li-saved" hidden data-i18n="li_saved">🔑 Use saved login</button>
+        <button type="button" class="lnk lg-forgot" id="li-forgot" data-i18n="li_forgot">Forgot PIN?</button>
+        <div class="lg-or"></div>
+        <button type="button" class="btn btn-sec full" id="li-new" data-i18n="li_new">➕ New account</button>
+        <button type="button" class="lnk lg-off" id="li-off" data-i18n="li_off">Use without account</button>
+        <div class="ag-inst"></div>
       <details class="adv" id="li-cfgw" hidden><summary data-i18n="li_cfg">⚙️ Cloud setup (Firebase config)</summary><textarea id="li-cfg" rows="4" spellcheck="false" autocomplete="off" autocapitalize="none" style="width:100%;font-family:monospace;font-size:12px" placeholder='{ apiKey: "AIza…", databaseURL: "https://…firebasedatabase.app" }'></textarea></details>
+      </form>
+      <div class="seg lg-vm" id="li-vm" role="group"><button type="button" data-vm="m" data-i18n="vm_m">📱 మొబైల్</button><button type="button" data-vm="d" data-i18n="vm_d">🖥️ డెస్క్‌టాప్</button></div>
     </div>
   </section>
 
@@ -438,12 +505,11 @@ html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%
       <div id="a-pinw" hidden><div class="g2 mt8">
         <div><label for="a-pin1" data-i18n="ag_pin1">🔑 Login PIN (6 digits) *</label><input id="a-pin1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></div>
         <div><label for="a-pin2" data-i18n="ag_pin2">Confirm PIN *</label><input id="a-pin2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></div>
-      </div><div class="note left" data-i18n="ag_pin_note"></div></div>
+      </div><div class="note left" data-i18n="ag_pin_note"></div><label class="chk" id="a-biow" hidden><input type="checkbox" id="a-bio" checked> <span data-i18n="li_bio">🔒 Open the app with fingerprint</span></label></div>
       <button type="button" class="btn btn-p full mt12" id="a-save" data-i18n="ag_btn">✅ సేవ్ & ప్రారంభించండి</button>
       <button type="button" class="lnk lg-forgot" id="a-login" hidden data-i18n="li_have">Already have an account? Login</button>
       <div id="a-acc" class="mt12" hidden><div class="row"><span data-i18n="cl_acc">👤 Account</span><b dir="ltr" id="a-accwho"></b></div><div class="btn-row mt8"><button type="button" class="btn btn-sec" id="a-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="a-clout" style="color:#c62828;border-color:#c62828" data-i18n="cl_logout">🚪 Logout</button></div></div>
       <button type="button" class="btn btn-sec full mt8" id="a-restore" hidden data-i18n="btn_restore_d">⬆️ రీస్టోర్ (Drive / ఫైల్)</button>
-      <div class="note left" data-i18n="ag_note"></div>
     </div>
   </section>
 
@@ -456,9 +522,6 @@ html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%
         <div><label for="s-phone" data-i18n="biz_phone">ఫోన్</label><input id="s-phone" type="tel" inputmode="tel" data-cfg="phone"></div>
         <div><label for="s-addr" data-i18n="biz_addr">ఊరు / చిరునామా</label><input id="s-addr" type="text" data-cfg="addr"></div>
         <div class="full2"><label for="s-upi" data-i18n="set_upi" style="color:var(--p)">📲 మీ UPI ID (QR కోడ్ కోసం)</label><input id="s-upi" type="text" data-cfg="upi" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="9876543210@ybl"></div>
-        <div class="full2"><label for="s-pburl" data-i18n="set_pburl">🌐 పాస్‌బుక్ లింక్ బేస్ URL</label><input id="s-pburl" type="text" inputmode="url" data-cfg="pbUrl" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://yourname.github.io/daily_finance.html"><div class="pbst" id="s-pbst" aria-live="polite"></div></div>
-        <div><label for="s-grace" data-i18n="set_grace">పాస్‌బుక్ గడువు తర్వాత (రోజులు)</label><input id="s-grace" type="number" inputmode="numeric" min="0" max="365" data-cfg="grace"></div>
-        <div><label for="s-reg" data-i18n="set_reg">రిజిస్ట్రీ వెబ్‌హుక్ URL (ఐచ్ఛికం)</label><input id="s-reg" type="text" inputmode="url" data-cfg="reg" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/..."></div>
       </div>
     </div>
     <div class="card">
@@ -488,12 +551,19 @@ html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%
       <div class="ag-inst"></div>
     </div>
     <div class="card" id="s-lv">
-      <h2 data-i18n="cl_h">☁️ Account · auto backup · live sync</h2>
+      <h2 data-i18n="sec_h">🔒 Account &amp; backup</h2>
       <div class="kv" id="s-clst"></div>
-      <div class="kv"><div class="row"><span id="s-lvst"></span></div></div>
       <div id="s-clwarn"></div>
+      <label class="chk" id="s-lockw" hidden><input type="checkbox" id="s-lock"> <span data-i18n="lk_set">🔒 Fingerprint / screen lock</span></label>
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
+    </div>
+    <div class="note" id="s-ver">Daily Finance Pro v3.5</div>
+    <div id="s-tools" hidden>
+      <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
+      <div class="card" id="s-fb">
+        <h2 data-i18n="fb_h">☁️ Firebase (cloud)</h2>
+        <div class="kv"><div class="row"><span id="s-lvst"></span></div></div>
       <button type="button" class="btn btn-sec full mt8" id="s-lvrules" data-i18n="lv_rules">📋 Copy Firebase rules</button>
       <details class="adv" id="s-lvadv"><summary data-i18n="lv_adv">⚙️ Advanced: Firebase project / sync password</summary>
       <div class="note left" data-i18n="lv_help"></div>
@@ -503,28 +573,25 @@ html.vm-m.vm-wide .msg{left:50%;right:auto;width:440px;transform:translateX(-50%
       <input id="s-lvpw" type="password" autocomplete="new-password" autocapitalize="none">
       <div class="btn-row mt8"><button type="button" class="btn btn-p" id="s-lvgo" data-i18n="lv_connect">🔌 Connect</button><button type="button" class="btn btn-sec" id="s-lvoff" hidden data-i18n="lv_disc">Disconnect</button></div>
       </details>
-    </div>
+      </div>
+      <div class="card" id="s-snaps"><h2 data-i18n="bk_reg_h">🕘 Earlier copies on this phone</h2><div class="kv" id="snap-body"></div></div>
+      <div class="card"><h2 data-i18n="tl_pb_h">🔗 Passbook link &amp; registry</h2><div class="g2">
+        <div class="full2"><label for="s-pburl" data-i18n="set_pburl">🌐 పాస్‌బుక్ లింక్ బేస్ URL</label><input id="s-pburl" type="text" inputmode="url" data-cfg="pbUrl" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://yourname.github.io/daily_finance.html"><div class="pbst" id="s-pbst" aria-live="polite"></div></div>
+        <div><label for="s-grace" data-i18n="set_grace">పాస్‌బుక్ గడువు తర్వాత (రోజులు)</label><input id="s-grace" type="number" inputmode="numeric" min="0" max="365" data-cfg="grace"></div>
+        <div><label for="s-reg" data-i18n="set_reg">రిజిస్ట్రీ వెబ్‌హుక్ URL (ఐచ్ఛికం)</label><input id="s-reg" type="text" inputmode="url" data-cfg="reg" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://script.google.com/..."></div>
+      </div></div>
     <div class="card">
       <h2 data-i18n="set_data">💾 బ్యాకప్ & డేటా</h2>
       <div class="kv" id="s-info"></div>
       <div class="note left" id="s-clnote" data-i18n="cl_note" hidden></div>
       <details class="adv" id="s-manual"><summary data-i18n="cl_manual">📁 Manual backup file (optional)</summary>
-      <button type="button" class="btn btn-p full" id="s-gshare" data-i18n="gd_share">☁️ Google Drive లో బ్యాకప్ సేవ్ చేయండి</button>
       <div class="btn-row mt8"><button type="button" class="btn btn-sec" id="s-backup" data-i18n="btn_backup">⬇️ బ్యాకప్ ఫైల్</button><button type="button" class="btn btn-sec" id="s-restore" data-i18n="btn_restore_d">⬆️ రీస్టోర్ (Drive / ఫైల్)</button></div>
       <input type="file" id="s-file" accept=".json,.txt,application/json,text/plain" hidden>
-      <div class="note left" data-i18n="gd_share_note"></div>
-      <details class="adv">
-        <summary data-i18n="gd_adv">⚙️ అడ్వాన్స్‌డ్: ఆటోమేటిక్ Drive సింక్ (Google Client ID అవసరం)</summary>
-        <label for="s-gcid" data-i18n="gd_cid">Google OAuth Client ID</label>
-        <input id="s-gcid" type="text" data-cfg="gcid" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx.apps.googleusercontent.com">
-        <div class="btn-row mt8"><button type="button" class="btn btn-p" id="gd-sync" data-i18n="gd_sync">☁️ Drive కు సింక్</button><button type="button" class="btn btn-sec" id="gd-restore" data-i18n="gd_restore">⬇️ Drive నుంచి రీస్టోర్</button></div>
-        <div class="note left" data-i18n="gd_note"></div>
-      </details>
       </details>
       <button type="button" class="btn btn-danger full" id="s-wipe" data-i18n="btn_wipe">🗑️ ఈ యాప్ డేటా మొత్తం తొలగించు</button>
       <div class="note left" id="iso-note" data-i18n="iso_note">ఈ డైలీ ఫైనాన్స్ యాప్ డేటా ఈ ఫోన్ బ్రౌజర్‌లో దాని సొంత స్టోరేజ్ (DAILY_FINANCE_PRO_V1) లో మాత్రమే ఉంటుంది — ల్యాబ్, పర్మిట్ రూమ్, ఇతర యాప్‌ల డేటాతో కలవదు. రోజూ / వారానికి ఒకసారి బ్యాకప్ తీసి Google Drive / WhatsApp లో దాచండి.</div>
     </div>
-    <div class="note">Daily Finance Pro v3.3</div>
+    </div>
   </section>
 </main>
 
@@ -663,7 +730,7 @@ const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pad = (n, w) => String(n).padStart(w, '0');
 const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
-const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim()); return isFinite(n) ? n : 0; };
+const num = v => { if (typeof v === 'number') return v === v && v !== Infinity && v !== -Infinity ? v + 0 : 0; const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').trim()); return isFinite(n) ? n : 0; };
 const rs = n => '₹' + r2(n).toLocaleString('en-IN');
 const ymd = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2); };
 const dmy = t => { const d = new Date(t); return pad(d.getDate(), 2) + '/' + pad(d.getMonth() + 1, 2) + '/' + d.getFullYear(); };
@@ -1117,7 +1184,56 @@ const I18N = {
     vm_h: 'స్క్రీన్ వ్యూ',
     vm_auto: 'ఆటో',
     vm_m: '📱 మొబైల్',
-    vm_d: '🖥️ డెస్క్‌టాప్'
+    vm_d: '🖥️ డెస్క్‌టాప్',
+    li_saved: '🔑 సేవ్ చేసిన లాగిన్ వాడండి',
+    li_bio: '🔒 వేలిముద్రతో యాప్ తెరవండి',
+    lk_h: 'యాప్ లాక్ అయింది',
+    lk_touch: 'తెరవడానికి వేలిముద్ర లేదా స్క్రీన్ లాక్ వాడండి',
+    lk_btn: '🔓 అన్‌లాక్',
+    lk_pin: 'బదులుగా లాగిన్ PIN వాడండి',
+    lk_bad: 'ధృవీకరించలేకపోయాం — మళ్లీ ప్రయత్నించండి',
+    lk_set: '🔒 వేలిముద్ర / స్క్రీన్ లాక్',
+    st_h: 'బ్యాకప్ స్థితి',
+    st_none: 'లాగిన్ కాలేదు — మీ డేటా ఈ ఫోన్‌లో మాత్రమే ఉంది.',
+    st_fix: '⚠️ బ్యాకప్‌ను సరిచేయాలి',
+    st_fixbtn: 'సరిచేయండి',
+    sec_h: '🔒 ఖాతా & బ్యాకప్',
+    tl_h: '⚙️ సెటప్ & టూల్స్',
+    tl_hide: 'టూల్స్ దాచండి',
+    fb_h: '☁️ Firebase (క్లౌడ్)',
+    dr_h: '🗂️ Google Drive మిర్రర్',
+    dr_row: '🗂️ Google Drive',
+    dr_s1: 'మీ డేటా ప్రతి నిమిషం మీ సొంత Google Drive లోకి కాపీ అవుతుంది. ఒక్కసారి సెటప్ (సుమారు 2 నిమిషాలు):',
+    dr_s2: '“స్క్రిప్ట్ కాపీ” నొక్కి, script.google.com → New project తెరిచి → అతికించి → Save చేయండి.',
+    dr_s3: 'Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone → Deploy → Authorize.',
+    dr_s4: 'వచ్చిన Web app URL (/exec తో ముగుస్తుంది) కాపీ చేసి కింద అతికించి Connect నొక్కండి.',
+    dr_copy: '📋 స్క్రిప్ట్ కాపీ',
+    dr_copied: '✅ స్క్రిప్ట్ కాపీ అయింది — script.google.com లో అతికించండి',
+    dr_url: 'Web app URL',
+    dr_connect: '🔗 కనెక్ట్',
+    dr_ok: '✅ Google Drive కనెక్ట్ అయింది — ప్రతి నిమిషం కాపీ సేవ్ అవుతుంది',
+    dr_bad: '⚠️ లింక్ పనిచేయడం లేదు — “Who has access: Anyone” సెట్ చేశారా, /exec తో ముగిసే URL కాపీ చేశారా చూడండి',
+    dr_keybad: '⚠️ ఈ స్క్రిప్ట్‌లో వేరే కీ ఉంది — ఇక్కడ నుంచి స్క్రిప్ట్ మళ్లీ కాపీ చేసి మళ్లీ Deploy చేయండి',
+    dr_now: '☁️ ఇప్పుడే కాపీ',
+    dr_rst: '⬇️ Drive నుంచి తెచ్చుకో',
+    dr_off: 'Drive డిస్‌కనెక్ట్',
+    dr_rst_cf: 'ఈ ఫోన్ డేటాను {0} న సేవ్ అయిన Drive కాపీతో మార్చాలా?',
+    bk_reg_h: '🕘 ఈ ఫోన్‌లో మునుపటి కాపీలు',
+    bk_recover: 'వెనక్కి',
+    bk_none: 'ఇంకా కాపీలు లేవు',
+    bk_rec_cf: '{0} నాటి కాపీకి వెళ్లాలా? ప్రస్తుత డేటా ముందు కాపీగా భద్రపరుస్తాం.',
+    bk_rec_done: '✅ అయింది',
+    tl_pb_h: '🔗 పాస్‌బుక్ లింక్ & రిజిస్ట్రీ',
+    gx_ask: 'మీ Google Drive లో ఆటోమేటిక్‌గా బ్యాకప్ అవ్వాలంటే ఒక్కసారి అనుమతించండి — ఆ తర్వాత అదే చూసుకుంటుంది.',
+    gx_allow: 'అనుమతించు',
+    gx_later: 'ఇప్పుడు వద్దు',
+    gx_ok: '✅ Google Drive బ్యాకప్ ఆన్ అయింది',
+    gx_no: 'Google Drive బ్యాకప్ ఆన్ చేయలేదు',
+    gx_fail: 'Google Drive బ్యాకప్ ఆన్ కాలేదు. మళ్లీ ప్రయత్నించండి.',
+    gx_re: 'మళ్లీ కనెక్ట్ చేయండి',
+    gx_re_msg: 'Google Drive బ్యాకప్ ఆగిపోయింది. మళ్లీ కనెక్ట్ చేయండి.',
+    gx_off: 'ఆఫ్ చేయి',
+    gx_na: 'Google Drive బ్యాకప్ ప్రస్తుతం అందుబాటులో లేదు.'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -1383,7 +1499,56 @@ const I18N = {
     vm_h: 'Screen view',
     vm_auto: 'Auto',
     vm_m: '📱 Mobile',
-    vm_d: '🖥️ Desktop'
+    vm_d: '🖥️ Desktop',
+    li_saved: '🔑 Use saved login',
+    li_bio: '🔒 Open the app with fingerprint',
+    lk_h: 'App locked',
+    lk_touch: 'Use your fingerprint or screen lock to open',
+    lk_btn: '🔓 Unlock',
+    lk_pin: 'Use login PIN instead',
+    lk_bad: 'Couldn\'t verify — try again',
+    lk_set: '🔒 Fingerprint / screen lock',
+    st_h: 'Backup status',
+    st_none: 'Not signed in — your data is only on this phone.',
+    st_fix: '⚠️ Backup needs attention',
+    st_fixbtn: 'Fix',
+    sec_h: '🔒 Account & backup',
+    tl_h: '⚙️ Setup & tools',
+    tl_hide: 'Hide tools',
+    fb_h: '☁️ Firebase (cloud)',
+    dr_h: '🗂️ Google Drive mirror',
+    dr_row: '🗂️ Google Drive',
+    dr_s1: 'Your data is copied to your own Google Drive every minute. One-time setup (about 2 minutes):',
+    dr_s2: 'Tap “Copy script”, open script.google.com → New project → paste → Save.',
+    dr_s3: 'Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone → Deploy → Authorize.',
+    dr_s4: 'Copy the Web app URL (ends with /exec), paste it below and tap Connect.',
+    dr_copy: '📋 Copy script',
+    dr_copied: '✅ Script copied — paste it in script.google.com',
+    dr_url: 'Web app URL',
+    dr_connect: '🔗 Connect',
+    dr_ok: '✅ Google Drive connected — a copy is saved every minute',
+    dr_bad: '⚠️ Link not working — check “Who has access: Anyone” and that you copied the URL ending in /exec',
+    dr_keybad: '⚠️ This script has a different key — copy the script again from here and redeploy it',
+    dr_now: '☁️ Copy now',
+    dr_rst: '⬇️ Get from Drive',
+    dr_off: 'Disconnect Drive',
+    dr_rst_cf: 'Replace this phone\'s data with the Drive copy saved {0}?',
+    bk_reg_h: '🕘 Earlier copies on this phone',
+    bk_recover: 'Go back',
+    bk_none: 'No copies yet',
+    bk_rec_cf: 'Go back to the copy from {0}? The current data is saved as a copy first.',
+    bk_rec_done: '✅ Done',
+    tl_pb_h: '🔗 Passbook link & registry',
+    gx_ask: 'Back up automatically to your Google Drive. Allow once — after that it works by itself.',
+    gx_allow: 'Allow',
+    gx_later: 'Not now',
+    gx_ok: '✅ Google Drive backup is on',
+    gx_no: 'Google Drive backup was not turned on',
+    gx_fail: 'Couldn\'t turn on Google Drive backup. Please try again.',
+    gx_re: 'Reconnect',
+    gx_re_msg: 'Google Drive backup stopped. Please reconnect.',
+    gx_off: 'Turn off',
+    gx_na: 'Google Drive backup isn\'t available right now.'
   }
 };
 // <i18n-packs>
@@ -1885,7 +2050,30 @@ I18N.hi = {
  "vm_h": "स्क्रीन व्यू",
  "vm_auto": "ऑटो",
  "vm_m": "📱 मोबाइल",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 सेव किया हुआ लॉगिन इस्तेमाल करें",
+ "li_bio": "🔒 फ़िंगरप्रिंट से ऐप खोलें",
+ "lk_h": "ऐप लॉक है",
+ "lk_touch": "खोलने के लिए फ़िंगरप्रिंट या स्क्रीन लॉक इस्तेमाल करें",
+ "lk_btn": "🔓 अनलॉक",
+ "lk_pin": "इसके बजाय लॉगिन पिन इस्तेमाल करें",
+ "lk_bad": "पुष्टि नहीं हो सकी — फिर कोशिश करें",
+ "lk_set": "🔒 फ़िंगरप्रिंट / स्क्रीन लॉक",
+ "st_h": "बैकअप की स्थिति",
+ "st_none": "लॉगिन नहीं है — आपका डेटा सिर्फ़ इस फ़ोन में है।",
+ "st_fix": "⚠️ बैकअप पर ध्यान चाहिए",
+ "st_fixbtn": "ठीक करें",
+ "sec_h": "🔒 खाता और बैकअप",
+ "gx_ask": "अपने Google Drive में अपने-आप बैकअप के लिए एक बार अनुमति दें — इसके बाद सब अपने-आप होगा।",
+ "gx_allow": "अनुमति दें",
+ "gx_later": "अभी नहीं",
+ "gx_ok": "✅ Google Drive बैकअप चालू हो गया",
+ "gx_no": "Google Drive बैकअप चालू नहीं किया गया",
+ "gx_fail": "Google Drive बैकअप चालू नहीं हो सका। कृपया फिर कोशिश करें।",
+ "gx_re": "फिर से जोड़ें",
+ "gx_re_msg": "Google Drive बैकअप रुक गया है। कृपया फिर से जोड़ें।",
+ "gx_off": "बंद करें",
+ "gx_na": "Google Drive बैकअप अभी उपलब्ध नहीं है।"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -2384,7 +2572,30 @@ I18N.mr = {
  "vm_h": "स्क्रीन दृश्य",
  "vm_auto": "ऑटो",
  "vm_m": "📱 मोबाइल",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 सेव्ह केलेले लॉगिन वापरा",
+ "li_bio": "🔒 फिंगरप्रिंटने अ‍ॅप उघडा",
+ "lk_h": "अ‍ॅप लॉक आहे",
+ "lk_touch": "उघडण्यासाठी फिंगरप्रिंट किंवा स्क्रीन लॉक वापरा",
+ "lk_btn": "🔓 अनलॉक",
+ "lk_pin": "त्याऐवजी लॉगिन पिन वापरा",
+ "lk_bad": "पडताळणी झाली नाही — पुन्हा प्रयत्न करा",
+ "lk_set": "🔒 फिंगरप्रिंट / स्क्रीन लॉक",
+ "st_h": "बॅकअप स्थिती",
+ "st_none": "लॉगिन नाही — तुमचा डेटा फक्त या फोनमध्ये आहे.",
+ "st_fix": "⚠️ बॅकअपकडे लक्ष हवे",
+ "st_fixbtn": "दुरुस्त करा",
+ "sec_h": "🔒 खाते आणि बॅकअप",
+ "gx_ask": "तुमच्या Google Drive मध्ये आपोआप बॅकअप घेण्यासाठी एकदा परवानगी द्या — नंतर सर्व आपोआप होईल.",
+ "gx_allow": "परवानगी द्या",
+ "gx_later": "आत्ता नको",
+ "gx_ok": "✅ Google Drive बॅकअप सुरू झाला",
+ "gx_no": "Google Drive बॅकअप सुरू केला नाही",
+ "gx_fail": "Google Drive बॅकअप सुरू करता आला नाही. कृपया पुन्हा प्रयत्न करा.",
+ "gx_re": "पुन्हा जोडा",
+ "gx_re_msg": "Google Drive बॅकअप थांबला आहे. कृपया पुन्हा जोडा.",
+ "gx_off": "बंद करा",
+ "gx_na": "Google Drive बॅकअप सध्या उपलब्ध नाही."
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -2883,7 +3094,30 @@ I18N.ta = {
  "vm_h": "திரை காட்சி",
  "vm_auto": "தானியங்கி",
  "vm_m": "📱 மொபைல்",
- "vm_d": "🖥️ டெஸ்க்டாப்"
+ "vm_d": "🖥️ டெஸ்க்டாப்",
+ "li_saved": "🔑 சேமித்த உள்நுழைவைப் பயன்படுத்து",
+ "li_bio": "🔒 கைரேகையால் செயலியைத் திற",
+ "lk_h": "செயலி பூட்டப்பட்டுள்ளது",
+ "lk_touch": "திறக்க கைரேகை அல்லது திரைப் பூட்டைப் பயன்படுத்தவும்",
+ "lk_btn": "🔓 திற",
+ "lk_pin": "அதற்குப் பதிலாக உள்நுழைவு PIN ஐப் பயன்படுத்து",
+ "lk_bad": "சரிபார்க்க முடியவில்லை — மீண்டும் முயலவும்",
+ "lk_set": "🔒 கைரேகை / திரைப் பூட்டு",
+ "st_h": "காப்புப் பிரதி நிலை",
+ "st_none": "உள்நுழையவில்லை — உங்கள் தரவு இந்த தொலைபேசியில் மட்டுமே உள்ளது.",
+ "st_fix": "⚠️ காப்புப் பிரதிக்கு கவனம் தேவை",
+ "st_fixbtn": "சரிசெய்",
+ "sec_h": "🔒 கணக்கு & காப்புப் பிரதி",
+ "gx_ask": "உங்கள் Google Drive-இல் தானாக காப்புப்பிரதி எடுக்க ஒருமுறை அனுமதி கொடுங்கள் — அதன் பிறகு எல்லாம் தானாக நடக்கும்.",
+ "gx_allow": "அனுமதி",
+ "gx_later": "இப்போது வேண்டாம்",
+ "gx_ok": "✅ Google Drive காப்புப்பிரதி இயக்கப்பட்டது",
+ "gx_no": "Google Drive காப்புப்பிரதி இயக்கப்படவில்லை",
+ "gx_fail": "Google Drive காப்புப்பிரதியை இயக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+ "gx_re": "மீண்டும் இணை",
+ "gx_re_msg": "Google Drive காப்புப்பிரதி நின்றுவிட்டது. மீண்டும் இணைக்கவும்.",
+ "gx_off": "அணை",
+ "gx_na": "Google Drive காப்புப்பிரதி தற்போது கிடைக்கவில்லை."
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -3382,7 +3616,30 @@ I18N.kn = {
  "vm_h": "ಪರದೆ ನೋಟ",
  "vm_auto": "ಸ್ವಯಂ",
  "vm_m": "📱 ಮೊಬೈಲ್",
- "vm_d": "🖥️ ಡೆಸ್ಕ್‌ಟಾಪ್"
+ "vm_d": "🖥️ ಡೆಸ್ಕ್‌ಟಾಪ್",
+ "li_saved": "🔑 ಉಳಿಸಿದ ಲಾಗಿನ್ ಬಳಸಿ",
+ "li_bio": "🔒 ಫಿಂಗರ್‌ಪ್ರಿಂಟ್‌ನಿಂದ ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
+ "lk_h": "ಆ್ಯಪ್ ಲಾಕ್ ಆಗಿದೆ",
+ "lk_touch": "ತೆರೆಯಲು ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅಥವಾ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಬಳಸಿ",
+ "lk_btn": "🔓 ಅನ್‌ಲಾಕ್",
+ "lk_pin": "ಬದಲಿಗೆ ಲಾಗಿನ್ PIN ಬಳಸಿ",
+ "lk_bad": "ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+ "lk_set": "🔒 ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ / ಸ್ಕ್ರೀನ್ ಲಾಕ್",
+ "st_h": "ಬ್ಯಾಕಪ್ ಸ್ಥಿತಿ",
+ "st_none": "ಲಾಗಿನ್ ಆಗಿಲ್ಲ — ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇದೆ.",
+ "st_fix": "⚠️ ಬ್ಯಾಕಪ್‌ಗೆ ಗಮನ ಬೇಕು",
+ "st_fixbtn": "ಸರಿಪಡಿಸಿ",
+ "sec_h": "🔒 ಖಾತೆ & ಬ್ಯಾಕಪ್",
+ "gx_ask": "ನಿಮ್ಮ Google Drive ನಲ್ಲಿ ತಾನಾಗಿಯೇ ಬ್ಯಾಕಪ್ ಆಗಲು ಒಮ್ಮೆ ಅನುಮತಿ ನೀಡಿ — ನಂತರ ಎಲ್ಲವೂ ತಾನಾಗಿ ನಡೆಯುತ್ತದೆ.",
+ "gx_allow": "ಅನುಮತಿಸಿ",
+ "gx_later": "ಈಗ ಬೇಡ",
+ "gx_ok": "✅ Google Drive ಬ್ಯಾಕಪ್ ಆನ್ ಆಗಿದೆ",
+ "gx_no": "Google Drive ಬ್ಯಾಕಪ್ ಆನ್ ಮಾಡಿಲ್ಲ",
+ "gx_fail": "Google Drive ಬ್ಯಾಕಪ್ ಆನ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+ "gx_re": "ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ",
+ "gx_re_msg": "Google Drive ಬ್ಯಾಕಪ್ ನಿಂತಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ.",
+ "gx_off": "ಆಫ್ ಮಾಡಿ",
+ "gx_na": "Google Drive ಬ್ಯಾಕಪ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ."
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -3881,7 +4138,30 @@ I18N.ml = {
  "vm_h": "സ്ക്രീൻ കാഴ്ച",
  "vm_auto": "ഓട്ടോ",
  "vm_m": "📱 മൊബൈൽ",
- "vm_d": "🖥️ ഡെസ്ക്ടോപ്പ്"
+ "vm_d": "🖥️ ഡെസ്ക്ടോപ്പ്",
+ "li_saved": "🔑 സേവ് ചെയ്ത ലോഗിൻ ഉപയോഗിക്കുക",
+ "li_bio": "🔒 ഫിംഗർപ്രിന്റ് കൊണ്ട് ആപ്പ് തുറക്കുക",
+ "lk_h": "ആപ്പ് ലോക്ക് ചെയ്തിരിക്കുന്നു",
+ "lk_touch": "തുറക്കാൻ ഫിംഗർപ്രിന്റ് അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിക്കുക",
+ "lk_btn": "🔓 അൺലോക്ക്",
+ "lk_pin": "പകരം ലോഗിൻ PIN ഉപയോഗിക്കുക",
+ "lk_bad": "സ്ഥിരീകരിക്കാനായില്ല — വീണ്ടും ശ്രമിക്കുക",
+ "lk_set": "🔒 ഫിംഗർപ്രിന്റ് / സ്ക്രീൻ ലോക്ക്",
+ "st_h": "ബാക്കപ്പ് നില",
+ "st_none": "ലോഗിൻ ചെയ്തിട്ടില്ല — നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ മാത്രമാണ്.",
+ "st_fix": "⚠️ ബാക്കപ്പിന് ശ്രദ്ധ വേണം",
+ "st_fixbtn": "ശരിയാക്കുക",
+ "sec_h": "🔒 അക്കൗണ്ട് & ബാക്കപ്പ്",
+ "gx_ask": "നിങ്ങളുടെ Google Drive-ൽ തനിയെ ബാക്കപ്പ് ചെയ്യാൻ ഒരു തവണ അനുമതി നൽകൂ — പിന്നെ എല്ലാം തനിയെ നടക്കും.",
+ "gx_allow": "അനുവദിക്കുക",
+ "gx_later": "ഇപ്പോൾ വേണ്ട",
+ "gx_ok": "✅ Google Drive ബാക്കപ്പ് ഓൺ ആയി",
+ "gx_no": "Google Drive ബാക്കപ്പ് ഓൺ ചെയ്തില്ല",
+ "gx_fail": "Google Drive ബാക്കപ്പ് ഓൺ ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+ "gx_re": "വീണ്ടും ബന്ധിപ്പിക്കുക",
+ "gx_re_msg": "Google Drive ബാക്കപ്പ് നിലച്ചു. വീണ്ടും ബന്ധിപ്പിക്കുക.",
+ "gx_off": "ഓഫ് ആക്കുക",
+ "gx_na": "Google Drive ബാക്കപ്പ് ഇപ്പോൾ ലഭ്യമല്ല."
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -4380,7 +4660,30 @@ I18N.bn = {
  "vm_h": "স্ক্রিন ভিউ",
  "vm_auto": "স্বয়ংক্রিয়",
  "vm_m": "📱 মোবাইল",
- "vm_d": "🖥️ ডেস্কটপ"
+ "vm_d": "🖥️ ডেস্কটপ",
+ "li_saved": "🔑 সেভ করা লগইন ব্যবহার করুন",
+ "li_bio": "🔒 ফিঙ্গারপ্রিন্ট দিয়ে অ্যাপ খুলুন",
+ "lk_h": "অ্যাপ লক করা আছে",
+ "lk_touch": "খুলতে ফিঙ্গারপ্রিন্ট বা স্ক্রিন লক ব্যবহার করুন",
+ "lk_btn": "🔓 আনলক",
+ "lk_pin": "পরিবর্তে লগইন পিন ব্যবহার করুন",
+ "lk_bad": "যাচাই করা যায়নি — আবার চেষ্টা করুন",
+ "lk_set": "🔒 ফিঙ্গারপ্রিন্ট / স্ক্রিন লক",
+ "st_h": "ব্যাকআপের অবস্থা",
+ "st_none": "লগইন করা নেই — আপনার ডেটা শুধু এই ফোনে আছে।",
+ "st_fix": "⚠️ ব্যাকআপে মনোযোগ দরকার",
+ "st_fixbtn": "ঠিক করুন",
+ "sec_h": "🔒 অ্যাকাউন্ট ও ব্যাকআপ",
+ "gx_ask": "আপনার Google Drive-এ নিজে থেকে ব্যাকআপ হতে একবার অনুমতি দিন — তারপর সব নিজে থেকেই চলবে।",
+ "gx_allow": "অনুমতি দিন",
+ "gx_later": "এখন নয়",
+ "gx_ok": "✅ Google Drive ব্যাকআপ চালু হয়েছে",
+ "gx_no": "Google Drive ব্যাকআপ চালু করা হয়নি",
+ "gx_fail": "Google Drive ব্যাকআপ চালু করা যায়নি। আবার চেষ্টা করুন।",
+ "gx_re": "আবার যুক্ত করুন",
+ "gx_re_msg": "Google Drive ব্যাকআপ বন্ধ হয়ে গেছে। আবার যুক্ত করুন।",
+ "gx_off": "বন্ধ করুন",
+ "gx_na": "Google Drive ব্যাকআপ এখন পাওয়া যাচ্ছে না।"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -4879,7 +5182,30 @@ I18N.gu = {
  "vm_h": "સ્ક્રીન વ્યૂ",
  "vm_auto": "ઑટો",
  "vm_m": "📱 મોબાઇલ",
- "vm_d": "🖥️ ડેસ્કટૉપ"
+ "vm_d": "🖥️ ડેસ્કટૉપ",
+ "li_saved": "🔑 સેવ કરેલું લૉગિન વાપરો",
+ "li_bio": "🔒 ફિંગરપ્રિન્ટથી ઍપ ખોલો",
+ "lk_h": "ઍપ લૉક છે",
+ "lk_touch": "ખોલવા ફિંગરપ્રિન્ટ અથવા સ્ક્રીન લૉક વાપરો",
+ "lk_btn": "🔓 અનલૉક",
+ "lk_pin": "તેના બદલે લૉગિન પિન વાપરો",
+ "lk_bad": "ચકાસી શકાયું નહીં — ફરી પ્રયત્ન કરો",
+ "lk_set": "🔒 ફિંગરપ્રિન્ટ / સ્ક્રીન લૉક",
+ "st_h": "બેકઅપ સ્થિતિ",
+ "st_none": "લૉગિન નથી — તમારો ડેટા ફક્ત આ ફોનમાં છે.",
+ "st_fix": "⚠️ બેકઅપ પર ધ્યાન જોઈએ",
+ "st_fixbtn": "સુધારો",
+ "sec_h": "🔒 ખાતું અને બેકઅપ",
+ "gx_ask": "તમારા Google Drive માં આપોઆપ બેકઅપ માટે એક વાર મંજૂરી આપો — પછી બધું આપોઆપ ચાલશે.",
+ "gx_allow": "મંજૂરી આપો",
+ "gx_later": "હમણાં નહીં",
+ "gx_ok": "✅ Google Drive બેકઅપ ચાલુ થયો",
+ "gx_no": "Google Drive બેકઅપ ચાલુ કર્યો નથી",
+ "gx_fail": "Google Drive બેકઅપ ચાલુ થઈ શક્યો નહીં. ફરી પ્રયાસ કરો.",
+ "gx_re": "ફરી જોડો",
+ "gx_re_msg": "Google Drive બેકઅપ અટકી ગયો છે. ફરી જોડો.",
+ "gx_off": "બંધ કરો",
+ "gx_na": "Google Drive બેકઅપ હમણાં ઉપલબ્ધ નથી."
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -5378,7 +5704,30 @@ I18N.pa = {
  "vm_h": "ਸਕਰੀਨ ਵਿਊ",
  "vm_auto": "ਆਟੋ",
  "vm_m": "📱 ਮੋਬਾਈਲ",
- "vm_d": "🖥️ ਡੈਸਕਟਾਪ"
+ "vm_d": "🖥️ ਡੈਸਕਟਾਪ",
+ "li_saved": "🔑 ਸੇਵ ਕੀਤਾ ਲੌਗਇਨ ਵਰਤੋ",
+ "li_bio": "🔒 ਫਿੰਗਰਪ੍ਰਿੰਟ ਨਾਲ ਐਪ ਖੋਲ੍ਹੋ",
+ "lk_h": "ਐਪ ਲੌਕ ਹੈ",
+ "lk_touch": "ਖੋਲ੍ਹਣ ਲਈ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਸਕ੍ਰੀਨ ਲੌਕ ਵਰਤੋ",
+ "lk_btn": "🔓 ਅਨਲੌਕ",
+ "lk_pin": "ਇਸ ਦੀ ਥਾਂ ਲੌਗਇਨ ਪਿੰਨ ਵਰਤੋ",
+ "lk_bad": "ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+ "lk_set": "🔒 ਫਿੰਗਰਪ੍ਰਿੰਟ / ਸਕ੍ਰੀਨ ਲੌਕ",
+ "st_h": "ਬੈਕਅੱਪ ਦੀ ਸਥਿਤੀ",
+ "st_none": "ਲੌਗਇਨ ਨਹੀਂ ਹੈ — ਤੁਹਾਡਾ ਡਾਟਾ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਹੈ।",
+ "st_fix": "⚠️ ਬੈਕਅੱਪ ਵੱਲ ਧਿਆਨ ਚਾਹੀਦਾ ਹੈ",
+ "st_fixbtn": "ਠੀਕ ਕਰੋ",
+ "sec_h": "🔒 ਖਾਤਾ ਅਤੇ ਬੈਕਅੱਪ",
+ "gx_ask": "ਆਪਣੇ Google Drive ਵਿੱਚ ਆਪਣੇ-ਆਪ ਬੈਕਅੱਪ ਲਈ ਇੱਕ ਵਾਰ ਇਜਾਜ਼ਤ ਦਿਓ — ਫਿਰ ਸਭ ਕੁਝ ਆਪਣੇ-ਆਪ ਹੋਵੇਗਾ।",
+ "gx_allow": "ਇਜਾਜ਼ਤ ਦਿਓ",
+ "gx_later": "ਹੁਣੇ ਨਹੀਂ",
+ "gx_ok": "✅ Google Drive ਬੈਕਅੱਪ ਚਾਲੂ ਹੋ ਗਿਆ",
+ "gx_no": "Google Drive ਬੈਕਅੱਪ ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ",
+ "gx_fail": "Google Drive ਬੈਕਅੱਪ ਚਾਲੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+ "gx_re": "ਦੁਬਾਰਾ ਜੋੜੋ",
+ "gx_re_msg": "Google Drive ਬੈਕਅੱਪ ਰੁਕ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਜੋੜੋ।",
+ "gx_off": "ਬੰਦ ਕਰੋ",
+ "gx_na": "Google Drive ਬੈਕਅੱਪ ਹੁਣੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -5877,7 +6226,30 @@ I18N.or = {
  "vm_h": "ସ୍କ୍ରିନ ଭ୍ୟୁ",
  "vm_auto": "ସ୍ୱୟଂଚାଳିତ",
  "vm_m": "📱 ମୋବାଇଲ",
- "vm_d": "🖥️ ଡେସ୍କଟପ"
+ "vm_d": "🖥️ ଡେସ୍କଟପ",
+ "li_saved": "🔑 ସେଭ୍ ହୋଇଥିବା ଲଗଇନ୍ ବ୍ୟବହାର କରନ୍ତୁ",
+ "li_bio": "🔒 ଫିଙ୍ଗରପ୍ରିଣ୍ଟରେ ଆପ୍ ଖୋଲନ୍ତୁ",
+ "lk_h": "ଆପ୍ ଲକ୍ ହୋଇଛି",
+ "lk_touch": "ଖୋଲିବାକୁ ଫିଙ୍ଗରପ୍ରିଣ୍ଟ କିମ୍ବା ସ୍କ୍ରିନ୍ ଲକ୍ ବ୍ୟବହାର କରନ୍ତୁ",
+ "lk_btn": "🔓 ଅନଲକ୍",
+ "lk_pin": "ଏହା ବଦଳରେ ଲଗଇନ୍ PIN ବ୍ୟବହାର କରନ୍ତୁ",
+ "lk_bad": "ଯାଞ୍ଚ ହେଲା ନାହିଁ — ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+ "lk_set": "🔒 ଫିଙ୍ଗରପ୍ରିଣ୍ଟ / ସ୍କ୍ରିନ୍ ଲକ୍",
+ "st_h": "ବ୍ୟାକଅପ୍ ସ୍ଥିତି",
+ "st_none": "ଲଗଇନ୍ ହୋଇନାହିଁ — ଆପଣଙ୍କ ଡାଟା କେବଳ ଏହି ଫୋନ୍‌ରେ ଅଛି।",
+ "st_fix": "⚠️ ବ୍ୟାକଅପ୍‌ରେ ଧ୍ୟାନ ଦରକାର",
+ "st_fixbtn": "ଠିକ୍ କରନ୍ତୁ",
+ "sec_h": "🔒 ଖାତା ଓ ବ୍ୟାକଅପ୍",
+ "gx_ask": "ଆପଣଙ୍କ Google Drive ରେ ନିଜେ ନିଜେ ବ୍ୟାକଅପ୍ ପାଇଁ ଥରେ ଅନୁମତି ଦିଅନ୍ତୁ — ତା'ପରେ ସବୁ ନିଜେ ଚାଲିବ।",
+ "gx_allow": "ଅନୁମତି ଦିଅନ୍ତୁ",
+ "gx_later": "ଏବେ ନୁହେଁ",
+ "gx_ok": "✅ Google Drive ବ୍ୟାକଅପ୍ ଚାଲୁ ହେଲା",
+ "gx_no": "Google Drive ବ୍ୟାକଅପ୍ ଚାଲୁ ହୋଇନାହିଁ",
+ "gx_fail": "Google Drive ବ୍ୟାକଅପ୍ ଚାଲୁ କରିହେଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+ "gx_re": "ପୁଣି ଯୋଡ଼ନ୍ତୁ",
+ "gx_re_msg": "Google Drive ବ୍ୟାକଅପ୍ ବନ୍ଦ ହୋଇଯାଇଛି। ଦୟାକରି ପୁଣି ଯୋଡ଼ନ୍ତୁ।",
+ "gx_off": "ବନ୍ଦ କରନ୍ତୁ",
+ "gx_na": "Google Drive ବ୍ୟାକଅପ୍ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ।"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -6376,7 +6748,30 @@ I18N.ur = {
  "vm_h": "اسکرین ویو",
  "vm_auto": "خودکار",
  "vm_m": "📱 موبائل",
- "vm_d": "🖥️ ڈیسک ٹاپ"
+ "vm_d": "🖥️ ڈیسک ٹاپ",
+ "li_saved": "🔑 محفوظ شدہ لاگ اِن استعمال کریں",
+ "li_bio": "🔒 فنگر پرنٹ سے ایپ کھولیں",
+ "lk_h": "ایپ مقفل ہے",
+ "lk_touch": "کھولنے کے لیے فنگر پرنٹ یا اسکرین لاک استعمال کریں",
+ "lk_btn": "🔓 اَن لاک",
+ "lk_pin": "اس کی بجائے لاگ اِن پن استعمال کریں",
+ "lk_bad": "تصدیق نہ ہو سکی — دوبارہ کوشش کریں",
+ "lk_set": "🔒 فنگر پرنٹ / اسکرین لاک",
+ "st_h": "بیک اپ کی صورتحال",
+ "st_none": "لاگ اِن نہیں — آپ کا ڈیٹا صرف اس فون میں ہے۔",
+ "st_fix": "⚠️ بیک اپ پر توجہ درکار ہے",
+ "st_fixbtn": "ٹھیک کریں",
+ "sec_h": "🔒 اکاؤنٹ اور بیک اپ",
+ "gx_ask": "اپنے Google Drive میں خودکار بیک اپ کے لیے ایک بار اجازت دیں — اس کے بعد سب کچھ خود بخود ہوگا۔",
+ "gx_allow": "اجازت دیں",
+ "gx_later": "ابھی نہیں",
+ "gx_ok": "✅ Google Drive بیک اپ آن ہو گیا",
+ "gx_no": "Google Drive بیک اپ آن نہیں کیا گیا",
+ "gx_fail": "Google Drive بیک اپ آن نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+ "gx_re": "دوبارہ جوڑیں",
+ "gx_re_msg": "Google Drive بیک اپ رک گیا ہے۔ دوبارہ جوڑیں۔",
+ "gx_off": "بند کریں",
+ "gx_na": "Google Drive بیک اپ ابھی دستیاب نہیں۔"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -6875,7 +7270,30 @@ I18N.as = {
  "vm_h": "স্ক্ৰীণ দৰ্শন",
  "vm_auto": "স্বয়ংক্ৰিয়",
  "vm_m": "📱 মোবাইল",
- "vm_d": "🖥️ ডেস্কটপ"
+ "vm_d": "🖥️ ডেস্কটপ",
+ "li_saved": "🔑 ছেভ কৰা লগইন ব্যৱহাৰ কৰক",
+ "li_bio": "🔒 ফিংগাৰপ্ৰিণ্টেৰে এপ্ খুলক",
+ "lk_h": "এপ্ লক হৈ আছে",
+ "lk_touch": "খুলিবলৈ ফিংগাৰপ্ৰিণ্ট বা স্ক্ৰীণ লক ব্যৱহাৰ কৰক",
+ "lk_btn": "🔓 আনলক",
+ "lk_pin": "ইয়াৰ সলনি লগইন পিন ব্যৱহাৰ কৰক",
+ "lk_bad": "সত্যাপন কৰিব নোৱাৰিলোঁ — আকৌ চেষ্টা কৰক",
+ "lk_set": "🔒 ফিংগাৰপ্ৰিণ্ট / স্ক্ৰীণ লক",
+ "st_h": "বেকআপৰ স্থিতি",
+ "st_none": "লগইন কৰা নাই — আপোনাৰ ডাটা কেৱল এই ফোনতহে আছে।",
+ "st_fix": "⚠️ বেকআপত মনোযোগ লাগিব",
+ "st_fixbtn": "ঠিক কৰক",
+ "sec_h": "🔒 একাউণ্ট আৰু বেকআপ",
+ "gx_ask": "আপোনাৰ Google Drive ত নিজে নিজে বেকআপ হ'বলৈ এবাৰ অনুমতি দিয়ক — তাৰ পিছত সকলো নিজে নিজে চলিব।",
+ "gx_allow": "অনুমতি দিয়ক",
+ "gx_later": "এতিয়া নহয়",
+ "gx_ok": "✅ Google Drive বেকআপ চালু হ'ল",
+ "gx_no": "Google Drive বেকআপ চালু কৰা হোৱা নাই",
+ "gx_fail": "Google Drive বেকআপ চালু কৰিব পৰা নগ'ল। অনুগ্ৰহ কৰি আকৌ চেষ্টা কৰক।",
+ "gx_re": "আকৌ সংযোগ কৰক",
+ "gx_re_msg": "Google Drive বেকআপ বন্ধ হৈ গৈছে। আকৌ সংযোগ কৰক।",
+ "gx_off": "বন্ধ কৰক",
+ "gx_na": "Google Drive বেকআপ এতিয়া উপলব্ধ নহয়।"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -7374,7 +7792,30 @@ I18N.ne = {
  "vm_h": "स्क्रिन दृश्य",
  "vm_auto": "स्वचालित",
  "vm_m": "📱 मोबाइल",
- "vm_d": "🖥️ डेस्कटप"
+ "vm_d": "🖥️ डेस्कटप",
+ "li_saved": "🔑 सेभ गरिएको लगइन प्रयोग गर्नुहोस्",
+ "li_bio": "🔒 फिंगरप्रिन्टले एप खोल्नुहोस्",
+ "lk_h": "एप लक छ",
+ "lk_touch": "खोल्न फिंगरप्रिन्ट वा स्क्रिन लक प्रयोग गर्नुहोस्",
+ "lk_btn": "🔓 अनलक",
+ "lk_pin": "यसको सट्टा लगइन पिन प्रयोग गर्नुहोस्",
+ "lk_bad": "प्रमाणित गर्न सकिएन — फेरि प्रयास गर्नुहोस्",
+ "lk_set": "🔒 फिंगरप्रिन्ट / स्क्रिन लक",
+ "st_h": "ब्याकअपको अवस्था",
+ "st_none": "लगइन गरिएको छैन — तपाईंको डेटा यही फोनमा मात्र छ।",
+ "st_fix": "⚠️ ब्याकअपमा ध्यान चाहिन्छ",
+ "st_fixbtn": "ठीक गर्नुहोस्",
+ "sec_h": "🔒 खाता र ब्याकअप",
+ "gx_ask": "तपाईंको Google Drive मा आफैं ब्याकअप हुन एक पटक अनुमति दिनुहोस् — त्यसपछि सबै आफैं चल्छ।",
+ "gx_allow": "अनुमति दिनुहोस्",
+ "gx_later": "अहिले होइन",
+ "gx_ok": "✅ Google Drive ब्याकअप चालु भयो",
+ "gx_no": "Google Drive ब्याकअप चालु गरिएन",
+ "gx_fail": "Google Drive ब्याकअप चालु गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+ "gx_re": "फेरि जोड्नुहोस्",
+ "gx_re_msg": "Google Drive ब्याकअप रोकिएको छ। कृपया फेरि जोड्नुहोस्।",
+ "gx_off": "बन्द गर्नुहोस्",
+ "gx_na": "Google Drive ब्याकअप अहिले उपलब्ध छैन।"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -7873,7 +8314,30 @@ I18N.sa = {
  "vm_h": "पटल-दृश्यम्",
  "vm_auto": "स्वचालितम्",
  "vm_m": "📱 चलदूरवाणी",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 रक्षितं प्रवेशं प्रयुञ्जताम्",
+ "li_bio": "🔒 अङ्गुलिमुद्रया एप् उद्घाटयतु",
+ "lk_h": "एप् पिहितम् अस्ति",
+ "lk_touch": "उद्घाटनाय अङ्गुलिमुद्रां वा पटलपिधानं वा प्रयुञ्जताम्",
+ "lk_btn": "🔓 उद्घाटय",
+ "lk_pin": "तस्य स्थाने प्रवेश-पिन् प्रयुञ्जताम्",
+ "lk_bad": "सत्यापनं न जातम् — पुनः प्रयतताम्",
+ "lk_set": "🔒 अङ्गुलिमुद्रा / पटलपिधानम्",
+ "st_h": "प्रतिलिपि-स्थितिः",
+ "st_none": "प्रवेशः न कृतः — भवतः दत्तांशः केवलम् अस्मिन् दूरवाण्यां अस्ति।",
+ "st_fix": "⚠️ प्रतिलिपये ध्यानम् अपेक्ष्यते",
+ "st_fixbtn": "संशोधय",
+ "sec_h": "🔒 खाता च प्रतिलिपिः",
+ "gx_ask": "भवतः Google Drive मध्ये स्वयमेव प्रतिलिपिकरणाय एकवारम् अनुमतिं ददातु — ततः सर्वं स्वयमेव भविष्यति।",
+ "gx_allow": "अनुमतिं ददातु",
+ "gx_later": "इदानीं न",
+ "gx_ok": "✅ Google Drive प्रतिलिपिकरणं सक्रियम् अभवत्",
+ "gx_no": "Google Drive प्रतिलिपिकरणं सक्रियं न कृतम्",
+ "gx_fail": "Google Drive प्रतिलिपिकरणं सक्रियं कर्तुं न शक्तम्। पुनः प्रयतताम्।",
+ "gx_re": "पुनः योजयतु",
+ "gx_re_msg": "Google Drive प्रतिलिपिकरणं स्थगितम्। पुनः योजयतु।",
+ "gx_off": "निवर्तयतु",
+ "gx_na": "Google Drive प्रतिलिपिकरणम् इदानीं उपलब्धं नास्ति।"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -8372,7 +8836,30 @@ I18N.kok = {
  "vm_h": "स्क्रीन दिसप",
  "vm_auto": "आपोआप",
  "vm_m": "📱 मोबायल",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 सेव्ह केल्लें लॉगिन वापरात",
+ "li_bio": "🔒 फिंगरप्रिंटान अ‍ॅप उक्तो करात",
+ "lk_h": "अ‍ॅप लॉक आसा",
+ "lk_touch": "उक्तो करपाक फिंगरप्रिंट वा स्क्रीन लॉक वापरात",
+ "lk_btn": "🔓 अनलॉक",
+ "lk_pin": "ताचे बदला लॉगिन पिन वापरात",
+ "lk_bad": "पडताळणी जाली ना — परत यत्न करात",
+ "lk_set": "🔒 फिंगरप्रिंट / स्क्रीन लॉक",
+ "st_h": "बॅकअपाची स्थिती",
+ "st_none": "लॉगिन जालें ना — तुमचो डेटा फकत ह्या फोनार आसा.",
+ "st_fix": "⚠️ बॅकअपाक ध्यान जाय",
+ "st_fixbtn": "दुरुस्त करात",
+ "sec_h": "🔒 खातें आनी बॅकअप",
+ "gx_ask": "तुमच्या Google Drive कडेन आपोआप बॅकअप जावंक एकदां परवानगी दियात — मागीर सगळें आपोआप जातलें.",
+ "gx_allow": "परवानगी दियात",
+ "gx_later": "आतां न्हय",
+ "gx_ok": "✅ Google Drive बॅकअप सुरू जालो",
+ "gx_no": "Google Drive बॅकअप सुरू केलो ना",
+ "gx_fail": "Google Drive बॅकअप सुरू करपाक जालें ना. परतून यत्न करात.",
+ "gx_re": "परत जोडात",
+ "gx_re_msg": "Google Drive बॅकअप थांबला. परत जोडात.",
+ "gx_off": "बंद करात",
+ "gx_na": "Google Drive बॅकअप आतां उपलब्ध ना."
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -8871,7 +9358,30 @@ I18N.mai = {
  "vm_h": "स्क्रीन दृश्य",
  "vm_auto": "स्वतः",
  "vm_m": "📱 मोबाइल",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 सेव कएल लॉगिन प्रयोग करू",
+ "li_bio": "🔒 फिंगरप्रिंटसँ ऐप खोलू",
+ "lk_h": "ऐप लॉक अछि",
+ "lk_touch": "खोलबाक लेल फिंगरप्रिंट वा स्क्रीन लॉक प्रयोग करू",
+ "lk_btn": "🔓 अनलॉक",
+ "lk_pin": "एकर बदला लॉगिन पिन प्रयोग करू",
+ "lk_bad": "पुष्टि नहि भ सकल — फेर प्रयास करू",
+ "lk_set": "🔒 फिंगरप्रिंट / स्क्रीन लॉक",
+ "st_h": "बैकअपक स्थिति",
+ "st_none": "लॉगिन नहि अछि — अहाँक डेटा सिर्फ एहि फोनमे अछि।",
+ "st_fix": "⚠️ बैकअप पर ध्यान चाही",
+ "st_fixbtn": "ठीक करू",
+ "sec_h": "🔒 खाता आ बैकअप",
+ "gx_ask": "अपन Google Drive मे अपने-आप बैकअप लेल एक बेर अनुमति दिअ — तकर बाद सभ किछु अपने-आप होएत।",
+ "gx_allow": "अनुमति दिअ",
+ "gx_later": "अखन नहि",
+ "gx_ok": "✅ Google Drive बैकअप चालू भ' गेल",
+ "gx_no": "Google Drive बैकअप चालू नहि कएल गेल",
+ "gx_fail": "Google Drive बैकअप चालू नहि भ' सकल। फेर कोशिश करू।",
+ "gx_re": "फेर जोड़ू",
+ "gx_re_msg": "Google Drive बैकअप रुकि गेल अछि। फेर जोड़ू।",
+ "gx_off": "बंद करू",
+ "gx_na": "Google Drive बैकअप अखन उपलब्ध नहि अछि।"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -9370,7 +9880,30 @@ I18N.doi = {
  "vm_h": "स्क्रीन व्यू",
  "vm_auto": "आटो",
  "vm_m": "📱 मोबाइल",
- "vm_d": "🖥️ डेस्कटॉप"
+ "vm_d": "🖥️ डेस्कटॉप",
+ "li_saved": "🔑 सेव कीता गेदा लॉगिन बरतो",
+ "li_bio": "🔒 फिंगरप्रिंट कन्नै ऐप खोलो",
+ "lk_h": "ऐप लॉक ऐ",
+ "lk_touch": "खोलने आस्ते फिंगरप्रिंट जां स्क्रीन लॉक बरतो",
+ "lk_btn": "🔓 अनलॉक",
+ "lk_pin": "इसदे थाहर लॉगिन पिन बरतो",
+ "lk_bad": "पुशटी नेईं होई सकी — फिरी कोशश करो",
+ "lk_set": "🔒 फिंगरप्रिंट / स्क्रीन लॉक",
+ "st_h": "बैकअप दी स्थिति",
+ "st_none": "लॉगिन नेईं ऐ — तुंदा डेटा सिर्फ इस फोन च ऐ।",
+ "st_fix": "⚠️ बैकअप पर ध्यान देना ऐ",
+ "st_fixbtn": "ठीक करो",
+ "sec_h": "🔒 खाता ते बैकअप",
+ "gx_ask": "अपने Google Drive च अपने-आप बैकअप आस्ते इक बारी इजाजत देयो — उस दे बाद सब किश अपने-आप होग।",
+ "gx_allow": "इजाजत देयो",
+ "gx_later": "हून नेईं",
+ "gx_ok": "✅ Google Drive बैकअप चालू होई गेआ",
+ "gx_no": "Google Drive बैकअप चालू नेईं कीता गेआ",
+ "gx_fail": "Google Drive बैकअप चालू नेईं होई सकेआ। फी कोशश करो।",
+ "gx_re": "फी जोड़ो",
+ "gx_re_msg": "Google Drive बैकअप रुकी गेदा ऐ। फी जोड़ो।",
+ "gx_off": "बंद करो",
+ "gx_na": "Google Drive बैकअप हून उपलब्ध नेईं ऐ।"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -9869,7 +10402,30 @@ I18N.sd = {
  "vm_h": "اسڪرين ڏيک",
  "vm_auto": "خودڪار",
  "vm_m": "📱 موبائل",
- "vm_d": "🖥️ ڊيسڪ ٽاپ"
+ "vm_d": "🖥️ ڊيسڪ ٽاپ",
+ "li_saved": "🔑 محفوظ ٿيل لاگ ان استعمال ڪريو",
+ "li_bio": "🔒 آڱر جي نشان سان ايپ کوليو",
+ "lk_h": "ايپ لاڪ آهي",
+ "lk_touch": "کولڻ لاءِ آڱر جو نشان يا اسڪرين لاڪ استعمال ڪريو",
+ "lk_btn": "🔓 انلاڪ",
+ "lk_pin": "ان جي بدران لاگ ان پن استعمال ڪريو",
+ "lk_bad": "تصديق نه ٿي سگهي — ٻيهر ڪوشش ڪريو",
+ "lk_set": "🔒 آڱر جو نشان / اسڪرين لاڪ",
+ "st_h": "بيڪ اپ جي صورتحال",
+ "st_none": "لاگ ان ناهي — توهان جو ڊيٽا رڳو هن فون ۾ آهي.",
+ "st_fix": "⚠️ بيڪ اپ تي ڌيان گهرجي",
+ "st_fixbtn": "درست ڪريو",
+ "sec_h": "🔒 اڪائونٽ ۽ بيڪ اپ",
+ "gx_ask": "پنهنجي Google Drive ۾ پاڻمرادو بيڪ اپ لاءِ هڪ ڀيرو اجازت ڏيو — ان کان پوءِ سڀ ڪجهه پاڻمرادو ٿيندو.",
+ "gx_allow": "اجازت ڏيو",
+ "gx_later": "هاڻي نه",
+ "gx_ok": "✅ Google Drive بيڪ اپ آن ٿي ويو",
+ "gx_no": "Google Drive بيڪ اپ آن نه ڪيو ويو",
+ "gx_fail": "Google Drive بيڪ اپ آن نه ٿي سگهيو. ٻيهر ڪوشش ڪريو.",
+ "gx_re": "ٻيهر ڳنڍيو",
+ "gx_re_msg": "Google Drive بيڪ اپ بند ٿي ويو آهي. ٻيهر ڳنڍيو.",
+ "gx_off": "بند ڪريو",
+ "gx_na": "Google Drive بيڪ اپ هاڻي موجود ناهي."
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -10368,7 +10924,20 @@ I18N.ks = {
  "vm_h": "سکرین نظارہ",
  "vm_auto": "خودکار",
  "vm_m": "📱 موبائل",
- "vm_d": "🖥️ ڈیسک ٹاپ"
+ "vm_d": "🖥️ ڈیسک ٹاپ",
+ "li_saved": "🔑 محفوظ کرنہ آمُت لاگ اِن اِستعمال کٔرِو",
+ "li_bio": "🔒 فِنگر پرنٹ سان ایپ کھولِو",
+ "lk_h": "ایپ لاک چھُ",
+ "lk_touch": "کھولنہ خاطرٕ فِنگر پرنٹ یا سکرین لاک اِستعمال کٔرِو",
+ "lk_btn": "🔓 اَن لاک",
+ "lk_pin": "یُتھ بدلہ لاگ اِن پِن اِستعمال کٔرِو",
+ "lk_bad": "تصدیق گیہ نہ — دوبارہ کوشِش کٔرِو",
+ "lk_set": "🔒 فِنگر پرنٹ / سکرین لاک",
+ "st_h": "بیک اپ حالت",
+ "st_none": "لاگ اِن چھُ نہ — توہِند ڈیٹا چھُ صرف یتھ فونس منز۔",
+ "st_fix": "⚠️ بیک اپس چھُ دھیان درکار",
+ "st_fixbtn": "ٹھیک کٔرِو",
+ "sec_h": "🔒 اکاؤنٹ تہ بیک اپ"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -10867,7 +11436,20 @@ I18N.mni = {
  "vm_h": "স্ক্রীন উৎপা",
  "vm_auto": "মশানা",
  "vm_m": "📱 মোবাইল",
- "vm_d": "🖥️ ডেস্কটপ"
+ "vm_d": "🖥️ ডেস্কটপ",
+ "li_saved": "🔑 সেভ তৌরবা লগইন ইরোইহৌ",
+ "li_bio": "🔒 ফিঙ্গারপ্রিন্টনা এপ খোল্লো",
+ "lk_h": "এপ লক তৌরে",
+ "lk_touch": "খোল্লিবদা ফিঙ্গারপ্রিন্ট নত্রগা স্ক্রীন লক ইরোইহৌ",
+ "lk_btn": "🔓 আনলক",
+ "lk_pin": "মসিগী মতমদা লগইন পিন ইরোইহৌ",
+ "lk_bad": "খল্লকপা ফংখ্রে — অমুক ফংহৌ",
+ "lk_set": "🔒 ফিঙ্গারপ্রিন্ট / স্ক্রীন লক",
+ "st_h": "বেকআপ অবস্থা",
+ "st_none": "লগইন তৌরোই — নখোয়গী ডাটা ফোন মসিদা খক্তা ফংই",
+ "st_fix": "⚠️ বেকআপদা মনোযোগ ননবা য়াই",
+ "st_fixbtn": "ফাওহৌ",
+ "sec_h": "🔒 একাউন্ট অমসুং বেকআপ"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -11366,7 +11948,20 @@ I18N.sat = {
  "vm_h": "ᱥᱠᱨᱤᱱ ᱧᱮᱞ",
  "vm_auto": "ᱟᱡ ᱛᱮ",
  "vm_m": "📱 ᱢᱚᱵᱟᱭᱤᱞ",
- "vm_d": "🖥️ ᱰᱮᱥᱠᱴᱚᱯ"
+ "vm_d": "🖥️ ᱰᱮᱥᱠᱴᱚᱯ",
+ "li_saved": "🔑 ᱥᱮᱣ ᱟᱠᱟᱱ ᱞᱚᱜᱤᱱ ᱵᱮᱵᱷᱟᱨ ᱢᱮ",
+ "li_bio": "🔒 ᱯᱷᱤᱝᱜᱟᱨᱯᱨᱤᱱᱴ ᱛᱮ ᱮᱯ ᱠᱷᱚᱞᱟᱹ ᱢᱮ",
+ "lk_h": "ᱮᱯ ᱞᱚᱠ ᱠᱟᱱᱟ",
+ "lk_touch": "ᱠᱷᱚᱞᱟᱹ ᱞᱟᱹᱜᱤᱫ ᱯᱷᱤᱝᱜᱟᱨᱯᱨᱤᱱᱴ ᱥᱮ ᱥᱠᱨᱤᱱ ᱞᱚᱠ ᱵᱮᱵᱷᱟᱨ ᱢᱮ",
+ "lk_btn": "🔓 ᱚᱱᱞᱚᱠ",
+ "lk_pin": "ᱚᱱᱟ ᱵᱚᱫᱚᱞ ᱞᱚᱜᱤᱱ ᱯᱤᱱ ᱵᱮᱵᱷᱟᱨ ᱢᱮ",
+ "lk_bad": "ᱡᱟᱪᱟᱭ ᱵᱟᱝ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ — ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟ ᱢᱮ",
+ "lk_set": "🔒 ᱯᱷᱤᱝᱜᱟᱨᱯᱨᱤᱱᱴ / ᱥᱠᱨᱤᱱ ᱞᱚᱠ",
+ "st_h": "ᱵᱮᱠᱚᱯ ᱛᱷᱤᱛᱤ",
+ "st_none": "ᱞᱚᱜᱤᱱ ᱵᱟᱝ ᱦᱩᱭ ᱠᱟᱱᱟ — ᱟᱢᱟᱜ ᱰᱟᱴᱟ ᱪᱮᱛᱟᱱ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱢᱮᱱᱟᱭ",
+ "st_fix": "⚠️ ᱵᱮᱠᱚᱯ ᱨᱮ ᱧᱮᱞ ᱞᱟᱹᱠᱛᱤ",
+ "st_fixbtn": "ᱥᱩᱫᱷᱨᱟᱹᱣ ᱢᱮ",
+ "sec_h": "🔒 ᱠᱷᱟᱛᱟ ᱟᱨ ᱵᱮᱠᱚᱯ"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -11865,7 +12460,20 @@ I18N.brx = {
  "vm_h": "स्क्रिन नुथाय",
  "vm_auto": "गावनो",
  "vm_m": "📱 मबाइल",
- "vm_d": "🖥️ डेस्कटप"
+ "vm_d": "🖥️ डेस्कटप",
+ "li_saved": "🔑 सेभ खालामनाय लगइन बाहायना",
+ "li_bio": "🔒 फिंगारप्रिन्टआव एप खोला",
+ "lk_h": "एप लक जादों",
+ "lk_touch": "खोलानायखौ फिंगारप्रिन्ट नैथाय स्क्रिन लक बाहाय",
+ "lk_btn": "🔓 अनलक",
+ "lk_pin": "बेखौ सोलायनो लगइन पिन बाहाय",
+ "lk_bad": "जाँचा जाया — फिनजाथाय खेप",
+ "lk_set": "🔒 फिंगारप्रिन्ट / स्क्रिन लक",
+ "st_h": "बेकअपनि अवस्था",
+ "st_none": "लगइन जाया — नोंनि डेटा बे फोनआव जोबोद आरो",
+ "st_fix": "⚠️ बेकअपआव नुजाथाय हागौ",
+ "st_fixbtn": "सोमजा",
+ "sec_h": "🔒 एकाउन्ट आरो बेकअप"
 };
 // </i18n-packs>
 
@@ -12071,6 +12679,7 @@ function hdrPaint() {
   $('hdr-sub').textContent = [ag.town, ag.dist, ag.state].filter(Boolean).join(', ') || String(c.addr || '').trim() || tt('hdr_sub');
   $('hdr-date').textContent = hdrDate();
   document.title = bizName();
+  try { localStorage.setItem('dfp_biz', bizName()); } catch (e) {}
   hdrDay = ymd(Date.now());
 }
 const stat = (label, val, cls, k) => `<button type="button" class="stat ${cls || ''}"${k ? ` data-k="${k}"` : ''}><b>${val}</b><span>${label}</span></button>`;
@@ -12111,7 +12720,7 @@ function renderColl() {
   $('c-cnt').textContent = tt('n_acc', list.length);
   const cf0 = cfg(), lastSave = Math.max(cf0.bk || 0, cf0.gd || 0, lvOn() ? Date.now() : 0);   // ఆటో బ్యాకప్ ఆన్ అయితే ఈ హెచ్చరిక అవసరం లేదు
   $('c-inbox').innerHTML = lvBannerHtml();
-  $('c-banner').innerHTML = all.length && Date.now() - lastSave > 7 * 864e5 ? `<div class="banner warn">${tt('bk_warn')}<br><button type="button" class="btn btn-sm" data-go="share">${tt('bk_now')}</button></div>` : '';
+  $('c-banner').innerHTML = '';
   $('c-list').innerHTML = list.slice(0, 300).map(({ l, c }) => {
     const nx = c.done ? 0 : Math.min(r2(instAmt(l, c.first || 1) - (c.pa[c.first] || 0)), c.bal);
     return `<div class="lrow${c.overdue > 0 && !c.done ? ' behind' : ''}" data-id="${esc(l.id)}">${qrTile(c)}<div class="mn" data-act="open" role="button" tabindex="0">` +
@@ -12372,7 +12981,6 @@ function renderSettings() {
   paintPbStatus(); lvPaint(); agInstPaint();
   $('s-lang').value = LANG;
   $('s-theme').innerHTML = Object.keys(THEME_SW).map(k => `<button type="button" class="sw${(c.theme || 'emerald') === k ? ' on' : ''}" data-th="${k}" style="background:${THEME_SW[k]}" aria-label="${k}"></button>`).join('');
-  gdPreload();
   const all = loans(), act = all.filter(l => !calc(l).done).length;
   $('s-info').innerHTML = clInfoHtml(c, all, act);
 }
@@ -12392,10 +13000,11 @@ function setLang(l) { const bc = langInfo(l).bcp; setCfg({ lang: l, vlang: bc })
 
 // ---------------------------------------------------------------- ట్యాబ్‌లు / రిఫ్రెష్
 function switchTab(tab) {
-  if (tab !== 'agent' && tab !== 'login' && !agentOK()) { tab = 'agent'; toast(tt('ag_first'), false, 5000); }
+  if (tab !== 'agent' && tab !== 'login' && !agentOK() && !(tab === 'set' && toolsShown())) { tab = 'agent'; toast(tt('ag_first'), false, 5000); }
   curTab = tab;
   document.body.classList.toggle('lgn', tab === 'login');
-  if (tab === 'login') liPaint();
+  document.body.dataset.tab = tab;
+  if (tab === 'login') { liPaint(); liAutoSoon(); }
   $$('.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + tab));
   $$('.bnav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'coll') renderColl();
@@ -12448,6 +13057,7 @@ async function boot() {
   applyI18n(cfg().lang);
 
   applyTheme(cfg().theme);
+  try { lkBoot(); } catch (e) {}
   $$('.bnav button').forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
   $('lang-sel').onchange = e => setLang(e.target.value);
   // వసూలు
@@ -12487,7 +13097,7 @@ async function boot() {
   });
   $('s-cutu').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { setCfg({ cutU: b.dataset.u }); renderSettings(); } });
   $('s-pburl').addEventListener('input', paintPbStatus);
-  bindLvSettings(); bindLogin(); setTimeout(agInstPaint, 0); DB.onPut(k => { lvMark(k); clMark(k); });
+  bindLvSettings(); bindLogin(); bindTools(); setTimeout(agInstPaint, 0); DB.onPut(k => { lvMark(k); clMark(k); syBump(k); });
   $('c-inbox').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'lvinbox') lvInbox(); else if (b.dataset.go === 'rmq') rmOpen(); else clGo(b.dataset.go); });
   $('a-restore').onclick = () => $('s-file').click();   // కొత్త (హోస్ట్ చేసిన) లింక్‌లో మొదటిసారి: ప్రొఫైల్ నింపకుండానే బ్యాకప్ రీస్టోర్
   $('s-ns').addEventListener('change', e => setCfg({ ns: e.target.checked }));
@@ -12495,10 +13105,6 @@ async function boot() {
   $('s-lang').onchange = e => setLang(e.target.value);
   $('s-theme').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
   $('a-save').onclick = saveAgent;
-  $('c-banner').addEventListener('click', e => { if (e.target.closest('[data-go]')) driveShare(); });
-  $('s-gshare').onclick = driveShare;
-  $('gd-sync').onclick = driveBackup;
-  $('gd-restore').onclick = driveRestore;
   $('s-backup').onclick = backupNow;
   $('s-restore').onclick = () => $('s-file').click();
   $('s-file').onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) restoreFrom(f); };
@@ -12537,8 +13143,7 @@ async function boot() {
     else if (a === 'pbwa' && l) sendTo(l, joinLines([tt('w_hi', l.name), '', pbLine(l), sign()]));
     else if (a === 'pbprint' && l) printHtml(pbPrintHtml(l));
     else if (a === 'pbsetup') {
-      closeModal(); switchTab('set');
-      setTimeout(() => { const f = $('s-pburl'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); flash(f.parentElement); } }, 150);
+      closeModal(); toolsOpen('s-pburl');
     }
     else if (a === 'pbview') passbookModal(id, b.dataset.v);
     else if (a === 'pqrec') pqRecord();
@@ -12559,15 +13164,14 @@ async function boot() {
   });
   $('modal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'p-amt') { const b = $('modal-body').querySelector('[data-act="psave"]'); if (b) b.click(); } });
   new MutationObserver(() => { if ($('modal').hidden) { UI.open = null; UI.ret = null; } }).observe($('modal'), { attributes: true, attributeFilter: ['hidden'] });
-  DB.onRemote(debounce(refreshAll, 150));
+  { const rf = debounce(refreshAll, 150); DB.onRemote(k => { try { syBump(k); } catch (e) {} rf(); }); }
   setInterval(() => { if (ymd(Date.now()) !== hdrDay) { refreshAll(); paintNewForm(); } }, 60000);
 
   newFormReset();
   refreshAll();
   if ((DB.get('meta') || {}).v !== 2) DB.put('meta', { v: 2, at: Date.now() });
-  if (!agentOK()) switchTab(clFresh() ? 'login' : 'agent');
-  lvStart(); clStart();
-  { const n = lvLS.get('dfp_li_ok'); if (n != null) { lvLS.set('dfp_li_ok', null); setTimeout(() => toast(tt('li_restored', n), true, 8000), 300); } }
+  await bootRoute();
+  lvStart(); clStart(); syKick(); splashHide();
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !lvLoop(location.origin)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
   if (imp) toast(tt('d_old_import', imp), true, 7000);
   else if (DB.mode === 'mem') toast(tt('d_private'), false, 9000);
@@ -12584,7 +13188,7 @@ const THEMES = { emerald: '#166534', royal: '#1e40af', charcoal: '#1e293b', ambe
 const THEME_SW = { emerald: '#15803d', royal: '#1d4ed8', charcoal: '#475569', amber: '#b45309', violet: '#6d28d9' };
 function applyTheme(t) {
   if (!THEMES[t]) t = 'emerald';
-  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.theme = t; try { localStorage.setItem('dfp_th', t); } catch (e) {}
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEMES[t];
 }
 function setTheme(t) { setCfg({ theme: t }); applyTheme(t); renderSettings(); }
@@ -12632,10 +13236,9 @@ function fillAgentForm() {
   $('a-restore').hidden = loans().length > 0 || clNeedPin() || lvOn();   // ఖాళీ యాప్ + ఖాతా లేనప్పుడే (ఖాతా ఉంటే లాగిన్‌తోనే డేటా వస్తుంది)
   clAgentPaint();
 }
-function regPost(a) {   // ఐచ్ఛికం: మీ Google Apps Script వెబ్‌హుక్‌కు ఏజెంట్ రిజిస్ట్రేషన్ పంపుతుంది
+function regPost(a) {   // ఐచ్ఛికం: మీ వెబ్‌హుక్ (ఉంటే) కు ఏజెంట్ రిజిస్ట్రేషన్ — నేపథ్యంలో, ఏ సందేశమూ లేదు
   const u = String(cfg().reg || '').trim();
-  if (!/^https:\/\//i.test(u)) return;
-  try { fetch(u, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ app: APP.ns, agent: a, biz: bizName(), at: Date.now() }) }); } catch (e) {}
+  try { if (/^https:\/\//i.test(u)) fetch(u, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ app: APP.ns, agent: a, biz: bizName(), at: Date.now() }) }); } catch (e) {}
 }
 // saveAgent() → <cloud-ui> (ఖాతా + PIN తో)
 
@@ -13418,8 +14021,8 @@ function lvRulesText() {
 }
 const lvErrTxt = m => ({ BAD_CFG: tt('lv_bad_cfg'), BAD_PW: tt('lv_bad_pw'), BAD_EMAIL: tt('ag_bad_em'), WRONG_PASSWORD: tt('lv_wrong_pw'), PERMISSION_DENIED: 'Firebase rules', NEEDS_LOGIN: tt('cl_relogin') }[m] || String(m));
 function lvPaint() {   // 🟢 లైవ్ · 🟠 ఆఫ్‌లైన్ (ఇంటర్నెట్ లేదు — తర్వాత పంపుతుంది) · 🔴 చర్య కావాలి (rules / మళ్లీ లాగిన్)
-  const on = lvOn(), dot = $('hdr-lv'), bad = [LV.err, CL.err].some(m => m && !clNet(m));
-  if (dot) { dot.hidden = !on; dot.textContent = bad ? '🔴' : LV.st === 'on' ? '🟢' : '🟠'; }
+  const on = lvOn();
+  try { syDot(); } catch (e) {}   // హెడర్ స్థితి చుక్క (🟢 సేవ్ · 🟠 ఆఫ్‌లైన్/సేవ్ అవుతోంది · 🔴 చర్య కావాలి · ⚪ ఖాతా లేదు)
   const el = $('s-lvst');
   if (el) {
     el.innerHTML = !on ? `<span>${tt('lv_st_none')}</span>` : LV.err && !clNet(LV.err) ? `<span class="er">${tt('lv_st_err', esc(lvErrTxt(LV.err)))}</span>` :
@@ -13430,7 +14033,7 @@ function lvPaint() {   // 🟢 లైవ్ · 🟠 ఆఫ్‌లైన్ (�
   try { clCard(); } catch (e) {}
 }
 function bindLvSettings() {
-  $('hdr-lv').onclick = () => { switchTab('set'); setTimeout(() => { const f = $('s-lv'); if (f) f.scrollIntoView({ block: 'start' }); }, 120); };
+  $('hdr-lv').onclick = () => syStatusSheet();
   $('s-lvgo').onclick = async () => {
     const b = $('s-lvgo'); b.disabled = true;
     try {
@@ -13575,8 +14178,9 @@ function lvBannerHtml() {
 // ఈ డిప్లాయ్‌మెంట్ Firebase వెబ్ config (పబ్లిక్‌గానే ఉండేది — భద్రత database rules లో). base64 = కోడ్ స్కానర్లు "లీక్ అయిన సీక్రెట్" అని తప్పుగా అలర్ట్ ఇవ్వకుండా మాత్రమే.
 const FB_DEF = (() => { try { const c = JSON.parse(atob('eyJrIjoiQUl6YVN5RHByQjVoNGZjLXM2dlZjZHlvZ1NsVmdLWVhWUTItRzE0IiwiZCI6Imh0dHBzOi8vZGFpbHktZmluYW5jZS1zeW5jLWRlZmF1bHQtcnRkYi5hc2lhLXNvdXRoZWFzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHAifQ==')); return c && c.k && c.d ? { k: String(c.k), d: lvBase(c.d) } : null; } catch (e) { return null; } })();
 const fbCfg = () => { const c = lvCfg(); return c.k && c.d ? { k: c.k, d: c.d } : FB_DEF; };
-const CL = { dirty: new Set(), seen: {}, at: 0, busy: false, t: 0, fail: 0, err: '', chk: 0, pulling: false };
-const CL_SKIP = new Set(['live']);                 // ఈ ఫోన్ సెషన్ మాత్రమే — క్లౌడ్‌కు వెళ్లదు
+const CL = { dirty: new Set(), seen: {}, at: 0, busy: false, t: 0, fail: 0, err: '', chk: 0, pulling: false, jr: null, full: 0, cfail: 0, nxt: 0 };
+const CL_JR = '__j_';   // d/__j_<ఫోన్> = ఆ ఫోన్ చేసిన మార్పుల జాబితా (గత గంట) — వేరే ఫోన్లు మారిన కీలు మాత్రమే తెచ్చుకోవడానికి (మొత్తం డేటా కాదు)
+const CL_SKIP = new Set(['live', 'lock']);         // ఈ ఫోన్ సెషన్ / వేలిముద్ర లాక్ మాత్రమే — క్లౌడ్‌కు వెళ్లదు
 const clOn = () => lvOn();
 const clDev = () => { let d = lvLS.get('dfp_dev'); if (!/^[A-Za-z0-9_-]{6,40}$/.test(String(d || ''))) { d = lvRand(9); lvLS.set('dfp_dev', d); } return d; };
 const clSK = () => 'dfp_cl_' + String(lvCfg().uid || '').slice(0, 14);
@@ -13584,17 +14188,27 @@ const clSK = () => 'dfp_cl_' + String(lvCfg().uid || '').slice(0, 14);
 const clEnc = k => String(k).replace(/[.$#[\]/%\x00-\x1f\x7f]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
 const clDec = k => String(k).replace(/%([0-9A-F]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
 const clNet = m => /^NET$|Failed to fetch|NetworkError|Load failed|network|AbortError|aborted|timeout/i.test(String(m || ''));
-function clLoad() { const s = lvLS.get(clSK()) || {}; CL.dirty = new Set(Array.isArray(s.dirty) ? s.dirty : []); CL.seen = s.seen && typeof s.seen === 'object' ? s.seen : {}; CL.at = num(s.at); }
-function clSave() { if (lvCfg().uid) lvLS.set(clSK(), { dirty: [...CL.dirty], seen: CL.seen, at: CL.at }); }
+function clLoad() { const s = lvLS.get(clSK()) || {}; CL.dirty = new Set(Array.isArray(s.dirty) ? s.dirty : []); CL.seen = s.seen && typeof s.seen === 'object' ? s.seen : {}; CL.at = num(s.at); CL.jr = s.jr && Array.isArray(s.jr.e) ? s.jr : null; CL.full = num(s.full); }
+function clSave() { if (lvCfg().uid) lvLS.set(clSK(), { dirty: [...CL.dirty], seen: CL.seen, at: CL.at, jr: CL.jr, full: CL.full }); }
 function clMark(k) { if (!clOn() || CL.pulling || CL_SKIP.has(k)) return; CL.dirty.add(k); clSave(); clFlushSoon(); }
 function clMarkAll() { Object.keys(DB.dump()).forEach(k => { if (!CL_SKIP.has(k)) CL.dirty.add(k); }); clSave(); clFlushSoon(300); }
 function clFlushSoon(ms) { if (!clOn()) return; clearTimeout(CL.t); CL.t = setTimeout(clFlush, ms == null ? 2500 : ms); }
+// ఈ ఫోన్ మార్పుల జాబితా: [సమయం, [కీలు]] (గత గంట, గరిష్టంగా ~400 కీలు). చాలా మార్పులు (> 150) → 0 = "మొత్తం తెచ్చుకో". f = ఈ సమయం వరకు ఉన్నవి జాబితాలో లేవు (వేరే ఫోన్ ఇంతకన్నా పాతదైతే మొత్తం తెచ్చుకుంటుంది)
+function clJrAdd(at, keys) {
+  const p = lvLS.get(clSK()); if (p && p.jr && Array.isArray(p.jr.e) && (!CL.jr || p.jr.e.length > CL.jr.e.length || (p.jr.e.length && CL.jr.e.length && p.jr.e[p.jr.e.length - 1][0] > CL.jr.e[CL.jr.e.length - 1][0]))) CL.jr = p.jr;   // అదే ఫోన్‌లో వేరే ట్యాబ్ చేర్చినవి కోల్పోకుండా
+  const j = CL.jr || (CL.jr = { f: CL.at, e: [] });
+  j.e.push([at, keys.length > 150 ? 0 : keys.map(clEnc)]);
+  let n = j.e.reduce((a, x) => a + (x[1] ? x[1].length : 0), 0);
+  while (j.e.length > 1 && (j.e[0][0] < at - 36e5 || n > 400)) { const x = j.e.shift(); j.f = Math.max(j.f, x[0]); n -= x[1] ? x[1].length : 0; }
+  clSave();
+  return JSON.stringify({ at, f: j.f, e: j.e });
+}
 // ⬆️ మారిన కీలు మాత్రమే ఒకే PATCH లో (అన్నీ ఒకేసారి — సగం అప్‌లోడ్ కాదు)
 async function clFlush(keep) {
   if (!clOn() || CL.busy || !CL.dirty.size) return;
   const c = lvCfg(), keys = [...CL.dirty], upd = {}, sent = {}; let size = 0;
   for (const k of keys) { const v = DB.get(k), s = v === undefined ? null : JSON.stringify(v); upd['d/' + clEnc(k)] = s; sent[k] = s; size += s ? s.length : 0; }
-  const at = Date.now(); upd['m/' + clDev()] = at;
+  const at = Date.now(); upd['m/' + clDev()] = at; upd['d/' + clEnc(CL_JR + clDev())] = clJrAdd(at, keys);
   CL.busy = true; clPaint();
   try {
     await lvDb('agent', c, 'PATCH', 'bk/' + c.uid, upd, false, { silent: true, keepalive: !!keep && size < 60000 });
@@ -13612,21 +14226,66 @@ async function clCheck(force) {
   CL.chk = Date.now();
   const c = lvCfg(); let m;
   try { m = await lvDb('agent', c, 'GET', 'bk/' + c.uid + '/m'); }
-  catch (e) { CL.err = e.message === 'PERMISSION_DENIED' ? 'RULES' : clNet(e.message) ? 'NET' : String(e.message || e); clPaint(); return; }
+  catch (e) { CL.err = e.message === 'PERMISSION_DENIED' ? 'RULES' : clNet(e.message) ? 'NET' : String(e.message || e); CL.cfail++; CL.nxt = Date.now() + Math.min(300000, 30000 * 2 ** Math.min(CL.cfail, 4)) * (0.75 + Math.random() / 2); clPaint(); return; }   // లోపం → ఆగి, క్రమంగా ఎక్కువ విరామంతో (వేలమంది ఒకేసారి సర్వర్‌ను తట్టకుండా)
+  CL.cfail = 0; CL.nxt = 0;
   if (CL.err === 'RULES') CL.err = '';
   if (!m || typeof m !== 'object') { clMarkAll(); clPaint(); return; }   // క్లౌడ్ ఖాళీ (మొదటిసారి / ఎవరైనా తొలగించారు) → అంతా మళ్లీ అప్‌లోడ్
-  const me = clDev(), newer = Object.keys(m).filter(d => d !== me && num(m[d]) > num(CL.seen[d]));
+  const me = clDev(), others = Object.keys(m).filter(d => d !== me), newer = others.filter(d => num(m[d]) > num(CL.seen[d]));
   if (newer.length) { try { await clPull(c, m); } catch (e) { CL.err = clNet(e.message) ? 'NET' : String(e.message || e); } }
+  else if (others.length && Date.now() - CL.full > 24 * 36e5) { try { await clPullFull(c, m); } catch (e) {} }   // భద్రత: వేరే ఫోన్లు ఉంటే రోజుకోసారి మొత్తం సరిపోల్చు
   if (!CL.at && !num(m[me])) clMarkAll();
   clFlushSoon(0); clPaint();
 }
-async function clPull(c, m) {
+async function clPull(c, m) {   // మొదట మారిన కీలు మాత్రమే (వేరే ఫోన్ జాబితా నుంచి); ఏదైనా అనుమానం ఉంటే మొత్తం
+  const me = clDev(), newer = Object.keys(m).filter(d => d !== me && num(m[d]) > num(CL.seen[d])), ks = new Set(), stamp = {};
+  let inc = newer.length > 0;
+  for (const dv of newer) {
+    const seen = num(CL.seen[dv]); if (!(seen > 0)) { inc = false; break; }   // ఆ ఫోన్‌ను మొదటిసారి చూస్తున్నాం → మొత్తం
+    let j = null;
+    try { const t = await lvDb('agent', c, 'GET', 'bk/' + c.uid + '/d/' + clEnc(CL_JR + dv)); j = typeof t === 'string' ? JSON.parse(t) : null; } catch (e) { if (clNet(e.message)) throw e; }
+    if (!j || !Array.isArray(j.e) || num(j.at) < num(m[dv]) || num(j.f) > seen) { inc = false; break; }   // పాత వెర్షన్ ఫోన్ / జాబితా లేదు / మధ్యలో ఖాళీ → మొత్తం
+    for (const x of j.e) { if (num(x[0]) <= seen) continue; if (!Array.isArray(x[1])) { inc = false; break; } x[1].forEach(k => ks.add(String(k))); }
+    if (!inc || ks.size > 40) { inc = false; break; }
+    stamp[dv] = Math.max(num(m[dv]), num(j.at));
+  }
+  if (inc) {
+    try {
+      const ch = await clPullKeys(c, [...ks]);
+      Object.keys(stamp).forEach(dv => { CL.seen[dv] = Math.max(num(CL.seen[dv]), stamp[dv]); }); clSave();
+      if (ch) { try { refreshAll(); paintNewForm(); } catch (e) {} }
+      return ch;
+    } catch (e) { if (clNet(e.message)) throw e; }
+  }
+  return clPullFull(c, m);
+}
+async function clPullKeys(c, eks) {   // జాబితాలోని కీలు మాత్రమే (ఒక్కోటి చిన్న GET; 6 సమాంతరంగా)
+  const got = [];
+  for (let i = 0; i < eks.length; i += 6) {
+    const part = eks.slice(i, i + 6), vals = await Promise.all(part.map(ek => lvDb('agent', c, 'GET', 'bk/' + c.uid + '/d/' + ek)));
+    part.forEach((ek, n) => got.push([clDec(ek), vals[n]]));
+  }
+  const use = got.filter(([k]) => !CL_SKIP.has(k) && !k.startsWith(CL_JR) && !CL.dirty.has(k));   // ఈ ఫోన్‌లో ఇంకా అప్‌లోడ్ కాని మార్పు గెలుస్తుంది
+  if (use.filter(([k, v]) => v == null && DB.get(k) !== undefined).length > 20) throw new Error('INC_BIG');   // చాలా తొలగింపులు → అనుమానం → మొత్తం సరిపోల్చు
+  let ch = 0; CL.pulling = true;
+  try {
+    for (const [k, v] of use) {
+      if (v == null) { if (DB.get(k) !== undefined) { DB.del(k); ch++; } continue; }
+      if (typeof v !== 'string') continue;
+      const cur = DB.get(k); if (cur !== undefined && JSON.stringify(cur) === v) continue;
+      let o; try { o = JSON.parse(v); } catch (e) { continue; }
+      DB.put(k, o); ch++;
+    }
+  } finally { CL.pulling = false; }
+  return ch;
+}
+async function clPullFull(c, m) {
+  CL.full = Date.now();
   const d = await lvDb('agent', c, 'GET', 'bk/' + c.uid + '/d') || {};
   let ch = 0; CL.pulling = true;
   try {
     const rk = new Set();
     for (const ek of Object.keys(d)) {
-      const k = clDec(ek); rk.add(k);
+      const k = clDec(ek); if (k.startsWith(CL_JR)) continue; rk.add(k);
       if (CL_SKIP.has(k) || CL.dirty.has(k) || typeof d[ek] !== 'string') continue;   // ఈ ఫోన్‌లో ఇంకా అప్‌లోడ్ కాని మార్పు గెలుస్తుంది
       const cur = DB.get(k); if (cur !== undefined && JSON.stringify(cur) === d[ek]) continue;
       let v; try { v = JSON.parse(d[ek]); } catch (e) { continue; }
@@ -13647,7 +14306,7 @@ async function clFetchAll(c, uid) {
   const b = await lvDb('agent', c, 'GET', 'bk/' + uid);
   if (!b || !b.d || typeof b.d !== 'object') return null;
   const data = {};
-  for (const ek of Object.keys(b.d)) { const k = clDec(ek); if (CL_SKIP.has(k) || typeof b.d[ek] !== 'string') continue; try { data[k] = JSON.parse(b.d[ek]); } catch (e) {} }
+  for (const ek of Object.keys(b.d)) { const k = clDec(ek); if (CL_SKIP.has(k) || k.startsWith(CL_JR) || typeof b.d[ek] !== 'string') continue; try { data[k] = JSON.parse(b.d[ek]); } catch (e) {} }
   return Object.keys(data).length ? { data, m: b.m && typeof b.m === 'object' ? b.m : {} } : null;
 }
 function clStart() {
@@ -13657,10 +14316,9 @@ function clStart() {
   const ag = DB.get('agent') || {};
   if (phone10(ag.ph).length === 10 && lvCfg().ph !== phone10(ag.ph)) clDirPut().catch(() => {});
 }
-document.addEventListener('visibilitychange', () => { if (!clOn()) return; if (document.visibilityState === 'hidden') { clearTimeout(CL.t); clFlush(true); } else clCheck(); });
+document.addEventListener('visibilitychange', () => { if (!clOn()) return; if (document.visibilityState === 'hidden') { clearTimeout(CL.t); clFlush(true); } else setTimeout(() => clCheck(), Math.random() * 2500); });
 window.addEventListener('pagehide', () => { if (clOn() && CL.dirty.size) clFlush(true); });
-window.addEventListener('online', () => { if (clOn()) { CL.fail = 0; clCheck(true); } });
-setInterval(() => { if (clOn() && !document.hidden && CL.err && CL.err !== 'NEEDS_LOGIN') clCheck(true).catch(() => {}); }, 60000);   // సమస్య ఉన్నంతసేపు నిమిషానికోసారి మళ్లీ ప్రయత్నం
+window.addEventListener('online', () => { if (clOn()) { CL.fail = 0; CL.cfail = 0; CL.nxt = 0; setTimeout(() => clCheck(true), Math.random() * 4000); } setTimeout(() => { try { syTick('online'); } catch (e) {} }, 500 + Math.random() * 4000); });
 // ---------------------------------------------------------------- 🔐 లాగిన్ / కొత్త ఖాతా / PIN
 function lvSaveTok(c, j, role) {
   const t = { idt: j.idToken, rt: j.refreshToken, uid: j.localId, exp: Date.now() + num(j.expiresIn || 3600) * 1000 }, key = lvTkKey(role || 'agent', c);
@@ -13671,11 +14329,13 @@ async function clAuth(c, ep, body) {
   if (!r.ok) throw new Error(lvErrCode(r.j));
   return r.j;
 }
-// మొబైల్ → Gmail (dir/<మొబైల్> — rules లో ఆ ఒక్క నంబర్ మాత్రమే చదవగలరు, జాబితా కాదు)
-async function clEmailFor(id, c) {
+// మొబైల్ → Gmail (dir/<మొబైల్> — rules లో ఆ ఒక్క నంబర్ మాత్రమే చదవగలరు, జాబితా కాదు). ఈ ఫోన్‌లో ముందు వాడిన నంబర్ అయితే నెట్‌వర్క్ కాల్ లేకుండా వెంటనే (dfp_last)
+async function clEmailFor(id, c, fresh) {
   id = String(id || '').trim();
   if (id.includes('@')) { if (!EMAIL_RE.test(id)) throw new Error('BAD_EMAIL'); return id.toLowerCase(); }
   const m = phone10(id); if (m.length !== 10) throw new Error('BAD_PH');
+  const last = lvLS.get('dfp_last') || {};
+  if (!fresh && last.m === m && EMAIL_RE.test(String(last.e || ''))) return String(last.e).toLowerCase();
   let r; try { r = await lvFetch(lvBase(c.d) + '/dir/' + m + '.json', {}); } catch (e) { throw new Error('NET'); }
   const j = r.ok ? await r.json().catch(() => null) : null;
   if (!j || typeof j.e !== 'string' || !EMAIL_RE.test(j.e)) throw new Error('NO_USER');
@@ -13698,31 +14358,58 @@ async function clSignup(email, pin) {
   const j = await clAuth(c, 'accounts:signUp', { email: String(email).trim().toLowerCase(), password: String(pin), returnSecureToken: true });
   return { c, email: String(email).trim().toLowerCase(), t: lvSaveTok(c, j) };
 }
-// లాగిన్ → క్లౌడ్ డేటా ఉంటే ఈ ఫోన్‌లో పెట్టి యాప్ మళ్లీ తెరుస్తుంది
-async function clLoginFlow(id, pin, ask) {
+// లాగిన్ → క్లౌడ్ డేటా ఉంటే ఈ ఫోన్‌లో నిశ్శబ్దంగా పెడుతుంది (ప్రశ్నలు / పాపప్‌లు లేవు): ఈ ఫోన్‌లో డేటా ఉంటే కలుపుతుంది (ఏదీ పోదు);
+// వేరే ఖాతా మిగిల్చిన డేటా అయితే క్లౌడ్ డేటాతో మార్చేస్తుంది (ముందు "మునుపటి కాపీలు" లో భద్రపరుస్తుంది)
+async function clLoginFlow(id, pin) {
   const c = fbCfg(); if (!c) throw new Error('BAD_CFG');
   if (String(pin || '').length < 6) throw new Error('BAD_PIN');
-  const email = await clEmailFor(id, c);
-  const j = await clAuth(c, 'accounts:signInWithPassword', { email, password: String(pin), returnSecureToken: true });
+  let email = await clEmailFor(id, c), j;
+  try { j = await clAuth(c, 'accounts:signInWithPassword', { email, password: String(pin), returnSecureToken: true }); }
+  catch (e) {   // ఈ ఫోన్‌లో గుర్తుంచుకున్న ఈమెయిల్ పాతదైతే ఒకసారి డైరెక్టరీ నుంచి తాజాది తీసుకుని మళ్లీ
+    if (!/INVALID_LOGIN|EMAIL_NOT_FOUND/.test(e.message) || String(id).includes('@')) throw e;
+    const e2 = await clEmailFor(id, c, true); if (e2 === email) throw e;
+    email = e2; j = await clAuth(c, 'accounts:signInWithPassword', { email, password: String(pin), returnSecureToken: true });
+  }
   const t = lvSaveTok(c, j);
   let cloud = null, rules = false;
   try { cloud = await clFetchAll(c, t.uid); } catch (e) { if (e.message === 'PERMISSION_DENIED') rules = true; else if (clNet(e.message)) throw new Error('NET'); else throw e; }
   const live = { on: 1, k: c.k, d: c.d, e: email, uid: t.uid, at: Date.now(), pin: /^\d{6,12}$/.test(String(pin)) ? 1 : 0 };   // పాత సింక్ పాస్‌వర్డ్‌తో వస్తే PIN పెట్టమని అడుగుతాం
+  const prev = lvCfg(), other = !!(prev.uid && prev.uid !== t.uid);
   const nLocal = loans().length, mine = Object.keys(DB.dump()).filter(k => !CL_SKIP.has(k) && k !== 'cfg' && k !== 'meta').length;
+  const hasLocal = nLocal > 0 || (mine > 0 && agentOK());
+  const mob = phone10(String(id).includes('@') ? '' : id);
+  const remember = ph => lvLS.set('dfp_last', { m: mob || phone10(ph), e: email });
   if (cloud) {
     let data = cloud.data, merged = false;
-    if (nLocal || (mine && agentOK())) {
-      const ch = ask ? await ask(Object.keys(data).filter(k => k.startsWith('ln:')).length, Math.max(0, ...Object.values(cloud.m).map(num)), nLocal) : 'cloud';
-      if (!ch) { throw new Error('CANCEL'); }
-      if (ch === 'merge') { data = clMerge(cloud.data, DB.dump()); merged = true; }
+    if (hasLocal) {
+      try { await bkSave('login', true); } catch (e) {}                      // ఈ ఫోన్‌లో ఉన్నదాని భద్రత కాపీ
+      if (!other) { data = clMerge(cloud.data, DB.dump()); merged = true; }   // అదే ఖాతా / ఖాతా లేని డేటా → కలుపు
     }
     data = Object.assign({}, data); data.live = live;
+    const lk = DB.get('lock'); if (lk && !other) data.lock = lk;
     lvLS.set('dfp_cl_' + t.uid.slice(0, 14), { dirty: merged ? Object.keys(data).filter(k => !CL_SKIP.has(k)) : [], seen: cloud.m, at: Date.now() });
     await DB.replaceAll(data);
-    return { st: 'restored', n: Object.keys(data).filter(k => k.startsWith('ln:')).length };
+    remember((data.agent || {}).ph);
+    return { st: 'ok', n: Object.keys(data).filter(k => k.startsWith('ln:')).length, pin: String(pin) };
   }
-  DB.put('live', live); clLoad(); CL.err = rules ? 'RULES' : ''; clMarkAll(); lvStart(); clStart();
-  return { st: rules ? 'rules' : 'empty' };
+  if (other) { try { await bkSave('login', true); } catch (e) {} await DB.replaceAll({}); }
+  DB.put('live', live); clLoad(); CL.err = rules ? 'RULES' : ''; clMarkAll();
+  remember((DB.get('agent') || {}).ph);
+  return { st: rules ? 'rules' : 'empty', pin: String(pin) };
+}
+// 🔁 డేటా ఖాళీ అయినా (IndexedDB పోయినా) ఈ ఫోన్‌లో లాగిన్ టోకెన్ ఇంకా ఉంటే → PIN అడగకుండానే క్లౌడ్ నుంచి తెచ్చుకుంటుంది
+async function clResume() {
+  const c = fbCfg(); if (!c) return false;
+  const last = lvLS.get('dfp_last') || {}, key = lvTkKey('agent', c), t = lvLS.get(key);
+  if (!t || !t.rt || !t.uid || !EMAIL_RE.test(String(last.e || ''))) return false;
+  LV.tok[key] = t;
+  let cloud = null; try { cloud = await clFetchAll(c, t.uid); } catch (e) { return false; }
+  if (!cloud) return false;
+  const live = { on: 1, k: c.k, d: c.d, e: String(last.e).toLowerCase(), uid: t.uid, at: Date.now(), pin: 1 };
+  const data = Object.assign({}, cloud.data, { live });
+  lvLS.set('dfp_cl_' + t.uid.slice(0, 14), { dirty: [], seen: cloud.m, at: Date.now() });
+  await DB.replaceAll(data);
+  return true;
 }
 // ఫోన్ డేటా + క్లౌడ్ డేటా కలపడం: ఖాతా వివరాలు (agent / cfg) క్లౌడ్‌వి; అదే లోన్ అయితే చెల్లింపులు కలిపి;
 // అదే లోన్ నంబర్ వేరే కస్టమర్‌కు ఉంటే ఫోన్ ఖాతాకు కొత్త నంబర్ — ఏ ఖాతా, ఏ చెల్లింపు పోదు
@@ -13760,6 +14447,7 @@ async function clChangePin(oldPw, pin) {
   DB.put('live', Object.assign({}, lvCfg(), { pin: 1 }));
   LV.err = ''; CL.err = ''; lvStart(); clStart();
   clDirPut().catch(() => {});
+  crdStore(lvCfg().ph || (DB.get('agent') || {}).ph || c.e, pin);
 }
 async function clRelogin(pin) {
   const c = lvCfg(); if (!c.e) throw new Error('BAD_EMAIL');
@@ -13776,7 +14464,9 @@ async function clLogout() {
   if (CL.dirty.size && !confirm(tt('cl_logout_pend', CL.dirty.size))) return;
   const c = lvCfg();
   if (LV.es) { LV.es.close(); LV.es = null; }
-  const key = lvTkKey('agent', c); LV.tok[key] = null; lvLS.set(key, null); lvLS.set(clSK(), null);
+  const key = lvTkKey('agent', c); LV.tok[key] = null; lvLS.set(key, null); lvLS.set(clSK(), null); lvLS.set('dfp_last', null);
+  for (const k of ['dfp_gd_tk', 'dfp_gd_ids', 'dfp_gd_no', 'dfp_dr_at', 'dfp_dr_h', 'dfp_dr_dt']) lvLS.set(k, null);   // ఈ ఫోన్‌లో తర్వాత లాగిన్ అయ్యే వేరే ఏజెంట్‌కు ఈ Drive వివరాలు వెళ్లకూడదు
+  try { crdPrevent(); sessionStorage.setItem('dfp_lo', '1'); sessionStorage.removeItem('dfp_unl'); } catch (e) {}
   try { await DB.replaceAll({}); } catch (e) {}
   location.reload();
 }
@@ -13790,17 +14480,20 @@ const clErrTxt = m => ({
 // </cloud>
 
 // <cloud-ui>
-// ---------------------------------------------------------------- ☁️ ఖాతా UI: లాగిన్ పేజీ · ప్రొఫైల్ PIN · సెట్టింగ్స్ కార్డ్ · బ్యానర్లు
+// ---------------------------------------------------------------- ☁️ ఖాతా UI (v3.4): లాగిన్ పేజీ · ప్రొఫైల్ PIN · సెక్యూరిటీ కార్డ్ · స్థితి
+// లాగిన్ అయ్యాక డేటా ఆటోమేటిక్‌గా వస్తుంది — ప్రశ్నలు / పాపప్‌లు లేవు. లోపాలు మాత్రమే (తప్పు PIN, ఇంటర్నెట్ లేదు) కనిపిస్తాయి.
 const clNeedPin = () => !!fbCfg() && !lvOn() && !cfg().offline;                 // ప్రొఫైల్‌లో PIN అడగాలా (కొత్త ఖాతా)
 const clFresh = () => clNeedPin() && !loans().length && !agentOK();             // కొత్త / ఖాళీ ఫోన్ → ముందు లాగిన్ పేజీ
-const LI = { m: 'm' };
+const LI = { m: 'm', auto: 0, busy: 0 };
 function liPaint() {
   const m = LI.m, id = $('li-id');
   $$('#li-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  if (m === 'm') { id.type = 'tel'; id.inputMode = 'numeric'; id.maxLength = 14; id.placeholder = '98765 43210'; id.autocomplete = 'tel'; }
-  else { id.type = 'email'; id.inputMode = 'email'; id.maxLength = 80; id.placeholder = 'name@gmail.com'; id.autocomplete = 'email'; }
+  if (m === 'm') { id.type = 'tel'; id.inputMode = 'numeric'; id.maxLength = 14; id.placeholder = '98765 43210'; id.autocomplete = 'username'; }
+  else { id.type = 'email'; id.inputMode = 'email'; id.maxLength = 80; id.placeholder = 'name@gmail.com'; id.autocomplete = 'username'; }
   $('li-pin').inputMode = m === 'm' ? 'numeric' : 'text';   // Gmail తో: పాత సింక్ పాస్‌వర్డ్ (అక్షరాలు) కూడా టైప్ చేయొచ్చు
   $('li-cfgw').hidden = !!fbCfg();
+  $('li-saved').hidden = !(crdOK() && lvLS.get('dfp_crd'));   // ఇంతకు ముందు ఈ బ్రౌజర్‌లో సేవ్ చేసిన లాగిన్ ఉంటేనే బటన్; లేకపోతే ఆటో-చూజర్ + కీబోర్డ్ ఆటోఫిల్
+  lkSupported().then(ok => { $('li-biow').hidden = !ok || lkOn(); }).catch(() => {});
 }
 function liPrefill(v) { v = String(v || ''); LI.m = v.includes('@') ? 'g' : 'm'; $('li-id').value = v; liPaint(); }
 const liId = () => { const v = $('li-id').value.trim(); return LI.m === 'm' ? phone10(v) : v.toLowerCase(); };
@@ -13815,31 +14508,49 @@ function liUseCfg() {   // జెనరిక్ బిల్డ్: config ఇ�
   if (!c) { toast(tt('lv_bad_cfg'), false, 6000); $('li-cfgw').open = true; return false; }
   DB.put('live', { on: 0, k: c.k, d: c.d }); return true;
 }
-// క్లౌడ్ + ఫోన్ రెండింట్లో డేటా ఉంటే అడుగుతుంది
-function clAsk(nCloud, atCloud, nLocal) {
-  return new Promise(res => {
-    openModal(`<h3>${tt('li_merge_h')}</h3><div class="note left" style="font-size:13px">${tt('li_merge_t', nCloud, atCloud ? dmyhm(atCloud) : '—', nLocal)}</div>` +
-      `<button type="button" class="btn btn-p full mt12" id="ma-cloud">${tt('li_use_cloud')}</button><button type="button" class="btn btn-sec full mt8" id="ma-merge">${tt('li_merge')}</button>`);
-    let done = false; const fin = v => { if (done) return; done = true; obs.disconnect(); closeModal(); res(v); };
-    $('ma-cloud').onclick = () => fin('cloud'); $('ma-merge').onclick = () => fin('merge');
-    const obs = new MutationObserver(() => { if ($('modal').hidden) fin(null); }); obs.observe($('modal'), { attributes: true, attributeFilter: ['hidden'] });
-  });
+// బటన్ లోపలే చిన్న స్పిన్నర్ (పూర్తి స్క్రీన్ "వేచి ఉండండి" బాక్స్ లేదు)
+function liBusy(on) {
+  LI.busy = on ? 1 : 0;
+  const b = $('li-go'); b.disabled = !!on; b.classList.toggle('ld', !!on);
+  ['li-id', 'li-pin', 'li-saved'].forEach(i => { const e = $(i); if (e) e.disabled = !!on; });
+}
+// లాగిన్ అయ్యాక: యాప్ రీలోడ్ లేకుండా అక్కడికక్కడే సిద్ధం (భాష, థీమ్, లిస్ట్‌లు, సింక్) → నేరుగా వసూలు ట్యాబ్
+function clEnter() {
+  try { applyI18n(cfg().lang); applyTheme(cfg().theme); newFormReset(); } catch (e) {}
+  LI.m = 'm'; try { sessionStorage.removeItem('dfp_lo'); } catch (e) {}
+  hdrPaint(); lvStart(); clStart();
+  switchTab(agentOK() ? 'coll' : 'agent');
+  try { syKick(); } catch (e) {}
 }
 async function liLogin() {
+  if (LI.busy) return;
   const id = liCheckId(); if (!id) return;
   const pin = $('li-pin').value;
   if (pin.length < 6) { toast(tt('li_need_pin'), false); $('li-pin').focus(); return; }
   if (!liUseCfg()) return;
-  busy(true, tt('li_busy'));
+  const wantLock = !$('li-biow').hidden && $('li-bio').checked;
+  liBusy(true);
   let r;
-  try { r = await clLoginFlow(id, pin, (a, b, c) => { busy(false); return clAsk(a, b, c).then(v => { busy(true, tt('li_busy')); return v; }); }); }
-  catch (e) { busy(false); if (e.message !== 'CANCEL') toast(clErrTxt(e.message), false, 9000); return; }
+  try { r = await clLoginFlow(id, pin); }
+  catch (e) { liBusy(false); toast(clErrTxt(e.message), false, 9000); return; }
   $('li-pin').value = '';
-  if (r.st === 'restored') { lvLS.set('dfp_li_ok', r.n); location.reload(); return; }
-  busy(false);
-  toast(r.st === 'rules' ? tt('cl_rules') : tt('li_empty'), r.st !== 'rules', 9000);
-  switchTab(agentOK() ? 'coll' : 'agent');
+  crdStore(id, pin);                                  // బ్రౌజర్ పాస్‌వర్డ్ మేనేజర్ (యూజర్ అనుమతితో) — యాప్ PIN ని ఎక్కడా దాచదు
+  liBusy(false);
+  if (r.st === 'rules') toast(tt('st_fix'), false, 9000);
+  clEnter();
+  if (wantLock) lkEnroll().catch(() => {});
 }
+// 🔑 బ్రౌజర్‌లో సేవ్ అయిన మొబైల్ + PIN (వేలిముద్ర / స్క్రీన్ లాక్‌తో) → ఆటోమేటిక్ లాగిన్
+async function liSaved(med) {
+  const cr = await crdGet(med || 'required'); if (!cr) return;
+  liPrefill(cr.id); $('li-pin').value = cr.password; liLogin();
+}
+let liAutoT = 0;
+function liAutoSoon() { clearTimeout(liAutoT); liAutoT = setTimeout(async () => {
+  let lo = false; try { lo = sessionStorage.getItem('dfp_lo') === '1'; } catch (e) {}
+  if (lo || LI.auto || LI.busy || curTab !== 'login' || !crdOK()) return;   // లాగౌట్ చేసిన వెంటనే మళ్లీ ఆటో-లాగిన్ కాదు
+  LI.auto = 1; try { await liSaved('optional'); } finally { LI.auto = 0; }
+}, 350); }
 async function liForgot() {
   const id = liCheckId(); if (!id) return;
   if (!liUseCfg()) return;
@@ -13849,10 +14560,10 @@ async function liForgot() {
 }
 function bindLogin() {
   $('li-mode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === LI.m) return; LI.m = b.dataset.m; $('li-id').value = ''; liPaint(); $('li-id').focus(); });
-  $('li-go').onclick = liLogin;
-  $('li-pin').addEventListener('keydown', e => { if (e.key === 'Enter') liLogin(); });
+  $('li-form').addEventListener('submit', e => { e.preventDefault(); liLogin(); });
+  $('li-saved').onclick = () => liSaved('required');
   $('li-forgot').onclick = liForgot;
-  $('li-new').onclick = () => { setCfg({ offline: 0 }); switchTab('agent'); setTimeout(() => { const f = $('a-name'); if (f) f.focus(); }, 120); };
+  $('li-new').onclick = () => { setCfg({ offline: 0 }); switchTab('agent'); setTimeout(() => { const f = $('a-name'), a = document.activeElement; if (f && (!a || a === document.body)) f.focus(); }, 120); };   // ఈలోగా వేరే ఫీల్డ్‌లో టైప్ చేస్తుంటే ఫోకస్ లాక్కోదు
   $('li-off').onclick = () => { setCfg({ offline: 1 }); switchTab('agent'); };
   $('a-login').onclick = () => { liPrefill(phone10($('a-ph').value) || ''); switchTab('login'); };
   $('s-clpin').onclick = () => clPinModal();
@@ -13867,8 +14578,13 @@ function bindLogin() {
 function clAgentPaint() {
   const need = clNeedPin();
   $('a-pinw').hidden = !need; $('a-login').hidden = !need;
+  if (need) lkSupported().then(ok => { $('a-biow').hidden = !ok; }).catch(() => {});
+  clAccPaint();
+}
+function clAccPaint() {   // ప్రొఫైల్ లోని ఖాతా కార్డ్ (మొబైల్ · Gmail, PIN మార్చు / పెట్టు)
+  const w = $('a-acc'); if (!w) return;
   const on = clOn(), c = lvCfg(), ag = DB.get('agent') || {};
-  $('a-acc').hidden = !on;
+  w.hidden = !on;
   if (on) { $('a-accwho').textContent = [c.ph || phone10(ag.ph), clMask(c.e)].filter(Boolean).join(' · '); $('a-clpin').textContent = tt(c.pin === 1 ? 'cl_chpin' : 'cl_setpin'); }
 }
 async function saveAgent() {
@@ -13881,10 +14597,11 @@ async function saveAgent() {
   if (!a.dist || !a.town) return toast(tt('ag_bad_dt'), false);
   if (!/^[1-9]\d{5}$/.test(a.pin)) return toast(tt('ag_bad_pin'), false);
   const old = DB.get('agent'), wasOK = agentOK();
-  let acc = null;
+  let acc = null, p1 = '', wantLock = false;
   if (clNeedPin()) {
-    const p1 = $('a-pin1').value, p2 = $('a-pin2').value, pe = clPinErr(p1, p2);
+    p1 = $('a-pin1').value; const p2 = $('a-pin2').value, pe = clPinErr(p1, p2);
     if (pe) { toast(tt(pe), false, 7000); $('a-pin1').focus(); return; }
+    wantLock = !$('a-biow').hidden && $('a-bio').checked;
     busy(true, '☁️ …');
     try { acc = await clSignup(a.em, p1); }
     catch (e) {
@@ -13896,28 +14613,29 @@ async function saveAgent() {
   }
   a.t = (old && old.t) || Date.now(); a.u = Date.now();
   DB.put('agent', a); regPost(a); hdrPaint();
-  if (acc) { clSession(acc.c, acc.email, acc.t, { pin: 1 }); clLoad(); clMarkAll(); lvStart(); clStart(); toast(tt('ag_acc_ok'), true, 7000); }
+  if (acc) { clSession(acc.c, acc.email, acc.t, { pin: 1 }); clLoad(); clMarkAll(); lvStart(); clStart(); crdStore(a.ph, p1); try { syKick(); } catch (e) {} if (wantLock) lkEnroll().catch(() => {}); }
   else { toast(tt('ag_saved')); if (lvOn() && old && phone10(old.ph) !== a.ph) clDirPut(a.ph).catch(() => {}); }
   if (!wasOK) switchTab('coll'); else fillAgentForm();
 }
-// ⚙️ సెట్టింగ్స్ కార్డ్
-const clBkTxt = () => !clOn() ? tt('cl_bk_off') : CL.err && CL.err !== 'NET' ? '⚠️ ' + esc(CL.err === 'RULES' ? 'Firebase rules' : CL.err === 'NEEDS_LOGIN' ? tt('cl_relogin') : CL.err) :
+// 🔒 సెక్యూరిటీ & బ్యాకప్ కార్డ్ (సెట్టింగ్స్) — మామూలు పదాలే; టెక్నికల్ వివరాలు "Setup & tools" లో
+const clBkTxt = () => !clOn() ? tt('cl_bk_off') : CL.err && CL.err !== 'NET' ? '⚠️ ' + (CL.err === 'NEEDS_LOGIN' ? tt('cl_relogin') : tt('st_fix')) :
   CL.busy ? tt('cl_bk_wait') : CL.dirty.size ? tt('cl_bk_pend', CL.dirty.size) : CL.at ? tt('cl_bk_ok', bdi(hm(CL.at) + (ymd(CL.at) === ymd(Date.now()) ? '' : ' · ' + dmy(CL.at)))) : tt('cl_bk_wait');
-function clPaint() { lvPaint(); }   // హెడర్ చుక్క + లైవ్ స్థితి + ఈ కార్డ్ (lvPaint చివర్లో clCard)
+function clPaint() { lvPaint(); try { if (curTab === 'agent') clAccPaint(); } catch (e) {} }   // హెడర్ చుక్క + ఈ కార్డ్ (lvPaint చివర్లో clCard)
 function clCard() {
   const st = $('s-clst'); if (!st) return;
   const on = clOn(), c = lvCfg(), ag = DB.get('agent') || {};
   const who = [c.ph || phone10(ag.ph), clMask(c.e)].filter(Boolean).join(' · ');
-  st.innerHTML = (on ? `<div class="row"><span>${tt('cl_acc')}</span><b dir="ltr">${esc(who)}</b></div>` : '') + `<div class="row"><span>${tt('cl_bk')}</span><b>${clBkTxt()}</b></div>`;
+  st.innerHTML = (on ? `<div class="row"><span>${tt('cl_acc')}</span><b dir="ltr">${esc(who)}</b></div>` : '') + `<div class="row"><span>${tt('cl_bk')}</span><b>${clBkTxt()}</b></div>` + (typeof drRow === 'function' ? drRow() : '');
   const w = [];
-  if (on && (CL.err === 'RULES' || LV.err === 'PERMISSION_DENIED')) w.push(`<div class="warnbox">${tt('cl_rules')}</div>`);
+  if (on && (CL.err === 'RULES' || LV.err === 'PERMISSION_DENIED')) w.push(`<div class="warnbox">${tt('st_fix')}<button type="button" class="btn btn-p full mt8" data-go="clfix">${tt('st_fixbtn')}</button></div>`);
   if (on && [CL.err, LV.err].includes('NEEDS_LOGIN')) w.push(`<div class="warnbox">${tt('cl_relogin')}<button type="button" class="btn btn-p full mt8" data-go="relogin">🔑 ${tt('li_go')}</button></div>`);
   if (on && c.pin !== 1) w.push(`<div class="banner warn">${tt('cl_setpin_box')}<br><button type="button" class="btn btn-p btn-sm" data-go="clpin">${tt('cl_setpin')}</button></div>`);
   $('s-clwarn').innerHTML = w.join('');
   $('s-clbtns').hidden = !on; $('s-cllogin').hidden = on || !fbCfg();
   $('s-clpin').textContent = tt(c.pin === 1 ? 'cl_chpin' : 'cl_setpin');
   if ($('s-clnote')) { $('s-clnote').hidden = !on; $('iso-note').hidden = on; }
-  if (CL.lastOn !== on) { CL.lastOn = on; const mb = $('s-manual'); if (mb) mb.open = !on; }
+  try { lkPaint(); } catch (e) {}
+  try { toolsPaint(); } catch (e) {}
   try { if (curTab === 'coll') $('c-inbox').innerHTML = lvBannerHtml(); } catch (e) {}
 }
 function clInfoHtml(c, all, act) {
@@ -13925,20 +14643,23 @@ function clInfoHtml(c, all, act) {
   return (clOn() ? row(tt('cl_bk'), clBkTxt()) : row(tt('bk_last'), c.bk ? dmyhm(c.bk) : tt('bk_never'))) +
     `<div class="row"><span>${tt('info_counts', all.length, act)}</span></div>` + (c.gd ? row(tt('gd_last'), dmyhm(c.gd)) : '') + row(tt('info_store'), storeInfo());
 }
-// కలెక్ట్ ట్యాబ్ పైన: మళ్లీ లాగిన్ / rules / PIN / ఆటో బ్యాకప్ ఆఫ్
+// కలెక్ట్ ట్యాబ్ పైన: నిజంగా చర్య అవసరమైనప్పుడు మాత్రమే (మళ్లీ లాగిన్ / బ్యాకప్ ఆగిపోయింది) — సాధారణ సూచనలు / నాగ్ లేవు
 function clBannerHtml() {
-  const on = lvOn(), c = lvCfg();
+  const on = lvOn();
   if (on && [LV.err, CL.err].includes('NEEDS_LOGIN')) return `<div class="banner err">${tt('cl_relogin')}<br><button type="button" class="btn btn-p btn-sm" data-go="relogin">🔑 ${tt('li_go')}</button></div>`;
-  if (on && CL.err === 'RULES') return `<div class="banner err">${tt('cl_fix')}<br><button type="button" class="btn btn-sm" data-go="clfix">${tt('lv_rules')}</button></div>`;
-  if (on && c.pin !== 1) return `<div class="banner warn">${tt('cl_setpin_box')}<br><button type="button" class="btn btn-sm" data-go="clpin">${tt('cl_setpin')}</button></div>`;
-  if (!on && fbCfg() && !cfg().offline && loans().length) return `<div class="banner warn">${tt('cl_bk')}: ${tt('cl_bk_off')}<br><button type="button" class="btn btn-sm" data-go="cllogin">${tt('cl_login_btn')}</button></div>`;
+  if (on && CL.err === 'RULES') return `<div class="banner err">${tt('st_fix')}<br><button type="button" class="btn btn-sm" data-go="clfix">${tt('st_fixbtn')}</button></div>`;
+  if (on && typeof drOn === 'function' && drOn() && DR.err === 'AUTH') return `<div class="banner err">☁️ ${tt('gx_re_msg')}<br><button type="button" class="btn btn-p btn-sm" data-go="gdon">${tt('gx_re')}</button></div>`;
+  if (typeof gdAsk === 'function' && gdAsk()) return `<div class="banner gd">☁️ ${tt('gx_ask')}<br><button type="button" class="btn btn-p btn-sm" data-go="gdon">${tt('gx_allow')}</button> <button type="button" class="btn btn-sec btn-sm" data-go="gdlater">${tt('gx_later')}</button></div>`;
   return '';
 }
 function clGo(g) {
   if (g === 'relogin') clReloginModal();
   else if (g === 'clpin') clPinModal();
-  else if (g === 'cllogin') { setCfg({ offline: 0 }); liPrefill(phone10((DB.get('agent') || {}).ph)); switchTab('login'); }
-  else if (g === 'clfix') { switchTab('set'); setTimeout(() => { const f = $('s-lv'); if (f) { f.scrollIntoView({ block: 'start' }); flash(f); } }, 150); }
+  else if (g === 'cllogin') { setCfg({ offline: 0 }); liPrefill(phone10((DB.get('agent') || {}).ph)); closeModal(); switchTab('login'); }
+  else if (g === 'clfix') { closeModal(); toolsOpen('s-fb'); }
+  else if (g === 'gdon') { closeModal(); gdConnect(); }
+  else if (g === 'gdlater') { lvLS.set('dfp_gd_no', Date.now() + 14 * 864e5); renderIfColl(); }
+  else if (g === 'gdoff') { closeModal(); drOff(); }
 }
 function clPinModal() {
   if (!lvOn()) return;
@@ -13967,11 +14688,562 @@ function clReloginModal() {
   $('rl-go').onclick = async () => {
     const p = $('rl-pin').value; if (p.length < 6) { toast(tt('li_need_pin'), false); return; }
     busy(true, '🔑 …');
-    try { await clRelogin(p); closeModal(); toast('✅', true); renderIfColl(); } catch (e) { toast(clErrTxt(e.message), false, 9000); } finally { busy(false); clPaint(); }
+    try { await clRelogin(p); closeModal(); renderIfColl(); crdStore(c.ph || (DB.get('agent') || {}).ph || c.e, p); } catch (e) { toast(clErrTxt(e.message), false, 9000); } finally { busy(false); clPaint(); }
   };
   $('rl-forgot').onclick = async () => { busy(true, '📧 …'); try { const em = await clForgot(c.e); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); } catch (e) { toast(clErrTxt(e.message), false); } finally { busy(false); } };
 }
 // </cloud-ui>
+// <v34>
+// ====================================================================================================
+// v3.4 — నేపథ్య సింక్ (ప్రతి నిమిషం: ఫోన్ IndexedDB ↔ Firebase ↔ Google Drive) · వేలిముద్ర లాక్ · సేవ్ చేసిన లాగిన్ ·
+//        ఫోన్‌లో కాపీల రిజిస్టర్ (IndexedDB) · స్థితి చుక్క · దాచిన "Setup & tools" · స్ప్లాష్
+// ====================================================================================================
+const SY = { ver: 0, busy: false, at: 0, t0: Date.now(), touch: false };
+const SY_SKIP = new Set(['live', 'lock', 'drv']);                // ఈ ఫోన్ లాగిన్ / లాక్ / Drive అనుమతి — కాపీలు / Drive ఫైళ్లలో ఉండవు (ఖాతా సింక్‌లో drv మాత్రం వెళ్తుంది)
+const BK = { db: null, v: -1, dirty: new Set(), full: false, baseAt: 0, chain: 0, ready: null, sweep: 0, last: 0, flag: (() => { try { return localStorage.getItem('dfp_bk_dirty') === '1'; } catch (e) { return false; } })() };
+const bkFlag = on => { try { if (on) localStorage.setItem('dfp_bk_dirty', '1'); else localStorage.removeItem('dfp_bk_dirty'); } catch (e) {} };
+const syBump = k => { if (k === 'drv') { try { drNew(); } catch (e) {} return; } if (SY_SKIP.has(k)) return; SY.ver++; BK.dirty.add(k); if (!BK.flag) { BK.flag = true; bkFlag(true); } };   // మారిన కీ — కాపీలకు డెల్టా కోసం గుర్తు
+(() => { const ra = DB.replaceAll.bind(DB); DB.replaceAll = async o => { const r = await ra(o); SY.ver++; BK.full = true; return r; }; })();   // మొత్తం డేటా మారితే కొత్త బేస్ కాపీ
+function snapData() { const d = DB.dump(); SY_SKIP.forEach(k => { delete d[k]; }); return d; }
+const fnv = str => { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + ':' + str.length; };
+const fnvN = str => { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
+const yieldUI = () => new Promise(r => setTimeout(r, 0));
+// ఇంక్రిమెంటల్ JSON కాష్: వస్తువు మారకపోతే (అదే రిఫరెన్స్) మళ్లీ stringify చేయదు — 10,000+ లోన్లలో కూడా ప్రతి నిమిషం పని "మారినవాటికే"
+const KJ = new Map();
+function kj(k) {
+  const o = DB.get(k); if (o === undefined) return null;
+  let c = KJ.get(k); if (c && c.o === o) return c;
+  const s = JSON.stringify(o); c = { o, s, h: fnvN(k + s) }; KJ.set(k, c); return c;
+}
+async function snapJson(at) {   // → { json, h, len }  (కీలు చాలా ఉంటే 12 ms భాగాలుగా — UI ఆగదు)
+  const keys = Object.keys(snapData()), parts = []; let h = 0, len = 0, t0 = performance.now();
+  for (const k of keys) {
+    const c = kj(k); if (!c) continue;
+    parts.push(JSON.stringify(k) + ':' + c.s); h = (h + c.h) >>> 0; len += c.s.length;
+    if (performance.now() - t0 > 12) { await yieldUI(); t0 = performance.now(); }
+  }
+  if (KJ.size > keys.length + 50) for (const k of [...KJ.keys()]) if (DB.get(k) === undefined) KJ.delete(k);
+  return { json: '{"app":' + JSON.stringify(APP.ns) + ',"v":2,"at":' + at + ',"data":{' + parts.join(',') + '}}', h: h.toString(36) + ':' + len + ':' + parts.length, len };
+}
+const u8b64 = u8 => { let s = ''; u8.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64u8 = t => { t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const x = atob(t), a = new Uint8Array(x.length); for (let i = 0; i < x.length; i++) a[i] = x.charCodeAt(i); return a; };
+
+// ---------------------------------------------------------------- ⏱️ ప్రతి నిమిషం: మార్పులు పంపు → వేరే ఫోన్ మార్పులు తెచ్చుకో → Drive → ఫోన్ కాపీ
+async function syTick(why) {
+  if (SY.busy) return; SY.busy = true;
+  try {
+    if (clOn()) {
+      if ([CL.err, LV.err].includes('NEEDS_LOGIN')) { try { await crdRelogin(); } catch (e) {} }
+      await clFlush();
+      if ((!document.hidden || why === 'online') && (!CL.nxt || Date.now() >= CL.nxt || why === 'online')) await clCheck(true);   // లోపం ఉంటే క్రమంగా ఎక్కువ విరామం (CL.nxt)
+    }
+    await drTick().catch(() => {});
+    await bkTick().catch(() => {});
+    SY.at = Date.now();
+  } catch (e) {} finally { SY.busy = false; try { clPaint(); } catch (e) {} }
+}
+const syKick = () => setTimeout(() => syTick('kick'), 1500);
+let syT = 0;
+function syNext(ms) { clearTimeout(syT); syT = setTimeout(async () => { try { await syTick('tick'); } catch (e) {} syNext(); }, ms == null ? 55000 + Math.random() * 15000 : ms); }
+syNext(15000 + Math.random() * 45000);   // వేలమంది ఫోన్లు ఒకే క్షణంలో సర్వర్‌ను తట్టకుండా: ప్రతి ఫోన్‌కు సొంత ఆఫ్‌సెట్ + 55–70 సెకన్ల విరామం
+document.addEventListener('pointerdown', () => { SY.touch = true; }, { capture: true, once: true });
+
+// ---------------------------------------------------------------- 🟢 స్థితి చుక్క (హెడర్) + స్థితి షీట్
+function syState() {
+  if (!clOn()) return 'none';
+  const bad = m => m && !clNet(m);
+  if (bad(CL.err) || bad(LV.err)) return 'err';
+  if (CL.err === 'NET' || !navigator.onLine) return 'off';
+  if (CL.busy || CL.dirty.size) return 'wait';
+  return 'ok';
+}
+function syDot() {
+  const d = $('hdr-lv'); if (!d) return;
+  const st = fbCfg() || clOn() ? syState() : '';
+  d.hidden = !st; d.dataset.st = st; d.className = 'sdot ' + st;
+  d.setAttribute('aria-label', st === 'ok' ? tt('cl_bk') : st === 'err' ? tt('st_fix') : tt('st_h'));
+}
+function syStatusSheet() {
+  const st = syState(), c = lvCfg(), ag = DB.get('agent') || {};
+  const who = [c.ph || phone10(ag.ph), clMask(c.e)].filter(Boolean).join(' · ');
+  let h = `<div id="st-box"><h3>${tt('st_h')}</h3>`;
+  if (st === 'none') h += `<div class="note left">${tt('st_none')}</div>` + (fbCfg() ? `<button type="button" class="btn btn-p full mt12" data-go="cllogin">${tt('cl_login_btn')}</button>` : '');
+  else {
+    h += `<div class="kv"><div class="row"><span>${tt('cl_acc')}</span><b dir="ltr">${esc(who)}</b></div><div class="row"><span>${tt('cl_bk')}</span><b>${clBkTxt()}</b></div>${drRow()}</div>`;
+    if ([CL.err, LV.err].includes('NEEDS_LOGIN')) h += `<button type="button" class="btn btn-p full mt12" data-go="relogin">🔑 ${tt('li_go')}</button>`;
+    else if (st === 'err') h += `<button type="button" class="btn btn-p full mt12" data-go="clfix">${tt('st_fixbtn')}</button>`;
+    if (c.pin !== 1) h += `<button type="button" class="btn btn-sec full mt8" data-go="clpin">${tt('cl_setpin')}</button>`;
+  }
+  openModal(h + '</div>');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#st-box [data-go]'); if (b) clGo(b.dataset.go); });
+
+// ---------------------------------------------------------------- 🔑 బ్రౌజర్‌లో సేవ్ అయిన లాగిన్ (Credential Management API) — మొబైల్ + PIN వేలిముద్ర / స్క్రీన్ లాక్‌తో ఆటో-ఫిల్
+// PIN ని యాప్ ఎక్కడా దాచదు: Chrome / Google పాస్‌వర్డ్ మేనేజర్ (యూజర్ "Save" అంటేనే) దాచుతుంది; సైట్ డేటా తొలగించినా అది ఉంటుంది.
+const crdOK = () => !!(window.PasswordCredential && navigator.credentials && navigator.credentials.get);
+async function crdStore(id, pin) {
+  if (!crdOK() || !id || !pin) return;
+  try { await navigator.credentials.store(new PasswordCredential({ id: String(id), password: String(pin), name: bizName() })); lvLS.set('dfp_crd', 1); } catch (e) {}
+}
+async function crdGet(med) {
+  if (!crdOK()) return null;
+  try { const c = await navigator.credentials.get({ password: true, mediation: med || 'optional' }); return c && c.password ? c : null; } catch (e) { return null; }
+}
+function crdPrevent() { try { const r = navigator.credentials && navigator.credentials.preventSilentAccess && navigator.credentials.preventSilentAccess(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+async function crdRelogin() {   // టోకెన్ చెల్లకపోతే (వేరే ఫోన్‌లో PIN మార్చినా) సేవ్ అయిన లాగిన్‌తో నిశ్శబ్దంగా మళ్లీ
+  const c = lvCfg(), cr = await crdGet('silent'); if (!cr || !c.e) return false;
+  if (phone10(cr.id) !== c.ph && String(cr.id).toLowerCase() !== c.e) return false;
+  await clRelogin(cr.password); return true;
+}
+
+// ---------------------------------------------------------------- 🔒 వేలిముద్ర / స్క్రీన్ లాక్ (WebAuthn: ఫోన్ సొంత సెక్యూరిటీ — వేలిముద్ర డేటా యాప్‌కు ఎప్పుడూ రాదు)
+const LK = { hid: 0, busy: 0 };
+const lkCfg = () => DB.get('lock') || null;
+const lkOn = () => { const l = lkCfg(); return !!(l && l.cid); };
+const lkRnd = n => crypto.getRandomValues(new Uint8Array(n));
+async function lkSupported() {
+  try { return !!(window.PublicKeyCredential && navigator.credentials && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; }
+}
+async function lkEnroll() {
+  if (!(await lkSupported())) throw new Error('NA');
+  const nm = bizName() || 'Daily Finance';
+  const cr = await navigator.credentials.create({ publicKey: {
+    challenge: lkRnd(32), rp: { name: 'Daily Finance Pro' }, user: { id: lkRnd(16), name: nm, displayName: nm },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
+  if (!cr) throw new Error('NOCRED');
+  DB.put('lock', { cid: u8b64(new Uint8Array(cr.rawId)), at: Date.now() });
+  try { sessionStorage.setItem('dfp_unl', '1'); } catch (e) {}
+  lkPaint();
+}
+async function lkVerify() {
+  const l = lkCfg(); if (!l) return true;
+  const r = await navigator.credentials.get({ publicKey: { challenge: lkRnd(32), allowCredentials: [{ type: 'public-key', id: b64u8(l.cid), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+  return !!r;
+}
+function lkShow() {
+  if (!lkOn() || !$('lock')) return;
+  try { sessionStorage.removeItem('dfp_unl'); } catch (e) {}
+  $('lock').hidden = false; document.body.classList.add('locked');
+  $('lk-nm').textContent = bizName(); $('lk-pinw').hidden = true; $('lk-msg').textContent = ''; $('lk-pin').value = '';
+  lkTry();
+}
+function lkDone() {
+  try { sessionStorage.setItem('dfp_unl', '1'); } catch (e) {}
+  $('lock').hidden = true; document.body.classList.remove('locked'); $('lk-pin').value = ''; $('lk-msg').textContent = '';
+}
+async function lkTry() {
+  if (LK.busy) return; LK.busy = 1; $('lk-msg').textContent = '';
+  try { if (await lkVerify()) { lkDone(); return; } $('lk-msg').textContent = tt('lk_bad'); }
+  catch (e) { $('lk-msg').textContent = tt('lk_bad'); } finally { LK.busy = 0; }
+}
+async function lkPinGo() {   // వేలిముద్ర పనిచేయకపోతే: లాగిన్ PIN (ఇంటర్నెట్‌తో ధృవీకరణ)
+  const pin = $('lk-pin').value, c = lvCfg();
+  if (pin.length < 6) { $('lk-msg').textContent = tt('li_need_pin'); return; }
+  if (!c.e) { $('lk-msg').textContent = tt('lk_bad'); return; }
+  $('lk-go2').disabled = true;
+  try { await clAuth(c, 'accounts:signInWithPassword', { email: c.e, password: pin, returnSecureToken: false }); lkDone(); }
+  catch (e) { $('lk-msg').textContent = e.message === 'NET' ? tt('li_net') : tt('li_bad'); } finally { $('lk-go2').disabled = false; }
+}
+function lkBoot() {   // కొత్తగా తెరిచినప్పుడు లాక్ ఉంటే వెంటనే (కంటెంట్ కనిపించకముందే)
+  if (!lkOn()) return;
+  let u = ''; try { u = sessionStorage.getItem('dfp_unl') || ''; } catch (e) {}
+  if (!u) lkShow();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { LK.hid = Date.now(); bkTick().catch(() => {}); return; }
+  if (lkOn() && LK.hid && Date.now() - LK.hid > 60000 && $('lock') && $('lock').hidden) lkShow();   // 1 నిమిషం కంటే ఎక్కువ బయట ఉంటే మళ్లీ లాక్
+});
+async function lkPaint() {
+  const w = $('s-lockw'); if (!w) return;
+  const ok = await lkSupported(); w.hidden = !ok; $('s-lock').checked = lkOn();
+}
+function bindLock() {
+  $('lk-go').onclick = lkTry;
+  $('lk-pinb').onclick = () => { $('lk-pinw').hidden = false; $('lk-pin').focus(); };
+  $('lk-go2').onclick = lkPinGo;
+  $('lk-pin').addEventListener('keydown', e => { if (e.key === 'Enter') lkPinGo(); });
+  $('s-lock').onchange = async e => {
+    if (e.target.checked) { try { await lkEnroll(); } catch (x) { e.target.checked = false; toast(tt('lk_bad'), false); } }
+    else DB.del('lock');
+    lkPaint();
+  };
+}
+
+// ---------------------------------------------------------------- 🕘 ఈ ఫోన్‌లో కాపీల రిజిస్టర్ (వేరే IndexedDB — ప్రతి నిమిషం మార్పు ఉంటే; పొరపాటున డేటా పోతే వెనక్కి)
+// బేస్ (పూర్తి కాపీ, 6 గంటలకోసారి — భాగాలుగా, UI ఆగదు) + డెల్టా (ప్రతి నిమిషం మారిన కీలు మాత్రమే). ఏ క్షణానికైనా తిరిగి = సమీప బేస్ + ఆ తర్వాతి డెల్టాలు.
+function bkOpen() {
+  if (!BK.db) BK.db = new Promise((res, rej) => {
+    const rq = indexedDB.open(APP.ns + '_register', 2);
+    rq.onupgradeneeded = () => {
+      const d = rq.result, tx = rq.transaction;
+      if (d.objectStoreNames.contains('s')) d.deleteObjectStore('s');
+      if (!d.objectStoreNames.contains('i')) d.createObjectStore('i', { keyPath: 'at' }); else tx.objectStore('i').clear();
+      if (!d.objectStoreNames.contains('c')) d.createObjectStore('c');
+    };
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => { BK.db = null; rej(rq.error); };
+  });
+  return BK.db;
+}
+async function bkRun(stores, mode, fn) {
+  const db = await bkOpen();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(stores, mode); let out;
+    try { out = fn.apply(null, stores.map(n => tx.objectStore(n))); } catch (e) { rej(e); return; }
+    tx.oncomplete = () => res(out && 'result' in out ? out.result : out); tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+}
+const bkIdx = () => bkRun(['i'], 'readonly', i => i.getAll());
+async function bkInit() {   // చివరి బేస్ ఎప్పుడో తెలుసుకో — యాప్ తెరిచిన ప్రతిసారీ కొత్త బేస్ రాయకుండా
+  if (BK.ready) return BK.ready;
+  return BK.ready = (async () => {
+    const idx = (await bkIdx()).sort((a, b) => a.at - b.at); let chain = 0, base = null;
+    for (const x of idx) { if (x.kind === 'base') { base = x; chain = 0; } else chain++; }
+    if (base) { BK.baseAt = base.at; BK.chain = chain; BK.last = idx[idx.length - 1].at; }
+    if (!base || BK.flag) BK.full = true;                 // బేస్ లేదు / గత సెషన్‌లో చివరి మార్పులు కాపీ కాలేదు → పూర్తి కాపీ
+  })();
+}
+const bkClean = ver => { BK.v = ver; if (!BK.dirty.size && ver === SY.ver) { BK.flag = false; bkFlag(false); } };
+function bkEst(d, keys) {
+  const ln = keys.filter(k => k.startsWith('ln:')), m = Math.min(20, ln.length); let s = 0;
+  for (let i = 0; i < m; i++) s += JSON.stringify(d[ln[Math.floor(i * ln.length / m)]]).length;
+  return Math.round((m ? s / m : 0) * ln.length + 4000 + (keys.length - ln.length) * 600);
+}
+async function bkBase(d, keys, at, n, why, ver) {
+  BK.dirty.clear();
+  const per = 400, parts = Math.max(1, Math.ceil(keys.length / per));
+  try {
+    for (let p = 0; p < parts; p++) {
+      const sl = {}; for (let j = p * per, e = Math.min(keys.length, j + per); j < e; j++) sl[keys[j]] = d[keys[j]];
+      await bkRun(['c'], 'readwrite', c => { c.put(sl, at + ':' + p); });
+      if (parts > 1) await yieldUI();
+    }
+    await bkRun(['i'], 'readwrite', i => { i.put({ at, why: why || 't', n, kind: 'base', parts, est: bkEst(d, keys) }); });
+  } catch (e) { BK.full = true; throw e; }
+  BK.baseAt = at; BK.chain = 0; BK.full = false; bkClean(ver);
+}
+async function bkDelta(d, at, n, why, ver) {
+  const ks = [...BK.dirty]; BK.dirty.clear();
+  const set = {}, del = []; let cnt = 0;
+  for (const k of ks) { if (SY_SKIP.has(k)) continue; cnt++; if (Object.prototype.hasOwnProperty.call(d, k)) set[k] = d[k]; else del.push(k); }
+  if (!cnt && why === 't') { bkClean(ver); return; }      // నిజంగా మార్పు లేదు
+  try { await bkRun(['c', 'i'], 'readwrite', (c, i) => { c.put({ set, del }, at + ':0'); i.put({ at, why: why || 't', n, kind: 'delta', parts: 1, k: cnt }); }); }
+  catch (e) { ks.forEach(k => BK.dirty.add(k)); throw e; }
+  BK.chain++; bkClean(ver);
+}
+let bkQ = Promise.resolve();
+function bkSave(why, force) { const p = bkQ.then(() => bkSave_(why, force)); bkQ = p.catch(() => {}); return p; }
+async function bkSave_(why, force) {
+  if (!window.indexedDB) return;
+  await bkInit();
+  const ver = SY.ver, d = snapData(), keys = Object.keys(d);
+  const n = keys.reduce((a, k) => a + (k.startsWith('ln:') ? 1 : 0), 0);
+  if (!force && !n && keys.length < 3) return;                       // ఖాళీ డేటా కాపీ అవసరం లేదు
+  const at = Math.max(Date.now(), BK.last + 1); BK.last = at;
+  const base = force || BK.full || !BK.baseAt || at - BK.baseAt > 6 * 36e5 || BK.chain >= 360 || (keys.length > 50 && BK.dirty.size > keys.length * 0.4);
+  if (base) await bkBase(d, keys, at, n, why, ver); else await bkDelta(d, at, n, why, ver);
+  await bkTrim();
+}
+async function bkTrim() {
+  const idx = (await bkIdx()).sort((a, b) => b.at - a.at), bases = idx.filter(x => x.kind === 'base'); if (!bases.length) return;
+  const est = bases[0].est || 1e6, chains = Math.max(2, Math.min(4, Math.floor(60e6 / est)));   // పూర్తిగా ఉంచే గొలుసులు (బేస్ + దాని డెల్టాలు)
+  const cut = bases[Math.min(chains, bases.length) - 1].at, keep = new Set(), days = new Set(), now = Date.now();
+  idx.forEach(x => { if (x.at >= cut) { keep.add(x.at); days.add(ymd(x.at)); } });
+  let budget = Math.max(0, 90e6 - est * chains);
+  bases.forEach(x => {                                               // పాత రోజులకు రోజుకో బేస్ (10 రోజులు, స్థలం పరిమితిలో)
+    if (x.at >= cut || now - x.at > 10 * 864e5) return; const dy = ymd(x.at); if (days.has(dy)) return;
+    const sz = x.est || est; if (sz > budget) return; budget -= sz; days.add(dy); keep.add(x.at);
+  });
+  const del = idx.filter(x => !keep.has(x.at)), orphan = ++BK.sweep % 20 === 0;
+  if (!del.length && !orphan) return;
+  await bkRun(['c', 'i'], 'readwrite', (c, i) => {
+    del.forEach(x => { i.delete(x.at); for (let p = 0; p < (x.parts || 1); p++) c.delete(x.at + ':' + p); });
+    if (orphan) { const rq = c.getAllKeys(); rq.onsuccess = () => { const ok = new Set(idx.filter(x => keep.has(x.at)).map(x => String(x.at))); rq.result.forEach(k => { const a = String(k).split(':')[0]; if (!ok.has(a) && +a < Date.now() - 6e5) c.delete(k); }); }; }
+  });
+}
+async function bkTick() { if (BK.v !== SY.ver || BK.full) await bkSave('t'); }
+async function bkBuild(at) {   // ఆ క్షణపు పూర్తి డేటా = సమీప బేస్ + ఆ తర్వాతి డెల్టాలు
+  const idx = (await bkIdx()).sort((a, b) => a.at - b.at); if (!idx.some(x => x.at === at)) return null;
+  let b = null; for (const x of idx) { if (x.at > at) break; if (x.kind === 'base') b = x; }
+  if (!b) return null;
+  const data = {};
+  for (let p = 0; p < (b.parts || 1); p++) { const part = await bkRun(['c'], 'readonly', c => c.get(b.at + ':' + p)); if (!part) return null; Object.assign(data, part); }
+  for (const x of idx) {
+    if (x.at <= b.at || x.at > at || x.kind !== 'delta') continue;
+    const dl = await bkRun(['c'], 'readonly', c => c.get(x.at + ':0')); if (!dl) continue;
+    Object.assign(data, dl.set || {}); (dl.del || []).forEach(k => { delete data[k]; });
+  }
+  return data;
+}
+async function bkRecover(at) {
+  const rec = await bkBuild(at);
+  if (!rec) return false;
+  try { await bkSave('before', true); } catch (e) {}
+  const data = Object.assign({}, rec); data.live = lvCfg(); const lk = DB.get('lock'); if (lk) data.lock = lk;
+  CL.pulling = true;
+  try { await DB.replaceAll(data); } finally { CL.pulling = false; }
+  if (clOn()) { try { await clForcePush(); } catch (e) {} clLoad(); }
+  return true;
+}
+function snapPick(idx) {   // జాబితా: ఇటీవలి 6 (ప్రతి నిమిషం) · తరువాత గంటకొకటి · పాతవి రోజుకొకటి
+  const s = idx.slice().sort((a, b) => b.at - a.at), out = [], seen = new Set(), now = Date.now();
+  s.forEach((x, i) => { if (i < 6) { out.push(x); return; } const key = now - x.at < 30 * 36e5 ? 'h' + Math.floor(x.at / 36e5) : 'd' + ymd(x.at); if (!seen.has(key)) { seen.add(key); out.push(x); } });
+  return out.slice(0, 40);
+}
+async function clForcePush() {   // క్లౌడ్‌ను ఈ ఫోన్ డేటాతో పూర్తిగా మార్చు (కాపీ నుండి తిరిగి వచ్చాక — తొలగించిన లోన్లు మళ్లీ రాకుండా)
+  const c = lvCfg(), upd = {}; for (const k of Object.keys(snapData())) { if (CL_SKIP.has(k)) continue; const j = kj(k); if (j) upd[clEnc(k)] = j.s; }
+  await lvDb('agent', c, 'PUT', 'bk/' + c.uid + '/d', upd, false, { silent: true });
+  const at = Date.now(); await lvDb('agent', c, 'PATCH', 'bk/' + c.uid, { ['m/' + clDev()]: at }, false, { silent: true });
+  CL.dirty = new Set(); CL.at = at; CL.seen[clDev()] = at; CL.jr = null; clSave();   // PUT తో వేరే ఫోన్ల మార్పుల జాబితాలు కూడా పోతాయి → అవి మొత్తం తెచ్చుకుంటాయి
+}
+
+// ---------------------------------------------------------------- ☁️ Google Drive బ్యాకప్ — యూజర్ ఒక్కసారి "Allow" నొక్కితే చాలు; ఆ తర్వాత ప్రతి నిమిషం ఆటోమేటిక్ (సెటప్ / URL / స్క్రిప్ట్ ఏవీ యూజర్‌కు లేవు)
+// పద్ధతి: Google OAuth (code flow, offline) → refresh token ఖాతా డేటాతో పాటు సింక్ అవుతుంది (drv) → కొత్త ఫోన్‌లో లాగిన్ అయితే చాలు, మళ్లీ Allow అక్కర్లేదు.
+// యాప్ యజమాని ఒక్కసారి (యూజర్లకు కాదు): Google Cloud లో OAuth client + drive-proxy.gs (client secret దాచే చిన్న స్క్రిప్ట్) → app-config.json లో దాని URL.
+// ఫైళ్లు యూజర్ సొంత Drive లో "Daily Finance Backup" ఫోల్డర్‌లో (scope = drive.file: ఈ యాప్ సృష్టించిన ఫైళ్లు మాత్రమే యాప్‌కు కనిపిస్తాయి).
+const GD_SCOPE = 'https://www.googleapis.com/auth/drive.file', GD_FOLDER = 'Daily Finance Backup';
+const GD_API = 'https://www.googleapis.com/drive/v3', GD_UP = 'https://www.googleapis.com/upload/drive/v3';
+const GD = { proxy: '', cid: '', t: 0, tok: '', exp: 0, fp: '', tp: null, cp: null };   // fp = ఈ టోకెన్ ఏ refresh token కు చెందినదో (వేరే ఖాతా / వేరే కనెక్షన్ టోకెన్ వాడకుండా)
+const DR = { v: -1, at: num(lvLS.get('dfp_dr_at')), h: String(lvLS.get('dfp_dr_h') || ''), err: '', busy: false, tryAt: 0, gap: 0, fid: '', dt: num(lvLS.get('dfp_dr_dt')), chk: 0 };
+const DR_IDS = { f: '', m: {} };   // ఫైల్ పేరు → id (ప్రతిసారి వెతకకుండా; ఫోల్డర్ మారితే / 6 గంటలకోసారి రీసెట్)
+const gdUrlOk = u => /^https:\/\/[^\s]+$/.test(String(u)) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/[^\s]*$/.test(String(u));
+const gdCidOk = c => /^[\w.-]{10,120}\.apps\.googleusercontent\.com$/.test(String(c));
+const gdOk = () => !!(GD.proxy && GD.cid);
+const drCfg = () => { const c = DB.get('drv'); return c && typeof c.rt === 'string' && c.rt ? c : null; };
+const drOn = () => !!drCfg();
+const gdRu = () => location.origin + location.pathname.replace(/index\.html$/, '');   // Google కు నమోదు చేసిన redirect URI ఇదే (యాప్ ఉన్న చిరునామా)
+const drUid = () => String(lvCfg().uid || '').slice(0, 10);
+const drNm = sfx => 'DFP-' + drUid() + '-' + sfx + '.json.gz';
+const gdAsk = () => gdOk() && clOn() && !drOn() && agentOK() && !(num(lvLS.get('dfp_gd_no')) > Date.now());   // "Allow" చూపాలా?
+function drRow() {   // స్థితి వరుస (ఖాతా కార్డ్ + స్థితి షీట్): ఆన్ అయితే చివరి సేవ్ సమయం; ఆఫ్ అయితే Allow బటన్
+  if (!gdOk() && !drOn()) return '';
+  const btn = (go, k) => `<button type="button" class="btn btn-p btn-sm" data-go="${go}">${tt(k)}</button>`;
+  if (!drOn()) return `<div class="row"><span>${tt('dr_row')}</span>${btn('gdon', 'gx_allow')}</div>`;
+  const t = DR.err === 'AUTH' ? btn('gdon', 'gx_re') : DR.err ? '⚠️ ' + tt('st_fix') : DR.at ? tt('cl_bk_ok', bdi(hm(DR.at) + (ymd(DR.at) === ymd(Date.now()) ? '' : ' · ' + dmy(DR.at)))) : tt('cl_bk_wait');
+  return `<div class="row"><span>${tt('dr_row')}</span><b>${t}</b></div>` + (DR.err === 'AUTH' ? '' : `<div class="row"><span></span><button type="button" class="lnk" data-go="gdoff">${tt('gx_off')}</button></div>`);
+}
+// ---- app-config.json (యజమాని పెట్టేది): { "drive": { "proxy": "https://script.google.com/macros/s/…/exec" } } → proxy నుంచి Client ID తెచ్చుకుంటాం
+function gdCfgLoad() { try { const o = JSON.parse(localStorage.getItem('dfp_gcfg') || 'null'); if (o && gdUrlOk(o.p) && gdCidOk(o.c)) { GD.proxy = o.p; GD.cid = o.c; GD.t = num(o.t); } } catch (e) {} }
+async function gdCall(p, body, act) {   // proxy కు (text/plain POST → CORS preflight ఉండదు)
+  const r = body ? await lvFetch(p, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }, 30000)
+    : await lvFetch(p + (p.includes('?') ? '&' : '?') + 'a=' + act, { redirect: 'follow' }, 20000);
+  const t = await r.text(); try { return JSON.parse(t); } catch (e) { throw new Error('LINK'); }
+}
+function gdCfgRefresh(force) {
+  if (!force && gdOk() && Date.now() - GD.t < 6 * 36e5) return Promise.resolve();
+  if (GD.cp) return GD.cp;
+  GD.cp = (async () => {
+    try {
+      const r = await lvFetch('app-config.json', {}, 8000); if (!r.ok) return;
+      const j = await r.json(), p = j && j.drive && j.drive.proxy; if (!gdUrlOk(p)) return;
+      const o = await gdCall(p, null, 'cfg');
+      if (o && o.ok && gdCidOk(o.cid)) { GD.proxy = p; GD.cid = o.cid; GD.t = Date.now(); try { localStorage.setItem('dfp_gcfg', JSON.stringify({ p, c: o.cid, t: GD.t })); } catch (e) {} try { clPaint(); renderIfColl(); } catch (e) {} }
+    } catch (e) {} finally { GD.cp = null; }
+  })();
+  return GD.cp;
+}
+gdCfgLoad();
+// ---- Allow: ఒక్కసారి Google సమ్మతి పేజీ → తిరిగి యాప్‌కే వస్తుంది (?code=…) — పాపప్ కాదు, సాధారణ దారి మళ్లింపు
+function gdConnect() {
+  if (!gdOk()) { toast(tt('gx_na'), false, 6000); return; }
+  if (!clOn()) { toast(tt('ag_first'), false, 5000); return; }
+  const st = lvRand(18); try { localStorage.setItem('dfp_gd_st', st + '.' + Date.now()); } catch (e) {}
+  const q = new URLSearchParams({ client_id: GD.cid, redirect_uri: gdRu(), response_type: 'code', scope: GD_SCOPE, access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true', state: st });
+  const em = lvCfg().e || (DB.get('agent') || {}).em || ''; if (/@/.test(em)) q.set('login_hint', em);
+  try { clFlush(true); } catch (e) {}
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q.toString());
+}
+async function gdReturn() {   // Google నుంచి తిరిగి వచ్చినప్పుడు: code → proxy ద్వారా refresh token → ఖాతాతో సేవ్ (అన్ని ఫోన్లకు చేరుతుంది)
+  const q = new URLSearchParams(location.search), st = q.get('state');
+  if (!st || !(q.has('code') || q.has('error'))) return null;
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}   // రీలోడ్ చేసినా కోడ్ మళ్లీ వాడకుండా
+  let sv = ''; try { sv = localStorage.getItem('dfp_gd_st') || ''; localStorage.removeItem('dfp_gd_st'); } catch (e) {}
+  const [s0, t0] = sv.split('.');
+  if (!s0 || s0 !== st || Date.now() - num(t0) > 30 * 60000) return 'bad';
+  if (q.get('error')) return 'denied';
+  await gdCfgRefresh(); if (!GD.proxy) return 'bad';
+  const j = await gdCall(GD.proxy, { a: 'code', code: q.get('code'), ru: gdRu() });
+  if (!j || !j.ok || !j.at) return 'fail';
+  const old = drCfg(), rt = j.rt || (old && old.rt) || '';
+  if (!rt) return 'fail';
+  DB.put('drv', { rt, t: Date.now() }); DR.err = ''; DR.v = -1; DR.h = '';
+  GD.tok = j.at; GD.exp = Date.now() + Math.max(120, num(j.ex) - 120) * 1000; GD.fp = gdFp({ rt }); gdTkSave();
+  return 'ok';
+}
+function gdAfter(r) {   // తిరిగి వచ్చాక ఒక్క చిన్న సందేశం
+  if (!r) return;
+  if (r === 'ok') { toast(tt('gx_ok'), true, 6000); drTick(true); } else if (r === 'denied') toast(tt('gx_no'), false, 5000); else toast(tt('gx_fail'), false, 8000);
+  try { clPaint(); renderIfColl(); } catch (e) {}
+}
+function drNew() { DR.err = ''; DR.tryAt = 0; DR.v = -1; }   // Drive కనెక్షన్ మారింది (వేరే ఫోన్‌లో మళ్లీ Allow చేశారు) → పాత లోపం మరచి వెంటనే మళ్లీ ప్రయత్నం
+function drOff() {
+  const c = drCfg(); DB.del('drv'); DR.err = ''; DR.v = -1; GD.tok = ''; GD.exp = 0; GD.fp = ''; lvLS.set('dfp_gd_tk', null);
+  if (c && GD.proxy) gdCall(GD.proxy, { a: 'revoke', rt: c.rt }).catch(() => {});   // Google వైపు కూడా అనుమతి రద్దు (విఫలమైనా పర్వాలేదు)
+  try { clPaint(); renderIfColl(); } catch (e) {}
+}
+// ---- యాక్సెస్ టోకెన్ (గంట): proxy నుంచి నిశ్శబ్దంగా; పాపప్ / నొక్కడం ఏదీ అక్కర్లేదు
+const gdFp = c => c ? c.rt.length + ':' + c.rt.slice(-10) : '';
+function gdTkSave() { const c = drCfg(); lvLS.set('dfp_gd_tk', c && GD.tok && GD.fp === gdFp(c) ? { f: GD.fp, t: GD.tok, e: GD.exp } : null); }
+function gdTkLoad() { try { const o = lvLS.get('dfp_gd_tk'), c = drCfg(); if (o && c && o.f === gdFp(c) && typeof o.t === 'string' && num(o.e) > Date.now() + 90000) { GD.tok = o.t; GD.exp = num(o.e); GD.fp = o.f; } } catch (e) {} }
+function gdTok(force) {
+  if (!force && !GD.tok) gdTkLoad();   // పేజీ రీలోడ్ అయినా గంట చెల్లే టోకెన్ మళ్లీ వాడతాం (proxy కు పిలుపులు తగ్గుతాయి)
+  if (!force && GD.tok && Date.now() < GD.exp && GD.fp === gdFp(drCfg())) return Promise.resolve(GD.tok);
+  if (GD.tp) return GD.tp;
+  GD.tp = (async () => {
+    try {
+      const c = drCfg(); if (!c) throw new Error('NODRIVE');
+      if (!GD.proxy) await gdCfgRefresh(true);
+      if (!GD.proxy) throw new Error('LINK');
+      const j = await gdCall(GD.proxy, { a: 'refresh', rt: c.rt });
+      if (!j || !j.ok || !j.at) throw new Error(j && j.e === 'invalid_grant' ? 'AUTH' : (j && j.e) || 'LINK');
+      GD.tok = j.at; GD.exp = Date.now() + Math.max(120, num(j.ex) - 120) * 1000; GD.fp = gdFp(c); gdTkSave(); return GD.tok;
+    } finally { GD.tp = null; }
+  })();
+  return GD.tp;
+}
+async function gdErr(r) {
+  let j = null; try { j = await r.json(); } catch (e) {}
+  const e = (j && j.error) || {}, why = String((e.errors && e.errors[0] && e.errors[0].reason) || e.status || '');
+  return new Error(r.status === 401 ? 'AUTH' : /storageQuota/i.test(why) ? 'FULL' : r.status === 429 || /ratelimit/i.test(why) ? 'RATE' : /accessNotConfigured|SERVICE_DISABLED/i.test(why + (e.message || '')) ? 'SETUP' : /insufficient|scope/i.test(why) ? 'AUTH' : r.status === 404 ? 'GONE' : 'HTTP' + r.status);
+}
+async function gdApi(url, opt, ms) {
+  for (let i = 0; ; i++) {
+    const t = await gdTok(i > 0);
+    const r = await lvFetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + t }, opt && opt.headers) }), ms || 45000);
+    if (r.status === 401 && i === 0) continue;   // టోకెన్ చెల్లకపోతే ఒక్కసారి కొత్తది తెచ్చి మళ్లీ
+    return r;
+  }
+}
+async function gdJson(url, opt, ms) { const r = await gdApi(url, opt, ms); if (!r.ok) throw await gdErr(r); return r.json(); }
+const gdPost = (url, o) => gdJson(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
+// ---- ఫోల్డర్ / ఫైళ్లు
+async function drFolder() {
+  const u = lvCfg().uid;
+  if (DR.fid) { if (Date.now() - DR.chk < 6 * 36e5) return DR.fid; }   // ఫోల్డర్ యూజర్ తొలగించలేదని కొన్ని గంటలకోసారి చూస్తాం
+  const s = lvLS.get('dfp_gd_ids'); if (!DR.fid && s && s.u === u && s.f) DR.fid = s.f;
+  if (DR.fid) {
+    const r = await gdApi(GD_API + '/files/' + DR.fid + '?fields=id,trashed'), j = r.ok ? await r.json() : null;
+    if (j && !j.trashed) { DR.chk = Date.now(); DR_IDS.m = {}; return DR.fid; }
+    DR.fid = ''; lvLS.set('dfp_gd_ids', null);
+  }
+  const q = "mimeType='application/vnd.google-apps.folder' and appProperties has { key='dfp' and value='1' } and trashed=false";
+  const j = await gdJson(GD_API + '/files?pageSize=10&orderBy=createdTime&fields=files(id)&q=' + encodeURIComponent(q));
+  let id = j.files && j.files[0] && j.files[0].id;
+  if (!id) id = (await gdPost(GD_API + '/files?fields=id', { name: GD_FOLDER, mimeType: 'application/vnd.google-apps.folder', appProperties: { dfp: '1' } })).id;
+  DR.fid = id; DR.chk = Date.now(); lvLS.set('dfp_gd_ids', { u, f: id });
+  return id;
+}
+async function drFile(name, make) {
+  const f = await drFolder();
+  if (DR_IDS.f !== f) { DR_IDS.f = f; DR_IDS.m = {}; }
+  if (DR_IDS.m[name]) return { id: DR_IDS.m[name] };
+  const j = await gdJson(GD_API + '/files?pageSize=5&fields=files(id,size)&q=' + encodeURIComponent("'" + f + "' in parents and name='" + name + "' and trashed=false"));
+  let x = j.files && j.files[0];
+  if (!x && make) x = await gdPost(GD_API + '/files?fields=id', { name, parents: [f], mimeType: 'application/gzip', appProperties: { dfp: '1', u: drUid() } });
+  if (x) DR_IDS.m[name] = x.id;
+  return x || null;
+}
+async function drGz(str) { return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); }
+async function drSend(name, bytes) {
+  for (let i = 0; ; i++) {
+    const f = await drFile(name, true);
+    const r = await gdApi(GD_UP + '/files/' + f.id + '?uploadType=media&fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/gzip' }, body: bytes }, 120000);
+    if (r.status === 404 && i === 0) { delete DR_IDS.m[name]; continue; }   // యూజర్ ఆ ఫైల్‌ను తొలగించారు → మళ్లీ సృష్టించి పంపు
+    if (!r.ok) throw await gdErr(r);
+    return;
+  }
+}
+async function drPrune() {   // రోజువారీ కాపీలు 30 మాత్రమే
+  const f = await drFolder();
+  const j = await gdJson(GD_API + '/files?pageSize=100&fields=files(id,name)&q=' + encodeURIComponent("'" + f + "' in parents and appProperties has { key='u' and value='" + drUid() + "' } and trashed=false"));
+  const days = (j.files || []).filter(x => /-\d{4}-\d{2}-\d{2}\.json\.gz$/.test(x.name)).sort((a, b) => a.name < b.name ? 1 : -1);
+  for (const x of days.slice(30)) { try { await gdApi(GD_API + '/files/' + x.id, { method: 'DELETE' }); } catch (e) {} }
+}
+async function drRestore(id) {   // Drive లోని కాపీ → ఈ ఫోన్ (ఖాళీ ఫోన్ + Drive లో కాపీ ఉన్నప్పుడు మొదటిసారి మాత్రమే; ఖాళీ డేటాతో మంచి కాపీని ఎప్పుడూ తిరిగి రాయం)
+  const r = await gdApi(GD_API + '/files/' + id + '?alt=media', {}, 120000); if (!r.ok) throw await gdErr(r);
+  let u8 = new Uint8Array(await r.arrayBuffer());
+  if (u8[0] === 0x1f && u8[1] === 0x8b) u8 = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const o = JSON.parse(new TextDecoder().decode(u8));
+  if (!o || o.app !== APP.ns || !o.data || typeof o.data !== 'object') throw new Error('DATA');
+  if (!Object.keys(o.data).some(k => k.startsWith('ln:'))) return false;
+  try { await bkSave('before', true); } catch (e) {}
+  const data = Object.assign({}, o.data); data.live = lvCfg(); const lk = DB.get('lock'); if (lk) data.lock = lk; data.drv = DB.get('drv');
+  CL.pulling = true; try { await DB.replaceAll(data); } finally { CL.pulling = false; }
+  if (clOn()) { try { await clForcePush(); } catch (e) {} }
+  clEnter(); return true;
+}
+async function drPush() {
+  const ver = SY.ver, at = Date.now(), sj = await snapJson(at);
+  DR.gap = sj.len < 3e5 ? 0 : sj.len < 15e5 ? 120000 : 300000;   // పెద్ద పుస్తకం → అప్‌లోడ్‌ల మధ్య ఎక్కువ విరామం (ఫోన్ డేటా ఆదా); చిన్నది → ప్రతి నిమిషం
+  if (sj.h === DR.h && DR.err === '') { DR.v = ver; return; }                              // ఏమీ మారలేదు — మళ్లీ పంపక్కర్లేదు
+  // క్లౌడ్ సరిగా అందుబాటులో ఉన్నప్పుడే మాత్రమే (పాత Drive కాపీ క్లౌడ్‌ను మార్చేయకుండా)
+  if (!DR.at && !loans().length && CL.at > 0 && !CL.err && !CL.busy) { const old = await drFile(drNm('latest'), false); if (old && await drRestore(old.id)) { DR.at = Date.now(); lvLS.set('dfp_dr_at', DR.at); DR.v = SY.ver; return; } }
+  const bytes = window.CompressionStream ? await drGz(sj.json) : new TextEncoder().encode(sj.json);
+  await drSend(drNm('latest'), bytes);
+  if (ymd(DR.dt) !== ymd(at) || at - DR.dt > 3 * 36e5) { const fresh = ymd(DR.dt) !== ymd(at); await drSend(drNm(ymd(at)), bytes); DR.dt = at; lvLS.set('dfp_dr_dt', at); if (fresh) drPrune().catch(() => {}); }   // నేటి కాపీ: ప్రతి 3 గంటలకు తాజాది
+  DR.v = ver; DR.h = sj.h; DR.at = Date.now(); DR.err = '';
+  lvLS.set('dfp_dr_at', DR.at); lvLS.set('dfp_dr_h', sj.h);
+}
+async function drTick(force) {
+  const c = drCfg(); if (!c || DR.busy || !navigator.onLine || !clOn()) return;
+  if (!force && DR.v === SY.ver && !DR.err) return;
+  if (!force && DR.gap && Date.now() - DR.at < DR.gap) return;
+  if (!force && DR.err && Date.now() - DR.tryAt < (DR.err === 'AUTH' ? 30 * 60000 : 120000)) return;   // లోపం ఉంటే కొంతసేపటి తర్వాత మళ్లీ
+  DR.busy = true; DR.tryAt = Date.now();
+  try { await drPush(); } catch (e) { DR.err = String(e && e.message || e); if (DR.err === 'GONE') { DR.fid = ''; lvLS.set('dfp_gd_ids', null); } } finally { DR.busy = false; try { clPaint(); } catch (e) {} }
+}
+
+// ---------------------------------------------------------------- ⚙️ దాచిన "Setup & tools" (ఫుటర్ వెర్షన్ 5 సార్లు నొక్కితే) + ఫోన్ కాపీల జాబితా
+const toolsShown = () => { try { return sessionStorage.getItem('dfp_tools') === '1'; } catch (e) { return false; } };
+const TL = { shown: false };
+function toolsPaint() {
+  const t = $('s-tools'); if (!t) return;
+  const on = toolsShown(); t.hidden = !on;
+  if (on && !TL.shown) snapPaint();
+  TL.shown = on;
+}
+function toolsOpen(focus) {
+  try { sessionStorage.setItem('dfp_tools', '1'); } catch (e) {}
+  switchTab('set'); toolsPaint();
+  setTimeout(() => { const f = $(focus || 's-tools'); if (f) { f.scrollIntoView({ block: 'start' }); flash(f); } }, 150);
+}
+function toolsHide() { try { sessionStorage.removeItem('dfp_tools'); } catch (e) {} toolsPaint(); window.scrollTo(0, 0); }
+async function snapPaint() {
+  const el = $('snap-body'); if (!el) return;
+  let idx = []; try { idx = snapPick(await bkIdx()); } catch (e) {}
+  el.innerHTML = idx.length ? idx.map(x => `<div class="row"><span>${bdi(dmyhm(x.at))} · ${tt('n_acc', x.n)}</span><button type="button" class="btn btn-sec btn-sm" data-snap="${x.at}">${tt('bk_recover')}</button></div>`).join('') : `<div class="note">${tt('bk_none')}</div>`;
+}
+function bindTools() {
+  let n = 0, t0 = 0;
+  $('s-ver').addEventListener('click', () => { const now = Date.now(); if (now - t0 > 3000) n = 0; t0 = now; if (++n >= 5) { n = 0; toolsOpen(); } });
+  $('tl-hide').onclick = toolsHide;
+  $('snap-body').addEventListener('click', async e => {
+    const b = e.target.closest('[data-snap]'); if (!b) return;
+    if (!confirm(tt('bk_rec_cf', dmyhm(+b.dataset.snap)))) return;
+    busy(true, '…'); try { if (await bkRecover(+b.dataset.snap)) { refreshAll(); toast(tt('bk_rec_done'), true, 5000); } } catch (x) { toast('⚠️ ' + esc(x.message || x), false, 7000); } finally { busy(false); snapPaint(); }
+  });
+  $('s-clst').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) clGo(b.dataset.go); });
+  bindLock();
+}
+
+// ---------------------------------------------------------------- ✨ స్ప్లాష్ + తెరిచే మార్గం
+function splashHide() { const s = $('splash'); if (!s || s.dataset.h) return; s.dataset.h = '1'; s.classList.add('out'); setTimeout(() => { try { s.remove(); } catch (e) {} }, 450); }
+async function bootRoute() {
+  const gp = gdReturn().catch(() => 'fail'), gr = await Promise.race([gp, new Promise(r => setTimeout(() => r('wait'), 6000))]);   // Google "Allow" నుంచి తిరిగి వస్తే ముందు అది ముగిస్తాం
+  try { await bootRoute_(); } finally { gdCfgRefresh().catch(() => {}); if (gr === 'wait') gp.then(gdAfter); else if (gr) setTimeout(() => gdAfter(gr), 700); }
+}
+async function bootRoute_() {   // ఖాళీ ఫోన్: టోకెన్ ఇంకా ఉంటే నిశ్శబ్దంగా డేటా తెచ్చుకో; లేకపోతే లాగిన్ (సేవ్ అయిన లాగిన్ ఆటో-ఫిల్)
+  if (agentOK()) return;
+  if (!clFresh()) { switchTab('agent'); return; }
+  let ok = false;
+  try { ok = await Promise.race([clResume(), new Promise(r => setTimeout(() => r(false), 6000))]); } catch (e) {}
+  if (ok) { clEnter(); return; }
+  switchTab('login');
+}
+// యాప్ కొత్త వెర్షన్ వచ్చినప్పుడు: తెరిచిన మొదటి సెకన్లలో (ఇంకా ఏమీ నొక్కకముందు) నిశ్శబ్దంగా కొత్తది లోడ్ — లేకపోతే తర్వాత తెరిచినప్పుడు
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.upd && Date.now() - SY.t0 < 5000 && !SY.touch && !lkOn()) location.reload(); }); } catch (e) {}
+// </v34>
+
 // <v32> 🔊 వాయిస్ ప్రకటనలు (కస్టమర్ భాషలో / ఏజెంట్ భాషలో) · ✉️ SMS + రెండో నంబర్ · 📲 ఏజెంట్ యాప్ ఇన్‌స్టాల్
 const voBcp = code => (LANGS.find(x => x.code === code) || {}).bcp || 'en-IN';
 const voN = a => String(r2(num(a)));   // "₹" గుర్తు బదులు అంకె + "రూపాయలు" (TTS సరిగ్గా పలుకుతుంది)
@@ -14080,80 +15352,6 @@ addEventListener('resize', () => vmPaint());
 setTimeout(vmPaint, 0);
 // </v32>
 
-
-// ---------------------------------------------------------------- ☁️ Google Drive 1-క్లిక్ సింక్ (drive.appdata — దాచిన యాప్ ఫోల్డర్)
-// 1-ట్యాప్ Drive బ్యాకప్ — Client ID అవసరం లేదు: ఫోన్ షేర్ జాబితాలో "Drive" ఎంచుకుంటే చాలు (షేర్ లేని చోట ఫైల్ డౌన్‌లోడ్ + Drive లింక్)
-async function driveShare() {
-  const at = Date.now(), json = JSON.stringify({ app: APP.ns, v: 2, at, data: DB.dump() }), base = `${APP.file}_backup_${ymd(at)}`;
-  const done = () => { setCfg({ bk: Date.now() }); refreshAll(); };
-  let f = null;
-  try { f = new File([json], base + '.txt', { type: 'text/plain' }); } catch (e) {}   // Chrome షేర్ .json ను అనుమతించదు, .txt ను అనుమతిస్తుంది
-  let can = false;
-  try { can = !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) {}
-  if (can) {
-    try { await navigator.share({ files: [f], title: base }); done(); toast(tt('gd_share_done'), true, 6000); return; }
-    catch (e) { if (e && e.name === 'AbortError') return; }
-  }
-  saveBlob(new Blob([json], { type: 'application/json' }), base + '.json');
-  done();
-  toast(tt('gd_dl_done') + `<br><button type="button" class="mbtn" data-tact="gd">${tt('gd_open')}</button>`, true, 10000,
-    { gd: () => window.open('https://drive.google.com/drive/my-drive', '_blank', 'noopener') });
-}
-const GD_FILE = 'daily_finance_backup.json';
-let gdTok = '', gdExp = 0, gisP = null;
-function gdPreload() {
-  if (!String(cfg().gcid || '').trim() || (window.google && google.accounts) || gisP) return;
-  gisP = loadJs('https://accounts.google.com/gsi/client').catch(() => { gisP = null; });
-}
-async function gdAuth() {
-  const cid = String(cfg().gcid || '').trim();
-  if (!cid) throw new Error('nocid');
-  if (gdTok && Date.now() < gdExp) return gdTok;
-  if (!(window.google && google.accounts && google.accounts.oauth2)) await loadJs('https://accounts.google.com/gsi/client');
-  return new Promise((res, rej) => {
-    const tc = google.accounts.oauth2.initTokenClient({
-      client_id: cid, scope: 'https://www.googleapis.com/auth/drive.appdata',
-      callback: r => { if (r.error) return rej(new Error(r.error)); gdTok = r.access_token; gdExp = Date.now() + (num(r.expires_in) - 60) * 1000; res(gdTok); },
-      error_callback: e => rej(new Error((e && e.type) || 'popup'))
-    });
-    tc.requestAccessToken();
-  });
-}
-async function gdFetch(url, opt) {
-  opt = opt || {};
-  const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + gdTok }, opt.headers || {}) }));
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r;
-}
-async function gdFind() {
-  const r = await gdFetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q=' + encodeURIComponent("name='" + GD_FILE + "'"));
-  return ((await r.json()).files || [])[0] || null;
-}
-function gdErr(e) { const m = String(e && e.message || e); toast(m === 'nocid' ? tt('gd_nocid') : tt('gd_fail') + esc(m), false, 8000); }
-async function driveBackup() {
-  busy(true, tt('gd_busy'));
-  try {
-    await gdAuth();
-    const ex = await gdFind();
-    const json = JSON.stringify({ app: APP.ns, v: 2, at: Date.now(), data: DB.dump() });
-    const bd = 'dfb' + Date.now();
-    const meta = JSON.stringify(ex ? { name: GD_FILE } : { name: GD_FILE, parents: ['appDataFolder'] });
-    const body = `--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${json}\r\n--${bd}--`;
-    await gdFetch('https://www.googleapis.com/upload/drive/v3/files' + (ex ? '/' + ex.id : '') + '?uploadType=multipart', { method: ex ? 'PATCH' : 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body });
-    setCfg({ gd: Date.now() }); renderSettings(); refreshAll(); toast(tt('gd_done'));
-  } catch (e) { gdErr(e); } finally { busy(false); }
-}
-async function driveRestore() {
-  busy(true, tt('gd_busy'));
-  let txt = '';
-  try {
-    await gdAuth();
-    const ex = await gdFind();
-    if (!ex) { toast(tt('gd_none'), false); return; }
-    txt = await (await gdFetch('https://www.googleapis.com/drive/v3/files/' + ex.id + '?alt=media')).text();
-  } catch (e) { gdErr(e); return; } finally { busy(false); }
-  await restoreFrom({ text: async () => txt });
-}
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false;

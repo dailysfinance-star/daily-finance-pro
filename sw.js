@@ -1,8 +1,9 @@
-/* Daily Finance Pro — service worker
-   • Network-first: online అయితే ఎప్పుడూ తాజా వెర్షన్ (GitHub/Vercel లో కొత్త ఫైల్ పెడితే వెంటనే అప్‌డేట్).
-   • ఆఫ్‌లైన్ అయితే చివరిసారి సేవ్ అయిన కాపీ నుంచి తెరుచుకుంటుంది (పాస్‌బుక్ లింక్ కూడా).
+/* Daily Finance Pro v3.5 — service worker
+   • తెరిచే వేగం: యాప్ ఫైల్ ఫోన్‌లోని కాపీ నుంచి వెంటనే తెరుచుకుంటుంది (నెట్ కోసం ఆగదు); వెనుక తాజా వెర్షన్ డౌన్‌లోడ్ అవుతుంది.
+   • కొత్త వెర్షన్ దొరికితే: యాప్ తెరిచిన మొదటి 5 సెకన్లలో (మీరు ఏమీ నొక్కకపోతే) తనంతట తానే కొత్తదానికి మారుతుంది; లేకపోతే తర్వాత తెరిచినప్పుడు.
+   • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
-const V = 'dfp-v33';
+const V = 'dfp-v35';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -10,13 +11,33 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+async function same(a, b) {                        // ఫైల్ నిజంగా మారిందా? (ETag ఉంటే అదే; లేకపోతే బైట్లు పోల్చు)
+  const ea = a.headers.get('etag'), eb = b.headers.get('etag');
+  if (ea && eb) return ea === eb;
+  const [x, y] = await Promise.all([a.clone().arrayBuffer(), b.clone().arrayBuffer()]);
+  if (x.byteLength !== y.byteLength) return false;
+  const u = new Uint8Array(x), v = new Uint8Array(y);
+  for (let i = 0; i < u.length; i++) if (u[i] !== v[i]) return false;
+  return true;
+}
+async function refresh(r) {                         // నెట్ నుంచి తాజాది తెచ్చి కాపీ మార్చు; మారితే పేజీలకు చెప్పు
+  const cache = await caches.open(V), nav = r.mode === 'navigate', key = nav ? 'index.html' : r;
+  const old = await cache.match(key, { ignoreSearch: true });
+  const res = await fetch(nav ? 'index.html' : r, { cache: 'no-cache' });
+  if (!res || !res.ok) return res;
+  const changed = old ? !(await same(old, res)) : false;
+  await cache.put(key, res.clone());
+  if (changed && (nav || /\/index\.html$/.test(new URL(r.url).pathname))) { const cs = await self.clients.matchAll({ type: 'window' }); cs.forEach(c => c.postMessage({ upd: 1 })); }
+  return res;
+}
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin) return;
-  e.respondWith(
-    fetch(r, { cache: 'no-cache' }).then(res => {
-      if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)).catch(() => {}); }
-      return res;
-    }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('index.html').then(x => x || caches.match('./')) : undefined)))
-  );
+  e.respondWith((async () => {
+    const hit = await caches.match(r.mode === 'navigate' ? 'index.html' : r, { ignoreSearch: true });
+    const net = refresh(r);
+    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }       // కాపీ ఉంది → వెంటనే చూపు, వెనుక అప్‌డేట్
+    try { const res = await net; if (res) return res; } catch (err) {}
+    return (r.mode === 'navigate' ? (await caches.match('index.html')) || (await caches.match('./')) : undefined) || Response.error();
+  })());
 });
