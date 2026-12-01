@@ -399,6 +399,9 @@ body.k-c .bnav [data-tab="coll"],body.k-c .bnav [data-tab="new"],body.k-c .bnav 
 .cwc{display:flex;gap:6px;align-items:stretch;margin-top:6px}
 .cwo{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;text-align:start;border:1.5px solid var(--pl,#bbf7d0);background:#fff;border-radius:10px;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}
 .cwo small{grid-column:1/-1;color:var(--mu);font-size:11.5px}.cwt{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chdel{flex:none;border:0;background:#fef2f2;border-radius:10px;width:36px;height:36px;font-size:15px;cursor:pointer;margin-inline-start:4px}
+.chcard.arch{opacity:.7}.chdelb{color:#b91c1c!important;border-color:#fca5a5!important}
+#l-per2{margin:-4px 0 10px;flex-wrap:wrap;overflow:visible}#chl-per{flex-wrap:wrap;overflow:visible}#l-per2 .cat-btn,#chl-per .cat-btn{flex:none}
 .cwx{flex:none;width:30px;border:0;background:none;color:#94a3b8;font-size:14px;cursor:pointer}.cwdot{font-size:12px}
 </style>
 </head>
@@ -478,6 +481,8 @@ body.k-c .bnav [data-tab="coll"],body.k-c .bnav [data-tab="new"],body.k-c .bnav 
       <button type="button" data-p="30" data-i18n="per_30">30 రోజులు</button>
       <button type="button" data-p="all" data-i18n="per_all">అన్నీ</button>
     </div>
+    <div class="chips" id="l-per2"><button type="button" class="cat-btn" data-p="month" data-i18n="per_month">ఈ నెల</button><button type="button" class="cat-btn" data-p="lmonth" data-i18n="per_lmonth">గత నెల</button><button type="button" class="cat-btn" data-p="year" data-i18n="per_year">ఈ సంవత్సరం</button><button type="button" class="cat-btn" data-p="lyear" data-i18n="per_lyear">గత సంవత్సరం</button><button type="button" class="cat-btn" data-p="custom" data-i18n="per_custom">📅 కస్టమ్ తేదీలు</button><button type="button" class="cat-btn" id="l-pdf">🖨️ PDF</button></div>
+    <div class="g2" id="l-cust" hidden style="margin-bottom:10px"><div><label for="l-from" data-i18n="per_from">నుండి</label><input id="l-from" type="date"></div><div><label for="l-to" data-i18n="per_to">వరకు</label><input id="l-to" type="date"></div></div>
     <div class="dash" id="l-dash"></div>
     <div class="card">
       <div class="ch"><h2 data-i18n="l_days">📅 రోజు వారీ వసూళ్లు</h2><button type="button" class="lnk" id="l-csv2" data-i18n="btn_csv_pay">⬇️ చెల్లింపులు CSV</button></div>
@@ -1182,6 +1187,25 @@ const I18N = {
     ci_done: '✅ ఇన్‌స్టాల్ అయింది — హోమ్ స్క్రీన్‌లో “Passbook” తెరవండి',
     ci_mine: '📒 నా పాస్‌బుక్‌లు',
     ci_none: 'మీ పాస్‌బుక్ QR స్కాన్ చేయండి లేదా WhatsApp లింక్ ఒకసారి తెరవండి — ఇక్కడ దానంతట అదే కనిపిస్తుంది.',
+    per_month: 'ఈ నెల',
+    per_lmonth: 'గత నెల',
+    per_year: 'ఈ సంవత్సరం',
+    per_lyear: 'గత సంవత్సరం',
+    per_custom: '📅 కస్టమ్ తేదీలు',
+    per_from: 'నుండి',
+    per_to: 'వరకు',
+    ch_ledger: 'చిట్టి లెడ్జర్',
+    ch_allg: 'అన్ని గ్రూపులు',
+    ch_l_in: 'వచ్చినది',
+    ch_l_out: 'తీసుకున్నవారికి ఇచ్చినది',
+    ch_l_type: 'రకం',
+    ch_stmt: 'స్టేట్‌మెంట్',
+    ch_printed: 'ప్రింట్ చేసిన తేదీ {0}',
+    ch_arch: 'ఆర్కైవ్',
+    ch_unarch: 'తిరిగి తీసుకురా',
+    ch_archived: 'ఆర్కైవ్ గ్రూపులు ({0})',
+    ch_late: '{0} నుండి ఆలస్యం',
+    ch_del_dl: 'ఈ గ్రూప్‌లో రికార్డులు ఉన్నాయి. తొలగించే ముందు (CSV) డౌన్‌లోడ్ చేయాలా?',
     vo_hi: 'నమస్కారం {0}',
     vo_today: 'ఈరోజు వాయిదా {0} రూపాయలు',
     vo_over: 'బాకీ {0} రూపాయలు, {1} వాయిదాలు',
@@ -1630,6 +1654,25 @@ const I18N = {
     ci_done: '✅ Installed — open “Passbook” from your home screen',
     ci_mine: '📒 My passbooks',
     ci_none: 'Scan your passbook QR code or open the link from WhatsApp once — it will appear here automatically.',
+    per_month: 'This month',
+    per_lmonth: 'Last month',
+    per_year: 'This year',
+    per_lyear: 'Last year',
+    per_custom: '📅 Custom dates',
+    per_from: 'From',
+    per_to: 'To',
+    ch_ledger: 'Chit ledger',
+    ch_allg: 'All groups',
+    ch_l_in: 'Received',
+    ch_l_out: 'Paid to takers',
+    ch_l_type: 'Type',
+    ch_stmt: 'Statement',
+    ch_printed: 'Printed on {0}',
+    ch_arch: 'Archive',
+    ch_unarch: 'Move back',
+    ch_archived: 'Archived groups ({0})',
+    ch_late: 'overdue since {0}',
+    ch_del_dl: 'This group has records. Download them (CSV) before deleting?',
     vo_hi: 'Hello {0}',
     vo_today: 'Today\'s instalment is {0} rupees',
     vo_over: 'Overdue {0} rupees, {1} instalments',
@@ -2314,6 +2357,25 @@ I18N.hi = {
  "ci_done": "✅ इंस्टॉल हो गया — होम स्क्रीन पर “Passbook” खोलें",
  "ci_mine": "📒 मेरी पासबुक",
  "ci_none": "अपनी पासबुक का QR स्कैन करें या WhatsApp वाला लिंक एक बार खोलें — यह यहाँ अपने-आप दिखेगी।",
+ "per_month": "इस महीने",
+ "per_lmonth": "पिछले महीने",
+ "per_year": "इस साल",
+ "per_lyear": "पिछले साल",
+ "per_custom": "📅 कस्टम तारीखें",
+ "per_from": "से",
+ "per_to": "तक",
+ "ch_ledger": "चिट खाता",
+ "ch_allg": "सभी समूह",
+ "ch_l_in": "मिला",
+ "ch_l_out": "उठाने वालों को दिया",
+ "ch_l_type": "प्रकार",
+ "ch_stmt": "स्टेटमेंट",
+ "ch_printed": "{0} को प्रिंट",
+ "ch_arch": "आर्काइव",
+ "ch_unarch": "वापस लाएँ",
+ "ch_archived": "आर्काइव समूह ({0})",
+ "ch_late": "{0} से बकाया",
+ "ch_del_dl": "इस समूह में रिकॉर्ड हैं। हटाने से पहले (CSV) डाउनलोड करें?",
  "vo_hi": "नमस्ते {0}",
  "vo_today": "आज की किस्त {0} रुपये",
  "vo_over": "बकाया {0} रुपये, {1} किस्तें",
@@ -2969,6 +3031,25 @@ I18N.mr = {
  "ci_done": "✅ इन्स्टॉल झाले — होम स्क्रीनवर “Passbook” उघडा",
  "ci_mine": "📒 माझी पासबुक",
  "ci_none": "तुमच्या पासबुकचा QR स्कॅन करा किंवा WhatsApp वरची लिंक एकदा उघडा — ते इथे आपोआप दिसेल.",
+ "per_month": "या महिन्यात",
+ "per_lmonth": "मागील महिना",
+ "per_year": "हे वर्ष",
+ "per_lyear": "मागील वर्ष",
+ "per_custom": "📅 निवडक तारखा",
+ "per_from": "पासून",
+ "per_to": "पर्यंत",
+ "ch_ledger": "भिशी खातेवही",
+ "ch_allg": "सर्व गट",
+ "ch_l_in": "मिळाले",
+ "ch_l_out": "उचलणाऱ्यांना दिले",
+ "ch_l_type": "प्रकार",
+ "ch_stmt": "स्टेटमेंट",
+ "ch_printed": "{0} रोजी छापले",
+ "ch_arch": "संग्रहित करा",
+ "ch_unarch": "परत आणा",
+ "ch_archived": "संग्रहित गट ({0})",
+ "ch_late": "{0} पासून थकीत",
+ "ch_del_dl": "या गटात नोंदी आहेत. काढण्यापूर्वी (CSV) डाउनलोड करायचे?",
  "vo_hi": "नमस्कार {0}",
  "vo_today": "आजचा हप्ता {0} रुपये",
  "vo_over": "थकबाकी {0} रुपये, {1} हप्ते",
@@ -3580,6 +3661,25 @@ I18N.ta = {
  "ci_done": "✅ நிறுவப்பட்டது — முகப்புத் திரையில் “Passbook” திறங்கள்",
  "ci_mine": "📒 என் பாஸ்புக்குகள்",
  "ci_none": "உங்கள் பாஸ்புக் QR-ஐ ஸ்கேன் செய்யுங்கள் அல்லது WhatsApp இணைப்பை ஒருமுறை திறங்கள் — இங்கே தானாகத் தெரியும்.",
+ "per_month": "இந்த மாதம்",
+ "per_lmonth": "கடந்த மாதம்",
+ "per_year": "இந்த ஆண்டு",
+ "per_lyear": "கடந்த ஆண்டு",
+ "per_custom": "📅 தேர்ந்த தேதிகள்",
+ "per_from": "முதல்",
+ "per_to": "வரை",
+ "ch_ledger": "சீட்டு பேரேடு",
+ "ch_allg": "எல்லா குழுக்களும்",
+ "ch_l_in": "வந்தது",
+ "ch_l_out": "எடுத்தவர்களுக்கு கொடுத்தது",
+ "ch_l_type": "வகை",
+ "ch_stmt": "அறிக்கை",
+ "ch_printed": "{0} அன்று அச்சிடப்பட்டது",
+ "ch_arch": "காப்பகம்",
+ "ch_unarch": "மீண்டும் கொண்டு வா",
+ "ch_archived": "காப்பக குழுக்கள் ({0})",
+ "ch_late": "{0} முதல் தாமதம்",
+ "ch_del_dl": "இந்தக் குழுவில் பதிவுகள் உள்ளன. நீக்கும் முன் (CSV) பதிவிறக்கவா?",
  "vo_hi": "வணக்கம் {0}",
  "vo_today": "இன்றைய தவணை {0} ரூபாய்",
  "vo_over": "நிலுவை {0} ரூபாய், {1} தவணைகள்",
@@ -4191,6 +4291,25 @@ I18N.kn = {
  "ci_done": "✅ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು — ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ “Passbook” ತೆರೆಯಿರಿ",
  "ci_mine": "📒 ನನ್ನ ಪಾಸ್‌ಬುಕ್‌ಗಳು",
  "ci_none": "ನಿಮ್ಮ ಪಾಸ್‌ಬುಕ್ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ WhatsApp ಲಿಂಕ್ ಒಮ್ಮೆ ತೆರೆಯಿರಿ — ಇಲ್ಲಿ ತಾನಾಗಿಯೇ ಕಾಣಿಸುತ್ತದೆ.",
+ "per_month": "ಈ ತಿಂಗಳು",
+ "per_lmonth": "ಕಳೆದ ತಿಂಗಳು",
+ "per_year": "ಈ ವರ್ಷ",
+ "per_lyear": "ಕಳೆದ ವರ್ಷ",
+ "per_custom": "📅 ಆಯ್ದ ದಿನಾಂಕಗಳು",
+ "per_from": "ಇಂದ",
+ "per_to": "ವರೆಗೆ",
+ "ch_ledger": "ಚೀಟಿ ಲೆಡ್ಜರ್",
+ "ch_allg": "ಎಲ್ಲಾ ಗುಂಪುಗಳು",
+ "ch_l_in": "ಬಂದದ್ದು",
+ "ch_l_out": "ಪಡೆದವರಿಗೆ ಕೊಟ್ಟದ್ದು",
+ "ch_l_type": "ಪ್ರಕಾರ",
+ "ch_stmt": "ಸ್ಟೇಟ್‌ಮೆಂಟ್",
+ "ch_printed": "{0} ರಂದು ಮುದ್ರಿತ",
+ "ch_arch": "ಆರ್ಕೈವ್",
+ "ch_unarch": "ಮರಳಿ ತನ್ನಿ",
+ "ch_archived": "ಆರ್ಕೈವ್ ಗುಂಪುಗಳು ({0})",
+ "ch_late": "{0} ರಿಂದ ತಡ",
+ "ch_del_dl": "ಈ ಗುಂಪಿನಲ್ಲಿ ದಾಖಲೆಗಳಿವೆ. ಅಳಿಸುವ ಮೊದಲು (CSV) ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕೆ?",
  "vo_hi": "ನಮಸ್ಕಾರ {0}",
  "vo_today": "ಇಂದಿನ ಕಂತು {0} ರೂಪಾಯಿ",
  "vo_over": "ಬಾಕಿ {0} ರೂಪಾಯಿ, {1} ಕಂತುಗಳು",
@@ -4802,6 +4921,25 @@ I18N.ml = {
  "ci_done": "✅ ഇൻസ്റ്റാൾ ചെയ്തു — ഹോം സ്ക്രീനിൽ “Passbook” തുറക്കുക",
  "ci_mine": "📒 എന്റെ പാസ്ബുക്കുകൾ",
  "ci_none": "നിങ്ങളുടെ പാസ്ബുക്ക് QR സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ WhatsApp ലിങ്ക് ഒരിക്കൽ തുറക്കുക — അത് ഇവിടെ സ്വയം കാണിക്കും.",
+ "per_month": "ഈ മാസം",
+ "per_lmonth": "കഴിഞ്ഞ മാസം",
+ "per_year": "ഈ വർഷം",
+ "per_lyear": "കഴിഞ്ഞ വർഷം",
+ "per_custom": "📅 ഇഷ്ട തീയതികൾ",
+ "per_from": "മുതൽ",
+ "per_to": "വരെ",
+ "ch_ledger": "ചിട്ടി ലെഡ്ജർ",
+ "ch_allg": "എല്ലാ ഗ്രൂപ്പുകളും",
+ "ch_l_in": "ലഭിച്ചത്",
+ "ch_l_out": "എടുത്തവർക്ക് നൽകിയത്",
+ "ch_l_type": "തരം",
+ "ch_stmt": "സ്റ്റേറ്റ്മെന്റ്",
+ "ch_printed": "{0}-ന് പ്രിന്റ് ചെയ്തത്",
+ "ch_arch": "ആർക്കൈവ്",
+ "ch_unarch": "തിരികെ കൊണ്ടുവരിക",
+ "ch_archived": "ആർക്കൈവ് ഗ്രൂപ്പുകൾ ({0})",
+ "ch_late": "{0} മുതൽ വൈകി",
+ "ch_del_dl": "ഈ ഗ്രൂപ്പിൽ രേഖകളുണ്ട്. നീക്കും മുമ്പ് (CSV) ഡൗൺലോഡ് ചെയ്യണോ?",
  "vo_hi": "നമസ്കാരം {0}",
  "vo_today": "ഇന്നത്തെ തവണ {0} രൂപ",
  "vo_over": "കുടിശ്ശിക {0} രൂപ, {1} തവണകൾ",
@@ -14114,7 +14252,7 @@ function toggleSkip(id, k) {
 }
 
 // ---------------------------------------------------------------- UI స్థితి
-const UI = { flt: 'all', per: 'today', lf: 'act', open: null, ret: null };
+const UI = { flt: 'all', per: 'today', lf: 'act', open: null, ret: null, from: '', to: '' };
 const NF = { cutU: '%', f: 'd' };
 let curTab = 'coll', hdrDay = '';
 function hdrPaint() {
@@ -14349,7 +14487,17 @@ function saveNew() {
 }
 
 // ---------------------------------------------------------------- 3. లెడ్జర్
-function perRange(p) {
+function rangeOf(p, from, to) {
+  const t0 = today0(), D = 864e5, d = new Date(t0), y = d.getFullYear(), m = d.getMonth(), T = (a, b, c) => new Date(a, b, c || 1).getTime();
+  if (p === 'month') return [T(y, m), T(y, m + 1)];
+  if (p === 'lmonth') return [T(y, m - 1), T(y, m)];
+  if (p === 'year') return [T(y, 0), T(y + 1, 0)];
+  if (p === 'lyear') return [T(y - 1, 0), T(y, 0)];
+  if (p === 'custom') { const a = parseIso(from), b = parseIso(to); return [isFinite(a) && a > 0 ? a : 0, isFinite(b) && b > 0 ? dayStart(b + D + D / 2) : Infinity]; }
+  return perRange0(p);
+}
+function perRange(p) { return rangeOf(p, UI.from, UI.to); }
+function perRange0(p) {
   const t0 = today0(), D = 864e5;
   return p === 'today' ? [t0, t0 + D] : p === 'yday' ? [dayStart(t0 - D / 2), t0] : p === '7' ? [dayStart(t0 - 6 * D + D / 2), Infinity] : p === '30' ? [dayStart(t0 - 29 * D + D / 2), Infinity] : [0, Infinity];
 }
@@ -14361,7 +14509,8 @@ function ledgerList() {
     .sort((x, y) => (x.c.done - y.c.done) || (y.c.overdue - x.c.overdue) || String(x.l.name).localeCompare(String(y.l.name)));
 }
 function renderLedger() {
-  $$('#l-per button').forEach(b => b.classList.toggle('on', b.dataset.p === UI.per));
+  $$('#l-per button, #l-per2 [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === UI.per));
+  $('l-cust').hidden = UI.per !== 'custom'; if (UI.per === 'custom') { if (!UI.from) UI.from = ymd(Date.now() - 30 * 864e5); if (!UI.to) UI.to = ymd(Date.now()); $('l-from').value = UI.from; $('l-to').value = UI.to; }
   const [a, b] = perRange(UI.per), all = loans();
   let coll = 0, cnt = 0, newN = 0, newAmt = 0, inHand = 0, cutInc = 0, mkt = 0, over = 0, act = 0, done = 0;
   const days = {};
@@ -14387,6 +14536,16 @@ function renderLedger() {
     `<div class="empty">${all.length ? tt('none_found') : tt('no_loans')}</div>`;
 }
 // యజమానికి వసూలు రిపోర్ట్ (WhatsApp టెక్స్ట్): ఎవరు ఎంత కట్టారు + మార్కెట్ బాకీ
+// 🖨️ ఫైనాన్స్ లెడ్జర్ PDF (ఎంచుకున్న కాలం): సారాంశం + ప్రతి చెల్లింపు + ఖాతాల జాబితా
+function ledPrint() {
+  const [a, b] = perRange(UI.per), ent = []; let mkt = 0, over = 0;
+  const acc = loans().map(l => { const c = calc(l); if (!c.done) { mkt += c.bal; over += c.overdue; } (l.lg || []).forEach(e => { if (e.t >= a && e.t < b) ent.push([e.t, l, e]); }); return [l, c]; });
+  ent.sort((x, y) => x[0] - y[0]); const tot = ent.reduce((s, x) => s + num(x[2].a), 0);
+  printHtml(chPh('📊 ' + esc(tt('nav_led')), esc(perLbl(UI.per, a, b))) +
+    chPt([tt('s_coll_per'), tt('s_market'), tt('s_over')].map(esc), [[rs(tot) + ' (' + ent.length + ')', rs(mkt), rs(over)]]) +
+    chPt([tt('csv_date'), tt('csv_no'), tt('cust_name_s'), tt('csv_amt'), tt('pay_mode')].map(esc), ent.map(([t, l, e]) => [dmyhm(t), esc(l.id), esc(l.name), rs(e.a), esc(modeTxt(e.m))])) +
+    chPt([tt('csv_no'), tt('cust_name_s'), tt('w_loan'), tt('w_total'), tt('w_bal'), tt('csv_status')].map(esc), acc.map(([l, c]) => [esc(l.id), esc(l.name), rs(c.amt), rs(c.got), rs(c.bal), esc(c.done ? tt('st_done') : tt('st_active'))])) + chPf());
+}
 function ledgerText() {
   const [a, b] = perRange(UI.per), ent = [];
   let mkt = 0, over = 0;
@@ -14397,7 +14556,7 @@ function ledgerText() {
   }
   ent.sort((x, y) => x[0] - y[0]);
   const tot = ent.reduce((s, x) => s + num(x[2].a), 0);
-  const per = UI.per === 'today' || UI.per === 'yday' ? dmy(a) : UI.per === 'all' ? tt('per_all') : `${dmy(a)} → ${dmy(Date.now())}`;
+  const per = perLbl(UI.per, a, b);
   const multi = UI.per !== 'today' && UI.per !== 'yday';
   return joinLines([`*${bizName()}* — ${tt('rep_title')}`, `📅 ${per}`, '', `${tt('s_coll_per')}: *${rs(tot)}* (${ent.length})`, '',
     ent.slice(0, 150).map(([t, l, e]) => `${multi ? dm(t) + ' ' : ''}${hm(t)} · ${l.name} · ${rs(e.a)}${e.m === 'UPI' ? ' (UPI)' : ''}`).join('\n'),
@@ -14533,6 +14692,8 @@ async function boot() {
   $('n-save').onclick = saveNew;
   // లెడ్జర్
   $('l-per').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { UI.per = b.dataset.p; renderLedger(); } });
+  $('l-per2').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { UI.per = b.dataset.p; renderLedger(); } else if (e.target.closest('#l-pdf')) ledPrint(); });
+  ['l-from', 'l-to'].forEach(id => $(id).addEventListener('change', e => { UI[id === 'l-from' ? 'from' : 'to'] = e.target.value; renderLedger(); }));
   $('l-flt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { UI.lf = b.dataset.f; renderLedger(); } });
   $('l-q').addEventListener('input', debounce(renderLedger, 150));
   $('l-csv').onclick = accountsCsv;
@@ -15834,6 +15995,8 @@ async function clPullKeys(c, eks) {   // జాబితాలోని కీ�
     const part = eks.slice(i, i + 6), vals = await Promise.all(part.map(ek => lvDb('agent', c, 'GET', 'bk/' + c.uid + '/d/' + ek)));
     part.forEach((ek, n) => got.push([clDec(ek), vals[n]]));
   }
+  // ఈ ఫోన్‌లో ఇంకా అప్‌లోడ్ కాని మార్పు ఉన్న కీ వేరే ఫోన్‌లోనూ మారితే: రెండింటి చెల్లింపులు కలుపు (ఏదీ పోదు)
+  got.forEach(([k, v]) => { if (CL.dirty.has(k) && typeof v === 'string' && (k.startsWith('ln:') || k.startsWith('cg:'))) { try { const cur = DB.get(k), mg = clMergeKey(k, JSON.parse(v), cur); if (mg && JSON.stringify(mg) !== JSON.stringify(cur)) DB.put(k, mg); } catch (e) {} } });
   const use = got.filter(([k]) => !CL_SKIP.has(k) && !k.startsWith(CL_JR) && !CL.dirty.has(k));   // ఈ ఫోన్‌లో ఇంకా అప్‌లోడ్ కాని మార్పు గెలుస్తుంది
   if (use.filter(([k, v]) => v == null && DB.get(k) !== undefined).length > 20) throw new Error('INC_BIG');   // చాలా తొలగింపులు → అనుమానం → మొత్తం సరిపోల్చు
   let ch = 0; CL.pulling = true;
@@ -15856,6 +16019,7 @@ async function clPullFull(c, m) {
     const rk = new Set();
     for (const ek of Object.keys(d)) {
       const k = clDec(ek); if (k.startsWith(CL_JR)) continue; rk.add(k);
+      if (CL.dirty.has(k) && typeof d[ek] === 'string' && (k.startsWith('ln:') || k.startsWith('cg:'))) { try { const cur = DB.get(k), mg = clMergeKey(k, JSON.parse(d[ek]), cur); if (mg && JSON.stringify(mg) !== JSON.stringify(cur)) { CL.pulling = false; DB.put(k, mg); CL.pulling = true; } } catch (e) {} continue; }
       if (CL_SKIP.has(k) || CL.dirty.has(k) || typeof d[ek] !== 'string') continue;   // ఈ ఫోన్‌లో ఇంకా అప్‌లోడ్ కాని మార్పు గెలుస్తుంది
       const cur = DB.get(k); if (cur !== undefined && JSON.stringify(cur) === d[ek]) continue;
       let v; try { v = JSON.parse(d[ek]); } catch (e) { continue; }
@@ -15984,9 +16148,27 @@ async function clResume() {
 // ఫోన్ డేటా + క్లౌడ్ డేటా కలపడం: ఖాతా వివరాలు (agent / cfg) క్లౌడ్‌వి; అదే లోన్ అయితే చెల్లింపులు కలిపి;
 // అదే లోన్ నంబర్ వేరే కస్టమర్‌కు ఉంటే ఫోన్ ఖాతాకు కొత్త నంబర్ — ఏ ఖాతా, ఏ చెల్లింపు పోదు
 const clSameLoan = (a, b) => !!(a && b && normTxt(a.name) === normTxt(b.name) && String(a.start) === String(b.start) && num(a.amt) === num(b.amt));
+function clMergeKey(k, a, b) {   // a = క్లౌడ్, b = ఈ ఫోన్ → రెండింటి చెల్లింపులు కలిపిన ఒకటి (లేదా null)
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return null;
+  if (k.startsWith('ln:')) {
+    if (!clSameLoan(a, b)) return null;
+    const m = JSON.parse(JSON.stringify(b)), seen = new Set((m.lg || []).map(e => e.t + '|' + e.a));
+    m.lg = m.lg || []; (a.lg || []).forEach(e => { if (!seen.has(e.t + '|' + e.a)) m.lg.push(e); });
+    m.lg.sort((x, y) => x.t - y.t); m.sk = Object.assign({}, a.sk || {}, b.sk || {}); return m;
+  }
+  if (k.startsWith('cg:')) {
+    const nb = num(b.t) >= num(a.t), m = JSON.parse(JSON.stringify(nb ? b : a)), o = nb ? a : b, key = p => p.t + '|' + p.mid + '|' + p.a, seen = new Set((m.pays || []).map(key));
+    m.pays = m.pays || []; (o.pays || []).forEach(p => { if (!seen.has(key(p))) m.pays.push(p); }); m.pays.sort((x, y) => x.t - y.t);
+    m.cy = m.cy || {}; Object.keys(o.cy || {}).forEach(n => { if (!m.cy[n] && !(m.mem || []).some(x => x.tm === +n) && !(m.mem || []).some(x => x.id === o.cy[n].w && x.tm)) { m.cy[n] = o.cy[n]; const x = (m.mem || []).find(y => y.id === o.cy[n].w); if (x) x.tm = +n; } });
+    (m.mem || []).forEach(x => { const y = (o.mem || []).find(z => z.id === x.id); if (y && y.tk && !x.tk) x.tk = y.tk; });
+    m.t = Math.max(num(a.t), num(b.t)) + 1; return m;
+  }
+  return null;
+}
 function clMerge(cd, ld) {
   const out = Object.assign({}, ld, cd);
   for (const k of Object.keys(ld)) {
+    if (k.startsWith('cg:') && k in cd && JSON.stringify(ld[k]) !== JSON.stringify(cd[k])) { const mg = clMergeKey(k, cd[k], ld[k]); if (mg) out[k] = mg; continue; }
     if (!k.startsWith('ln:') || !(k in cd) || JSON.stringify(ld[k]) === JSON.stringify(cd[k])) continue;
     const a = cd[k], b = ld[k];
     if (clSameLoan(a, b)) {
@@ -16349,7 +16531,7 @@ function chDate(g, k) {
 const chKn = (per, k) => tt(String(per || '1') === '1' ? 'ch_month_n' : 'ch_inst_n', k);
 const chPerTxt = per => tt('ch_per_' + (CH_PER.includes(String(per)) ? String(per) : '1'));
 let CHS = {};
-const CHV = { v: 'list', gid: '', q: '', f: 'all' };
+const CHV = { v: 'list', gid: '', q: '', f: 'all', per: 'month', from: '', to: '', lg: '', arch: false };
 const CH = { dirty: new Set(), gone: new Set(), t: 0, busy: false, fail: 0 };
 const chBy = id => { const g = DB.get('cg:' + id); return g ? JSON.parse(JSON.stringify(g)) : null; };
 const chAll = () => DB.list('cg:').map(g => JSON.parse(JSON.stringify(g)));
@@ -16461,19 +16643,24 @@ function chStats(g) {
 function chRender() {
   const el = $('ch-page'); if (!el) return;
   if (CHV.v === 'group' && chBy(CHV.gid)) { chGroupPage(el); return; }
+  if (CHV.v === 'led') { chLedPage(el); return; }
   CHV.v = 'list';
   const ban = (cfg().kind === 'c' ? clBannerHtml() : ''), np = chPending().length;
-  const list = chAll().sort((a, b) => b.t - a.t).map(g => {
-    const s = chStats(g), pct = Math.round(100 * s.cm / s.N);
-    return `<div class="chcard" data-ch="open" data-g="${esc(g.id)}" role="button" tabindex="0"><div class="chc1"><div class="mn"><b>${bdi(esc(g.name))}</b> <span class="pill">${esc(chModeTxt(g))}</span>` +
+  const card = g => {
+    const s = chStats(g), pct = Math.round(100 * s.cm / s.N), late = s.nd && s.nd < today0(), canDel = !s.cm || s.cm >= s.N || g.arch;
+    return `<div class="chcard${g.arch ? ' arch' : ''}" data-ch="open" data-g="${esc(g.id)}" role="button" tabindex="0"><div class="chc1"><div class="mn"><b>${bdi(esc(g.name))}</b> <span class="pill">${esc(chModeTxt(g))}</span>` +
       `<small>${chRP(chP(g.mo) * s.N)} · ${chRP(chP(g.mo))} × ${s.N} · ${esc(chPerTxt(g.per))}</small></div>` +
-      `<div class="rt" style="text-align:end;color:var(--${s.pend > 0 ? 'er' : 'ok'})"><b>${chRP(s.pend)}</b><br><small>${tt('ch_bal')}</small></div></div>` +
-      `<div class="chbar"><i style="width:${pct}%"></i></div><small class="chsub">${s.cm >= s.N ? tt('ch_done') : esc(chKn(g.per, s.cm)) + ' / ' + s.N + (s.nd ? ' · ' + tt('ch_next_on', bdi(dmy(s.nd))) : '')}</small></div>`;
-  }).join('');
+      `<div class="rt" style="text-align:end;color:var(--${s.pend > 0 ? 'er' : 'ok'})"><b>${chRP(s.pend)}</b><br><small>${tt('ch_bal')}</small></div>` +
+      (canDel ? `<button type="button" class="chdel" data-ch="del" data-g="${esc(g.id)}" aria-label="${esc(tt('ch_del'))}">🗑️</button>` : '') + `</div>` +
+      `<div class="chbar"><i style="width:${pct}%"></i></div><small class="chsub"${late ? ' style="color:var(--er);font-weight:700"' : ''}>${s.cm >= s.N ? tt('ch_done') : esc(chKn(g.per, s.cm)) + ' / ' + s.N + (s.nd ? ' · ' + (late ? '⚠️ ' + tt('ch_late', bdi(dmy(s.nd))) : tt('ch_next_on', bdi(dmy(s.nd)))) : '')}</small></div>`;
+  };
+  const all = chAll().sort((a, b) => b.t - a.t), act = all.filter(g => !g.arch), arc = all.filter(g => g.arch);
+  const list = act.map(card).join('') + (arc.length ? `<button type="button" class="btn btn-sec full mt8" data-ch="arch">📦 ${tt('ch_archived', arc.length)} ${CHV.arch ? '▲' : '▼'}</button>` + (CHV.arch ? arc.map(card).join('') : '') : '');
   el.innerHTML = ban + `<div class="card"><div class="ch"><h2>${tt('ch_h')}</h2><button type="button" class="lnk" data-ch="new">${tt('ch_new')}</button></div>` +
     (np ? `<button type="button" class="btn btn-p full" data-ch="inbox" style="margin-bottom:10px">📥 ${tt('ch_claims_n', np)}</button>` : '') +
+    (all.length ? `<div class="chtools" style="margin:0 0 10px"><button type="button" class="btn btn-sec" data-ch="led">📒 ${tt('ch_ledger')}</button><button type="button" class="btn btn-sec" data-ch="calc">🧮 ${tt('ch_calc')}</button></div>` : '') +
     (list || `<div class="empty">${tt('ch_none')}</div>`) +
-    `<button type="button" class="btn btn-sec full mt12" data-ch="calc">🧮 ${tt('ch_calc')}</button></div>`;
+    (all.length ? '' : `<button type="button" class="btn btn-sec full mt12" data-ch="calc">🧮 ${tt('ch_calc')}</button>`) + `</div>`;
 }
 function chGroupPage(el) {
   const g = chBy(CHV.gid), s = chStats(g), id = esc(g.id), last = s.cm, lc = last ? g.cy[last] : null, lw = lc && chMem(g, lc.w), q = CHV.q.trim().toLowerCase();
@@ -16491,7 +16678,8 @@ function chGroupPage(el) {
   }).join('');
   const np = chPending().filter(i => i.g.id === g.id).length;
   const fl = [['all', tt('fl_all')], ['due', tt('ch_bal')], ['paid', tt('ch_paid')], ['tk', '🎯'], ['nt', tt('ch_f_nt')]];
-  const tools = [['plan', '📊 ' + tt('ch_plan')], ['ann', '📣 ' + tt('ch_ann')], ['rem', '🔔 ' + tt('ch_remind')], ['csv', '⬇️ CSV'], ['gedit', '✏️ ' + tt('ch_gedit')], ['inbox', '📥 ' + tt('ch_claims') + (np ? ` (${np})` : '')]];
+  const tools = [['plan', '📊 ' + tt('ch_plan')], ['ann', '📣 ' + tt('ch_ann')], ['rem', '🔔 ' + tt('ch_remind')], ['inbox', '📥 ' + tt('ch_claims') + (np ? ` (${np})` : '')],
+    ['gprint', '🖨️ ' + tt('ch_stmt')], ['csv', '⬇️ CSV'], ['gedit', '✏️ ' + tt('ch_gedit')], [g.arch ? 'unarch' : 'archg', g.arch ? '📤 ' + tt('ch_unarch') : '📦 ' + tt('ch_arch')], ['del', '🗑️ ' + tt('ch_del')]];
   el.innerHTML = `<div class="chtop"><button type="button" class="chback" data-ch="back" aria-label="${esc(tt('pb_back'))}">←</button><b>${bdi(esc(g.name))}</b> <span class="pill">${esc(chModeTxt(g))}</span></div>` +
     `<div class="card"><div class="kv"><div class="row"><span>${tt('ch_pot')}</span><b>${chRP(chP(g.mo) * s.N)}</b></div>` +
     `<div class="row"><span>${tt('ch_each_inst')} · ${esc(chPerTxt(g.per))}</span><b>${chRP(chP(g.mo))}${chA1(g) !== chP(g.mo) ? ' → ' + chRP(chA1(g)) + ' 🎯' : ''}</b></div>` +
@@ -16500,11 +16688,11 @@ function chGroupPage(el) {
     `<div class="row"><span>${tt('ch_paid_now')}</span><b>${s.paidNow} / ${s.N}</b></div><div class="row"><span>${tt('ch_bal')}</span><b style="color:var(--${s.pend > 0 ? 'er' : 'ok'})">${chRP(s.pend)}</b></div></div>` +
     `<div class="chbar"><i style="width:${Math.round(100 * s.cm / s.N)}%"></i></div>` +
     (s.cm < s.N ? `<button type="button" class="btn btn-p full mt12" data-ch="month" data-g="${id}">${tt('ch_next_i', esc(chKn(g.per, s.cm + 1)))}</button>` : '') +
-    `<div class="chtools">${tools.map(([a, t]) => `<button type="button" class="btn btn-sec" data-ch="${a}" data-g="${id}">${t}</button>`).join('')}</div></div>` +
+    `<div class="chtools">${tools.map(([a, t]) => `<button type="button" class="btn btn-sec${a === 'del' ? ' chdelb' : ''}" data-ch="${a}" data-g="${id}">${t}</button>`).join('')}</div></div>` +
     `<div class="card"><h2>👥 ${tt('ch_mems', s.N)}</h2><input id="ch-q" type="search" placeholder="🔍 ${esc(tt('ch_search'))}" value="${esc(CHV.q)}" autocomplete="off">` +
     `<div class="seg mt8" id="ch-fl">${fl.map(([k, t]) => `<button type="button" data-chf="${k}" class="${CHV.f === k ? 'on' : ''}">${t}</button>`).join('')}</div><div id="ch-rows">${rows}</div></div>` +
     (hist ? `<div class="card"><h2>📜 ${tt('ch_hist')}</h2><div class="kv">${hist}</div><div class="foot-links"><button type="button" data-ch="undo" data-g="${id}">${tt('ch_undo')}</button><span></span></div></div>` : '') +
-    `<div class="foot-links" style="margin:4px 4px 20px"><span></span><button type="button" class="del" data-ch="del" data-g="${id}">${tt('ch_del')}</button></div>`;
+    '';
 }
 function chOpen(gid) { CHV.v = 'group'; CHV.gid = gid; CHV.q = ''; CHV.f = 'all'; closeModal(); chRender(); try { window.scrollTo(0, 0); } catch (e) {} }
 function chBack() { CHV.v = 'list'; closeModal(); chRender(); try { window.scrollTo(0, 0); } catch (e) {} }
@@ -16652,6 +16840,7 @@ function chMemModal(gid, mid) {
     (x.tm ? `<div class="row"><span>🎯 ${tt('ch_taken', esc(chKn(g.per, x.tm)))}</span><b>${chRP(g.cy[x.tm].po)}</b></div>` : '') + `</div>` +
     `<div class="acts"><button type="button" class="btn btn-p" data-ch="pay" data-g="${esc(gid)}" data-m="${esc(mid)}">💰 ${tt('ch_paid')}</button>` +
     (tel ? `<a class="btn btn-sec" href="tel:${esc(tel)}">📞</a>` : '') + `<button type="button" class="btn btn-wa" data-ch="wa1" data-g="${esc(gid)}" data-m="${esc(mid)}">WhatsApp</button></div>` +
+    `<button type="button" class="btn btn-sec full mt8" data-ch="mprint" data-g="${esc(gid)}" data-m="${esc(mid)}">🖨️ ${tt('ch_stmt')} (PDF)</button>` +
     (hist ? `<div class="legend mt12">${tt('hist_h', mine.length)}</div><div class="kv">${hist}</div><div class="foot-links"><span></span><button type="button" data-ch="pundo" data-g="${esc(gid)}" data-m="${esc(mid)}">${tt('ch_pundo')}</button></div>` : '') +
     `<details class="adv mt12"><summary>✏️ ${tt('ch_edit')}</summary><label for="ce-n">${tt('ch_mname')}</label><input id="ce-n" value="${esc(x.name)}" autocomplete="off">` +
     `<label class="mt8" for="ce-p">${tt('ch_ph')}</label><input id="ce-p" type="tel" inputmode="tel" value="${esc(x.ph || '')}">` +
@@ -16713,6 +16902,11 @@ document.addEventListener('click', e => {
   else if (a === 'plan') { CHS.bp = 20; chPlanModal(chBy(gid), gid); } else if (a === 'calc') chCalcModal();
   else if (a === 'x') closeModal();
   else if (a === 'fplan') { if (CHS.bp == null) CHS.bp = 20; chFormPlan(); }
+  else if (a === 'led') { CHV.v = 'led'; closeModal(); chRender(); try { window.scrollTo(0, 0); } catch (x) {} }
+  else if (a === 'arch') { CHV.arch = !CHV.arch; chRender(); }
+  else if (a === 'archg' || a === 'unarch') { const g = chBy(gid); g.arch = a === 'archg' ? 1 : 0; chSave(g); if (g.arch) chBack(); else chRender(); toast('✅'); }
+  else if (a === 'gprint') chPrintGroup(gid); else if (a === 'mprint') chPrintMem(gid, mid);
+  else if (a === 'lcsv') chLedCsv(); else if (a === 'lprint') chLedPrint(); else if (a === 'lwa') waOpen('', chLedText());
   else if (a === 'ann') chAnnModal(gid); else if (a === 'rem') chRemModal(gid); else if (a === 'csv') chCsv(gid); else if (a === 'inbox') chInbox();
   else if (a === 'annsave' || a === 'annclr') { const g = chBy(gid), t = a === 'annsave' ? $('ca-t').value.trim().slice(0, 400) : ''; g.an = t ? { t: Date.now(), m: t } : null; chSave(g); closeModal(); chRender(); toast(t ? '📣 ✅' : '✅'); }
   else if (a === 'clok' || a === 'clno') chClaimDo(b.dataset.tok, b.dataset.cid, a === 'clok');
@@ -16729,6 +16923,9 @@ document.addEventListener('click', e => {
     if (g && m > 0 && confirm(tt('ch_cf_undo', chKn(g.per, m)))) { const w = g.cy[m].w; delete g.cy[m]; const x = chMem(g, w); if (x) x.tm = 0; chSave(g); chRender(); }
   }
   else if (a === 'del') {
+    e.stopPropagation();
+    const g0 = chBy(gid); if (!g0) return;
+    if ((g0.pays.length || Object.keys(g0.cy).length) && confirm(tt('ch_del_dl'))) chCsv(gid);
     if (String(prompt(tt('ch_cf_del')) || '').trim().toUpperCase() !== 'DELETE') return;
     const g = chBy(gid); if (g) g.mem.forEach(x => { if (x.tk) CH.gone.add(x.tk); });
     DB.del('cg:' + gid); chBack(); if (CH.gone.size) chSoon(500);
@@ -16758,6 +16955,101 @@ function kindApply() {
 document.addEventListener('click', e => { const b = e.target.closest('#a-kind [data-kind]'); if (!b) return; setCfg({ kind: b.dataset.kind }); kindApply(); });
 setTimeout(kindApply, 0);
 
+
+// ---------------------------------------------------------------- 📒 చిట్టి లెడ్జర్ (ఈరోజు / ఈ నెల / గత నెల / ఈ సంవత్సరం / అన్నీ / కస్టమ్ తేదీలు) + CSV / PDF / WhatsApp
+const CH_PERS = ['today', 'month', 'lmonth', 'year', 'all', 'custom'];
+function chLedRows() {
+  const [a, b] = rangeOf(CHV.per, CHV.from, CHV.to), gs = chAll().filter(g => !CHV.lg || g.id === CHV.lg), ent = [];
+  let inn = 0, out = 0, org = 0, pend = 0;
+  gs.forEach(g => {
+    g.mem.forEach(x => { pend += Math.max(0, chLed(g, x.id).pend); });
+    (g.pays || []).forEach(p => { if (p.t >= a && p.t < b) { const x = chMem(g, p.mid); ent.push({ t: p.t, g, nm: x ? x.name : '', k: 'in', a: p.a, md: p.md || 'Cash', r: p.r || '' }); inn += p.a; } });
+    Object.keys(g.cy).forEach(k => { const c = g.cy[k], t = num(c.t) || chDate(g, +k); if (t >= a && t < b) { const x = chMem(g, c.w); ent.push({ t, g, nm: x ? x.name : '', k: 'out', a: c.po, n: +k, b: num(c.b), cm: num(c.cm) + num(c.rm) }); out += c.po; org += num(c.cm) + num(c.rm); } });
+  });
+  ent.sort((x, y) => x.t - y.t);
+  return { a, b, ent, inn, out, org, pend, gs };
+}
+const perLbl = (p, a, b) => p === 'all' ? tt('per_all') : p === 'today' || p === 'yday' ? dmy(a) : `${dmy(a)} → ${dmy(Math.min(b === Infinity ? Date.now() : b - 1, Date.now()))}`;
+function chLedPage(el) {
+  const R = chLedRows(), gs = chAll();
+  const rows = R.ent.slice().reverse().slice(0, 400).map(e => `<tr><td>${bdi(dm(e.t))}</td><td style="text-align:start">${bdi(esc(e.nm))}<br><small>${bdi(esc(e.g.name))}${e.k === 'out' ? ' · 🎯 ' + esc(chKn(e.g.per, e.n)) : ' · ' + esc(e.md)}</small></td>` +
+    `<td style="color:var(--${e.k === 'in' ? 'ok' : 'er'})">${e.k === 'in' ? '+' : '−'}${chRP(e.a)}</td></tr>`).join('');
+  el.innerHTML = `<div class="chtop"><button type="button" class="chback" data-ch="back" aria-label="${esc(tt('pb_back'))}">←</button><b>📒 ${tt('ch_ledger')}</b></div>` +
+    `<div class="card"><div class="chips" id="chl-per">${CH_PERS.map(k => `<button type="button" class="cat-btn${CHV.per === k ? ' on' : ''}" data-chp="${k}">${esc(tt('per_' + k))}</button>`).join('')}</div>` +
+    (CHV.per === 'custom' ? `<div class="g2 mt8"><div><label for="chl-f">${tt('per_from')}</label><input id="chl-f" type="date" value="${esc(CHV.from)}"></div><div><label for="chl-t">${tt('per_to')}</label><input id="chl-t" type="date" value="${esc(CHV.to)}"></div></div>` : '') +
+    `<label class="mt8" for="chl-g">🪙</label><select id="chl-g"><option value="">${tt('ch_allg')}</option>${gs.map(g => `<option value="${esc(g.id)}"${CHV.lg === g.id ? ' selected' : ''}>${esc(g.name)}${g.arch ? ' 📦' : ''}</option>`).join('')}</select>` +
+    `<div class="note left">📅 ${esc(perLbl(CHV.per, R.a, R.b))}</div></div>` +
+    `<div class="dash">${stat(tt('ch_l_in'), chRP(R.inn), 'ok')}${stat(tt('ch_l_out'), chRP(R.out))}${stat(tt('ch_org'), chRP(R.org))}${stat(tt('ch_bal') + ' (' + tt('per_today') + ')', chRP(R.pend), R.pend ? 'warn' : '')}</div>` +
+    `<div class="card"><div class="chtools" style="margin:0 0 10px"><button type="button" class="btn btn-sec" data-ch="lprint">🖨️ PDF</button><button type="button" class="btn btn-sec" data-ch="lcsv">⬇️ CSV</button></div>` +
+    `<button type="button" class="btn btn-wa full" data-ch="lwa" style="margin-bottom:10px">📲 WhatsApp</button>` +
+    (rows ? `<div class="chtbl"><table><thead><tr><th>${tt('csv_date')}</th><th style="text-align:start">${tt('ch_mname')}</th><th>${tt('csv_amt')}</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      (R.ent.length > 400 ? `<div class="note">… +${R.ent.length - 400} (CSV / PDF)</div>` : '') : `<div class="empty">${tt('no_coll')}</div>`) + `</div>`;
+}
+function chLedCsv() {
+  const R = chLedRows(), rows = [[tt('csv_date'), tt('csv_time'), '🪙', tt('ch_mname'), tt('ch_l_type'), tt('csv_amt'), tt('pay_mode'), 'UTR', tt('ch_bid'), tt('ch_org')]];
+  R.ent.forEach(e => rows.push([dmy(e.t), hm(e.t), e.g.name, e.nm, e.k === 'in' ? tt('ch_l_in') : tt('ch_l_out') + ' · ' + chKn(e.g.per, e.n), r2(e.a / 100), e.k === 'in' ? e.md : '', e.r || '', e.k === 'out' ? r2(e.b / 100) : '', e.k === 'out' ? r2(e.cm / 100) : '']));
+  rows.push([]); rows.push([tt('ch_l_in'), r2(R.inn / 100)]); rows.push([tt('ch_l_out'), r2(R.out / 100)]); rows.push([tt('ch_org'), r2(R.org / 100)]); rows.push([tt('ch_bal'), r2(R.pend / 100)]);
+  saveCsv(rows, `chit_ledger_${CHV.per}_${ymd(Date.now())}.csv`);
+}
+function chLedText() {
+  const R = chLedRows();
+  return joinLines([`*${bizName()}* — 🪙 ${tt('ch_ledger')}`, `📅 ${perLbl(CHV.per, R.a, R.b)}`, '', `${tt('ch_l_in')}: *${chRP(R.inn)}*`, `${tt('ch_l_out')}: ${chRP(R.out)}`, `${tt('ch_org')}: ${chRP(R.org)}`, `${tt('ch_bal')}: ${chRP(R.pend)}`, '',
+    R.ent.slice(-120).map(e => `${dm(e.t)} · ${e.g.name} · ${e.nm} · ${e.k === 'in' ? '+' : '−'}${chRP(e.a)}`).join('\n')]);
+}
+// 🖨️ ప్రింట్ / PDF (ఫోన్ "Print → Save as PDF") — వివాదాలకు పూర్తి రికార్డు, మొదటి నుంచి చివరి వరకు
+const chPh = (t, sub) => `<div style="font-family:Arial,sans-serif;font-size:12px;color:#111;padding:6px"><h2 style="margin:0 0 2px;font-size:17px">${esc(bizName())}</h2><div style="color:#555">${esc(bizPhone() || '')}</div>` +
+  `<h3 style="margin:10px 0 2px;font-size:15px">${t}</h3><div style="color:#555;margin-bottom:8px">${sub}</div>`;
+const chPt = (head, rows) => `<table style="width:100%;border-collapse:collapse;margin:6px 0 12px">${'<tr>' + head.map(h => `<th style="border:1px solid #999;padding:4px;background:#eee;text-align:start">${h}</th>`).join('') + '</tr>'}` +
+  rows.map(r => '<tr>' + r.map(c => `<td style="border:1px solid #bbb;padding:4px">${c}</td>`).join('') + '</tr>').join('') + '</table>';
+const chPf = () => `<div style="color:#777;margin-top:10px;font-size:10.5px">${esc(tt('ch_printed', dmyhm(Date.now())))}</div></div>`;
+function chLedPrint() {
+  const R = chLedRows();
+  printHtml(chPh('🪙 ' + esc(tt('ch_ledger')), esc(perLbl(CHV.per, R.a, R.b)) + (CHV.lg ? ' · ' + esc((chBy(CHV.lg) || {}).name || '') : '')) +
+    chPt([tt('ch_l_in'), tt('ch_l_out'), tt('ch_org'), tt('ch_bal')].map(esc), [[chRP(R.inn), chRP(R.out), chRP(R.org), chRP(R.pend)]]) +
+    chPt([tt('csv_date'), '🪙', tt('ch_mname'), tt('ch_l_type'), tt('csv_amt')].map(esc), R.ent.map(e => [dmyhm(e.t), esc(e.g.name), esc(e.nm), esc(e.k === 'in' ? tt('ch_l_in') + ' (' + e.md + (e.r ? ' ' + e.r : '') + ')' : tt('ch_l_out') + ' · ' + chKn(e.g.per, e.n)), (e.k === 'in' ? '+' : '−') + chRP(e.a)])) + chPf());
+}
+function chPrintGroup(gid) {
+  const g = chBy(gid); if (!g) return; const N = g.mem.length;
+  printHtml(chPh('🪙 ' + esc(g.name), `${chRP(chP(g.mo) * N)} · ${chRP(chP(g.mo))} × ${N} · ${esc(chPerTxt(g.per))} · ${esc(chModeTxt(g))} · ${esc(tt('ch_start'))}: ${dmy(parseIso(g.start))}`) +
+    chPt(['#', tt('csv_date'), '🎯', tt('ch_bid'), tt('ch_payout'), tt('ch_org')].map(esc), Object.keys(g.cy).map(Number).sort((a, b) => a - b).map(k => { const c = g.cy[k], w = chMem(g, c.w); return [k, dmy(chDate(g, k)), esc(w ? w.name : ''), chRP(c.b), chRP(c.po), chRP(num(c.cm) + num(c.rm))]; })) +
+    chPt([tt('ch_mname'), tt('ch_ph'), '🎯', tt('ch_full'), tt('ch_paid'), tt('ch_bal')].map(esc), g.mem.map(x => { const L = chLed(g, x.id); return [esc(x.name), esc(x.ph || ''), x.tm ? esc(chKn(g.per, x.tm)) + ' · ' + chRP(g.cy[x.tm].po) : '', L.full + ' / ' + N, chRP(L.paid), chRP(L.pend)]; })) +
+    chPt([tt('csv_date'), tt('ch_mname'), tt('csv_amt'), tt('pay_mode')].map(esc), (g.pays || []).map(p => { const x = chMem(g, p.mid); return [dmyhm(p.t), esc(x ? x.name : ''), chRP(p.a), esc((p.md || '') + (p.r ? ' ' + p.r : ''))]; })) + chPf());
+}
+function chPrintMem(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid); if (!x) return; const L = chLed(g, mid), N = g.mem.length;
+  printHtml(chPh('👤 ' + esc(x.name) + ' · 🪙 ' + esc(g.name), `${esc(x.ph || '')} · ${chRP(chP(g.mo) * N)} · ${esc(chPerTxt(g.per))} · ${esc(chModeTxt(g))}`) +
+    chPt([tt('ch_full'), tt('ch_paid'), tt('ch_bal'), '🎯'].map(esc), [[L.full + ' / ' + N, chRP(L.paid), chRP(L.pend), x.tm ? esc(chKn(g.per, x.tm)) + ' · ' + chRP(g.cy[x.tm].po) : '—']]) +
+    chPt(['#', tt('csv_date'), tt('ch_this'), tt('ch_div')].map(esc), L.rows.map(r => [esc(chKn(g.per, r[0])), dmy(chDate(g, r[0])), chRP(r[1]), chRP(r[2])])) +
+    chPt([tt('csv_date'), tt('csv_amt'), tt('pay_mode')].map(esc), (g.pays || []).filter(p => p.mid === mid).map(p => [dmyhm(p.t), chRP(p.a), esc((p.md || '') + (p.r ? ' ' + p.r : ''))])) + chPf());
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-chp]'); if (!b) return; CHV.per = b.dataset.chp; if (CHV.per === 'custom' && !CHV.from) { CHV.from = ymd(Date.now() - 30 * 864e5); CHV.to = ymd(Date.now()); } chRender(); });
+document.addEventListener('change', e => { const id = e.target && e.target.id; if (id === 'chl-g') { CHV.lg = e.target.value; chRender(); } else if (id === 'chl-f' || id === 'chl-t') { CHV[id === 'chl-f' ? 'from' : 'to'] = e.target.value; chRender(); } });
+// ☁️ Drive కోసం లెడ్జర్ CSV లు (ఫైనాన్స్ వేరు, చిట్టి వేరు) — మొదటి నుంచి ఇప్పటివరకు పూర్తి రికార్డు
+const csvTxt = rows => '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+function finLedgerCsv() {
+  const L = loans(); if (!L.length) return '';
+  const rows = [[bizName() + ' — ' + tt('nav_led') + ' (' + dmyhm(Date.now()) + ')'], [], [tt('csv_no'), tt('cust_name_s'), tt('csv_ph'), tt('start_date'), tt('freq'), tt('n_inst'), tt('csv_emi'), tt('w_loan'), tt('cut_s'), tt('inhand'), tt('w_total'), tt('w_bal'), tt('s_over'), tt('csv_status')]];
+  L.forEach(l => { const c = calc(l); rows.push([l.id, l.name, l.ph || '', dmy(c.d[0]), freqTxt(l), c.N, c.emi, c.amt, c.cut, c.inHand, c.got, c.bal, c.overdue, c.done ? tt('st_done') : tt('st_active')]); });
+  rows.push([]); rows.push([tt('csv_date'), tt('csv_time'), tt('csv_no'), tt('cust_name_s'), tt('csv_amt'), tt('pay_mode')]);
+  const ent = []; L.forEach(l => (l.lg || []).forEach(e => ent.push([e.t, l, e]))); ent.sort((x, y) => x[0] - y[0]);
+  ent.forEach(([t, l, e]) => rows.push([dmy(t), hm(t), l.id, l.name, e.a, modeTxt(e.m)]));
+  return csvTxt(rows);
+}
+function chitLedgerCsv() {
+  const G = chAll(); if (!G.length) return '';
+  const rows = [[bizName() + ' — 🪙 ' + tt('ch_ledger') + ' (' + dmyhm(Date.now()) + ')']];
+  G.forEach(g => {
+    const N = g.mem.length;
+    rows.push([]); rows.push(['🪙 ' + g.name, chModeTxt(g), chPerTxt(g.per), tt('ch_pot') + ' ' + r2(chP(g.mo) * N / 100), tt('ch_start') + ' ' + dmy(parseIso(g.start)), g.arch ? '📦' : '']);
+    rows.push(['#', tt('csv_date'), '🎯', tt('ch_bid'), tt('ch_payout'), tt('ch_org')]);
+    Object.keys(g.cy).map(Number).sort((a, b) => a - b).forEach(k => { const c = g.cy[k], w = chMem(g, c.w); rows.push([k, dmy(chDate(g, k)), w ? w.name : '', r2(num(c.b) / 100), r2(c.po / 100), r2((num(c.cm) + num(c.rm)) / 100)]); });
+    rows.push([tt('ch_mname'), tt('ch_ph'), '🎯', tt('ch_full'), tt('ch_paid'), tt('ch_bal')]);
+    g.mem.forEach(x => { const L = chLed(g, x.id); rows.push([x.name, x.ph || '', x.tm || '', L.full, r2(L.paid / 100), r2(L.pend / 100)]); });
+    rows.push([tt('csv_date'), tt('csv_time'), tt('ch_mname'), tt('csv_amt'), tt('pay_mode'), 'UTR']);
+    (g.pays || []).forEach(p => { const x = chMem(g, p.mid); rows.push([dmy(p.t), hm(p.t), x ? x.name : '', r2(p.a / 100), p.md || '', p.r || '']); });
+  });
+  return csvTxt(rows);
+}
 // ---------------------------------------------------------------- కస్టమర్ పాస్‌బుక్ (చిట్టి కార్డు) — pbRender మొదట్లో kd === 'chit' అయితే ఇది
 function chitRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
@@ -17263,21 +17555,21 @@ async function drFolder() {
   DR.fid = id; DR.chk = Date.now(); lvLS.set('dfp_gd_ids', { u, f: id });
   return id;
 }
-async function drFile(name, make) {
+async function drFile(name, make, mime) {
   const f = await drFolder();
   if (DR_IDS.f !== f) { DR_IDS.f = f; DR_IDS.m = {}; }
   if (DR_IDS.m[name]) return { id: DR_IDS.m[name] };
   const j = await gdJson(GD_API + '/files?pageSize=5&fields=files(id,size)&q=' + encodeURIComponent("'" + f + "' in parents and name='" + name + "' and trashed=false"));
   let x = j.files && j.files[0];
-  if (!x && make) x = await gdPost(GD_API + '/files?fields=id', { name, parents: [f], mimeType: 'application/gzip', appProperties: { dfp: '1', u: drUid() } });
+  if (!x && make) x = await gdPost(GD_API + '/files?fields=id', { name, parents: [f], mimeType: mime || 'application/gzip', appProperties: { dfp: '1', u: drUid() } });
   if (x) DR_IDS.m[name] = x.id;
   return x || null;
 }
 async function drGz(str) { return new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); }
-async function drSend(name, bytes) {
+async function drSend(name, bytes, mime) {
   for (let i = 0; ; i++) {
-    const f = await drFile(name, true);
-    const r = await gdApi(GD_UP + '/files/' + f.id + '?uploadType=media&fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/gzip' }, body: bytes }, 120000);
+    const f = await drFile(name, true, mime);
+    const r = await gdApi(GD_UP + '/files/' + f.id + '?uploadType=media&fields=id', { method: 'PATCH', headers: { 'Content-Type': mime || 'application/gzip' }, body: bytes }, 120000);
     if (r.status === 404 && i === 0) { delete DR_IDS.m[name]; continue; }   // యూజర్ ఆ ఫైల్‌ను తొలగించారు → మళ్లీ సృష్టించి పంపు
     if (!r.ok) throw await gdErr(r);
     return;
@@ -17295,7 +17587,7 @@ async function drRestore(id) {   // Drive లోని కాపీ → ఈ ఫ�
   if (u8[0] === 0x1f && u8[1] === 0x8b) u8 = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const o = JSON.parse(new TextDecoder().decode(u8));
   if (!o || o.app !== APP.ns || !o.data || typeof o.data !== 'object') throw new Error('DATA');
-  if (!Object.keys(o.data).some(k => k.startsWith('ln:'))) return false;
+  if (!Object.keys(o.data).some(k => k.startsWith('ln:') || k.startsWith('cg:'))) return false;
   try { await bkSave('before', true); } catch (e) {}
   const data = Object.assign({}, o.data); data.live = lvCfg(); const lk = DB.get('lock'); if (lk) data.lock = lk; data.drv = DB.get('drv');
   CL.pulling = true; try { await DB.replaceAll(data); } finally { CL.pulling = false; }
@@ -17307,12 +17599,25 @@ async function drPush() {
   DR.gap = sj.len < 3e5 ? 0 : sj.len < 15e5 ? 120000 : 300000;   // పెద్ద పుస్తకం → అప్‌లోడ్‌ల మధ్య ఎక్కువ విరామం (ఫోన్ డేటా ఆదా); చిన్నది → ప్రతి నిమిషం
   if (sj.h === DR.h && DR.err === '') { DR.v = ver; return; }                              // ఏమీ మారలేదు — మళ్లీ పంపక్కర్లేదు
   // క్లౌడ్ సరిగా అందుబాటులో ఉన్నప్పుడే మాత్రమే (పాత Drive కాపీ క్లౌడ్‌ను మార్చేయకుండా)
-  if (!DR.at && !loans().length && CL.at > 0 && !CL.err && !CL.busy) { const old = await drFile(drNm('latest'), false); if (old && await drRestore(old.id)) { DR.at = Date.now(); lvLS.set('dfp_dr_at', DR.at); DR.v = SY.ver; return; } }
+  if (!DR.at && !loans().length && !DB.count('cg:') && CL.at > 0 && !CL.err && !CL.busy) { const old = await drFile(drNm('latest'), false); if (old && await drRestore(old.id)) { DR.at = Date.now(); lvLS.set('dfp_dr_at', DR.at); DR.v = SY.ver; return; } }
   const bytes = window.CompressionStream ? await drGz(sj.json) : new TextEncoder().encode(sj.json);
   await drSend(drNm('latest'), bytes);
   if (ymd(DR.dt) !== ymd(at) || at - DR.dt > 3 * 36e5) { const fresh = ymd(DR.dt) !== ymd(at); await drSend(drNm(ymd(at)), bytes); DR.dt = at; lvLS.set('dfp_dr_dt', at); if (fresh) drPrune().catch(() => {}); }   // నేటి కాపీ: ప్రతి 3 గంటలకు తాజాది
   DR.v = ver; DR.h = sj.h; DR.at = Date.now(); DR.err = '';
   lvLS.set('dfp_dr_at', DR.at); lvLS.set('dfp_dr_h', sj.h);
+  await drLedgers(at).catch(() => {});
+}
+// 📒 చదవగలిగే లెడ్జర్ ఫైళ్లు (Excel / Sheets లో తెరవచ్చు): "…-finance-ledger.csv" మరియు "…-chit-ledger.csv" — మారితే, 20 నిమిషాలకు ఒకసారి మించకుండా
+async function drLedgers(at) {
+  const last = lvLS.get('dfp_dr_lg') || {};
+  if (at - num(last.at) < 20 * 60000 && ymd(num(last.at)) === ymd(at)) return;
+  const out = { at, f: last.f || '', c: last.c || '' };
+  for (const [k, nm, fn] of [['f', 'finance-ledger', finLedgerCsv], ['c', 'chit-ledger', chitLedgerCsv]]) {
+    const txt = fn(); if (!txt) continue;
+    const h = String(fnvN(txt.replace(/\(\d\d\/\d\d\/\d{4} \d\d:\d\d[^)]*\)/, ''))); if (h === last[k]) continue;
+    await drSend('DFP-' + drUid() + '-' + nm + '.csv', new TextEncoder().encode(txt), 'text/csv'); out[k] = h;
+  }
+  lvLS.set('dfp_dr_lg', out);
 }
 async function drTick(force) {
   const c = drCfg(); if (!c || DR.busy || !navigator.onLine || !clOn()) return;
