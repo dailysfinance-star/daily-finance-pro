@@ -443,6 +443,7 @@ body[data-tab=set] #float-mic-btn,body[data-tab=agent] #float-mic-btn,body[data-
   </section>
 
   <!-- ============ 3. లెడ్జర్ ============ -->
+  <section id="t-chit" class="tab"><div class="card"><div class="ch"><h2 data-i18n="ch_h">🪙 చిట్టి గ్రూపులు</h2><button type="button" class="lnk" data-ch="new" data-i18n="ch_new">➕ కొత్త గ్రూప్</button></div><div id="ch-list"></div></div></section>
   <section id="t-led" class="tab">
     <div class="seg" id="l-per">
       <button type="button" data-p="today" class="on" data-i18n="per_today">ఈరోజు</button>
@@ -558,7 +559,7 @@ body[data-tab=set] #float-mic-btn,body[data-tab=agent] #float-mic-btn,body[data-
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Daily Finance Pro v3.5</div>
+    <div class="note" id="s-ver">Daily Finance Pro v3.6</div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -601,6 +602,7 @@ body[data-tab=set] #float-mic-btn,body[data-tab=agent] #float-mic-btn,body[data-
   <button type="button" class="on" data-tab="coll"><b>💵</b><span data-i18n="nav_coll">వసూలు</span><i class="bdg" id="bd-coll" hidden></i></button>
   <button type="button" data-tab="new"><b>➕</b><span data-i18n="nav_new">కొత్త లోన్</span></button>
   <button type="button" data-tab="led"><b>📊</b><span data-i18n="nav_led">లెడ్జర్</span></button>
+  <button type="button" data-tab="chit"><b>🪙</b><span data-i18n="nav_chit">చిట్టి</span></button>
   <button type="button" data-tab="agent"><b>👤</b><span data-i18n="nav_agent">ప్రొఫైల్</span></button>
   <button type="button" data-tab="set"><b>⚙️</b><span data-i18n="nav_set">సెట్టింగ్స్</span></button>
 </nav>
@@ -1233,7 +1235,68 @@ const I18N = {
     gx_re: 'మళ్లీ కనెక్ట్ చేయండి',
     gx_re_msg: 'Google Drive బ్యాకప్ ఆగిపోయింది. మళ్లీ కనెక్ట్ చేయండి.',
     gx_off: 'ఆఫ్ చేయి',
-    gx_na: 'Google Drive బ్యాకప్ ప్రస్తుతం అందుబాటులో లేదు.'
+    gx_na: 'Google Drive బ్యాకప్ ప్రస్తుతం అందుబాటులో లేదు.',
+    nav_chit: 'చిట్టి',
+    ch_h: '🪙 చిట్టి గ్రూపులు',
+    ch_new: '➕ కొత్త గ్రూప్',
+    ch_none: 'ఇంకా చిట్టి గ్రూప్ లేదు',
+    ch_name: 'గ్రూప్ పేరు',
+    ch_monthly: 'నెలకు (ఒక్కొక్కరికి) ₹',
+    ch_members: 'సభ్యులు (2–40)',
+    ch_preset: 'రకం',
+    ch_p_equal: 'సమాన (డ్రా / వరుస)',
+    ch_p_late: 'లేట్ బోనస్ (తీసుకున్నవారు నెలకు అదనం కడతారు)',
+    ch_p_auction: 'పాట చిట్టి (కమిషన్ లేదు)',
+    ch_p_auctionC: 'పాట చిట్టి (కమిషన్‌తో)',
+    ch_comm: 'కమిషన్ %',
+    ch_extra: 'తీసుకున్న తర్వాత నెలకు అదనం ₹',
+    ch_start: 'మొదలైన తేదీ',
+    ch_names: 'సభ్యుల పేర్లు (లైన్‌కు ఒకరు; పేరు తర్వాత ఫోన్ ఇవ్వొచ్చు)',
+    ch_names_ph: 'రమ 9876543210',
+    ch_note: 'ఒకరికి రెండు టికెట్లుంటే రెండు లైన్లు రాయండి (రమ, రమ-2). ఈ యాప్ రికార్డు కోసం మాత్రమే — కమిషన్ / రిజిస్ట్రేషన్ నియమాలు రాష్ట్రాన్ని బట్టి మారతాయి.',
+    ch_mem: 'సభ్యుడు {0}',
+    ch_bad: 'పేరు, నెలవారీ మొత్తం, సభ్యులు (2–40) సరిచూడండి',
+    ch_bad_bid: 'పాట మొత్తం సరికాదు',
+    ch_month_n: 'నెల {0}',
+    ch_m: '{0}వ నెల',
+    ch_next: '➕ కొత్త నెల',
+    ch_bid: 'పాట తగ్గింపు ₹',
+    ch_winner: 'ఈ నెల తీసుకునేవారు',
+    ch_draw: '🎲 డ్రా తీయి',
+    ch_pool: 'డివిడెండ్ మొత్తం',
+    ch_div: 'ఒక్కొక్కరికి డివిడెండ్',
+    ch_each: 'ఈ నెల ఒక్కొక్కరు కట్టేది',
+    ch_payout: 'తీసుకునేవారికి చేతికి',
+    ch_ct: 'కమిషన్',
+    ch_rem: 'మిగిలిన పైసలు',
+    ch_save_m: '✅ నెల సేవ్ చేయి',
+    ch_this: 'ఈ నెల',
+    ch_paid: 'కట్టినది',
+    ch_bal: 'బాకీ',
+    ch_undo: '↩️ చివరి నెల రద్దు',
+    ch_taken: '{0}వ నెలలో తీసుకున్నారు',
+    ch_full: 'కట్టిన నెలలు',
+    ch_left: 'ఇంకా కట్టాల్సినది (గరిష్టం)',
+    ch_adv: 'ముందే కట్టినది',
+    ch_divh: 'డివిడెండ్ చరిత్ర',
+    ch_mode_a: 'పాట చిట్టి',
+    ch_mode_d: 'డ్రా చిట్టి',
+    ch_mode_l: 'లేట్ బోనస్ చిట్టి',
+    ch_vo_m: '{1} నెలల్లో {0} నెలలు కట్టారు',
+    ch_k_l: '💰 ఫైనాన్స్',
+    ch_k_c: '🪙 చిట్టి',
+    ch_cf_undo: '{0}వ నెల రద్దు చేయాలా?',
+    ch_cf_del: 'ఈ గ్రూప్ తొలగించడానికి DELETE అని టైప్ చేయండి',
+    ch_del: 'గ్రూప్ తొలగించు',
+    ch_done: '✅ చిట్టి పూర్తయింది',
+    ch_edit: 'సభ్యుడి వివరాలు',
+    ch_mname: 'పేరు',
+    ch_ph: 'ఫోన్',
+    ch_pundo: '↩️ చివరి చెల్లింపు రద్దు',
+    ch_cf_pundo: '{0} చెల్లింపు రద్దు చేయాలా?',
+    ch_pot: 'చిట్టి విలువ',
+    ch_tot: 'మొత్తం బాకీ (చివరిసారి చూసినప్పుడు)',
+    ch_seen: 'ప్రతి పాస్‌బుక్ చివరిసారి తెరిచినప్పటి లెక్కలు ఇవి.'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -1548,7 +1611,68 @@ const I18N = {
     gx_re: 'Reconnect',
     gx_re_msg: 'Google Drive backup stopped. Please reconnect.',
     gx_off: 'Turn off',
-    gx_na: 'Google Drive backup isn\'t available right now.'
+    gx_na: 'Google Drive backup isn\'t available right now.',
+    nav_chit: 'Chit',
+    ch_h: '🪙 Chit groups',
+    ch_new: '➕ New group',
+    ch_none: 'No chit groups yet',
+    ch_name: 'Group name',
+    ch_monthly: 'Monthly per member ₹',
+    ch_members: 'Members (2–40)',
+    ch_preset: 'Type',
+    ch_p_equal: 'Equal (draw / order)',
+    ch_p_late: 'Late bonus (members who took pay extra)',
+    ch_p_auction: 'Auction (no commission)',
+    ch_p_auctionC: 'Auction (with commission)',
+    ch_comm: 'Commission %',
+    ch_extra: 'Monthly extra after taking ₹',
+    ch_start: 'Start date',
+    ch_names: 'Member names (one per line; phone after the name is optional)',
+    ch_names_ph: 'Rama 9876543210',
+    ch_note: 'Two tickets for one person? Write two lines (Rama, Rama-2). This app keeps records only — commission / registration rules differ by state.',
+    ch_mem: 'Member {0}',
+    ch_bad: 'Check the name, monthly amount and members (2–40)',
+    ch_bad_bid: 'Invalid bid amount',
+    ch_month_n: 'Month {0}',
+    ch_m: 'M{0}',
+    ch_next: '➕ New month',
+    ch_bid: 'Bid discount ₹',
+    ch_winner: 'Takes the chit this month',
+    ch_draw: '🎲 Draw lots',
+    ch_pool: 'Dividend pool',
+    ch_div: 'Dividend each',
+    ch_each: 'Each pays this month',
+    ch_payout: 'Winner receives',
+    ch_ct: 'Commission',
+    ch_rem: 'Leftover paise',
+    ch_save_m: '✅ Save month',
+    ch_this: 'This month',
+    ch_paid: 'Paid',
+    ch_bal: 'Due',
+    ch_undo: '↩️ Undo last month',
+    ch_taken: 'Took the chit in month {0}',
+    ch_full: 'Months paid',
+    ch_left: 'Still to pay (max)',
+    ch_adv: 'Paid ahead',
+    ch_divh: 'Dividend history',
+    ch_mode_a: 'Auction chit',
+    ch_mode_d: 'Draw chit',
+    ch_mode_l: 'Late-bonus chit',
+    ch_vo_m: '{0} of {1} months paid',
+    ch_k_l: '💰 Finance',
+    ch_k_c: '🪙 Chit',
+    ch_cf_undo: 'Undo month {0}?',
+    ch_cf_del: 'Type DELETE to remove this group',
+    ch_del: 'Delete group',
+    ch_done: '✅ Chit completed',
+    ch_edit: 'Member details',
+    ch_mname: 'Name',
+    ch_ph: 'Phone',
+    ch_pundo: '↩️ Undo last payment',
+    ch_cf_pundo: 'Undo the payment of {0}?',
+    ch_pot: 'Chit value',
+    ch_tot: 'Total due (as last seen)',
+    ch_seen: 'Amounts are from when each passbook was last opened.'
   }
 };
 // <i18n-packs>
@@ -2073,7 +2197,68 @@ I18N.hi = {
  "gx_re": "फिर से जोड़ें",
  "gx_re_msg": "Google Drive बैकअप रुक गया है। कृपया फिर से जोड़ें।",
  "gx_off": "बंद करें",
- "gx_na": "Google Drive बैकअप अभी उपलब्ध नहीं है।"
+ "gx_na": "Google Drive बैकअप अभी उपलब्ध नहीं है।",
+ "nav_chit": "चिट",
+ "ch_h": "🪙 चिट समूह",
+ "ch_new": "➕ नया समूह",
+ "ch_none": "अभी कोई चिट समूह नहीं",
+ "ch_name": "समूह का नाम",
+ "ch_monthly": "प्रति सदस्य मासिक ₹",
+ "ch_members": "सदस्य (2–40)",
+ "ch_preset": "प्रकार",
+ "ch_p_equal": "बराबर (ड्रॉ / क्रम)",
+ "ch_p_late": "लेट बोनस (उठाने वाले हर महीने अतिरिक्त देते हैं)",
+ "ch_p_auction": "नीलामी चिट (कमीशन नहीं)",
+ "ch_p_auctionC": "नीलामी चिट (कमीशन सहित)",
+ "ch_comm": "कमीशन %",
+ "ch_extra": "उठाने के बाद मासिक अतिरिक्त ₹",
+ "ch_start": "शुरू होने की तारीख",
+ "ch_names": "सदस्यों के नाम (हर पंक्ति में एक; नाम के बाद फ़ोन दे सकते हैं)",
+ "ch_names_ph": "रमा 9876543210",
+ "ch_note": "एक व्यक्ति के दो टिकट हों तो दो पंक्तियाँ लिखें (रमा, रमा-2)। यह ऐप केवल रिकॉर्ड के लिए है — कमीशन / पंजीकरण नियम राज्य के अनुसार अलग हैं।",
+ "ch_mem": "सदस्य {0}",
+ "ch_bad": "नाम, मासिक राशि और सदस्य (2–40) जाँचें",
+ "ch_bad_bid": "बोली राशि सही नहीं",
+ "ch_month_n": "महीना {0}",
+ "ch_m": "म{0}",
+ "ch_next": "➕ नया महीना",
+ "ch_bid": "बोली छूट ₹",
+ "ch_winner": "इस महीने उठाने वाले",
+ "ch_draw": "🎲 ड्रॉ निकालें",
+ "ch_pool": "लाभांश राशि",
+ "ch_div": "प्रति व्यक्ति लाभांश",
+ "ch_each": "इस महीने हर कोई देगा",
+ "ch_payout": "उठाने वाले को मिलेगा",
+ "ch_ct": "कमीशन",
+ "ch_rem": "बचे पैसे",
+ "ch_save_m": "✅ महीना सहेजें",
+ "ch_this": "इस महीने",
+ "ch_paid": "चुकाया",
+ "ch_bal": "बकाया",
+ "ch_undo": "↩️ आख़िरी महीना रद्द",
+ "ch_taken": "महीना {0} में उठाया",
+ "ch_full": "चुकाए महीने",
+ "ch_left": "अभी चुकाना है (अधिकतम)",
+ "ch_adv": "अग्रिम चुकाया",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "नीलामी चिट",
+ "ch_mode_d": "ड्रॉ चिट",
+ "ch_mode_l": "लेट बोनस चिट",
+ "ch_vo_m": "{1} में से {0} महीने चुकाए",
+ "ch_k_l": "💰 फ़ाइनेंस",
+ "ch_k_c": "🪙 चिट",
+ "ch_cf_undo": "महीना {0} रद्द करें?",
+ "ch_cf_del": "यह समूह हटाने के लिए DELETE टाइप करें",
+ "ch_del": "समूह हटाएँ",
+ "ch_done": "✅ चिट पूरी हुई",
+ "ch_edit": "सदस्य विवरण",
+ "ch_mname": "नाम",
+ "ch_ph": "फ़ोन",
+ "ch_pundo": "↩️ आख़िरी भुगतान रद्द",
+ "ch_cf_pundo": "{0} का भुगतान रद्द करें?",
+ "ch_pot": "चिट मूल्य",
+ "ch_tot": "कुल बकाया (पिछली बार देखा)",
+ "ch_seen": "ये राशियाँ हर पासबुक को पिछली बार खोलने के समय की हैं।"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -2595,7 +2780,68 @@ I18N.mr = {
  "gx_re": "पुन्हा जोडा",
  "gx_re_msg": "Google Drive बॅकअप थांबला आहे. कृपया पुन्हा जोडा.",
  "gx_off": "बंद करा",
- "gx_na": "Google Drive बॅकअप सध्या उपलब्ध नाही."
+ "gx_na": "Google Drive बॅकअप सध्या उपलब्ध नाही.",
+ "nav_chit": "भिशी",
+ "ch_h": "🪙 भिशी गट",
+ "ch_new": "➕ नवीन गट",
+ "ch_none": "अजून भिशी गट नाही",
+ "ch_name": "गटाचे नाव",
+ "ch_monthly": "प्रति सदस्य मासिक ₹",
+ "ch_members": "सदस्य (2–40)",
+ "ch_preset": "प्रकार",
+ "ch_p_equal": "समान (सोडत / क्रम)",
+ "ch_p_late": "लेट बोनस (उचललेले दरमहा जादा भरतात)",
+ "ch_p_auction": "लिलाव भिशी (कमिशन नाही)",
+ "ch_p_auctionC": "लिलाव भिशी (कमिशनसह)",
+ "ch_comm": "कमिशन %",
+ "ch_extra": "उचलल्यानंतर मासिक जादा ₹",
+ "ch_start": "सुरुवात तारीख",
+ "ch_names": "सदस्यांची नावे (ओळीत एक; नावानंतर फोन देता येतो)",
+ "ch_names_ph": "रमा 9876543210",
+ "ch_note": "एका व्यक्तीची दोन तिकिटे असल्यास दोन ओळी लिहा (रमा, रमा-2). हे ॲप फक्त नोंदीसाठी आहे — कमिशन / नोंदणी नियम राज्यानुसार वेगळे.",
+ "ch_mem": "सदस्य {0}",
+ "ch_bad": "नाव, मासिक रक्कम आणि सदस्य (2–40) तपासा",
+ "ch_bad_bid": "बोली रक्कम चुकीची",
+ "ch_month_n": "महिना {0}",
+ "ch_m": "म{0}",
+ "ch_next": "➕ नवीन महिना",
+ "ch_bid": "बोली सूट ₹",
+ "ch_winner": "या महिन्यात उचलणारे",
+ "ch_draw": "🎲 सोडत काढा",
+ "ch_pool": "लाभांश रक्कम",
+ "ch_div": "प्रत्येकी लाभांश",
+ "ch_each": "या महिन्यात प्रत्येकी भरायचे",
+ "ch_payout": "उचलणाऱ्याला मिळणार",
+ "ch_ct": "कमिशन",
+ "ch_rem": "उरलेले पैसे",
+ "ch_save_m": "✅ महिना जतन करा",
+ "ch_this": "या महिन्यात",
+ "ch_paid": "भरले",
+ "ch_bal": "थकबाकी",
+ "ch_undo": "↩️ शेवटचा महिना रद्द",
+ "ch_taken": "महिना {0} मध्ये उचलली",
+ "ch_full": "भरलेले महिने",
+ "ch_left": "अजून भरायचे (कमाल)",
+ "ch_adv": "आगाऊ भरले",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "लिलाव भिशी",
+ "ch_mode_d": "सोडत भिशी",
+ "ch_mode_l": "लेट बोनस भिशी",
+ "ch_vo_m": "{1} पैकी {0} महिने भरले",
+ "ch_k_l": "💰 फायनान्स",
+ "ch_k_c": "🪙 भिशी",
+ "ch_cf_undo": "महिना {0} रद्द करायचा?",
+ "ch_cf_del": "हा गट काढण्यासाठी DELETE टाइप करा",
+ "ch_del": "गट काढा",
+ "ch_done": "✅ भिशी पूर्ण झाली",
+ "ch_edit": "सदस्य तपशील",
+ "ch_mname": "नाव",
+ "ch_ph": "फोन",
+ "ch_pundo": "↩️ शेवटचे पेमेंट रद्द",
+ "ch_cf_pundo": "{0} चे पेमेंट रद्द करायचे?",
+ "ch_pot": "भिशी मूल्य",
+ "ch_tot": "एकूण थकबाकी (शेवटी पाहिलेली)",
+ "ch_seen": "ही रक्कम प्रत्येक पासबुक शेवटी उघडले तेव्हाची आहे."
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -3117,7 +3363,68 @@ I18N.ta = {
  "gx_re": "மீண்டும் இணை",
  "gx_re_msg": "Google Drive காப்புப்பிரதி நின்றுவிட்டது. மீண்டும் இணைக்கவும்.",
  "gx_off": "அணை",
- "gx_na": "Google Drive காப்புப்பிரதி தற்போது கிடைக்கவில்லை."
+ "gx_na": "Google Drive காப்புப்பிரதி தற்போது கிடைக்கவில்லை.",
+ "nav_chit": "சீட்டு",
+ "ch_h": "🪙 சீட்டு குழுக்கள்",
+ "ch_new": "➕ புதிய குழு",
+ "ch_none": "இன்னும் சீட்டு குழு இல்லை",
+ "ch_name": "குழுவின் பெயர்",
+ "ch_monthly": "ஒருவருக்கு மாதம் ₹",
+ "ch_members": "உறுப்பினர்கள் (2–40)",
+ "ch_preset": "வகை",
+ "ch_p_equal": "சமம் (குலுக்கல் / வரிசை)",
+ "ch_p_late": "லேட் போனஸ் (எடுத்தவர்கள் மாதம் கூடுதல் கட்டுவர்)",
+ "ch_p_auction": "ஏலச் சீட்டு (கமிஷன் இல்லை)",
+ "ch_p_auctionC": "ஏலச் சீட்டு (கமிஷனுடன்)",
+ "ch_comm": "கமிஷன் %",
+ "ch_extra": "எடுத்த பின் மாத கூடுதல் ₹",
+ "ch_start": "தொடங்கிய தேதி",
+ "ch_names": "உறுப்பினர் பெயர்கள் (வரிக்கு ஒருவர்; பெயருக்குப் பின் போன் தரலாம்)",
+ "ch_names_ph": "ரமா 9876543210",
+ "ch_note": "ஒருவருக்கு இரண்டு டிக்கெட் இருந்தால் இரண்டு வரிகள் எழுதுங்கள் (ரமா, ரமா-2). இந்த ஆப் பதிவுக்கு மட்டுமே — கமிஷன் / பதிவு விதிகள் மாநிலத்துக்கு மாநிலம் மாறும்.",
+ "ch_mem": "உறுப்பினர் {0}",
+ "ch_bad": "பெயர், மாதத் தொகை, உறுப்பினர்கள் (2–40) சரிபார்க்கவும்",
+ "ch_bad_bid": "ஏலத் தொகை தவறு",
+ "ch_month_n": "மாதம் {0}",
+ "ch_m": "மா{0}",
+ "ch_next": "➕ புதிய மாதம்",
+ "ch_bid": "ஏலத் தள்ளுபடி ₹",
+ "ch_winner": "இந்த மாதம் எடுப்பவர்",
+ "ch_draw": "🎲 குலுக்கல்",
+ "ch_pool": "ஈவுத்தொகை மொத்தம்",
+ "ch_div": "ஒருவருக்கு ஈவுத்தொகை",
+ "ch_each": "இந்த மாதம் ஒவ்வொருவரும் கட்டுவது",
+ "ch_payout": "எடுப்பவருக்குக் கிடைப்பது",
+ "ch_ct": "கமிஷன்",
+ "ch_rem": "மீதி காசு",
+ "ch_save_m": "✅ மாதத்தைச் சேமி",
+ "ch_this": "இந்த மாதம்",
+ "ch_paid": "கட்டியது",
+ "ch_bal": "நிலுவை",
+ "ch_undo": "↩️ கடைசி மாதம் ரத்து",
+ "ch_taken": "மாதம் {0}-இல் எடுத்தார்",
+ "ch_full": "கட்டிய மாதங்கள்",
+ "ch_left": "இன்னும் கட்ட வேண்டியது (அதிகபட்சம்)",
+ "ch_adv": "முன்கூட்டியே கட்டியது",
+ "ch_divh": "ஈவுத்தொகை வரலாறு",
+ "ch_mode_a": "ஏலச் சீட்டு",
+ "ch_mode_d": "குலுக்கல் சீட்டு",
+ "ch_mode_l": "லேட் போனஸ் சீட்டு",
+ "ch_vo_m": "{1}-இல் {0} மாதங்கள் கட்டினார்",
+ "ch_k_l": "💰 ஃபைனான்ஸ்",
+ "ch_k_c": "🪙 சீட்டு",
+ "ch_cf_undo": "மாதம் {0} ரத்து செய்யவா?",
+ "ch_cf_del": "இந்தக் குழுவை நீக்க DELETE என டைப் செய்யவும்",
+ "ch_del": "குழுவை நீக்கு",
+ "ch_done": "✅ சீட்டு முடிந்தது",
+ "ch_edit": "உறுப்பினர் விவரம்",
+ "ch_mname": "பெயர்",
+ "ch_ph": "போன்",
+ "ch_pundo": "↩️ கடைசி கட்டணம் ரத்து",
+ "ch_cf_pundo": "{0} கட்டணத்தை ரத்து செய்யவா?",
+ "ch_pot": "சீட்டு மதிப்பு",
+ "ch_tot": "மொத்த நிலுவை (கடைசியாகப் பார்த்தது)",
+ "ch_seen": "ஒவ்வொரு பாஸ்புக்கும் கடைசியாகத் திறந்தபோது இருந்த தொகைகள் இவை."
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -3639,7 +3946,68 @@ I18N.kn = {
  "gx_re": "ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ",
  "gx_re_msg": "Google Drive ಬ್ಯಾಕಪ್ ನಿಂತಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ.",
  "gx_off": "ಆಫ್ ಮಾಡಿ",
- "gx_na": "Google Drive ಬ್ಯಾಕಪ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ."
+ "gx_na": "Google Drive ಬ್ಯಾಕಪ್ ಈಗ ಲಭ್ಯವಿಲ್ಲ.",
+ "nav_chit": "ಚೀಟಿ",
+ "ch_h": "🪙 ಚೀಟಿ ಗುಂಪುಗಳು",
+ "ch_new": "➕ ಹೊಸ ಗುಂಪು",
+ "ch_none": "ಇನ್ನೂ ಚೀಟಿ ಗುಂಪು ಇಲ್ಲ",
+ "ch_name": "ಗುಂಪಿನ ಹೆಸರು",
+ "ch_monthly": "ಪ್ರತಿ ಸದಸ್ಯರಿಗೆ ತಿಂಗಳಿಗೆ ₹",
+ "ch_members": "ಸದಸ್ಯರು (2–40)",
+ "ch_preset": "ಪ್ರಕಾರ",
+ "ch_p_equal": "ಸಮಾನ (ಡ್ರಾ / ಕ್ರಮ)",
+ "ch_p_late": "ಲೇಟ್ ಬೋನಸ್ (ಪಡೆದವರು ತಿಂಗಳಿಗೆ ಹೆಚ್ಚುವರಿ ಕಟ್ಟುತ್ತಾರೆ)",
+ "ch_p_auction": "ಹರಾಜು ಚೀಟಿ (ಕಮಿಷನ್ ಇಲ್ಲ)",
+ "ch_p_auctionC": "ಹರಾಜು ಚೀಟಿ (ಕಮಿಷನ್ ಸಹಿತ)",
+ "ch_comm": "ಕಮಿಷನ್ %",
+ "ch_extra": "ಪಡೆದ ನಂತರ ತಿಂಗಳ ಹೆಚ್ಚುವರಿ ₹",
+ "ch_start": "ಪ್ರಾರಂಭ ದಿನಾಂಕ",
+ "ch_names": "ಸದಸ್ಯರ ಹೆಸರುಗಳು (ಸಾಲಿಗೆ ಒಬ್ಬರು; ಹೆಸರಿನ ನಂತರ ಫೋನ್ ಕೊಡಬಹುದು)",
+ "ch_names_ph": "ರಮಾ 9876543210",
+ "ch_note": "ಒಬ್ಬರಿಗೆ ಎರಡು ಟಿಕೆಟ್ ಇದ್ದರೆ ಎರಡು ಸಾಲು ಬರೆಯಿರಿ (ರಮಾ, ರಮಾ-2). ಈ ಆ್ಯಪ್ ದಾಖಲೆಗೆ ಮಾತ್ರ — ಕಮಿಷನ್ / ನೋಂದಣಿ ನಿಯಮಗಳು ರಾಜ್ಯದಿಂದ ರಾಜ್ಯಕ್ಕೆ ಬೇರೆ.",
+ "ch_mem": "ಸದಸ್ಯ {0}",
+ "ch_bad": "ಹೆಸರು, ತಿಂಗಳ ಮೊತ್ತ, ಸದಸ್ಯರು (2–40) ಪರಿಶೀಲಿಸಿ",
+ "ch_bad_bid": "ಹರಾಜು ಮೊತ್ತ ತಪ್ಪು",
+ "ch_month_n": "ತಿಂಗಳು {0}",
+ "ch_m": "ತಿಂ{0}",
+ "ch_next": "➕ ಹೊಸ ತಿಂಗಳು",
+ "ch_bid": "ಹರಾಜು ರಿಯಾಯಿತಿ ₹",
+ "ch_winner": "ಈ ತಿಂಗಳು ಪಡೆಯುವವರು",
+ "ch_draw": "🎲 ಡ್ರಾ ತೆಗೆಯಿರಿ",
+ "ch_pool": "ಲಾಭಾಂಶ ಮೊತ್ತ",
+ "ch_div": "ಪ್ರತಿಯೊಬ್ಬರಿಗೆ ಲಾಭಾಂಶ",
+ "ch_each": "ಈ ತಿಂಗಳು ಪ್ರತಿಯೊಬ್ಬರು ಕಟ್ಟುವುದು",
+ "ch_payout": "ಪಡೆಯುವವರಿಗೆ ಸಿಗುವುದು",
+ "ch_ct": "ಕಮಿಷನ್",
+ "ch_rem": "ಉಳಿದ ಪೈಸೆ",
+ "ch_save_m": "✅ ತಿಂಗಳು ಉಳಿಸಿ",
+ "ch_this": "ಈ ತಿಂಗಳು",
+ "ch_paid": "ಕಟ್ಟಿದ್ದು",
+ "ch_bal": "ಬಾಕಿ",
+ "ch_undo": "↩️ ಕೊನೆಯ ತಿಂಗಳು ರದ್ದು",
+ "ch_taken": "ತಿಂಗಳು {0} ರಲ್ಲಿ ಪಡೆದರು",
+ "ch_full": "ಕಟ್ಟಿದ ತಿಂಗಳುಗಳು",
+ "ch_left": "ಇನ್ನೂ ಕಟ್ಟಬೇಕು (ಗರಿಷ್ಠ)",
+ "ch_adv": "ಮುಂಗಡ ಕಟ್ಟಿದ್ದು",
+ "ch_divh": "ಲಾಭಾಂಶ ಇತಿಹಾಸ",
+ "ch_mode_a": "ಹರಾಜು ಚೀಟಿ",
+ "ch_mode_d": "ಡ್ರಾ ಚೀಟಿ",
+ "ch_mode_l": "ಲೇಟ್ ಬೋನಸ್ ಚೀಟಿ",
+ "ch_vo_m": "{1} ರಲ್ಲಿ {0} ತಿಂಗಳು ಕಟ್ಟಿದ್ದಾರೆ",
+ "ch_k_l": "💰 ಫೈನಾನ್ಸ್",
+ "ch_k_c": "🪙 ಚೀಟಿ",
+ "ch_cf_undo": "ತಿಂಗಳು {0} ರದ್ದು ಮಾಡಬೇಕೆ?",
+ "ch_cf_del": "ಈ ಗುಂಪು ಅಳಿಸಲು DELETE ಎಂದು ಟೈಪ್ ಮಾಡಿ",
+ "ch_del": "ಗುಂಪು ಅಳಿಸಿ",
+ "ch_done": "✅ ಚೀಟಿ ಮುಗಿದಿದೆ",
+ "ch_edit": "ಸದಸ್ಯರ ವಿವರ",
+ "ch_mname": "ಹೆಸರು",
+ "ch_ph": "ಫೋನ್",
+ "ch_pundo": "↩️ ಕೊನೆಯ ಪಾವತಿ ರದ್ದು",
+ "ch_cf_pundo": "{0} ಪಾವತಿ ರದ್ದು ಮಾಡಬೇಕೆ?",
+ "ch_pot": "ಚೀಟಿ ಮೌಲ್ಯ",
+ "ch_tot": "ಒಟ್ಟು ಬಾಕಿ (ಕೊನೆಯದಾಗಿ ನೋಡಿದ್ದು)",
+ "ch_seen": "ಪ್ರತಿ ಪಾಸ್‌ಬುಕ್ ಕೊನೆಯದಾಗಿ ತೆರೆದಾಗಿನ ಮೊತ್ತಗಳು ಇವು."
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -4161,7 +4529,68 @@ I18N.ml = {
  "gx_re": "വീണ്ടും ബന്ധിപ്പിക്കുക",
  "gx_re_msg": "Google Drive ബാക്കപ്പ് നിലച്ചു. വീണ്ടും ബന്ധിപ്പിക്കുക.",
  "gx_off": "ഓഫ് ആക്കുക",
- "gx_na": "Google Drive ബാക്കപ്പ് ഇപ്പോൾ ലഭ്യമല്ല."
+ "gx_na": "Google Drive ബാക്കപ്പ് ഇപ്പോൾ ലഭ്യമല്ല.",
+ "nav_chit": "ചിട്ടി",
+ "ch_h": "🪙 ചിട്ടി ഗ്രൂപ്പുകൾ",
+ "ch_new": "➕ പുതിയ ഗ്രൂപ്പ്",
+ "ch_none": "ഇതുവരെ ചിട്ടി ഗ്രൂപ്പ് ഇല്ല",
+ "ch_name": "ഗ്രൂപ്പിന്റെ പേര്",
+ "ch_monthly": "ഒരാൾക്ക് മാസം ₹",
+ "ch_members": "അംഗങ്ങൾ (2–40)",
+ "ch_preset": "തരം",
+ "ch_p_equal": "തുല്യം (നറുക്ക് / ക്രമം)",
+ "ch_p_late": "ലേറ്റ് ബോണസ് (എടുത്തവർ മാസം അധികം അടയ്ക്കും)",
+ "ch_p_auction": "ലേലച്ചിട്ടി (കമ്മീഷൻ ഇല്ല)",
+ "ch_p_auctionC": "ലേലച്ചിട്ടി (കമ്മീഷനോടെ)",
+ "ch_comm": "കമ്മീഷൻ %",
+ "ch_extra": "എടുത്ത ശേഷം മാസ അധികം ₹",
+ "ch_start": "തുടങ്ങിയ തീയതി",
+ "ch_names": "അംഗങ്ങളുടെ പേരുകൾ (ഒരു വരിയിൽ ഒരാൾ; പേരിന് ശേഷം ഫോൺ നൽകാം)",
+ "ch_names_ph": "രമ 9876543210",
+ "ch_note": "ഒരാൾക്ക് രണ്ട് ടിക്കറ്റ് ഉണ്ടെങ്കിൽ രണ്ട് വരി എഴുതുക (രമ, രമ-2). ഈ ആപ്പ് രേഖകൾക്ക് മാത്രം — കമ്മീഷൻ / രജിസ്ട്രേഷൻ നിയമങ്ങൾ സംസ്ഥാനമനുസരിച്ച് മാറും.",
+ "ch_mem": "അംഗം {0}",
+ "ch_bad": "പേര്, മാസത്തുക, അംഗങ്ങൾ (2–40) പരിശോധിക്കുക",
+ "ch_bad_bid": "ലേലത്തുക തെറ്റാണ്",
+ "ch_month_n": "മാസം {0}",
+ "ch_m": "മാ{0}",
+ "ch_next": "➕ പുതിയ മാസം",
+ "ch_bid": "ലേലക്കിഴിവ് ₹",
+ "ch_winner": "ഈ മാസം എടുക്കുന്നയാൾ",
+ "ch_draw": "🎲 നറുക്കെടുക്കുക",
+ "ch_pool": "ലാഭവിഹിത തുക",
+ "ch_div": "ഒരാൾക്ക് ലാഭവിഹിതം",
+ "ch_each": "ഈ മാസം ഓരോരുത്തരും അടയ്ക്കേണ്ടത്",
+ "ch_payout": "എടുക്കുന്നയാൾക്ക് ലഭിക്കുന്നത്",
+ "ch_ct": "കമ്മീഷൻ",
+ "ch_rem": "ബാക്കി പൈസ",
+ "ch_save_m": "✅ മാസം സേവ് ചെയ്യുക",
+ "ch_this": "ഈ മാസം",
+ "ch_paid": "അടച്ചത്",
+ "ch_bal": "കുടിശ്ശിക",
+ "ch_undo": "↩️ അവസാന മാസം റദ്ദാക്കുക",
+ "ch_taken": "മാസം {0}-ൽ എടുത്തു",
+ "ch_full": "അടച്ച മാസങ്ങൾ",
+ "ch_left": "ഇനി അടയ്ക്കാനുള്ളത് (പരമാവധി)",
+ "ch_adv": "മുൻകൂർ അടച്ചത്",
+ "ch_divh": "ലാഭവിഹിത ചരിത്രം",
+ "ch_mode_a": "ലേലച്ചിട്ടി",
+ "ch_mode_d": "നറുക്കുചിട്ടി",
+ "ch_mode_l": "ലേറ്റ് ബോണസ് ചിട്ടി",
+ "ch_vo_m": "{1}-ൽ {0} മാസം അടച്ചു",
+ "ch_k_l": "💰 ഫിനാൻസ്",
+ "ch_k_c": "🪙 ചിട്ടി",
+ "ch_cf_undo": "മാസം {0} റദ്ദാക്കണോ?",
+ "ch_cf_del": "ഈ ഗ്രൂപ്പ് നീക്കാൻ DELETE എന്ന് ടൈപ്പ് ചെയ്യുക",
+ "ch_del": "ഗ്രൂപ്പ് നീക്കുക",
+ "ch_done": "✅ ചിട്ടി പൂർത്തിയായി",
+ "ch_edit": "അംഗത്തിന്റെ വിവരങ്ങൾ",
+ "ch_mname": "പേര്",
+ "ch_ph": "ഫോൺ",
+ "ch_pundo": "↩️ അവസാന പേയ്മെന്റ് റദ്ദാക്കുക",
+ "ch_cf_pundo": "{0} പേയ്മെന്റ് റദ്ദാക്കണോ?",
+ "ch_pot": "ചിട്ടി മൂല്യം",
+ "ch_tot": "ആകെ കുടിശ്ശിക (അവസാനം കണ്ടത്)",
+ "ch_seen": "ഓരോ പാസ്ബുക്കും അവസാനം തുറന്നപ്പോഴുള്ള തുകകളാണിവ."
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -4683,7 +5112,31 @@ I18N.bn = {
  "gx_re": "আবার যুক্ত করুন",
  "gx_re_msg": "Google Drive ব্যাকআপ বন্ধ হয়ে গেছে। আবার যুক্ত করুন।",
  "gx_off": "বন্ধ করুন",
- "gx_na": "Google Drive ব্যাকআপ এখন পাওয়া যাচ্ছে না।"
+ "gx_na": "Google Drive ব্যাকআপ এখন পাওয়া যাচ্ছে না।",
+ "nav_chit": "চিট",
+ "ch_h": "🪙 চিট গ্রুপ",
+ "ch_new": "➕ নতুন গ্রুপ",
+ "ch_none": "এখনও কোনো চিট গ্রুপ নেই",
+ "ch_this": "এই মাসে",
+ "ch_paid": "জমা দেওয়া",
+ "ch_bal": "বকেয়া",
+ "ch_month_n": "মাস {0}",
+ "ch_m": "মা{0}",
+ "ch_taken": "মাস {0}-এ তুলেছেন",
+ "ch_full": "জমা দেওয়া মাস",
+ "ch_left": "আরও দিতে হবে (সর্বোচ্চ)",
+ "ch_adv": "আগাম জমা",
+ "ch_divh": "লভ্যাংশের ইতিহাস",
+ "ch_mode_a": "নিলাম চিট",
+ "ch_mode_d": "লটারি চিট",
+ "ch_mode_l": "লেট বোনাস চিট",
+ "ch_vo_m": "{1}-এর মধ্যে {0} মাস জমা",
+ "ch_k_l": "💰 ফাইন্যান্স",
+ "ch_k_c": "🪙 চিট",
+ "ch_pot": "চিটের মূল্য",
+ "ch_monthly": "প্রতি সদস্য মাসিক ₹",
+ "ch_tot": "মোট বকেয়া (শেষবার দেখা)",
+ "ch_seen": "প্রতিটি পাসবই শেষবার খোলার সময়ের হিসাব।"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -5205,7 +5658,31 @@ I18N.gu = {
  "gx_re": "ફરી જોડો",
  "gx_re_msg": "Google Drive બેકઅપ અટકી ગયો છે. ફરી જોડો.",
  "gx_off": "બંધ કરો",
- "gx_na": "Google Drive બેકઅપ હમણાં ઉપલબ્ધ નથી."
+ "gx_na": "Google Drive બેકઅપ હમણાં ઉપલબ્ધ નથી.",
+ "nav_chit": "ભિસી",
+ "ch_h": "🪙 ભિસી જૂથો",
+ "ch_new": "➕ નવું જૂથ",
+ "ch_none": "હજુ કોઈ ભિસી જૂથ નથી",
+ "ch_this": "આ મહિને",
+ "ch_paid": "ભરેલું",
+ "ch_bal": "બાકી",
+ "ch_month_n": "મહિનો {0}",
+ "ch_m": "મ{0}",
+ "ch_taken": "મહિનો {0} માં ઉપાડી",
+ "ch_full": "ભરેલા મહિના",
+ "ch_left": "હજુ ભરવાનું (મહત્તમ)",
+ "ch_adv": "આગોતરું ભરેલું",
+ "ch_divh": "ડિવિડન્ડ ઇતિહાસ",
+ "ch_mode_a": "હરાજી ભિસી",
+ "ch_mode_d": "ડ્રો ભિસી",
+ "ch_mode_l": "લેટ બોનસ ભિસી",
+ "ch_vo_m": "{1} માંથી {0} મહિના ભર્યા",
+ "ch_k_l": "💰 ફાઇનાન્સ",
+ "ch_k_c": "🪙 ભિસી",
+ "ch_pot": "ભિસી મૂલ્ય",
+ "ch_monthly": "દરેક સભ્ય માસિક ₹",
+ "ch_tot": "કુલ બાકી (છેલ્લે જોયેલું)",
+ "ch_seen": "દરેક પાસબુક છેલ્લે ખોલી ત્યારની રકમ છે."
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -5727,7 +6204,31 @@ I18N.pa = {
  "gx_re": "ਦੁਬਾਰਾ ਜੋੜੋ",
  "gx_re_msg": "Google Drive ਬੈਕਅੱਪ ਰੁਕ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਜੋੜੋ।",
  "gx_off": "ਬੰਦ ਕਰੋ",
- "gx_na": "Google Drive ਬੈਕਅੱਪ ਹੁਣੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+ "gx_na": "Google Drive ਬੈਕਅੱਪ ਹੁਣੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+ "nav_chit": "ਕਮੇਟੀ",
+ "ch_h": "🪙 ਕਮੇਟੀ ਸਮੂਹ",
+ "ch_new": "➕ ਨਵਾਂ ਸਮੂਹ",
+ "ch_none": "ਅਜੇ ਕੋਈ ਕਮੇਟੀ ਸਮੂਹ ਨਹੀਂ",
+ "ch_this": "ਇਸ ਮਹੀਨੇ",
+ "ch_paid": "ਭਰਿਆ",
+ "ch_bal": "ਬਕਾਇਆ",
+ "ch_month_n": "ਮਹੀਨਾ {0}",
+ "ch_m": "ਮ{0}",
+ "ch_taken": "ਮਹੀਨਾ {0} ਵਿੱਚ ਚੁੱਕੀ",
+ "ch_full": "ਭਰੇ ਮਹੀਨੇ",
+ "ch_left": "ਹਾਲੇ ਭਰਨਾ (ਵੱਧ ਤੋਂ ਵੱਧ)",
+ "ch_adv": "ਅਗਾਊਂ ਭਰਿਆ",
+ "ch_divh": "ਲਾਭਅੰਸ਼ ਇਤਿਹਾਸ",
+ "ch_mode_a": "ਬੋਲੀ ਕਮੇਟੀ",
+ "ch_mode_d": "ਡਰਾਅ ਕਮੇਟੀ",
+ "ch_mode_l": "ਲੇਟ ਬੋਨਸ ਕਮੇਟੀ",
+ "ch_vo_m": "{1} ਵਿੱਚੋਂ {0} ਮਹੀਨੇ ਭਰੇ",
+ "ch_k_l": "💰 ਫਾਇਨੈਂਸ",
+ "ch_k_c": "🪙 ਕਮੇਟੀ",
+ "ch_pot": "ਕਮੇਟੀ ਮੁੱਲ",
+ "ch_monthly": "ਹਰ ਮੈਂਬਰ ਮਹੀਨਾਵਾਰ ₹",
+ "ch_tot": "ਕੁੱਲ ਬਕਾਇਆ (ਆਖਰੀ ਵਾਰ ਦੇਖਿਆ)",
+ "ch_seen": "ਹਰ ਪਾਸਬੁੱਕ ਆਖਰੀ ਵਾਰ ਖੋਲ੍ਹਣ ਵੇਲੇ ਦੀ ਰਕਮ ਹੈ।"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -6249,7 +6750,31 @@ I18N.or = {
  "gx_re": "ପୁଣି ଯୋଡ଼ନ୍ତୁ",
  "gx_re_msg": "Google Drive ବ୍ୟାକଅପ୍ ବନ୍ଦ ହୋଇଯାଇଛି। ଦୟାକରି ପୁଣି ଯୋଡ଼ନ୍ତୁ।",
  "gx_off": "ବନ୍ଦ କରନ୍ତୁ",
- "gx_na": "Google Drive ବ୍ୟାକଅପ୍ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ।"
+ "gx_na": "Google Drive ବ୍ୟାକଅପ୍ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ।",
+ "nav_chit": "ଚିଟ୍",
+ "ch_h": "🪙 ଚିଟ୍ ଗୋଷ୍ଠୀ",
+ "ch_new": "➕ ନୂଆ ଗୋଷ୍ଠୀ",
+ "ch_none": "ଏପର୍ଯ୍ୟନ୍ତ ଚିଟ୍ ଗୋଷ୍ଠୀ ନାହିଁ",
+ "ch_this": "ଏହି ମାସ",
+ "ch_paid": "ଦେଇଛନ୍ତି",
+ "ch_bal": "ବକେୟା",
+ "ch_month_n": "ମାସ {0}",
+ "ch_m": "ମା{0}",
+ "ch_taken": "ମାସ {0} ରେ ଉଠାଇଲେ",
+ "ch_full": "ଦେଇଥିବା ମାସ",
+ "ch_left": "ଆହୁରି ଦେବାକୁ (ସର୍ବାଧିକ)",
+ "ch_adv": "ଆଗୁଆ ଦେଇଛନ୍ତି",
+ "ch_divh": "ଲାଭାଂଶ ଇତିହାସ",
+ "ch_mode_a": "ନିଲାମ ଚିଟ୍",
+ "ch_mode_d": "ଲଟେରି ଚିଟ୍",
+ "ch_mode_l": "ଲେଟ୍ ବୋନସ୍ ଚିଟ୍",
+ "ch_vo_m": "{1} ମଧ୍ୟରୁ {0} ମାସ ଦେଇଛନ୍ତି",
+ "ch_k_l": "💰 ଫାଇନାନ୍ସ",
+ "ch_k_c": "🪙 ଚିଟ୍",
+ "ch_pot": "ଚିଟ୍ ମୂଲ୍ୟ",
+ "ch_monthly": "ପ୍ରତି ସଦସ୍ୟ ମାସିକ ₹",
+ "ch_tot": "ମୋଟ ବକେୟା (ଶେଷଥର ଦେଖିଥିବା)",
+ "ch_seen": "ପ୍ରତ୍ୟେକ ପାସବୁକ୍ ଶେଷଥର ଖୋଲିଥିବା ସମୟର ହିସାବ।"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -6771,7 +7296,31 @@ I18N.ur = {
  "gx_re": "دوبارہ جوڑیں",
  "gx_re_msg": "Google Drive بیک اپ رک گیا ہے۔ دوبارہ جوڑیں۔",
  "gx_off": "بند کریں",
- "gx_na": "Google Drive بیک اپ ابھی دستیاب نہیں۔"
+ "gx_na": "Google Drive بیک اپ ابھی دستیاب نہیں۔",
+ "nav_chit": "کمیٹی",
+ "ch_h": "🪙 کمیٹی گروپ",
+ "ch_new": "➕ نیا گروپ",
+ "ch_none": "ابھی کوئی کمیٹی گروپ نہیں",
+ "ch_this": "اس مہینے",
+ "ch_paid": "ادا کیا",
+ "ch_bal": "بقایا",
+ "ch_month_n": "مہینہ {0}",
+ "ch_m": "م{0}",
+ "ch_taken": "مہینہ {0} میں اٹھائی",
+ "ch_full": "ادا شدہ مہینے",
+ "ch_left": "ابھی ادا کرنا (زیادہ سے زیادہ)",
+ "ch_adv": "پیشگی ادا",
+ "ch_divh": "منافع کی تاریخ",
+ "ch_mode_a": "بولی کمیٹی",
+ "ch_mode_d": "قرعہ کمیٹی",
+ "ch_mode_l": "لیٹ بونس کمیٹی",
+ "ch_vo_m": "{1} میں سے {0} مہینے ادا",
+ "ch_k_l": "💰 فنانس",
+ "ch_k_c": "🪙 کمیٹی",
+ "ch_pot": "کمیٹی کی قیمت",
+ "ch_monthly": "فی رکن ماہانہ ₹",
+ "ch_tot": "کل بقایا (آخری بار دیکھا)",
+ "ch_seen": "یہ رقم ہر پاس بک آخری بار کھولنے کے وقت کی ہے۔"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -7293,7 +7842,31 @@ I18N.as = {
  "gx_re": "আকৌ সংযোগ কৰক",
  "gx_re_msg": "Google Drive বেকআপ বন্ধ হৈ গৈছে। আকৌ সংযোগ কৰক।",
  "gx_off": "বন্ধ কৰক",
- "gx_na": "Google Drive বেকআপ এতিয়া উপলব্ধ নহয়।"
+ "gx_na": "Google Drive বেকআপ এতিয়া উপলব্ধ নহয়।",
+ "nav_chit": "চিট",
+ "ch_h": "🪙 চিট গোট",
+ "ch_new": "➕ নতুন গোট",
+ "ch_none": "এতিয়ালৈ চিট গোট নাই",
+ "ch_this": "এই মাহত",
+ "ch_paid": "দিয়া হৈছে",
+ "ch_bal": "বাকী",
+ "ch_month_n": "মাহ {0}",
+ "ch_m": "মা{0}",
+ "ch_taken": "মাহ {0}ত লৈছে",
+ "ch_full": "দিয়া মাহ",
+ "ch_left": "আৰু দিব লাগে (সৰ্বাধিক)",
+ "ch_adv": "আগতীয়া দিয়া",
+ "ch_divh": "লভ্যাংশৰ ইতিহাস",
+ "ch_mode_a": "নিলাম চিট",
+ "ch_mode_d": "লটাৰী চিট",
+ "ch_mode_l": "লেট বোনাছ চিট",
+ "ch_vo_m": "{1}ৰ ভিতৰত {0} মাহ দিয়া হৈছে",
+ "ch_k_l": "💰 ফাইনেন্স",
+ "ch_k_c": "🪙 চিট",
+ "ch_pot": "চিটৰ মূল্য",
+ "ch_monthly": "প্ৰতিজন সদস্য মাহেকীয়া ₹",
+ "ch_tot": "মুঠ বাকী (শেষবাৰ চোৱা)",
+ "ch_seen": "প্ৰতিখন পাছবুক শেষবাৰ খোলাৰ সময়ৰ হিচাপ।"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -7815,7 +8388,31 @@ I18N.ne = {
  "gx_re": "फेरि जोड्नुहोस्",
  "gx_re_msg": "Google Drive ब्याकअप रोकिएको छ। कृपया फेरि जोड्नुहोस्।",
  "gx_off": "बन्द गर्नुहोस्",
- "gx_na": "Google Drive ब्याकअप अहिले उपलब्ध छैन।"
+ "gx_na": "Google Drive ब्याकअप अहिले उपलब्ध छैन।",
+ "nav_chit": "ढुकुटी",
+ "ch_h": "🪙 ढुकुटी समूह",
+ "ch_new": "➕ नयाँ समूह",
+ "ch_none": "अहिलेसम्म ढुकुटी समूह छैन",
+ "ch_this": "यो महिना",
+ "ch_paid": "तिरेको",
+ "ch_bal": "बक्यौता",
+ "ch_month_n": "महिना {0}",
+ "ch_m": "म{0}",
+ "ch_taken": "महिना {0} मा उठाउनुभयो",
+ "ch_full": "तिरेका महिना",
+ "ch_left": "अझै तिर्नुपर्ने (अधिकतम)",
+ "ch_adv": "अग्रिम तिरेको",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "बोलकबोल ढुकुटी",
+ "ch_mode_d": "चिट्ठा ढुकुटी",
+ "ch_mode_l": "लेट बोनस ढुकुटी",
+ "ch_vo_m": "{1} मध्ये {0} महिना तिर्नुभयो",
+ "ch_k_l": "💰 फाइनान्स",
+ "ch_k_c": "🪙 ढुकुटी",
+ "ch_pot": "ढुकुटी मूल्य",
+ "ch_monthly": "प्रति सदस्य मासिक ₹",
+ "ch_tot": "जम्मा बक्यौता (अन्तिमपटक हेरेको)",
+ "ch_seen": "प्रत्येक पासबुक अन्तिमपटक खोल्दाको हिसाब हो।"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -8337,7 +8934,31 @@ I18N.sa = {
  "gx_re": "पुनः योजयतु",
  "gx_re_msg": "Google Drive प्रतिलिपिकरणं स्थगितम्। पुनः योजयतु।",
  "gx_off": "निवर्तयतु",
- "gx_na": "Google Drive प्रतिलिपिकरणम् इदानीं उपलब्धं नास्ति।"
+ "gx_na": "Google Drive प्रतिलिपिकरणम् इदानीं उपलब्धं नास्ति।",
+ "nav_chit": "चिट्",
+ "ch_h": "🪙 चिट्-समूहाः",
+ "ch_new": "➕ नूतनः समूहः",
+ "ch_none": "अद्यापि चिट्-समूहः नास्ति",
+ "ch_this": "अस्मिन् मासे",
+ "ch_paid": "दत्तम्",
+ "ch_bal": "अवशिष्टम्",
+ "ch_month_n": "मासः {0}",
+ "ch_m": "मा{0}",
+ "ch_taken": "मासे {0} गृहीतम्",
+ "ch_full": "दत्ताः मासाः",
+ "ch_left": "अद्यापि देयम् (अधिकतमम्)",
+ "ch_adv": "अग्रिमं दत्तम्",
+ "ch_divh": "लाभांश-इतिहासः",
+ "ch_mode_a": "नीलाम-चिट्",
+ "ch_mode_d": "लॉटरी-चिट्",
+ "ch_mode_l": "विलम्ब-लाभ-चिट्",
+ "ch_vo_m": "{1} मध्ये {0} मासाः दत्ताः",
+ "ch_k_l": "💰 वित्तम्",
+ "ch_k_c": "🪙 चिट्",
+ "ch_pot": "चिट्-मूल्यम्",
+ "ch_monthly": "प्रतिसदस्यं मासिकम् ₹",
+ "ch_tot": "सम्पूर्णम् अवशिष्टम् (अन्तिमवारं दृष्टम्)",
+ "ch_seen": "प्रत्येकस्य पासबुक्-पत्रस्य अन्तिम-उद्घाटन-समयस्य गणना।"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -8859,7 +9480,31 @@ I18N.kok = {
  "gx_re": "परत जोडात",
  "gx_re_msg": "Google Drive बॅकअप थांबला. परत जोडात.",
  "gx_off": "बंद करात",
- "gx_na": "Google Drive बॅकअप आतां उपलब्ध ना."
+ "gx_na": "Google Drive बॅकअप आतां उपलब्ध ना.",
+ "nav_chit": "भिशी",
+ "ch_h": "🪙 भिशी गट",
+ "ch_new": "➕ नवो गट",
+ "ch_none": "अजून भिशी गट ना",
+ "ch_this": "ह्या म्हयन्यांत",
+ "ch_paid": "भरलें",
+ "ch_bal": "येणें",
+ "ch_month_n": "म्हयनो {0}",
+ "ch_m": "म{0}",
+ "ch_taken": "म्हयनो {0} त उखलली",
+ "ch_full": "भरिल्ले म्हयने",
+ "ch_left": "अजून भरपाचें (चडांत चड)",
+ "ch_adv": "आदीं भरलें",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "लिलाव भिशी",
+ "ch_mode_d": "सोडत भिशी",
+ "ch_mode_l": "लेट बोनस भिशी",
+ "ch_vo_m": "{1} पैकीं {0} म्हयने भरले",
+ "ch_k_l": "💰 फायनान्स",
+ "ch_k_c": "🪙 भिशी",
+ "ch_pot": "भिशी मोल",
+ "ch_monthly": "दर वांगड्याक म्हयन्याक ₹",
+ "ch_tot": "एकूण येणें (निमाणें पळयिल्लें)",
+ "ch_seen": "दर पासबुक निमाणें उगडलें तेन्नाचो हिशोब."
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -9381,7 +10026,31 @@ I18N.mai = {
  "gx_re": "फेर जोड़ू",
  "gx_re_msg": "Google Drive बैकअप रुकि गेल अछि। फेर जोड़ू।",
  "gx_off": "बंद करू",
- "gx_na": "Google Drive बैकअप अखन उपलब्ध नहि अछि।"
+ "gx_na": "Google Drive बैकअप अखन उपलब्ध नहि अछि।",
+ "nav_chit": "चिट",
+ "ch_h": "🪙 चिट समूह",
+ "ch_new": "➕ नव समूह",
+ "ch_none": "एखन धरि कोनो चिट समूह नहि",
+ "ch_this": "एहि मास",
+ "ch_paid": "देल",
+ "ch_bal": "बकाया",
+ "ch_month_n": "मास {0}",
+ "ch_m": "मा{0}",
+ "ch_taken": "मास {0} मे उठेलहुँ",
+ "ch_full": "देल मास",
+ "ch_left": "आर देबाक अछि (अधिकतम)",
+ "ch_adv": "अग्रिम देल",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "बोली चिट",
+ "ch_mode_d": "ड्रॉ चिट",
+ "ch_mode_l": "लेट बोनस चिट",
+ "ch_vo_m": "{1} मे सँ {0} मास देल",
+ "ch_k_l": "💰 फाइनेंस",
+ "ch_k_c": "🪙 चिट",
+ "ch_pot": "चिट मूल्य",
+ "ch_monthly": "प्रति सदस्य मासिक ₹",
+ "ch_tot": "कुल बकाया (अंतिम बेर देखल)",
+ "ch_seen": "ई राशि प्रत्येक पासबुक अंतिम बेर खोलबाक समयक अछि।"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -9903,7 +10572,31 @@ I18N.doi = {
  "gx_re": "फी जोड़ो",
  "gx_re_msg": "Google Drive बैकअप रुकी गेदा ऐ। फी जोड़ो।",
  "gx_off": "बंद करो",
- "gx_na": "Google Drive बैकअप हून उपलब्ध नेईं ऐ।"
+ "gx_na": "Google Drive बैकअप हून उपलब्ध नेईं ऐ।",
+ "nav_chit": "कमेटी",
+ "ch_h": "🪙 कमेटी समूह",
+ "ch_new": "➕ नमां समूह",
+ "ch_none": "हजें कोई कमेटी समूह नेईं",
+ "ch_this": "इस म्हीने",
+ "ch_paid": "दित्ता",
+ "ch_bal": "बकाया",
+ "ch_month_n": "म्हीना {0}",
+ "ch_m": "म{0}",
+ "ch_taken": "म्हीना {0} च चुक्की",
+ "ch_full": "दित्ते म्हीने",
+ "ch_left": "हजें देना (बद्धोबद्ध)",
+ "ch_adv": "पैह्लें दित्ता",
+ "ch_divh": "लाभांश इतिहास",
+ "ch_mode_a": "बोली कमेटी",
+ "ch_mode_d": "ड्रॉ कमेटी",
+ "ch_mode_l": "लेट बोनस कमेटी",
+ "ch_vo_m": "{1} चा {0} म्हीने दित्ते",
+ "ch_k_l": "💰 फाइनेंस",
+ "ch_k_c": "🪙 कमेटी",
+ "ch_pot": "कमेटी मुल्ल",
+ "ch_monthly": "हर मैंबर म्हीनेवार ₹",
+ "ch_tot": "कुल बकाया (आखरी बारी दिक्खेआ)",
+ "ch_seen": "एह् रकम हर पासबुक आखरी बारी खोह्लने बेल्लै दी ऐ।"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -10425,7 +11118,31 @@ I18N.sd = {
  "gx_re": "ٻيهر ڳنڍيو",
  "gx_re_msg": "Google Drive بيڪ اپ بند ٿي ويو آهي. ٻيهر ڳنڍيو.",
  "gx_off": "بند ڪريو",
- "gx_na": "Google Drive بيڪ اپ هاڻي موجود ناهي."
+ "gx_na": "Google Drive بيڪ اپ هاڻي موجود ناهي.",
+ "nav_chit": "ڪميٽي",
+ "ch_h": "🪙 ڪميٽي گروپ",
+ "ch_new": "➕ نئون گروپ",
+ "ch_none": "اڃا ڪو ڪميٽي گروپ ناهي",
+ "ch_this": "هن مهيني",
+ "ch_paid": "ادا ڪيو",
+ "ch_bal": "بقايا",
+ "ch_month_n": "مهينو {0}",
+ "ch_m": "م{0}",
+ "ch_taken": "مهيني {0} ۾ کنئي",
+ "ch_full": "ادا ٿيل مهينا",
+ "ch_left": "اڃا ادا ڪرڻو (وڌ ۾ وڌ)",
+ "ch_adv": "اڳواٽ ادا",
+ "ch_divh": "منافعي جي تاريخ",
+ "ch_mode_a": "بولي ڪميٽي",
+ "ch_mode_d": "قرعي ڪميٽي",
+ "ch_mode_l": "ليٽ بونس ڪميٽي",
+ "ch_vo_m": "{1} مان {0} مهينا ادا",
+ "ch_k_l": "💰 فنانس",
+ "ch_k_c": "🪙 ڪميٽي",
+ "ch_pot": "ڪميٽي جي قيمت",
+ "ch_monthly": "هر ميمبر ماهوار ₹",
+ "ch_tot": "ڪل بقايا (آخري ڀيرو ڏٺل)",
+ "ch_seen": "هي رقم هر پاس بڪ آخري ڀيرو کولڻ وقت جي آهي."
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -10937,7 +11654,13 @@ I18N.ks = {
  "st_none": "لاگ اِن چھُ نہ — توہِند ڈیٹا چھُ صرف یتھ فونس منز۔",
  "st_fix": "⚠️ بیک اپس چھُ دھیان درکار",
  "st_fixbtn": "ٹھیک کٔرِو",
- "sec_h": "🔒 اکاؤنٹ تہ بیک اپ"
+ "sec_h": "🔒 اکاؤنٹ تہ بیک اپ",
+ "nav_chit": "کمیٹی",
+ "ch_k_l": "💰 فنانس",
+ "ch_k_c": "🪙 کمیٹی",
+ "ch_bal": "بقایا",
+ "ch_tot": "کُل بقایا (آخری لٹہٕ وُچھمُت)",
+ "ch_seen": "یہ رقم چھےٚ ہر پاس بُک آخری لٹہٕ کھولنہٕ وِزِ ہنٛز۔"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -11449,7 +12172,13 @@ I18N.mni = {
  "st_none": "লগইন তৌরোই — নখোয়গী ডাটা ফোন মসিদা খক্তা ফংই",
  "st_fix": "⚠️ বেকআপদা মনোযোগ ননবা য়াই",
  "st_fixbtn": "ফাওহৌ",
- "sec_h": "🔒 একাউন্ট অমসুং বেকআপ"
+ "sec_h": "🔒 একাউন্ট অমসুং বেকআপ",
+ "nav_chit": "চিট",
+ "ch_k_l": "💰 ফাইনান্স",
+ "ch_k_c": "🪙 চিট",
+ "ch_bal": "বাকী",
+ "ch_tot": "বাকী পুম্নমক (অরোইবা মতমদা য়েংলবা)",
+ "ch_seen": "পাসবুক খুদিংমক অরোইবা মতমদা হাংদোকপগী শিন্নবা অসিনি।"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -11961,7 +12690,13 @@ I18N.sat = {
  "st_none": "ᱞᱚᱜᱤᱱ ᱵᱟᱝ ᱦᱩᱭ ᱠᱟᱱᱟ — ᱟᱢᱟᱜ ᱰᱟᱴᱟ ᱪᱮᱛᱟᱱ ᱯᱷᱚᱱ ᱨᱮᱜᱮ ᱢᱮᱱᱟᱭ",
  "st_fix": "⚠️ ᱵᱮᱠᱚᱯ ᱨᱮ ᱧᱮᱞ ᱞᱟᱹᱠᱛᱤ",
  "st_fixbtn": "ᱥᱩᱫᱷᱨᱟᱹᱣ ᱢᱮ",
- "sec_h": "🔒 ᱠᱷᱟᱛᱟ ᱟᱨ ᱵᱮᱠᱚᱯ"
+ "sec_h": "🔒 ᱠᱷᱟᱛᱟ ᱟᱨ ᱵᱮᱠᱚᱯ",
+ "nav_chit": "ᱪᱤᱴ",
+ "ch_k_l": "💰 ᱯᱷᱟᱭᱱᱟᱱᱥ",
+ "ch_k_c": "🪙 ᱪᱤᱴ",
+ "ch_bal": "ᱵᱟᱠᱤ",
+ "ch_tot": "ᱡᱚᱛᱚ ᱵᱟᱠᱤ (ᱢᱩᱪᱟᱹᱫ ᱫᱷᱟᱣ ᱧᱮᱞ)",
+ "ch_seen": "ᱡᱚᱛᱚ ᱯᱟᱥᱵᱩᱠ ᱢᱩᱪᱟᱹᱫ ᱫᱷᱟᱣ ᱡᱷᱤᱡᱽ ᱚᱠᱛᱚ ᱨᱮᱭᱟᱜ ᱦᱤᱥᱟᱹᱵ ᱠᱟᱱᱟ᱾"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -12473,7 +13208,13 @@ I18N.brx = {
  "st_none": "लगइन जाया — नोंनि डेटा बे फोनआव जोबोद आरो",
  "st_fix": "⚠️ बेकअपआव नुजाथाय हागौ",
  "st_fixbtn": "सोमजा",
- "sec_h": "🔒 एकाउन्ट आरो बेकअप"
+ "sec_h": "🔒 एकाउन्ट आरो बेकअप",
+ "nav_chit": "चिट",
+ "ch_k_l": "💰 फाइनेन्स",
+ "ch_k_c": "🪙 चिट",
+ "ch_bal": "बाकि",
+ "ch_tot": "गासै बाकि (जोबथा नायनाय)",
+ "ch_seen": "बेसाखौ गासै पासबुकखौ जोबथा खेव खेवनाय समाव नि हिसाब।"
 };
 // </i18n-packs>
 
@@ -13011,6 +13752,7 @@ function switchTab(tab) {
   if (tab === 'new') paintNewForm();
   if (tab === 'agent') fillAgentForm();
   if (tab === 'led') renderLedger();
+  if (tab === 'chit') chRender();
   if (tab === 'set') renderSettings();
   refreshBadges();
   window.scrollTo(0, 0);
@@ -13019,6 +13761,7 @@ function refreshAll() {
   hdrPaint(); refreshBadges();
   if (curTab === 'coll') renderColl();
   if (curTab === 'led') renderLedger();
+  if (curTab === 'chit') chRender();
   if (curTab === 'set') renderSettings();
 }
 
@@ -13097,7 +13840,7 @@ async function boot() {
   });
   $('s-cutu').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { setCfg({ cutU: b.dataset.u }); renderSettings(); } });
   $('s-pburl').addEventListener('input', paintPbStatus);
-  bindLvSettings(); bindLogin(); bindTools(); setTimeout(agInstPaint, 0); DB.onPut(k => { lvMark(k); clMark(k); syBump(k); });
+  bindLvSettings(); bindLogin(); bindTools(); setTimeout(agInstPaint, 0); DB.onPut(k => { lvMark(k); clMark(k); syBump(k); chMark(k); });
   $('c-inbox').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'lvinbox') lvInbox(); else if (b.dataset.go === 'rmq') rmOpen(); else clGo(b.dataset.go); });
   $('a-restore').onclick = () => $('s-file').click();   // కొత్త (హోస్ట్ చేసిన) లింక్‌లో మొదటిసారి: ప్రొఫైల్ నింపకుండానే బ్యాకప్ రీస్టోర్
   $('s-ns').addEventListener('change', e => setCfg({ ns: e.target.checked }));
@@ -13432,6 +14175,7 @@ function passbookMode() {
 }
 const lvStLine = (env, p) => env ? (env.st === 'on' ? tt('lv_live', bdi(dmyhm(env.at || Date.now()))) : tt('lv_offc', bdi(dmyhm(env.at || num(p && p.at))))) : tt('pb_snap', dmyhm(num(p && p.at)));
 function pbRender(host, p, env) {
+  if (p && p.kd === 'chit') return chitRender(host, p, env);
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';   // اردو / سنڌي / کٲشُر పాస్‌బుక్ కుడి నుండి ఎడమకు
   const live = !!(env && env.live);
   if (!p || !p.id || !(num(p.a) > 0)) { host.innerHTML = `<div class="card"><h2>${tt('pb_bad')}</h2></div>`; return; }
@@ -13449,7 +14193,7 @@ function pbRender(host, p, env) {
     host.innerHTML = head + `<div class="card" style="text-align:center"><h2 style="border:0">${bdi(esc(l.name))} · ${bdi(esc(l.id))}</h2><div style="font-size:15px;margin:10px 0;font-weight:700">${tt(c.done ? 'pb_closed' : 'pb_expired')}</div><div class="note">${tt('pb_closed_note')}</div></div>`;
     bindLang(); return;
   }
-  cuRemember(p);
+  cuRemember(p, c.behind);
   const t0 = today0(), row = (a, b, st) => `<div class="row"${st ? ` style="${st}"` : ''}><span>${a}</span><b>${b}</b></div>`;
   let grid = '';
   for (let k = 1; k <= c.N; k++) {
@@ -13645,10 +14389,10 @@ function cuKey(p) {
   return 'pb/' + String((p && p.b) || '') + '/' + String((p && p.id) || '');
 }
 // ఈ ఫోన్‌లో ఒకసారి తెరిచిన పాస్‌బుక్ గుర్తు (యాప్ ఐకాన్ నుండి తెరిస్తే నేరుగా ఇదే)
-function cuRemember(p) {
+function cuRemember(p, due) {
   if (!p || !p.id || !/^#(lv|pb)=/.test(location.hash)) return;
   const key = cuKey(p), L = cuMine().filter(x => x.key !== key);
-  L.unshift({ key, h: location.hash, nm: String(p.nm || '').slice(0, 60), id: String(p.id).slice(0, 30), b: String(p.b || '').slice(0, 60), t: Date.now() });
+  L.unshift({ key, h: location.hash, nm: String(p.nm || '').slice(0, 60), id: String(p.id).slice(0, 30), b: String(p.b || '').slice(0, 60), t: Date.now(), k: p.kd === 'chit' ? 'c' : 'l', d: Math.max(0, r2(num(due))) });
   lvLS.set('dfp_my_pb', L.slice(0, 12));
 }
 function cuForget(p) { const key = cuKey(p); lvLS.set('dfp_my_pb', cuMine().filter(x => x.key !== key)); }
@@ -13672,10 +14416,19 @@ function custHome() {
   applyI18n(pbLangPick(null)); swReg();
   const host = document.createElement('div'); host.id = 'cuh'; host.className = 'wrap'; host.style.paddingTop = '14px'; document.body.appendChild(host);
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
-  host.innerHTML = `<div class="card"><h2>${tt('ci_mine')}</h2>` + (L.length ? L.map((x, i) =>
-    `<button type="button" class="btn btn-sec full" style="margin-top:8px;text-align:start" data-i="${i}">🏦 ${esc(x.b || 'Daily Finance')}<br><small>👤 ${bdi(esc(x.nm))} · ${bdi(esc(x.id))}</small></button>`).join('') :
-    `<div class="note left" style="font-size:13px">${tt('ci_none')}</div>`) + `</div>`;
-  host.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b && L[+b.dataset.i]) open(L[+b.dataset.i].h); });
+  let kf = 'all';
+  const kinds = new Set(L.map(x => x.k || 'l'));
+  const draw = () => {
+    const V = L.map((x, i) => [x, i]).filter(([x]) => kf === 'all' || (x.k || 'l') === kf), tot = V.reduce((s, [x]) => s + num(x.d), 0);
+    host.innerHTML = `<div class="card"><h2>${tt('ci_mine')}</h2>` +
+      (kinds.size > 1 ? `<div class="seg">${[['all', tt('fl_all')], ['l', tt('ch_k_l')], ['c', tt('ch_k_c')]].map(([k, t]) => `<button type="button" data-kf="${k}" class="${kf === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '') +
+      (V.length && tot > 0 ? `<div class="kv"><div class="row"><span>${tt('ch_tot')}</span><b style="color:var(--er)">${rs(tot)}</b></div></div>` : '') +
+      (V.length ? V.map(([x, i]) => `<button type="button" class="btn btn-sec full" style="margin-top:8px;text-align:start" data-i="${i}">${x.k === 'c' ? '🪙' : '🏦'} ${esc(x.b || 'Daily Finance')}<br><small>👤 ${bdi(esc(x.nm))} · ${bdi(esc(x.id))}${num(x.d) > 0 ? ` · ${tt('ch_bal')} ${rs(x.d)}` : ''}</small></button>`).join('') +
+        (tot > 0 ? `<div class="note left" style="font-size:11.5px">${tt('ch_seen')}</div>` : '') :
+        `<div class="note left" style="font-size:13px">${tt('ci_none')}</div>`) + `</div>`;
+  };
+  draw();
+  host.addEventListener('click', e => { const f = e.target.closest('[data-kf]'); if (f) { kf = f.dataset.kf; draw(); return; } const b = e.target.closest('[data-i]'); if (b && L[+b.dataset.i]) open(L[+b.dataset.i].h); });
 }
 
 // కస్టమర్‌కు ఒకే సంఖ్య: ఈరోజు వరకు కట్టాల్సినది (క్రింది "బాకీ" వరుస, చెల్లింపు మొత్తం కూడా ఇదే)
@@ -14693,6 +15446,272 @@ function clReloginModal() {
   $('rl-forgot').onclick = async () => { busy(true, '📧 …'); try { const em = await clForgot(c.e); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); } catch (e) { toast(clErrTxt(e.message), false); } finally { busy(false); } };
 }
 // </cloud-ui>
+// <v35chit> 🪙 చిట్టి గ్రూపులు — ఒక్కో గ్రూప్ ఒక `cg:<id>` కీ (క్లౌడ్ సింక్ / ఫోన్ రిజిస్టర్ / Drive బ్యాకప్ అన్నింటిలో ఆటోమేటిక్‌గా చేరుతుంది).
+// లెక్కలన్నీ పైసల్లో (పూర్ణాంకాలు) — ప్రతి నెలా "వసూలు = విజేతకు + కమిషన్ + మిగిలిన పైసలు" సరిపోకపోతే సేవ్ కాదు.
+// కస్టమర్ పాస్‌బుక్: లోన్ల లాగే pb/<uid>/<టోకెన్> నోడ్ ({s,u,x}) — Firebase rules మార్చక్కర్లేదు.
+// <chit-engine>
+const chP = x => Math.round(num(x) * 100), chRP = p => rs(num(p) / 100);
+const CHP = {   // గ్రూప్ రకం ప్రీసెట్లు (ప్రతి గ్రూప్‌కు కమిషన్ / అదనం మార్చుకోవచ్చు)
+  equal:    { mode: 'draw',    comm: 0, extra: 0,   to: 'winner', dv: 'all', wp: false },
+  late:     { mode: 'draw',    comm: 0, extra: 100, to: 'winner', dv: 'all', wp: false },
+  auction:  { mode: 'auction', comm: 0, extra: 0,   to: 'winner', dv: 'all', wp: false },
+  auctionC: { mode: 'auction', comm: 5, extra: 0,   to: 'winner', dv: 'all', wp: false }
+};
+function chCalc(g, m, bid, wid) {
+  const R = g.rule, N = g.mem.length, B = chP(g.mo), V = B * N, D = g.mode === 'auction' ? chP(bid) : 0;
+  if (!(D >= 0 && D <= V)) throw new Error('bid');
+  const C = Math.min(Math.round(V * num(g.comm) / 100), D);   // కమిషన్ పాట తగ్గింపు లోంచే (పాట లేకపోతే 0)
+  const prized = new Set(g.mem.filter(x => (x.tm && x.tm < m) || (R.winnerCountsAsPrized && x.id === wid)).map(x => x.id));
+  const ex = chP(R.prizedExtra), xp = ex * prized.size, toW = R.extraTo === 'winner';
+  const pool = D - C + (toW ? 0 : xp);
+  const el = g.mem.filter(x => R.dividendTo === 'all' || !prized.has(x.id));
+  const d = el.length ? Math.floor(pool / el.length) : 0, rem = pool - d * el.length;
+  const net = {}, div = {}, ext = {};
+  g.mem.forEach(x => { const dv = el.includes(x) ? d : 0, e = prized.has(x.id) ? ex : 0; div[x.id] = dv; ext[x.id] = e; net[x.id] = B + e - dv; });
+  const payout = V - D + (toW ? xp : 0), sum = Object.values(net).reduce((s, v) => s + v, 0);
+  if (sum !== payout + C + rem) throw new Error('balance');
+  return { m, D, C, pool, d, rem, payout, net, div, ext, wid };
+}
+function chLed(g, id) {
+  const ms = Object.keys(g.cy).map(Number).sort((a, b) => a - b);
+  const paid = (g.pays || []).filter(p => p.mid === id).reduce((s, p) => s + p.a, 0);
+  let due = 0, full = 0; const rows = [];
+  for (const m of ms) { const c = g.cy[m], n = c.net[id] || 0; due += n; rows.push([m, n, c.div[id] || 0]); if (paid >= due) full++; }
+  return { rows, due, paid, pend: due - paid, full, cm: ms.length };
+}
+// </chit-engine>
+let CHS = {};
+const CH = { dirty: new Set(), gone: new Set(), t: 0, busy: false, fail: 0 };
+const chBy = id => { const g = DB.get('cg:' + id); return g ? JSON.parse(JSON.stringify(g)) : null; };
+const chAll = () => DB.list('cg:').map(g => JSON.parse(JSON.stringify(g)));
+const chSave = g => { g.t = Date.now(); DB.put('cg:' + g.id, g); };
+const chNextM = g => Math.max(0, ...Object.keys(g.cy).map(Number)) + 1;
+const chMd = g => g.mode === 'auction' ? 'a' : num(g.rule.prizedExtra) > 0 ? 'l' : 'd';
+const chModeTxt = g => tt('ch_mode_' + chMd(g));
+const chExpMs = g => parseIso(g.start) + (g.mem.length + 2) * 31 * 864e5 + Math.max(0, Math.floor(num(cfg().grace))) * 864e5;
+const chMem = (g, mid) => g && g.mem.find(y => y.id === mid);
+
+// ---------------------------------------------------------------- కస్టమర్ పాస్‌బుక్ డేటా + లైవ్ సింక్
+function chPayload(g, x) {
+  const L = chLed(g, x.id), N = g.mem.length, R = g.rule, c = x.tm ? g.cy[x.tm] : null;
+  return { v: 1, kd: 'chit', id: g.name, nm: x.name, b: bizName(), ph: bizPhone(), gn: g.name, md: chMd(g),
+    mo: chP(g.mo), N, cm: L.cm, full: L.full, due: L.due, paid: L.paid, tk: c ? [x.tm, c.po] : 0, rows: L.rows,
+    left: (N - L.cm) * (chP(g.mo) + (x.tm ? chP(R.prizedExtra) : 0)),
+    h: (g.pays || []).filter(p => p.mid === x.id).slice(-12).map(p => [ymd(p.t), p.a]),
+    x: ymd(chExpMs(g)), at: Date.now(), lg: LANG };
+}
+const chPu = () => { const o = lvLS.get('dfp_ch_pu'); return o && typeof o === 'object' ? o : {}; };   // ఏ గ్రూప్ ఏ వెర్షన్ వరకు క్లౌడ్ పాస్‌బుక్‌కు చేరింది
+function chMark(k) {
+  if (!String(k).startsWith('cg:') || (typeof CL !== 'undefined' && CL.pulling)) return;
+  CH.dirty.add(String(k).slice(3)); chSoon(1500);
+}
+const chSoon = ms => { clearTimeout(CH.t); CH.t = setTimeout(chFlush, ms); };
+async function chFlush() {
+  if (!lvOn() || CH.busy || (!CH.dirty.size && !CH.gone.size)) return;
+  const c = lvCfg(), ids = [...CH.dirty], gone = [...CH.gone], upd = {}, pu = chPu(), done = {};
+  CH.dirty.clear(); CH.gone.clear(); CH.busy = true;
+  try {
+    for (const id of ids) {
+      const g = chBy(id); if (!g) continue; done[id] = g.t;
+      g.mem.forEach(x => { if (x.tk) upd[x.tk] = { s: JSON.stringify(chPayload(g, x)), u: Date.now(), x: chExpMs(g) }; });
+    }
+    gone.forEach(tk => { upd[tk] = null; });
+    if (Object.keys(upd).length) await lvDb('agent', c, 'PATCH', 'pb/' + c.uid, upd, false, { silent: true });
+    Object.assign(pu, done); Object.keys(pu).forEach(id => { if (!DB.get('cg:' + id)) delete pu[id]; }); lvLS.set('dfp_ch_pu', pu);
+    CH.fail = 0;
+  } catch (e) {
+    ids.forEach(i => CH.dirty.add(i)); gone.forEach(t => CH.gone.add(t)); CH.fail++;
+    chSoon(Math.min(120000, 5000 * 2 ** Math.min(CH.fail, 5)));
+  } finally { CH.busy = false; if (CH.dirty.size || CH.gone.size) chSoon(CH.fail ? Math.min(120000, 5000 * 2 ** Math.min(CH.fail, 5)) : 1500); }
+}
+// యాప్ తెరిచినప్పుడు: ఇంకా క్లౌడ్‌కు చేరని గ్రూపులు మాత్రమే (ప్రతిసారీ అన్నీ కాదు — వేల మంది ఏజెంట్లకు అనవసర రాతలు ఉండవు)
+function chResume() { if (!lvOn()) return; const pu = chPu(); chAll().forEach(g => { if (pu[g.id] !== g.t && g.mem.some(x => x.tk)) CH.dirty.add(g.id); }); if (CH.dirty.size) chSoon(800); }
+function chLink(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid), base = pbBase(); if (!x || !base) return '';
+  if (!lvOn()) return base + '#pb=' + b64e(JSON.stringify(chPayload(g, x)));
+  if (!x.tk) { x.tk = lvRand(16); chSave(g); }
+  const c = lvCfg(); return base + '#lv=' + b64e(JSON.stringify({ k: c.k, d: c.d, a: c.uid, t: x.tk }));
+}
+
+// ---------------------------------------------------------------- ఏజెంట్ స్క్రీన్లు
+function chRender() {
+  const el = $('ch-list'); if (!el) return;
+  el.innerHTML = chAll().sort((a, b) => b.t - a.t).map(g => {
+    const pend = g.mem.reduce((s, x) => s + Math.max(0, chLed(g, x.id).pend), 0), cm = Object.keys(g.cy).length;
+    return `<div class="lrow" data-ch="open" data-g="${esc(g.id)}" role="button" tabindex="0"><div class="mn"><b>${bdi(esc(g.name))}</b> <span class="pill">${esc(chModeTxt(g))}</span>` +
+      `<small>${chRP(chP(g.mo) * g.mem.length)} · ${chRP(chP(g.mo))} × ${g.mem.length} · ${cm >= g.mem.length ? tt('ch_done') : tt('ch_month_n', cm) + ' / ' + g.mem.length}</small></div>` +
+      `<div class="rt" style="text-align:end;color:var(--${pend > 0 ? 'er' : 'ok'})"><b>${chRP(pend)}</b><br><small>${tt('ch_bal')}</small></div></div>`;
+  }).join('') || `<div class="empty">${tt('ch_none')}</div>`;
+}
+function chNewModal() {
+  openModal(`<h3>${tt('ch_new')}</h3><div class="g2"><div class="full2"><label for="cn-name">${tt('ch_name')}</label><input id="cn-name" autocomplete="off"></div>` +
+    `<div><label for="cn-mo">${tt('ch_monthly')}</label><input id="cn-mo" type="number" inputmode="decimal" min="1"></div><div><label for="cn-n">${tt('ch_members')}</label><input id="cn-n" type="number" inputmode="numeric" value="12"></div>` +
+    `<div class="full2"><label for="cn-pre">${tt('ch_preset')}</label><select id="cn-pre">${Object.keys(CHP).map(k => `<option value="${k}">${esc(tt('ch_p_' + k))}</option>`).join('')}</select></div>` +
+    `<div id="cn-cmw" hidden><label for="cn-cm">${tt('ch_comm')}</label><input id="cn-cm" type="number" inputmode="decimal" value="0" min="0" max="50" step="any"></div><div><label for="cn-ex">${tt('ch_extra')}</label><input id="cn-ex" type="number" inputmode="decimal" value="0" min="0" step="any"></div>` +
+    `<div class="full2"><label for="cn-st">${tt('ch_start')}</label><input id="cn-st" type="date" value="${ymd(Date.now())}"></div>` +
+    `<div class="full2"><label for="cn-nm">${tt('ch_names')}</label><textarea id="cn-nm" rows="5" placeholder="${esc(tt('ch_names_ph'))}"></textarea></div></div>` +
+    `<div class="note left">${tt('ch_note')}</div><button type="button" class="btn btn-p full mt12" data-ch="gsave">${tt('btn_save2')}</button>`);
+  const pre = () => { const p = CHP[$('cn-pre').value]; $('cn-cm').value = p.comm; $('cn-ex').value = p.extra; $('cn-cmw').hidden = p.mode !== 'auction'; };
+  $('cn-pre').onchange = pre;
+}
+function chGroupSave() {
+  const name = $('cn-name').value.trim().slice(0, 60), mo = num($('cn-mo').value), n = Math.floor(num($('cn-n').value)), cm = num($('cn-cm').value), ex = num($('cn-ex').value);
+  if (!name || !(mo >= 1) || !(n >= 2 && n <= 40) || !(cm >= 0 && cm <= 50) || !(ex >= 0)) { toast(tt('ch_bad'), false); return; }
+  const p = CHP[$('cn-pre').value], lines = $('cn-nm').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const mem = Array.from({ length: n }, (_, i) => {
+    const ln = lines[i] || '', m = ln.match(/(\+?\d[\d\s-]{8,}\d)\s*$/);
+    return { id: 'm' + (i + 1), name: ((m ? ln.slice(0, m.index) : ln).trim() || tt('ch_mem', i + 1)).slice(0, 50), ph: m ? phone10(m[1]) : '', tm: 0 };
+  });
+  const g = { id: 'C' + Date.now().toString(36), name, mo: r2(mo), mode: p.mode, comm: p.mode === 'auction' ? cm : 0,
+    rule: { prizedExtra: r2(ex), extraTo: p.to, dividendTo: p.dv, winnerCountsAsPrized: p.wp }, start: $('cn-st').value || ymd(Date.now()), mem, cy: {}, pays: [], t: Date.now() };
+  chSave(g); chRender(); chGroupModal(g.id);
+}
+function chGroupModal(gid) {
+  const g = chBy(gid); if (!g) { closeModal(); return; }
+  const m = chNextM(g), last = m - 1, id = esc(g.id);
+  const rows = g.mem.map(x => {
+    const L = chLed(g, x.id), net = last ? (g.cy[last].net[x.id] || 0) : 0;
+    return `<div class="lrow"><div class="mn" data-ch="medit" data-g="${id}" data-m="${esc(x.id)}" role="button" tabindex="0"><b>${bdi(esc(x.name))}</b>${x.tm ? ` <span class="pill ok">🎯 ${x.tm}</span>` : ''}` +
+      `<small>${tt('ch_this')} ${chRP(net)} · ${tt('ch_paid')} ${chRP(L.paid)} · ${tt('ch_bal')} <b style="color:var(--${L.pend > 0 ? 'er' : 'ok'})">${chRP(L.pend)}</b></small></div>` +
+      `<div class="acts2"><button type="button" class="qc" data-ch="pay" data-g="${id}" data-m="${esc(x.id)}" aria-label="${esc(tt('ch_paid'))}">💰</button>` +
+      `<button type="button" class="qrt" data-ch="pb" data-g="${id}" data-m="${esc(x.id)}">${QR_ICO}<span>QR</span></button></div></div>`;
+  }).join('');
+  const lc = last ? g.cy[last] : null, lw = lc && chMem(g, lc.w);
+  openModal(`<h3>🪙 ${bdi(esc(g.name))} <span class="pill">${esc(chModeTxt(g))}</span></h3>` +
+    `<div class="kv"><div class="row"><span>${chRP(chP(g.mo))} × ${g.mem.length}</span><b>${chRP(chP(g.mo) * g.mem.length)}</b></div>` +
+    (lc ? `<div class="row"><span>${tt('ch_month_n', last)} · 🎯 ${bdi(esc(lw ? lw.name : ''))}</span><b>${chRP(lc.po)}</b></div>` : '') + `</div>` +
+    (m <= g.mem.length ? `<button type="button" class="btn btn-p full" data-ch="month" data-g="${id}">${tt('ch_next')} (${tt('ch_month_n', m)})</button>` : `<div class="note">${tt('ch_done')}</div>`) + rows +
+    `<div class="foot-links">${last ? `<button type="button" data-ch="undo" data-g="${id}">${tt('ch_undo')}</button>` : '<span></span>'}<button type="button" class="del" data-ch="del" data-g="${id}">${tt('ch_del')}</button></div>`);
+}
+function chMonthModal(gid) {
+  const g = chBy(gid); if (!g) return;
+  const m = chNextM(g), free = g.mem.filter(x => !x.tm); if (!free.length || m > g.mem.length) return;
+  CHS = { gid, m };
+  openModal(`<h3>${tt('ch_month_n', m)} · ${bdi(esc(g.name))}</h3><label for="cm-w">${tt('ch_winner')}</label><select id="cm-w">${free.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>` +
+    (g.mode === 'auction' ? '' : `<button type="button" class="btn btn-sec full mt8" data-ch="draw">${tt('ch_draw')}</button>`) +
+    (g.mode === 'auction' ? `<label class="mt8" for="cm-b">${tt('ch_bid')}</label><input id="cm-b" type="number" inputmode="decimal" min="0" value="0">` : '') +
+    `<div class="prev-card mt12" id="cm-pv"></div><button type="button" class="btn btn-p full mt12" data-ch="msave">${tt('ch_save_m')}</button>` +
+    `<button type="button" class="btn btn-sec full mt8" data-ch="open" data-g="${esc(gid)}">${tt('pb_back')}</button>`);
+  chPv();
+}
+function chPv() {
+  const g = chBy(CHS.gid), el = $('cm-pv'); if (!g || !el) return;
+  try {
+    const r = chCalc(g, CHS.m, $('cm-b') ? num($('cm-b').value) : 0, $('cm-w').value), ln = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
+    const w = r.net[r.wid];
+    el.innerHTML = ln(tt('ch_payout'), chRP(r.payout)) + (r.C ? ln(tt('ch_ct'), chRP(r.C)) : '') + (r.pool ? ln(tt('ch_pool'), chRP(r.pool)) : '') + (r.d ? ln(tt('ch_div'), chRP(r.d)) : '') +
+      ln(tt('ch_each'), chRP(chP(g.mo) - r.d)) + (r.rem ? ln(tt('ch_rem'), chRP(r.rem)) : '') + (w != null && w !== chP(g.mo) - r.d ? ln('🎯 ' + tt('ch_this'), chRP(w)) : '');
+  } catch (e) { el.innerHTML = '⚠️ ' + esc(tt(e.message === 'bid' ? 'ch_bad_bid' : 'ch_bad')); }
+}
+function chMonthSave() {
+  const g = chBy(CHS.gid); if (!g || g.cy[CHS.m]) return;
+  const w = $('cm-w').value; let r;
+  try { r = chCalc(g, CHS.m, $('cm-b') ? num($('cm-b').value) : 0, w); } catch (e) { toast(tt('ch_bad_bid'), false); return; }
+  const x = chMem(g, w); if (!x || x.tm) return;
+  g.cy[CHS.m] = { b: r.D, w, t: Date.now(), net: r.net, div: r.div, ext: r.ext, po: r.payout, cm: r.C, rm: r.rem };
+  x.tm = CHS.m; chSave(g); chRender(); chGroupModal(g.id);
+}
+function chPayModal(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid); if (!x) return;
+  const L = chLed(g, mid), mine = (g.pays || []).filter(p => p.mid === mid); CHS = { gid, mid };
+  const hist = mine.slice(-5).reverse().map(p => `<div><span>${bdi(dmy(p.t))}</span><b>${chRP(p.a)}</b></div>`).join('');
+  openModal(`<h3>💰 ${bdi(esc(x.name))} · ${bdi(esc(g.name))}</h3><div class="kv"><div class="row"><span>${tt('ch_paid')}</span><b>${chRP(L.paid)}</b></div><div class="row"><span>${tt('ch_bal')}</span><b>${chRP(L.pend)}</b></div></div>` +
+    `<label for="cp-a">${tt('amt_paid')}</label><input id="cp-a" type="number" inputmode="decimal" min="1" step="any" value="${L.pend > 0 ? L.pend / 100 : ''}">` +
+    `<button type="button" class="btn btn-p full mt12" data-ch="psave" data-g="${esc(gid)}" data-m="${esc(mid)}">${tt('btn_save_coll')}</button>` +
+    (hist ? `<div class="hist mt12">${hist}</div><div class="foot-links"><span></span><button type="button" data-ch="pundo" data-g="${esc(gid)}" data-m="${esc(mid)}">${tt('ch_pundo')}</button></div>` : ''));
+  setTimeout(() => { const f = $('cp-a'); if (f) { f.focus(); f.select(); } }, 80);
+}
+function chPaySave(gid, mid) {
+  const a = chP($('cp-a').value), g = chBy(gid), x = chMem(g, mid); if (!x || !(a > 0)) { toast(tt('v_amt'), false); return; }
+  g.pays.push({ t: Date.now(), mid, a, md: 'Cash' }); chSave(g); chRender(); chGroupModal(gid); toast(tt('d_collected', esc(x.name), chRP(a)));
+}
+function chEditModal(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid); if (!x) return;
+  openModal(`<h3>${tt('ch_edit')}</h3><label for="ce-n">${tt('ch_mname')}</label><input id="ce-n" value="${esc(x.name)}" autocomplete="off">` +
+    `<label class="mt8" for="ce-p">${tt('ch_ph')}</label><input id="ce-p" type="tel" inputmode="tel" value="${esc(x.ph || '')}">` +
+    `<button type="button" class="btn btn-p full mt12" data-ch="msv" data-g="${esc(gid)}" data-m="${esc(mid)}">${tt('btn_save2')}</button>` +
+    `<button type="button" class="btn btn-sec full mt8" data-ch="open" data-g="${esc(gid)}">${tt('pb_back')}</button>`);
+}
+function chEditSave(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid); if (!x) return;
+  const n = $('ce-n').value.trim().slice(0, 50), ph = $('ce-p').value;
+  if (!n) { toast(tt('ch_bad'), false); return; }
+  if (digits(ph) && phone10(ph).length !== 10) { toast(tt('v_phone'), false); return; }
+  x.name = n; x.ph = digits(ph) ? phone10(ph) : ''; chSave(g); chRender(); chGroupModal(gid);
+}
+function chPbModal(gid, mid) {
+  const g = chBy(gid), x = chMem(g, mid); if (!x) return;
+  const u = chLink(gid, mid); CHS = { gid, mid, u }; let qr = ''; try { qr = u ? qrSvgL(u) : ''; } catch (e) {}
+  openModal(`<h3>🪙 ${bdi(esc(x.name))} · ${bdi(esc(g.name))}</h3>` + (u ? '' : `<div class="warnbox">${tt('pb_need_url')}</div>`) +
+    (qr ? `<div class="qr-container"><div class="qr-frame" style="width:280px;max-width:80vw">${qr}</div><div class="qr-info">${tt('pb_scan')}</div></div>` : (u ? `<div class="note left">${tt('pb_toolong')}</div>` : '')) +
+    (u ? `<div class="acts"><button type="button" class="btn btn-blue" data-ch="copy">${tt('pb_copy')}</button><button type="button" class="btn btn-wa" data-ch="wa">${tt('pb_wa')}</button></div>` : '') +
+    `<button type="button" class="btn btn-sec full mt12" data-ch="open" data-g="${esc(gid)}">${tt('pb_back')}</button>`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ch]'); if (!b) return;
+  const a = b.dataset.ch, gid = b.dataset.g, mid = b.dataset.m;
+  if (a === 'new') chNewModal(); else if (a === 'gsave') chGroupSave(); else if (a === 'open') chGroupModal(gid); else if (a === 'month') chMonthModal(gid);
+  else if (a === 'draw') { const s = $('cm-w'), n = s.options.length, v = new Uint32Array(1); crypto.getRandomValues(v); s.selectedIndex = v[0] % n; chPv(); }
+  else if (a === 'msave') chMonthSave(); else if (a === 'pay') chPayModal(gid, mid); else if (a === 'psave') chPaySave(gid, mid); else if (a === 'pb') chPbModal(gid, mid);
+  else if (a === 'medit') chEditModal(gid, mid); else if (a === 'msv') chEditSave(gid, mid);
+  else if (a === 'copy') copyTxt(CHS.u);
+  else if (a === 'wa') { const g = chBy(CHS.gid), x = chMem(g, CHS.mid); if (x) sendTo({ name: x.name, ph: x.ph }, joinLines([tt('w_hi', x.name), '', '📖 ' + CHS.u, sign()])); }
+  else if (a === 'pundo') {
+    const g = chBy(gid); if (!g) return; let i = -1; g.pays.forEach((p, j) => { if (p.mid === mid) i = j; });
+    if (i >= 0 && confirm(tt('ch_cf_pundo', chRP(g.pays[i].a)))) { g.pays.splice(i, 1); chSave(g); chRender(); chPayModal(gid, mid); }
+  }
+  else if (a === 'undo') {
+    const g = chBy(gid), m = g && Math.max(0, ...Object.keys(g.cy).map(Number));
+    if (g && m > 0 && confirm(tt('ch_cf_undo', m))) { const w = g.cy[m].w; delete g.cy[m]; const x = chMem(g, w); if (x) x.tm = 0; chSave(g); chRender(); chGroupModal(gid); }
+  }
+  else if (a === 'del') {
+    if (String(prompt(tt('ch_cf_del')) || '').trim().toUpperCase() !== 'DELETE') return;
+    const g = chBy(gid); if (g) g.mem.forEach(x => { if (x.tk) CH.gone.add(x.tk); });
+    DB.del('cg:' + gid); chRender(); closeModal(); if (CH.gone.size) chSoon(500);
+  }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[data-ch][role="button"]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'cm-b') chPv(); });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'cm-w') chPv(); });
+setTimeout(chResume, 6000);
+
+// ---------------------------------------------------------------- కస్టమర్ పాస్‌బుక్ (చిట్టి కార్డు) — pbRender మొదట్లో kd === 'chit' అయితే ఇది
+function chitRender(host, p, env) {
+  host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
+  const N = Math.max(1, Math.min(60, Math.floor(num(p.N)))), mo = num(p.mo), rows = Array.isArray(p.rows) ? p.rows : [];
+  const tel = digits(p.ph), pend = num(p.due) - num(p.paid);
+  const langSel = `<select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🏦 ${esc(p.b || 'Daily Finance')}</h2>${langSel}</div>` +
+    (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('pb_call')}</a>` : '') +
+    (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') +
+    `<button type="button" class="btn btn-sec full" id="pb-say" style="margin-top:8px">${tt('btn_vo')}</button><div id="cu-inst"></div></div>`;
+  const bind = () => {
+    $('pb-lang').onchange = e => { lvLS.set('dfp_pb_lg', e.target.value); applyI18n(e.target.value); if (env && env.redo) env.redo(); else chitRender(host, p, env); };
+    const sb = $('pb-say'); if (sb) sb.onclick = () => voSay(LANG, [tt('vo_hi', p.nm), tt('ch_vo_m', num(p.full), N), pend > 0 ? tt('vo_bal', voN(pend / 100)) : tt('vo_nodue')].join('. '));
+    cuPaintInstall();
+  };
+  if (Date.now() >= parseIso(p.x) + 864e5) { cuForget(p); host.innerHTML = head + `<div class="card" style="text-align:center"><div style="font-weight:700">${tt('pb_expired')}</div></div>`; bind(); return; }
+  cuRemember(p, Math.max(0, pend) / 100);
+  const row = (a, b, st) => `<div class="row"${st ? ` style="${st}"` : ''}><span>${a}</span><b>${b}</b></div>`;
+  let cum = 0; const by = {}; rows.forEach(r => { cum += num(r[1]); by[r[0]] = [num(r[1]), cum]; });
+  let grid = '';
+  for (let k = 1; k <= N; k++) {
+    const r = by[k], cls = r ? (num(p.paid) >= r[1] ? 'paid' : 'due') : 'fut';
+    grid += `<div class="cell ${cls}${k === num(p.cm) ? ' today' : ''}"><b>${esc(tt('ch_m', k))}</b><div class="s">${r ? (p.tk && p.tk[0] === k ? '🎯 ' : '') + chRP(r[0]) : chRP(mo)}</div></div>`;
+  }
+  const last = rows.slice(-1)[0], divs = rows.filter(r => num(r[2]) > 0).map(r => `<div><span>${tt('ch_month_n', r[0])}</span><b>${chRP(r[2])}</b></div>`).join('');
+  const hist = (Array.isArray(p.h) ? p.h : []).slice().reverse().map(h => { const t = parseIso(String(h[0] || '')); return `<div><span>${bdi(esc(isFinite(t) ? dmy(t) : String(h[0] || '')))}</span><b>${chRP(h[1])}</b></div>`; }).join('');
+  host.innerHTML = head + `<div class="card"><h2>🪙 ${bdi(esc(p.gn || p.id))}</h2><div class="pbst-pill"><span class="pill ${pend > 0 ? 'due' : 'ok'}">${pend > 0 ? tt('ch_bal') + ' ' + chRP(pend) : '✅ ' + tt('vo_nodue')}</span></div>` +
+    `<div class="kv">${row('👤', bdi(esc(p.nm)))}${row(tt('ch_pot'), chRP(mo * N) + ' · ' + esc(tt('ch_mode_' + (p.md || 'd'))))}${row(tt('ch_monthly').replace(/\s*₹\s*$/, ''), chRP(mo))}` +
+    row(tt('ch_full'), `${num(p.full)} / ${N}`, 'color:var(--ok)') +
+    (last ? row(tt('ch_this') + ' (' + tt('ch_month_n', last[0]) + ')', chRP(last[1])) : '') + (pend < 0 ? row(tt('ch_adv'), chRP(-pend), 'color:var(--ok)') : '') +
+    (p.tk ? row('🎯 ' + tt('ch_taken', p.tk[0]), chRP(p.tk[1])) : '') + row(tt('ch_paid'), chRP(p.paid)) + row(tt('ch_left'), chRP(p.left)) + `</div>` +
+    `<div class="grid">${grid}</div>` + (divs ? `<div class="legend">${tt('ch_divh')}</div><div class="hist">${divs}</div>` : '') +
+    (hist ? `<div class="legend">${tt('hist_h', (p.h || []).length)}</div><div class="hist">${hist}</div>` : '') +
+    `<div class="note left"><span id="lv-st">${lvStLine(env, p)}</span> · ${tt('pb_valid', dmy(parseIso(p.x)))}</div></div>`;
+  bind();
+}
+// </v35chit>
 // <v34>
 // ====================================================================================================
 // v3.4 — నేపథ్య సింక్ (ప్రతి నిమిషం: ఫోన్ IndexedDB ↔ Firebase ↔ Google Drive) · వేలిముద్ర లాక్ · సేవ్ చేసిన లాగిన్ ·
