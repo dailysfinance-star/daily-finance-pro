@@ -3,7 +3,7 @@
    • కొత్త వెర్షన్ దొరికితే: యాప్ తెరిచిన మొదటి 5 సెకన్లలో (మీరు ఏమీ నొక్కకపోతే) తనంతట తానే కొత్తదానికి మారుతుంది; లేకపోతే తర్వాత తెరిచినప్పుడు.
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
-const V = 'dfp-v36c';
+const V = 'dfp-v36d';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
