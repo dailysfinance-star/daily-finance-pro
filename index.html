@@ -27,6 +27,8 @@ setTimeout(function(){var s=document.getElementById('splash');if(s)s.classList.a
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finance">
+<script>window.DFP_SITE='main';window.DFP_MAIN='';window.DFP_PB='https://dailysfinance-star.github.io/passbook/';
+try{if(window.DFP_SITE==='pb'&&!/[?&](app=c|lv=|pb=)/.test(location.search)&&!/^#(pb|lv)=/.test(location.hash))history.replaceState(null,'',location.pathname+(location.search?location.search+'&app=c':'?app=c')+location.hash)}catch(e){}</script>
 <script>/* ఏజెంట్ యాప్ = manifest.webmanifest · కస్టమర్ పాస్‌బుక్ లింక్ / ఐకాన్ (?app=c) = customer.webmanifest (వేరే యాప్‌గా ఇన్‌స్టాల్) */
 (function () { try { var q = location.search.match(/[?&](lv|pb)=([^&#]+)/); if (q && !/^#(lv|pb)=/.test(location.hash)) history.replaceState(null, '', location.pathname + '#' + q[1] + '=' + decodeURIComponent(q[2])); } catch (e) {} })();
 (function () { var c = /^#(pb|lv)=/.test(location.hash) || /[?&]app=c(&|$)/.test(location.search), h = document.head, l = document.createElement('link'), a = document.createElement('link');
@@ -443,6 +445,15 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
 .adtag{position:absolute;bottom:3px;right:8px;font-size:9.5px;color:#94a3b8}
 #ad-pb{padding-top:0}
 </style>
+
+<style id="v38-css">
+.qs-deny{border:1.5px dashed #cbd5e1;border-radius:16px;padding:14px;margin:2px 0 8px;background:#f8fafc;text-align:center}
+.qs-deny .qd-i{font-size:34px;line-height:1}.qs-deny b{display:block;margin:6px 0 2px;font-size:15px}.qs-deny p{margin:0 0 10px;color:var(--mu,#64748b);font-size:13px;line-height:1.45}
+.qd-how{margin-top:10px;text-align:start;font-size:13px}.qd-how summary{cursor:pointer;font-weight:700;padding:6px 0}
+.chtbl.stp table{font-size:11.5px}.chtbl.stp th,.chtbl.stp td{padding:6px 5px}.chtbl.stp td small{display:block;font-size:9.5px;font-weight:600;opacity:.9}
+.chtbl.stp th{white-space:normal;line-height:1.15;vertical-align:bottom}
+#cn-vch{display:flex;gap:6px;flex-wrap:wrap}#cn-vch button{flex:1 1 auto}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Daily Finance</div><div class="sp-bar"><i></i></div></div></div>
@@ -591,6 +602,7 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
   <section id="t-set" class="tab">
     <div class="card" id="s-prof"><div class="ch"><h2 data-i18n="prof_h">👤 ప్రొఫైల్ & నడిపే విభాగాలు</h2><button type="button" class="lnk" data-gotab="agent" data-i18n="prof_open">తెరవండి ›</button></div><div id="s-prof-b" class="note left"></div></div>
     <div class="card" id="s-ads" hidden></div>
+    <div class="card" id="s-pbs" hidden></div>
     <div class="card">
       <h2 data-i18n="set_biz">🏦 వ్యాపారం వివరాలు (రసీదులు / మెసేజ్‌లపై)</h2>
       <div class="g2">
@@ -1420,7 +1432,7 @@ const I18N = {
     ch_bidpct: 'అంచనా పాట (చిట్టి విలువలో %)',
     ch_col_a0: 'తీసుకోకముందు కట్టేది',
     ch_col_a1: 'తీసుకున్నాక కట్టేది',
-    ch_col_gain: 'తీసుకుంటే లాభం / నష్టం',
+    ch_col_gain: 'లాభం / నష్టం',
     ch_org: 'నిర్వాహకుడికి మిగిలేది',
     ch_org_add: 'నిర్వాహకుడు కలపాల్సింది',
     ch_col: 'వసూలు',
@@ -1504,8 +1516,8 @@ const I18N = {
     qs_photo: 'ఫోటో నుంచి స్కాన్',
     qs_torch: 'టార్చ్',
     qs_denied: 'కెమెరా అనుమతి ఆఫ్‌లో ఉంది. వెబ్ అడ్రస్ పక్కన 🔒 → Permissions → Camera → Allow నొక్కి, “మళ్లీ ప్రయత్నించు” నొక్కండి.',
-    qs_nocam: 'కెమెరా లేదు — “ఫోటో నుంచి స్కాన్” లేదా లింక్ పేస్ట్ చేయండి.',
-    qs_err: 'కెమెరా మొదలవలేదు — “ఫోటో నుంచి స్కాన్” లేదా లింక్ పేస్ట్ చేయండి.',
+    qs_nocam: 'లైవ్ కెమెరా ఇక్కడ అందుబాటులో లేదు — QR ఫోటో తీయండి (📸) లేదా లింక్ పేస్ట్ చేయండి.',
+    qs_err: 'కెమెరా మొదలవలేదు — QR ఫోటో తీయండి (📸) లేదా లింక్ పేస్ట్ చేయండి.',
     qs_retry: 'మళ్లీ ప్రయత్నించు',
     qs_nophoto: 'ఈ ఫోటోలో QR కోడ్ దొరకలేదు — స్పష్టమైన ఫోటో ప్రయత్నించండి.',
     ig_h: 'పాస్‌బుక్ యాప్ ఇన్‌స్టాల్',
@@ -1635,7 +1647,45 @@ const I18N = {
     prof_h: '👤 ప్రొఫైల్ & నడిపే విభాగాలు',
     prof_open: 'తెరవండి ›',
     ad_apps: 'మా ఇతర యాప్‌లు',
-    ad_tag: 'ప్రకటన'
+    ad_tag: 'ప్రకటన',
+    qs_wait: 'ఫోన్ అడిగినప్పుడు కెమెరాకు “Allow” నొక్కండి…',
+    qs_cap: 'QR ఫోటో తీయండి',
+    qs_dn_h: 'లైవ్ కెమెరా ఆఫ్‌లో ఉంది',
+    qs_blocked: 'ఈ యాప్‌కు కెమెరా అనుమతి లేదు. ఒక్కసారి అనుమతి ఇవ్వండి (కింద స్టెప్స్) — లేదా QR ఫోటో తీయండి: దానికి ఏ అనుమతీ అక్కర్లేదు.',
+    qs_dismissed: 'అనుమతి బాక్స్ మూసేశారు. “మళ్లీ ప్రయత్నించు” నొక్కి Allow ఎంచుకోండి — లేదా QR ఫోటో తీయండి.',
+    qs_alt: 'చిట్కా: 📸 బటన్‌కు ఏ అనుమతీ అక్కర్లేదు.',
+    qs_how: 'కెమెరా అనుమతి ఎలా ఇవ్వాలి',
+    qs_h_sa1: 'హోమ్ స్క్రీన్‌లో ఈ యాప్ ఐకాన్‌ను నొక్కి పట్టుకోండి → App info (ⓘ) నొక్కండి.',
+    qs_h_sa2: 'Permissions (లేదా Site settings) → Camera → Allow.',
+    qs_h_br1: 'వెబ్ అడ్రస్ పక్కన 🔒 / ⓘ నొక్కండి (లేదా ⋮ మెనూ → ⓘ).',
+    qs_h_br2: 'Permissions → Camera → Allow.',
+    qs_h_ios1: 'iPhone: అడ్రస్ బార్‌లో aA నొక్కండి → Website Settings.',
+    qs_h_ios2: 'Camera → Allow.',
+    qs_h_3: 'ఇక్కడికి తిరిగి రండి — కెమెరా తనంతట తానే మొదలవుతుంది.',
+    qs_h_os: 'ఇవి కూడా చూడండి: ఫోన్ Settings → Apps → Chrome → Permissions → Camera “Denied” గా ఉండకూడదు.',
+    ch_p_step: '💼 కమిషన్ చిట్టి (ప్రతి నెల తీసుకునే మొత్తం పెరుగుతుంది)',
+    ch_mode_s: 'కమిషన్ చిట్టి',
+    ch_h_step: 'మన ఊరి చిట్టి పద్ధతి: తీసుకునే ముందు అందరూ ఒకేలా కడతారు; తీసుకున్నాక కొంచెం ఎక్కువ (ఎక్స్‌ట్రా) కడతారు. అందుకే తీసుకునే మొత్తం ప్రతి వాయిదాకు పెరుగుతుంది, ఏజెంట్‌కు ప్రతిసారీ స్థిర కమిషన్ (చిట్టి విలువలో 5%) వస్తుంది. ముందు తీసుకున్నవారు ఆ ఎక్స్‌ట్రా వడ్డీలా కడతారు; తర్వాత తీసుకున్నవారికి ఎక్కువ వస్తుంది.',
+    ch_vchips: 'చిట్టి విలువ (త్వరగా ఎంచుకోండి)',
+    ch_sx: 'తీసుకున్నాక ఎక్స్‌ట్రా (వాయిదాకు ₹)',
+    ch_stsum: 'చిట్టి విలువ {0} · ఏజెంట్ కమిషన్ {1}% = ప్రతి వాయిదాకు {2}. 1వ వాయిదాలో తీసుకునేవారికి {3}, చివరి వాయిదాలో {4} వరకు పెరుగుతుంది. తీసుకునే ముందు ఒక్కొక్కరు {5}; తీసుకున్నాక {6} కడతారు.',
+    ch_gets: 'అందేది',
+    ch_agent: 'ఏజెంట్',
+    ch_agent_tot: 'ఏజెంట్ కమిషన్ (మొత్తం)',
+    ch_agent_sofar: 'ఏజెంట్ కమిషన్ (ఇప్పటివరకు / మొత్తం)',
+    ch_col_tot: 'సభ్యుల నుంచి మొత్తం వసూలు',
+    ch_mo_s: 'నెల',
+    ch_rate_note: 'ఎరుపు నష్టం కింద చిన్న % = ముందు తీసుకున్నవారు వాడుకున్న సొమ్ముకు నెలకు కడుతున్న వడ్డీ. ఆకుపచ్చ = లాభం, వడ్డీ లేదు.',
+    ps_h: 'Passbook యాప్',
+    ps_on: 'వేరే Passbook యాప్ సిద్ధంగా ఉంది — కొత్త లింకులు, QR లు దానికే వెళ్తాయి.',
+    ps_off: 'వేరే Passbook సైట్ ఇంకా దొరకలేదు — కస్టమర్లు ఇదే సైట్ వాడుతున్నారు.',
+    ps_how: 'GitHub లో “passbook” పేరుతో రెండో repository చేసి, ZIP లోని “passbook” ఫోల్డర్ ఫైళ్లు అప్‌లోడ్ చేసి, Pages ఆన్ చేయండి (README స్టెప్ 2). ఈ చెక్ తనంతట తానే మళ్లీ జరుగుతుంది.',
+    ps_open: 'Passbook యాప్ పేజీ తెరవండి (ఈ ఫోన్‌లో ఇన్‌స్టాల్)',
+    ps_chk: 'మళ్లీ చెక్ చేయి',
+    ps_note: 'కస్టమర్లకు Passbook యాప్, మీకు ఈ Main యాప్. ఒకే ఫోన్‌లో రెండూ ఇన్‌స్టాల్ అవుతాయి.',
+    ps_main_h: 'మీరే చిట్టి / అప్పుల / ఫైనాన్స్ వ్యాపారం చేస్తారా?',
+    ps_main_t: 'Main యాప్ తీసుకోండి — చిట్టి గ్రూపులు, అప్పులు & EMI, డైలీ ఫైనాన్స్.',
+    ps_main_go: 'తీసుకోండి ›'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -2053,7 +2103,7 @@ const I18N = {
     ch_bidpct: 'Expected bid (% of chit value)',
     ch_col_a0: 'Before taking pays',
     ch_col_a1: 'After taking pays',
-    ch_col_gain: 'Gain / loss if taken',
+    ch_col_gain: 'Gain / loss',
     ch_org: 'Organiser keeps',
     ch_org_add: 'Organiser adds',
     ch_col: 'Collected',
@@ -2137,8 +2187,8 @@ const I18N = {
     qs_photo: 'Scan from photo',
     qs_torch: 'Torch',
     qs_denied: 'Camera permission is off. Tap 🔒 next to the web address → Permissions → Camera → Allow, then tap Try again.',
-    qs_nocam: 'No camera found — use “Scan from photo” or paste the link.',
-    qs_err: 'The camera could not start — use “Scan from photo” or paste the link.',
+    qs_nocam: 'The live camera is not available here — take a photo of the QR (📸) or paste the link.',
+    qs_err: 'The camera could not start — take a photo of the QR (📸) or paste the link.',
     qs_retry: 'Try again',
     qs_nophoto: 'No QR code found in this photo — try a clearer photo.',
     ig_h: 'Install the Passbook app',
@@ -2268,7 +2318,45 @@ const I18N = {
     prof_h: '👤 Profile & what you run',
     prof_open: 'Open ›',
     ad_apps: 'Our other apps',
-    ad_tag: 'Ad'
+    ad_tag: 'Ad',
+    qs_wait: 'Allow the camera when your phone asks…',
+    qs_cap: 'Take a photo of the QR',
+    qs_dn_h: 'Live camera is off',
+    qs_blocked: 'This app is not allowed to use the camera. Allow it once (steps below) — or simply take a photo of the QR: that works without any permission.',
+    qs_dismissed: 'The permission box was closed. Tap “Try again” and choose Allow — or take a photo of the QR.',
+    qs_alt: 'Tip: the 📸 button works without any permission.',
+    qs_how: 'How to allow the camera',
+    qs_h_sa1: 'Press and hold this app\'s icon on your home screen → tap App info (ⓘ).',
+    qs_h_sa2: 'Open Permissions (or Site settings) → Camera → Allow.',
+    qs_h_br1: 'Tap the 🔒 / ⓘ icon next to the web address (or ⋮ menu → ⓘ).',
+    qs_h_br2: 'Open Permissions → Camera → Allow.',
+    qs_h_ios1: 'iPhone: tap aA in the address bar → Website Settings.',
+    qs_h_ios2: 'Camera → Allow.',
+    qs_h_3: 'Come back here — the camera starts by itself.',
+    qs_h_os: 'Also check: phone Settings → Apps → Chrome → Permissions → Camera must not be “Denied”.',
+    ch_p_step: '💼 Commission chit (taker gets more every month)',
+    ch_mode_s: 'Commission chit',
+    ch_h_step: 'The usual local chit: everyone pays the same before taking; after taking, each pays a little extra. So the amount the taker gets rises every instalment, and the agent keeps a fixed commission (5% of the chit value) every time. Early takers pay the extra like interest; later takers get more.',
+    ch_vchips: 'Chit value (quick pick)',
+    ch_sx: 'Extra after taking (₹ per instalment)',
+    ch_stsum: 'Chit value {0} · agent commission {1}% = {2} every instalment. The taker gets {3} in the 1st instalment, rising to {4} in the last. Before taking each pays {5}; after taking {6}.',
+    ch_gets: 'Taker gets',
+    ch_agent: 'Agent',
+    ch_agent_tot: 'Agent commission (total)',
+    ch_agent_sofar: 'Agent commission (so far / total)',
+    ch_col_tot: 'Total collected from members',
+    ch_mo_s: 'mo',
+    ch_rate_note: 'The small % under a red loss = the monthly interest an early taker effectively pays on the money used. Green = gain, no interest.',
+    ps_h: 'Passbook app',
+    ps_on: 'Separate Passbook app is active — new links and QR codes open it.',
+    ps_off: 'Separate Passbook site not found yet — customers use this same site.',
+    ps_how: 'Create a second GitHub repository named “passbook”, upload the files of the ZIP\'s “passbook” folder and turn on Pages (README step 2). This check repeats by itself.',
+    ps_open: 'Open Passbook app page (install on this phone)',
+    ps_chk: 'Check again',
+    ps_note: 'Customers get the Passbook app; you keep this Main app. One phone can have both installed.',
+    ps_main_h: 'Run a chit, loan or finance business yourself?',
+    ps_main_t: 'Get the Main app — chit groups, loans & EMI and daily finance.',
+    ps_main_go: 'Get ›'
   }
 };
 // <i18n-packs>
@@ -2896,7 +2984,7 @@ I18N.hi = {
  "ch_bidpct": "अनुमानित बोली (चिट मूल्य का %)",
  "ch_col_a0": "उठाने से पहले",
  "ch_col_a1": "उठाने के बाद",
- "ch_col_gain": "उठाने पर लाभ / हानि",
+ "ch_col_gain": "लाभ / हानि",
  "ch_org": "आयोजक के पास",
  "ch_org_add": "आयोजक जोड़ेगा",
  "ch_col": "वसूली",
@@ -2980,8 +3068,8 @@ I18N.hi = {
  "qs_photo": "फ़ोटो से स्कैन",
  "qs_torch": "टॉर्च",
  "qs_denied": "कैमरा अनुमति बंद है। वेब पते के पास 🔒 → Permissions → Camera → Allow, फिर “फिर कोशिश करें” दबाएँ।",
- "qs_nocam": "कैमरा नहीं मिला — “फ़ोटो से स्कैन” या लिंक पेस्ट करें।",
- "qs_err": "कैमरा शुरू नहीं हुआ — “फ़ोटो से स्कैन” या लिंक पेस्ट करें।",
+ "qs_nocam": "लाइव कैमरा यहाँ उपलब्ध नहीं — QR की फ़ोटो लें (📸) या लिंक पेस्ट करें।",
+ "qs_err": "कैमरा शुरू नहीं हुआ — QR की फ़ोटो लें (📸) या लिंक पेस्ट करें।",
  "qs_retry": "फिर कोशिश करें",
  "qs_nophoto": "इस फ़ोटो में QR कोड नहीं मिला — साफ़ फ़ोटो लें।",
  "ig_h": "पासबुक ऐप इंस्टॉल करें",
@@ -3111,7 +3199,45 @@ I18N.hi = {
  "prof_h": "👤 प्रोफ़ाइल और विभाग",
  "prof_open": "खोलें ›",
  "ad_apps": "हमारे दूसरे ऐप",
- "ad_tag": "विज्ञापन"
+ "ad_tag": "विज्ञापन",
+ "qs_wait": "फ़ोन पूछे तो कैमरे को “Allow” दबाएँ…",
+ "qs_cap": "QR की फ़ोटो लें",
+ "qs_dn_h": "लाइव कैमरा बंद है",
+ "qs_blocked": "इस ऐप को कैमरे की अनुमति नहीं है। एक बार अनुमति दें (नीचे स्टेप्स) — या बस QR की फ़ोटो लें: उसके लिए कोई अनुमति नहीं चाहिए।",
+ "qs_dismissed": "अनुमति बॉक्स बंद हो गया। “फिर कोशिश करें” दबाकर Allow चुनें — या QR की फ़ोटो लें।",
+ "qs_alt": "टिप: 📸 बटन के लिए कोई अनुमति नहीं चाहिए।",
+ "qs_how": "कैमरे की अनुमति कैसे दें",
+ "qs_h_sa1": "होम स्क्रीन पर इस ऐप के आइकन को दबाकर रखें → App info (ⓘ) दबाएँ।",
+ "qs_h_sa2": "Permissions (या Site settings) → Camera → Allow।",
+ "qs_h_br1": "वेब पते के पास 🔒 / ⓘ दबाएँ (या ⋮ मेन्यू → ⓘ)।",
+ "qs_h_br2": "Permissions → Camera → Allow।",
+ "qs_h_ios1": "iPhone: एड्रेस बार में aA दबाएँ → Website Settings।",
+ "qs_h_ios2": "Camera → Allow।",
+ "qs_h_3": "यहाँ वापस आएँ — कैमरा अपने आप शुरू हो जाएगा।",
+ "qs_h_os": "यह भी देखें: फ़ोन Settings → Apps → Chrome → Permissions → Camera “Denied” नहीं होना चाहिए।",
+ "ch_p_step": "💼 कमीशन चिट (हर महीने लेने वाले को ज़्यादा मिलता है)",
+ "ch_mode_s": "कमीशन चिट",
+ "ch_h_step": "आम स्थानीय चिट: लेने से पहले सब बराबर भरते हैं; लेने के बाद थोड़ा ज़्यादा (एक्स्ट्रा) भरते हैं। इसलिए लेने वाले की रकम हर किस्त बढ़ती है और एजेंट को हर बार तय कमीशन (चिट मूल्य का 5%) मिलता है। पहले लेने वाले वह एक्स्ट्रा ब्याज की तरह भरते हैं; बाद में लेने वालों को ज़्यादा मिलता है।",
+ "ch_vchips": "चिट मूल्य (जल्दी चुनें)",
+ "ch_sx": "लेने के बाद एक्स्ट्रा (₹ प्रति किस्त)",
+ "ch_stsum": "चिट मूल्य {0} · एजेंट कमीशन {1}% = हर किस्त {2}। पहली किस्त में लेने वाले को {3}, आख़िरी में बढ़कर {4}। लेने से पहले हर कोई {5}; लेने के बाद {6} भरता है।",
+ "ch_gets": "मिलता है",
+ "ch_agent": "एजेंट",
+ "ch_agent_tot": "एजेंट कमीशन (कुल)",
+ "ch_agent_sofar": "एजेंट कमीशन (अब तक / कुल)",
+ "ch_col_tot": "सदस्यों से कुल वसूली",
+ "ch_mo_s": "माह",
+ "ch_rate_note": "लाल हानि के नीचे छोटा % = जल्दी लेने वाला इस्तेमाल की गई रकम पर हर महीने जो ब्याज भरता है। हरा = लाभ, ब्याज नहीं।",
+ "ps_h": "Passbook ऐप",
+ "ps_on": "अलग Passbook ऐप चालू है — नए लिंक और QR इसी में खुलेंगे।",
+ "ps_off": "अलग Passbook साइट अभी नहीं मिली — ग्राहक इसी साइट का उपयोग करेंगे।",
+ "ps_how": "GitHub पर “passbook” नाम की दूसरी रिपॉज़िटरी बनाएँ, ज़िप के “passbook” फ़ोल्डर की फ़ाइलें अपलोड करें और Pages चालू करें। यह जाँच अपने-आप दोहराई जाती है।",
+ "ps_open": "Passbook ऐप पेज खोलें (इस फ़ोन पर इंस्टॉल करें)",
+ "ps_chk": "फिर से जाँचें",
+ "ps_note": "ग्राहकों को Passbook ऐप मिलेगा; आपके पास यह मुख्य ऐप रहेगा। एक फ़ोन में दोनों इंस्टॉल हो सकते हैं।",
+ "ps_main_h": "क्या आप खुद चिट, लोन या फ़ाइनेंस का व्यवसाय चलाते हैं?",
+ "ps_main_t": "मुख्य ऐप लें — चिट ग्रुप, लोन और EMI, रोज़ाना फ़ाइनेंस।",
+ "ps_main_go": "लें ›"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -3795,7 +3921,17 @@ I18N.mr = {
  "ad_tag": "जाहिरात",
  "prof_h": "👤 प्रोफाइल व चालवत असलेले विभाग",
  "prof_open": "उघडा ›",
- "mods_f": "💰 डेली फायनान्स"
+ "mods_f": "💰 डेली फायनान्स",
+ "ps_h": "Passbook अॅप",
+ "ps_on": "वेगळे Passbook अॅप सुरू आहे — नवीन लिंक आणि QR यातच उघडतील.",
+ "ps_off": "वेगळी Passbook साइट अजून सापडली नाही — ग्राहक हीच साइट वापरतील.",
+ "ps_how": "GitHub वर “passbook” नावाची दुसरी रिपॉझिटरी तयार करा, झिपमधील “passbook” फोल्डरच्या फाइल्स अपलोड करा आणि Pages सुरू करा. ही तपासणी आपोआप पुन्हा होते.",
+ "ps_open": "Passbook अॅप पेज उघडा (या फोनवर इंस्टॉल करा)",
+ "ps_chk": "पुन्हा तपासा",
+ "ps_note": "ग्राहकांना Passbook अॅप मिळेल; तुमच्याकडे हे मुख्य अॅप राहील. एका फोनमध्ये दोन्ही इंस्टॉल होऊ शकतात.",
+ "ps_main_h": "तुम्ही स्वतः चिट, कर्ज किंवा फायनान्स व्यवसाय चालवता का?",
+ "ps_main_t": "मुख्य अॅप घ्या — चिट ग्रुप, कर्ज आणि EMI, रोजचे फायनान्स.",
+ "ps_main_go": "घ्या ›"
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -4479,7 +4615,17 @@ I18N.ta = {
  "ad_tag": "விளம்பரம்",
  "prof_h": "👤 சுயவிவரம் & நடத்தும் பிரிவுகள்",
  "prof_open": "திற ›",
- "mods_f": "💰 தினசரி நிதி"
+ "mods_f": "💰 தினசரி நிதி",
+ "ps_h": "Passbook செயலி",
+ "ps_on": "தனி Passbook செயலி இயங்குகிறது — புதிய லிங்க்குகளும் QR-களும் இதில் திறக்கும்.",
+ "ps_off": "தனி Passbook தளம் இன்னும் கிடைக்கவில்லை — வாடிக்கையாளர்கள் இதே தளத்தைப் பயன்படுத்துவர்.",
+ "ps_how": "GitHub-இல் “passbook” என்ற பெயரில் இரண்டாவது களஞ்சியம் உருவாக்கி, ஜிப்பின் “passbook” கோப்புறை கோப்புகளை பதிவேற்றி Pages-ஐ இயக்கவும். இந்தச் சோதனை தானாகவே மீண்டும் நடக்கும்.",
+ "ps_open": "Passbook செயலிப் பக்கத்தைத் திறக்கவும் (இந்த போனில் நிறுவ)",
+ "ps_chk": "மீண்டும் சோதிக்கவும்",
+ "ps_note": "வாடிக்கையாளர்களுக்கு Passbook செயலி; உங்களிடம் இந்த முதன்மைச் செயலி இருக்கும். ஒரே போனில் இரண்டையும் நிறுவலாம்.",
+ "ps_main_h": "நீங்களே சீட்டு, கடன் அல்லது ஃபைனான்ஸ் தொழில் நடத்துகிறீர்களா?",
+ "ps_main_t": "முதன்மைச் செயலியைப் பெறுங்கள் — சீட்டுக் குழுக்கள், கடன் & EMI, தினசரி ஃபைனான்ஸ்.",
+ "ps_main_go": "பெறுங்கள் ›"
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5163,7 +5309,17 @@ I18N.kn = {
  "ad_tag": "ಜಾಹೀರಾತು",
  "prof_h": "👤 ಪ್ರೊಫೈಲ್ & ನಡೆಸುವ ವಿಭಾಗಗಳು",
  "prof_open": "ತೆರೆಯಿರಿ ›",
- "mods_f": "💰 ದಿನನಿತ್ಯ ಫೈನಾನ್ಸ್"
+ "mods_f": "💰 ದಿನನಿತ್ಯ ಫೈನಾನ್ಸ್",
+ "ps_h": "Passbook ಆ್ಯಪ್",
+ "ps_on": "ಪ್ರತ್ಯೇಕ Passbook ಆ್ಯಪ್ ಚಾಲನೆಯಲ್ಲಿದೆ — ಹೊಸ ಲಿಂಕ್‌ಗಳು ಮತ್ತು QR ಇದರಲ್ಲಿ ತೆರೆಯುತ್ತವೆ.",
+ "ps_off": "ಪ್ರತ್ಯೇಕ Passbook ಸೈಟ್ ಇನ್ನೂ ಸಿಕ್ಕಿಲ್ಲ — ಗ್ರಾಹಕರು ಇದೇ ಸೈಟ್ ಬಳಸುತ್ತಾರೆ.",
+ "ps_how": "GitHub ನಲ್ಲಿ “passbook” ಹೆಸರಿನ ಎರಡನೇ ರೆಪೊಸಿಟರಿ ರಚಿಸಿ, ಜಿಪ್‌ನ “passbook” ಫೋಲ್ಡರ್ ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು Pages ಆನ್ ಮಾಡಿ. ಈ ಪರಿಶೀಲನೆ ತಾನಾಗಿ ಪುನರಾವರ್ತನೆಯಾಗುತ್ತದೆ.",
+ "ps_open": "Passbook ಆ್ಯಪ್ ಪುಟ ತೆರೆಯಿರಿ (ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ)",
+ "ps_chk": "ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ",
+ "ps_note": "ಗ್ರಾಹಕರಿಗೆ Passbook ಆ್ಯಪ್; ನಿಮ್ಮ ಬಳಿ ಈ ಮುಖ್ಯ ಆ್ಯಪ್ ಇರುತ್ತದೆ. ಒಂದೇ ಫೋನ್‌ನಲ್ಲಿ ಎರಡನ್ನೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು.",
+ "ps_main_h": "ನೀವೇ ಚೀಟಿ, ಸಾಲ ಅಥವಾ ಫೈನಾನ್ಸ್ ವ್ಯವಹಾರ ನಡೆಸುತ್ತೀರಾ?",
+ "ps_main_t": "ಮುಖ್ಯ ಆ್ಯಪ್ ಪಡೆಯಿರಿ — ಚೀಟಿ ಗುಂಪುಗಳು, ಸಾಲ ಮತ್ತು EMI, ದೈನಂದಿನ ಫೈನಾನ್ಸ್.",
+ "ps_main_go": "ಪಡೆಯಿರಿ ›"
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -5847,7 +6003,17 @@ I18N.ml = {
  "ad_tag": "പരസ്യം",
  "prof_h": "👤 പ്രൊഫൈൽ & നടത്തുന്ന വിഭാഗങ്ങൾ",
  "prof_open": "തുറക്കുക ›",
- "mods_f": "💰 ഡെയ്‌ലി ഫിനാൻസ്"
+ "mods_f": "💰 ഡെയ്‌ലി ഫിനാൻസ്",
+ "ps_h": "Passbook ആപ്പ്",
+ "ps_on": "പ്രത്യേക Passbook ആപ്പ് പ്രവർത്തിക്കുന്നു — പുതിയ ലിങ്കുകളും QR-ഉം ഇതിൽ തുറക്കും.",
+ "ps_off": "പ്രത്യേക Passbook സൈറ്റ് ഇതുവരെ കണ്ടെത്തിയില്ല — ഉപഭോക്താക്കൾ ഇതേ സൈറ്റ് ഉപയോഗിക്കും.",
+ "ps_how": "GitHub-ൽ “passbook” എന്ന പേരിൽ രണ്ടാമത്തെ റിപ്പോസിറ്ററി ഉണ്ടാക്കി, സിപ്പിലെ “passbook” ഫോൾഡറിലെ ഫയലുകൾ അപ്‌ലോഡ് ചെയ്ത് Pages ഓണാക്കുക. ഈ പരിശോധന തനിയെ ആവർത്തിക്കും.",
+ "ps_open": "Passbook ആപ്പ് പേജ് തുറക്കുക (ഈ ഫോണിൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ)",
+ "ps_chk": "വീണ്ടും പരിശോധിക്കുക",
+ "ps_note": "ഉപഭോക്താക്കൾക്ക് Passbook ആപ്പ്; നിങ്ങൾക്ക് ഈ പ്രധാന ആപ്പ്. ഒരു ഫോണിൽ രണ്ടും ഇൻസ്റ്റാൾ ചെയ്യാം.",
+ "ps_main_h": "ചിട്ടി, വായ്പ അല്ലെങ്കിൽ ഫിനാൻസ് ബിസിനസ് നിങ്ങൾ തന്നെ നടത്തുന്നുണ്ടോ?",
+ "ps_main_t": "പ്രധാന ആപ്പ് നേടൂ — ചിട്ടി ഗ്രൂപ്പുകൾ, വായ്പ & EMI, ദിനസരി ഫിനാൻസ്.",
+ "ps_main_go": "നേടൂ ›"
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -6457,7 +6623,17 @@ I18N.bn = {
  "ad_tag": "বিজ্ঞাপন",
  "prof_h": "👤 প্রোফাইল ও যা চালান",
  "prof_open": "খুলুন ›",
- "mods_f": "💰 দৈনিক ফাইন্যান্স"
+ "mods_f": "💰 দৈনিক ফাইন্যান্স",
+ "ps_h": "Passbook অ্যাপ",
+ "ps_on": "আলাদা Passbook অ্যাপ চালু আছে — নতুন লিংক ও QR এখানে খুলবে।",
+ "ps_off": "আলাদা Passbook সাইট এখনও পাওয়া যায়নি — গ্রাহকরা এই সাইটই ব্যবহার করবেন।",
+ "ps_how": "GitHub-এ “passbook” নামে দ্বিতীয় রিপোজিটরি বানান, জিপের “passbook” ফোল্ডারের ফাইল আপলোড করুন এবং Pages চালু করুন। এই পরীক্ষা নিজে থেকেই আবার হয়।",
+ "ps_open": "Passbook অ্যাপ পেজ খুলুন (এই ফোনে ইনস্টল করুন)",
+ "ps_chk": "আবার পরীক্ষা করুন",
+ "ps_note": "গ্রাহকরা Passbook অ্যাপ পাবেন; আপনার কাছে এই মূল অ্যাপ থাকবে। এক ফোনে দুটোই ইনস্টল করা যায়।",
+ "ps_main_h": "আপনি নিজে কি চিট, ঋণ বা ফাইন্যান্সের ব্যবসা চালান?",
+ "ps_main_t": "মূল অ্যাপ নিন — চিট গ্রুপ, ঋণ ও EMI, দৈনিক ফাইন্যান্স।",
+ "ps_main_go": "নিন ›"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7067,7 +7243,17 @@ I18N.gu = {
  "ad_tag": "જાહેરાત",
  "prof_h": "👤 પ્રોફાઇલ અને ચલાવતા વિભાગો",
  "prof_open": "ખોલો ›",
- "mods_f": "💰 દૈનિક ફાઇનાન્સ"
+ "mods_f": "💰 દૈનિક ફાઇનાન્સ",
+ "ps_h": "Passbook એપ",
+ "ps_on": "અલગ Passbook એપ ચાલુ છે — નવી લિંક અને QR તેમાં ખુલશે.",
+ "ps_off": "અલગ Passbook સાઇટ હજી મળી નથી — ગ્રાહકો આ જ સાઇટ વાપરશે.",
+ "ps_how": "GitHub પર “passbook” નામની બીજી રિપોઝિટરી બનાવો, ઝિપના “passbook” ફોલ્ડરની ફાઇલો અપલોડ કરો અને Pages ચાલુ કરો. આ તપાસ આપમેળે ફરી થાય છે.",
+ "ps_open": "Passbook એપ પેજ ખોલો (આ ફોનમાં ઇન્સ્ટૉલ કરો)",
+ "ps_chk": "ફરી તપાસો",
+ "ps_note": "ગ્રાહકોને Passbook એપ મળશે; તમારી પાસે આ મુખ્ય એપ રહેશે. એક ફોનમાં બંને ઇન્સ્ટૉલ થઈ શકે.",
+ "ps_main_h": "શું તમે જાતે ચીટ, લોન કે ફાઇનાન્સનો ધંધો ચલાવો છો?",
+ "ps_main_t": "મુખ્ય એપ મેળવો — ચીટ ગ્રુપ, લોન અને EMI, રોજનું ફાઇનાન્સ.",
+ "ps_main_go": "મેળવો ›"
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -7663,7 +7849,17 @@ I18N.pa = {
  "prof_h": "👤 ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਚਲਾਏ ਜਾਂਦੇ ਵਿਭਾਗ",
  "prof_open": "ਖੋਲ੍ਹੋ ›",
  "mods_f": "💰 ਰੋਜ਼ਾਨਾ ਫਾਈਨੈਂਸ",
- "nav_ml": "ਕਰਜ਼ੇ"
+ "nav_ml": "ਕਰਜ਼ੇ",
+ "ps_h": "Passbook ਐਪ",
+ "ps_on": "ਵੱਖਰੀ Passbook ਐਪ ਚਾਲੂ ਹੈ — ਨਵੇਂ ਲਿੰਕ ਅਤੇ QR ਇਸ ਵਿੱਚ ਖੁੱਲ੍ਹਣਗੇ।",
+ "ps_off": "ਵੱਖਰੀ Passbook ਸਾਈਟ ਅਜੇ ਨਹੀਂ ਮਿਲੀ — ਗਾਹਕ ਇਹੀ ਸਾਈਟ ਵਰਤਣਗੇ।",
+ "ps_how": "GitHub ਉੱਤੇ “passbook” ਨਾਂ ਦੀ ਦੂਜੀ ਰਿਪੋਜ਼ਿਟਰੀ ਬਣਾਓ, ਜ਼ਿਪ ਦੇ “passbook” ਫੋਲਡਰ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ Pages ਚਾਲੂ ਕਰੋ। ਇਹ ਜਾਂਚ ਆਪਣੇ-ਆਪ ਦੁਹਰਾਈ ਜਾਂਦੀ ਹੈ।",
+ "ps_open": "Passbook ਐਪ ਪੰਨਾ ਖੋਲ੍ਹੋ (ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ)",
+ "ps_chk": "ਮੁੜ ਜਾਂਚੋ",
+ "ps_note": "ਗਾਹਕਾਂ ਨੂੰ Passbook ਐਪ ਮਿਲੇਗੀ; ਤੁਹਾਡੇ ਕੋਲ ਇਹ ਮੁੱਖ ਐਪ ਰਹੇਗੀ। ਇੱਕ ਫ਼ੋਨ ਵਿੱਚ ਦੋਵੇਂ ਇੰਸਟਾਲ ਹੋ ਸਕਦੀਆਂ ਹਨ।",
+ "ps_main_h": "ਕੀ ਤੁਸੀਂ ਆਪ ਚਿੱਟ, ਕਰਜ਼ਾ ਜਾਂ ਫ਼ਾਈਨਾਂਸ ਦਾ ਕਾਰੋਬਾਰ ਚਲਾਉਂਦੇ ਹੋ?",
+ "ps_main_t": "ਮੁੱਖ ਐਪ ਲਵੋ — ਚਿੱਟ ਗਰੁੱਪ, ਕਰਜ਼ਾ ਤੇ EMI, ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ।",
+ "ps_main_go": "ਲਵੋ ›"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -8259,7 +8455,17 @@ I18N.or = {
  "prof_h": "👤 ପ୍ରୋଫାଇଲ ଓ ଚଳାଉଥିବା ବିଭାଗ",
  "prof_open": "ଖୋଲନ୍ତୁ ›",
  "mods_f": "💰 ଦୈନିକ ଫାଇନାନ୍ସ",
- "nav_ml": "ଋଣ"
+ "nav_ml": "ଋଣ",
+ "ps_h": "Passbook ଆପ୍",
+ "ps_on": "ଅଲଗା Passbook ଆପ୍ ଚାଲୁ ଅଛି — ନୂଆ ଲିଙ୍କ୍ ଓ QR ଏଥିରେ ଖୋଲିବ।",
+ "ps_off": "ଅଲଗା Passbook ସାଇଟ୍ ଏପର୍ଯ୍ୟନ୍ତ ମିଳିନାହିଁ — ଗ୍ରାହକ ଏହି ସାଇଟ୍ ହିଁ ବ୍ୟବହାର କରିବେ।",
+ "ps_how": "GitHub ରେ “passbook” ନାମରେ ଦ୍ୱିତୀୟ ରିପୋଜିଟରି ତିଆରି କରନ୍ତୁ, ଜିପ୍‌ର “passbook” ଫୋଲ୍ଡର ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ ଓ Pages ଚାଲୁ କରନ୍ତୁ। ଏହି ଯାଞ୍ଚ ନିଜେ ପୁଣି ହୁଏ।",
+ "ps_open": "Passbook ଆପ୍ ପୃଷ୍ଠା ଖୋଲନ୍ତୁ (ଏହି ଫୋନ୍‌ରେ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ)",
+ "ps_chk": "ପୁଣି ଯାଞ୍ଚ କରନ୍ତୁ",
+ "ps_note": "ଗ୍ରାହକ Passbook ଆପ୍ ପାଇବେ; ଆପଣଙ୍କ ପାଖରେ ଏହି ମୁଖ୍ୟ ଆପ୍ ରହିବ। ଗୋଟିଏ ଫୋନ୍‌ରେ ଦୁଇଟିଯାକ ଇନଷ୍ଟଲ୍ ହୋଇପାରେ।",
+ "ps_main_h": "ଆପଣ ନିଜେ ଚିଟ୍, ଋଣ କିମ୍ବା ଫାଇନାନ୍ସ ବ୍ୟବସାୟ ଚଲାନ୍ତି କି?",
+ "ps_main_t": "ମୁଖ୍ୟ ଆପ୍ ନିଅନ୍ତୁ — ଚିଟ୍ ଗ୍ରୁପ୍, ଋଣ ଓ EMI, ଦୈନିକ ଫାଇନାନ୍ସ।",
+ "ps_main_go": "ନିଅନ୍ତୁ ›"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -8855,7 +9061,17 @@ I18N.ur = {
  "prof_h": "👤 پروفائل اور شعبے",
  "prof_open": "کھولیں ›",
  "mods_f": "💰 روزانہ فائنانس",
- "nav_ml": "قرض"
+ "nav_ml": "قرض",
+ "ps_h": "Passbook ایپ",
+ "ps_on": "الگ Passbook ایپ چل رہی ہے — نئے لنک اور QR اسی میں کھلیں گے۔",
+ "ps_off": "الگ Passbook سائٹ ابھی نہیں ملی — گاہک یہی سائٹ استعمال کریں گے۔",
+ "ps_how": "GitHub پر “passbook” نام کی دوسری ریپوزٹری بنائیں، زپ کے “passbook” فولڈر کی فائلیں اپ لوڈ کریں اور Pages آن کریں۔ یہ جانچ خود بخود دہرائی جاتی ہے۔",
+ "ps_open": "Passbook ایپ کا صفحہ کھولیں (اس فون پر انسٹال کریں)",
+ "ps_chk": "دوبارہ جانچیں",
+ "ps_note": "گاہکوں کو Passbook ایپ ملے گی؛ آپ کے پاس یہ مین ایپ رہے گی۔ ایک فون میں دونوں انسٹال ہو سکتی ہیں۔",
+ "ps_main_h": "کیا آپ خود چٹ، قرض یا فائنانس کا کاروبار چلاتے ہیں؟",
+ "ps_main_t": "مین ایپ لیں — چٹ گروپس، قرض اور EMI، روزانہ فائنانس۔",
+ "ps_main_go": "لیں ›"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -9451,7 +9667,17 @@ I18N.as = {
  "prof_h": "👤 প্ৰফাইল আৰু চলোৱা বিভাগ",
  "prof_open": "খোলক ›",
  "mods_f": "💰 দৈনিক ফাইনেন্স",
- "nav_ml": "ঋণ"
+ "nav_ml": "ঋণ",
+ "ps_h": "Passbook এপ",
+ "ps_on": "পৃথক Passbook এপ চলি আছে — নতুন লিংক আৰু QR ইয়াতেই খুলিব।",
+ "ps_off": "পৃথক Passbook ছাইট এতিয়াও পোৱা যোৱা নাই — গ্ৰাহকে এই ছাইটেই ব্যৱহাৰ কৰিব।",
+ "ps_how": "GitHub ত “passbook” নামেৰে দ্বিতীয় ৰিপজিটৰী বনাওক, জিপৰ “passbook” ফোল্ডাৰৰ ফাইল আপলোড কৰক আৰু Pages চালু কৰক। এই পৰীক্ষা নিজে নিজে পুনৰ হয়।",
+ "ps_open": "Passbook এপ পৃষ্ঠা খোলক (এই ফোনত ইনষ্টল কৰক)",
+ "ps_chk": "পুনৰ পৰীক্ষা কৰক",
+ "ps_note": "গ্ৰাহকে Passbook এপ পাব; আপোনাৰ ওচৰত এই মূল এপ থাকিব। এটা ফোনত দুয়োটা ইনষ্টল কৰিব পাৰি।",
+ "ps_main_h": "আপুনি নিজে চিট, ঋণ বা ফাইনান্সৰ ব্যৱসায় চলায়নে?",
+ "ps_main_t": "মূল এপ লওক — চিট গ্ৰুপ, ঋণ আৰু EMI, দৈনিক ফাইনান্স।",
+ "ps_main_go": "লওক ›"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -10047,7 +10273,17 @@ I18N.ne = {
  "prof_h": "👤 प्रोफाइल र चलाउने विभाग",
  "prof_open": "खोल्नुहोस् ›",
  "mods_f": "💰 दैनिक फाइनान्स",
- "nav_ml": "ऋण"
+ "nav_ml": "ऋण",
+ "ps_h": "Passbook एप",
+ "ps_on": "छुट्टै Passbook एप चालु छ — नयाँ लिङ्क र QR यसैमा खुल्छन्।",
+ "ps_off": "छुट्टै Passbook साइट अहिलेसम्म भेटिएन — ग्राहकहरूले यही साइट प्रयोग गर्छन्।",
+ "ps_how": "GitHub मा “passbook” नामको दोस्रो रिपोजिटरी बनाउनुहोस्, जिपको “passbook” फोल्डरका फाइल अपलोड गर्नुहोस् र Pages खोल्नुहोस्। यो जाँच आफैं दोहोरिन्छ।",
+ "ps_open": "Passbook एप पेज खोल्नुहोस् (यो फोनमा इन्स्टल गर्नुहोस्)",
+ "ps_chk": "फेरि जाँच्नुहोस्",
+ "ps_note": "ग्राहकले Passbook एप पाउँछन्; तपाईंसँग यो मुख्य एप रहन्छ। एउटै फोनमा दुवै इन्स्टल गर्न सकिन्छ।",
+ "ps_main_h": "के तपाईं आफै चिट, ऋण वा फाइनान्स व्यवसाय चलाउनुहुन्छ?",
+ "ps_main_t": "मुख्य एप लिनुहोस् — चिट समूह, ऋण र EMI, दैनिक फाइनान्स।",
+ "ps_main_go": "लिनुहोस् ›"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -10643,7 +10879,17 @@ I18N.sa = {
  "prof_h": "👤 परिचयः विभागाः च",
  "prof_open": "उद्घाटयतु ›",
  "mods_f": "💰 दैनिक-वित्तम्",
- "nav_ml": "ऋणानि"
+ "nav_ml": "ऋणानि",
+ "ps_h": "Passbook-अनुप्रयोगः",
+ "ps_on": "पृथक् Passbook-अनुप्रयोगः प्रवर्तते — नूतनाः लिङ्काः QR च अत्रैव उद्घाट्यन्ते।",
+ "ps_off": "पृथक् Passbook-स्थलं न प्राप्तम् — ग्राहकाः इदमेव स्थलं प्रयुञ्जते।",
+ "ps_how": "GitHub-मध्ये “passbook” नाम्ना द्वितीयं कोशं रचयत, “passbook” सञ्चिकाः आरोपयत Pages च प्रवर्तयत। एषा परीक्षा स्वयं पुनः भवति।",
+ "ps_open": "Passbook-अनुप्रयोगपृष्ठम् उद्घाटयत (अस्मिन् दूरभाषे स्थापयत)",
+ "ps_chk": "पुनः परीक्षत",
+ "ps_note": "ग्राहकेभ्यः Passbook-अनुप्रयोगः; भवतः समीपे इदं मुख्यम् अनुप्रयोगम्। एकस्मिन् दूरभाषे उभौ स्थापयितुं शक्यते।",
+ "ps_main_h": "किं भवान् स्वयं चिट्, ऋणं वा वित्तव्यवसायं करोति?",
+ "ps_main_t": "मुख्य-अनुप्रयोगं गृह्णातु — चिट्-समूहाः, ऋणं EMI च, दैनिकं वित्तम्।",
+ "ps_main_go": "गृह्णातु ›"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -11239,7 +11485,17 @@ I18N.kok = {
  "prof_h": "👤 प्रोफायल आनी चलयतात ते विभाग",
  "prof_open": "उगडात ›",
  "mods_f": "💰 दिसपट्टें फायनान्स",
- "nav_ml": "रीण"
+ "nav_ml": "रीण",
+ "ps_h": "Passbook अ‍ॅप",
+ "ps_on": "वेगळें Passbook अ‍ॅप चालू आसा — नवे लिंक आनी QR हांगाच उक्ते जातले.",
+ "ps_off": "वेगळी Passbook साइट अजून मेळ्ळी ना — ग्राहक हीच साइट वापरतात.",
+ "ps_how": "GitHub वयर “passbook” नांवाची दुसरी रिपॉझिटरी तयार करात, “passbook” फोल्डराच्यो फायली अपलोड करात आनी Pages चालू करात. ही तपासणी आपशीच परत जाता.",
+ "ps_open": "Passbook अ‍ॅप पान उक्तें करात (ह्या फोनार इन्स्टॉल करात)",
+ "ps_chk": "परत तपासात",
+ "ps_note": "ग्राहकांक Passbook अ‍ॅप मेळटलें; तुमकां हें मुखेल अ‍ॅप उरतलें. एका फोनार दोनीय इन्स्टॉल जाता.",
+ "ps_main_h": "तुमी स्वता चिट, कर्ज वा फायनान्स धंदो चलयतात?",
+ "ps_main_t": "मुखेल अ‍ॅप घेयात — चिट गट, कर्ज आनी EMI, दिसाचें फायनान्स.",
+ "ps_main_go": "घेयात ›"
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -11835,7 +12091,17 @@ I18N.mai = {
  "prof_h": "👤 प्रोफाइल आ विभाग",
  "prof_open": "खोलू ›",
  "mods_f": "💰 दैनिक फाइनेंस",
- "nav_ml": "कर्जा"
+ "nav_ml": "कर्जा",
+ "ps_h": "Passbook ऐप",
+ "ps_on": "अलग Passbook ऐप चालू अछि — नव लिंक आ QR एतहि खुलत।",
+ "ps_off": "अलग Passbook साइट एखन धरि नहि भेटल — ग्राहक यएह साइट प्रयोग करताह।",
+ "ps_how": "GitHub पर “passbook” नामक दोसर रिपॉजिटरी बनाउ, “passbook” फोल्डरक फाइल अपलोड करू आ Pages चालू करू। ई जाँच अपनहि फेर होइत अछि।",
+ "ps_open": "Passbook ऐप पेज खोलू (एहि फोन पर इंस्टॉल करू)",
+ "ps_chk": "फेरसँ जाँचू",
+ "ps_note": "ग्राहककेँ Passbook ऐप भेटतनि; अहाँ लग ई मुख्य ऐप रहत। एक फोन मे दुनू इंस्टॉल भऽ सकैत अछि।",
+ "ps_main_h": "की अहाँ अपने चिट, कर्ज वा फाइनेंसक कारोबार चलबैत छी?",
+ "ps_main_t": "मुख्य ऐप लिअ — चिट समूह, कर्ज आ EMI, दैनिक फाइनेंस।",
+ "ps_main_go": "लिअ ›"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -12431,7 +12697,17 @@ I18N.doi = {
  "prof_h": "👤 प्रोफाइल ते विभाग",
  "prof_open": "खोल्लो ›",
  "mods_f": "💰 रोजाना फाइनेंस",
- "nav_ml": "करजे"
+ "nav_ml": "करजे",
+ "ps_h": "Passbook ऐप",
+ "ps_on": "वक्खरा Passbook ऐप चालू ऐ — नमें लिंक ते QR इस च खुलङन।",
+ "ps_off": "वक्खरी Passbook साइट हून तकर नेईं मिली — ग्राहक एह्‌ई साइट बरतङन।",
+ "ps_how": "GitHub उप्पर “passbook” नां दी दूई रिपॉजिटरी बनाओ, “passbook” फोल्डर दियां फाइलां अपलोड करो ते Pages चालू करो। एह् जांच अपने-आप फही होंदी ऐ।",
+ "ps_open": "Passbook ऐप पन्ना खोलो (इस फोन उप्पर इंस्टॉल करो)",
+ "ps_chk": "फही जांचो",
+ "ps_note": "ग्राहकें गी Passbook ऐप मिलग; तुंदे कोल एह् मुक्ख ऐप रौह्ग। इक फोन उप्पर दोऐ इंस्टॉल होई सकदे न।",
+ "ps_main_h": "के तुस अपने आप चिट, करजा जां फाइनेंस दा कम्म चलांदे ओ?",
+ "ps_main_t": "मुक्ख ऐप लैओ — चिट समूह, करजा ते EMI, रोजाना फाइनेंस।",
+ "ps_main_go": "लैओ ›"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -13027,7 +13303,17 @@ I18N.sd = {
  "prof_h": "👤 پروفائيل ۽ شعبا",
  "prof_open": "کوليو ›",
  "mods_f": "💰 روزانو فنانس",
- "nav_ml": "قرض"
+ "nav_ml": "قرض",
+ "ps_h": "Passbook ايپ",
+ "ps_on": "الڳ Passbook ايپ هلندڙ آهي — نوان لنڪ ۽ QR هن ۾ کلندا.",
+ "ps_off": "الڳ Passbook سائيٽ اڃا ڪانه ملي — گراهڪ اها ئي سائيٽ استعمال ڪندا.",
+ "ps_how": "GitHub تي “passbook” نالي ٻي ريپازيٽري ٺاهيو، “passbook” فولڊر جون فائلون اپلوڊ ڪريو ۽ Pages آن ڪريو. هي چيڪ پاڻمرادو ورجايو ويندو آهي.",
+ "ps_open": "Passbook ايپ جو صفحو کوليو (هن فون تي انسٽال ڪريو)",
+ "ps_chk": "ٻيهر چيڪ ڪريو",
+ "ps_note": "گراهڪن کي Passbook ايپ ملندي؛ توهان وٽ هيءَ مکيه ايپ رهندي. هڪ فون ۾ ٻئي انسٽال ٿي سگهن ٿيون.",
+ "ps_main_h": "ڇا توهان پاڻ چٽ، قرض يا فنانس جو ڌنڌو هلائيندا آهيو؟",
+ "ps_main_t": "مکيه ايپ وٺو — چٽ گروپ، قرض ۽ EMI، روزانو فنانس.",
+ "ps_main_go": "وٺو ›"
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -13563,7 +13849,17 @@ I18N.ks = {
  "prof_h": "👤 پروفائل تہٕ شعبہٕ",
  "prof_open": "کھولِو ›",
  "mods_f": "💰 روزانہ فائنانس",
- "nav_ml": "قرض"
+ "nav_ml": "قرض",
+ "ps_h": "Passbook ایپ",
+ "ps_on": "الگ Passbook ایپ چھ چلان — نوو لنک تہٕ QR کھُلن ییٚتی۔",
+ "ps_off": "الگ Passbook سایٹ چھ ہُنہ نہ میلمژ — گراہک چھہ یہی سایٹ استعمال کران۔",
+ "ps_how": "GitHub پؠٹھ “passbook” ناوہ دویم ریپازیٹری بناوِو، “passbook” فولڈرکۍ فایلہٕ اپ لوڈ کرِو تہٕ Pages آن کرِو۔ یہ جانچ چھ پانہٕ پان دوبارہ گژھان۔",
+ "ps_open": "Passbook ایپ پیج کھولِو (یہ فون پؠٹھ انسٹال کرِو)",
+ "ps_chk": "دوبارہ جانچِو",
+ "ps_note": "گراہکن چھ Passbook ایپ میلان؛ توہہِ سٟتۍ ریہ یہ مین ایپ۔ اکس فونس منز ہیکن دۅشوے انسٹال گژھتھ۔",
+ "ps_main_h": "کیا توہہ پانہ چِٹ، قرض یا فائنانس کاروبار چلاوان چھوا؟",
+ "ps_main_t": "مین ایپ ہیچھو — چِٹ گروپ، قرض تہٕ EMI، روزانہ فائنانس۔",
+ "ps_main_go": "ہیچھو ›"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -14097,7 +14393,17 @@ I18N.mni = {
  "prof_h": "👤 প্রোফাইল অমসুং থবক",
  "prof_open": "হাংদোকউ ›",
  "mods_f": "💰 নুমিৎ খুদিংগী ফাইনান্স",
- "nav_ml": "লোন"
+ "nav_ml": "লোন",
+ "ps_h": "Passbook এপ",
+ "ps_on": "Passbook এপ চলি — অনৌবা লিংক অমসুং QR মদুদা হাংদোকই।",
+ "ps_off": "Passbook সাইট ফংদ্রে — গ্রাহকশিং অসি সাইট অদুনা ইৎপা।",
+ "ps_how": "GitHub দা “passbook” মিং পীবা রিপজিটরি অনি তৌরু, ফাইল অপলোড তৌরু অমসুং Pages চালু তৌরু।",
+ "ps_open": "Passbook এপ পেজ হাংদোকউ (ফোন অসিদা ইনস্টল তৌরু)",
+ "ps_chk": "অমুক চেক তৌরু",
+ "ps_note": "গ্রাহকশিংগী মখা Passbook এপ; নহাক্কী মখা অসি মেইন এপ। ফোন অমদা অনিদগী ইনস্টল তৌনবা ঙম্মী।",
+ "ps_main_h": "নহাক্ নখোয়দুনা চিট, লোন নত্ত্রগা ফাইন্যান্স বিজনেস তৌবনি ঝ?",
+ "ps_main_t": "মেইন এপ ফওরু — চিট গ্রুপ, লোন অমসুং EMI, দৈনিক ফাইন্যান্স।",
+ "ps_main_go": "ফওরু ›"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -14631,7 +14937,17 @@ I18N.sat = {
  "prof_h": "👤 ᱯᱨᱳᱯᱟᱭᱤᱞ ᱟᱨ ᱦᱟᱹᱴᱤᱧ",
  "prof_open": "ᱡᱷᱤᱡᱽ ›",
  "mods_f": "💰 ᱫᱤᱱ ᱦᱤᱥᱟᱹᱵ",
- "nav_ml": "ᱨᱤᱱ"
+ "nav_ml": "ᱨᱤᱱ",
+ "ps_h": "Passbook ᱮᱯ",
+ "ps_on": "ᱵᱷᱮᱜᱟᱨ Passbook ᱮᱯ ᱪᱟᱞᱟᱜ-ᱟ — ᱱᱟᱣᱟ ᱞᱤᱝᱠ ᱟᱨ QR ᱱᱚᱸᱰᱮ ᱡᱷᱤᱡᱽ ᱛᱟᱦᱮᱱᱟ।",
+ "ps_off": "ᱵᱷᱮᱜᱟᱨ Passbook ᱥᱟᱭᱤᱴ ᱱᱤᱛᱚᱜ ᱵᱟᱝ ᱧᱟᱢᱚᱜ-ᱟ — ᱜᱷᱟᱨᱚᱣᱟᱞ ᱠᱚ ᱱᱚᱶᱟ ᱥᱟᱭᱤᱴ ᱪᱷᱚᱭ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ।",
+ "ps_how": "GitHub ᱨᱮ “passbook” ᱧᱩᱛᱩᱢ ᱨᱮᱭᱟᱜ ᱜᱚᱯᱚᱛ ᱨᱤᱯᱚᱡᱤᱴᱚᱨᱤ ᱛᱮᱭᱟᱨ ᱢᱮ, ᱯᱷᱟᱭᱤᱞ ᱠᱚ ᱟᱯᱞᱳᱰ ᱢᱮ ᱟᱨ Pages ᱪᱟᱞᱩ ᱢᱮ।",
+ "ps_open": "Passbook ᱮᱯ ᱯᱮᱡ ᱡᱷᱤᱡᱽ ᱢᱮ (ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱨᱮ ᱤᱱᱥᱴᱚᱞ ᱢᱮ)",
+ "ps_chk": "ᱫᱩᱦᱲᱟᱹ ᱪᱷᱮᱛᱟᱜ ᱢᱮ",
+ "ps_note": "ᱜᱷᱟᱨᱚᱣᱟᱞ ᱠᱚ Passbook ᱮᱯ ᱧᱟᱢᱟ; ᱟᱢ ᱥᱟᱶ ᱱᱚᱶᱟ ᱢᱩᱬᱩᱛ ᱮᱯ ᱛᱟᱦᱮᱱᱟ। ᱢᱤᱫ ᱯᱷᱚᱱ ᱨᱮ ᱵᱟᱨᱟᱭᱟᱜ ᱤᱱᱥᱴᱚᱞ ᱠᱟᱱᱟ।",
+ "ps_main_h": "ᱟᱢ ᱯᱷᱟᱹᱨᱟᱹᱛᱮ ᱪᱤᱴ, ᱨᱤᱱ ᱥᱮ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱠᱟᱢᱤ ᱪᱟᱞᱟᱜ-ᱟ ᱥᱮ?",
+ "ps_main_t": "ᱢᱩᱬᱩᱛ ᱮᱯ ᱧᱟᱢ ᱢᱮ — ᱪᱤᱴ ᱫᱚᱞ, ᱨᱤᱱ ᱟᱨ EMI, ᱛᱮᱞᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ।",
+ "ps_main_go": "ᱧᱟᱢ ᱢᱮ ›"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -15165,7 +15481,17 @@ I18N.brx = {
  "prof_h": "👤 प्रफाइल आरो बिफान",
  "prof_open": "खेव ›",
  "mods_f": "💰 सानफ्रोमबो फाइनान्स",
- "nav_ml": "लन"
+ "nav_ml": "लन",
+ "ps_h": "Passbook एप",
+ "ps_on": "आलादा Passbook एप चलाइनायाव — गोदान लिंक आरो QR बेयाव खेव।",
+ "ps_off": "आलादा Passbook साइट बेलायसो मोनथिया — ग्राहकखौ बे साइट बाहायनो।",
+ "ps_how": "GitHub आव “passbook” मुंनि रिपोजिटरि बनाव, फाइल अपलोड खालाम आरो Pages चालु खालाम।",
+ "ps_open": "Passbook एप पेज खेव (बे फोनआव इन्स्टल खालाम)",
+ "ps_chk": "फिन जाँच खालाम",
+ "ps_note": "ग्राहकखौ Passbook एप; नोंथाङाव बे मुख्य एप। इसे फोनआव निफ्राय इन्स्टल खालामनो हागौ।",
+ "ps_main_h": "नोंथांआ थाखाय चिट, लोन नाथाय फाइनान्स बेसाद खालामो?",
+ "ps_main_t": "मुख्य एप नाय — चिट दल, लोन आरो EMI, सानसिनि फाइनान्स।",
+ "ps_main_go": "नाय ›"
 };
 // </i18n-packs>
 
@@ -15374,7 +15700,7 @@ function hdrPaint() {
   const c = cfg();
   $('hdr-name').textContent = bizName();
   const ag = DB.get('agent') || {};
-  $('hdr-sub').textContent = [ag.town, ag.dist, ag.state].filter(Boolean).join(', ') || String(c.addr || '').trim() || tt('hdr_sub');
+  $('hdr-sub').textContent = [ag.town, ag.dist, ag.state].filter((v, i, a) => v && a.findIndex(z => String(z).trim().toLowerCase() === String(v).trim().toLowerCase()) === i).join(', ') || String(c.addr || '').trim() || tt('hdr_sub');
   $('hdr-date').textContent = hdrDate();
   document.title = bizName();
   try { localStorage.setItem('dfp_biz', bizName()); } catch (e) {}
@@ -15981,7 +16307,7 @@ function pbUrlNorm(v) {
   if (/^https?:\/\/[^/]*\.(firebaseio\.com|firebasedatabase\.app)(\/|$)/i.test(v)) return '';   // అది డేటాబేస్ అడ్రస్, వెబ్‌సైట్ కాదు
   return /^https?:\/\/[^\s/?#]+\.[^\s/?#]+/i.test(v) ? v : '';
 }
-const pbBase = () => pbUrlNorm(cfg().pbUrl) || (/^https?:$/.test(location.protocol) ? location.href.split('#')[0] : '');
+const pbBase = () => pbUrlNorm(cfg().pbUrl) || pbsActive() || (/^https?:$/.test(location.protocol) ? location.href.split('#')[0] : '');
 function paintPbStatus() {
   const el = $('s-pbst'); if (!el) return;
   const raw = String(($('s-pburl') || {}).value != null ? $('s-pburl').value : cfg().pbUrl || '').trim(), norm = pbUrlNorm(raw);
@@ -16783,7 +17109,7 @@ async function qsDetector() {
   try { if ('BarcodeDetector' in window) { const f = await BarcodeDetector.getSupportedFormats(); if (Array.isArray(f) && f.includes('qr_code')) QS.det = new BarcodeDetector({ formats: ['qr_code'] }); } } catch (e) {}
   return QS.det;
 }
-function qsStop() { QS.run++; QS.torch = false; if (QS.st) { try { QS.st.getTracks().forEach(t => t.stop()); } catch (e) {} QS.st = null; } }
+function qsStop() { QS.run++; QS.torch = false; if (QS.st) { try { QS.st.getTracks().forEach(t => t.stop()); } catch (e) {} QS.st = null; } (QS.cl || []).splice(0).forEach(f => { try { f(); } catch (e) {} }); }
 function qsGrab(src, max) {   // వీడియో / ఫోటో → చిన్న కాన్వాస్ → ImageData
   const w0 = src.videoWidth || src.naturalWidth || src.width, h0 = src.videoHeight || src.naturalHeight || src.height;
   if (!w0 || !h0) return null;
@@ -16808,28 +17134,31 @@ function pbLinkFrom(txt) {
 }
 function pbGoLink(txt) {
   const L = pbLinkFrom(txt); if (!L) { toast(tt('cw_bad'), false); return false; }
-  let same = true; try { const u = new URL(L.url, location.href); same = !/^https?:$/.test(u.protocol) || (u.origin === location.origin && u.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '')); } catch (e) {}
+  let same = true; try { const u = new URL(L.url, location.href); same = !/^https?:$/.test(u.protocol) || u.origin === location.origin; } catch (e) {}   // ఒకే ఆరిజిన్ (Main + Passbook సైట్లు) = ఒకే వాలెట్ → ఇక్కడే తెరుస్తాం
   qsStop(); closeModal(true);   // history.back() వద్దు: రీలోడ్‌తో పోటీ పడకుండా — మోడల్ ఎంట్రీనే కొత్త లింక్‌తో మారుస్తాం
   if (!same) { location.href = L.url; return true; }   // వేరే వెబ్‌సైట్ పాస్‌బుక్
   try { history.replaceState(null, '', location.pathname + (location.search || '') + L.h); } catch (e) { location.hash = L.h; }
   location.reload(); return true;
 }
-// 📷 స్కానర్ మోడల్ (వీడియో + ఫ్రేమ్ + 🔦 + 🖼️ ఫోటో + 🔗 లింక్)
+// 📷 స్కానర్ మోడల్ (వీడియో + ఫ్రేమ్ + 🔦 + 📸 కెమెరా యాప్‌తో ఫోటో + 🖼️ గ్యాలరీ + 🔗 లింక్)
+// కెమెరా అనుమతి లేకపోతే విండో మూసుకోదు/ఖాళీ అవదు: 📸 "ఫోటో తీయి" (ఫోన్ కెమెరా యాప్ — అనుమతి అవసరం లేదు) + అనుమతి ఇచ్చే స్టెప్స్ + 🔄 మళ్లీ ప్రయత్నం.
+// సెట్టింగ్స్‌లో అనుమతి ఇచ్చి తిరిగి రాగానే కెమెరా తనంతట తానే మొదలవుతుంది.
 async function qrScan(onText, title) {
-  qsStop(); const run = QS.run;
-  openModal(`<h3>📷 ${esc(title || tt('cw_add'))}</h3><div class="qs-box"><video id="qs-v" playsinline muted autoplay></video><div class="qs-frame"></div><div class="qs-line"></div></div>` +
-    `<div class="note" id="qs-st">${tt('qs_point')}</div>` +
-    `<div class="chtools"><button type="button" class="btn btn-sec" id="qs-torch" hidden>🔦 ${tt('qs_torch')}</button><button type="button" class="btn btn-sec" id="qs-photo">🖼️ ${tt('qs_photo')}</button></div>` +
-    `<input type="file" id="qs-file" accept="image/*" hidden>` +
+  qsStop(); const run = QS.run; QS.cl = QS.cl || [];
+  openModal(`<h3>📷 ${esc(title || tt('cw_add'))}</h3><div class="qs-box" id="qs-box"><video id="qs-v" playsinline muted autoplay></video><div class="qs-frame"></div><div class="qs-line"></div></div><div id="qs-deny" hidden></div>` +
+    `<div class="note" id="qs-st">${tt('qs_wait')}</div>` +
+    `<div class="chtools"><button type="button" class="btn btn-sec" id="qs-torch" hidden>🔦 ${tt('qs_torch')}</button><button type="button" class="btn btn-sec" id="qs-cap">📸 ${tt('qs_cap')}</button><button type="button" class="btn btn-sec" id="qs-photo">🖼️ ${tt('qs_photo')}</button></div>` +
+    `<input type="file" id="qs-capf" accept="image/*" capture="environment" hidden><input type="file" id="qs-file" accept="image/*" hidden>` +
     `<label class="mt12" for="cw-url">🔗 ${tt('cw_paste')}</label><input id="cw-url" autocomplete="off" inputmode="url" placeholder="https://…">` +
     `<button type="button" class="btn btn-p full mt8" id="qs-go">${tt('btn_save2')}</button><button type="button" class="btn btn-sec full mt8" id="qs-x">${tt('x_close')}</button>`);
-  const v = $('qs-v'), st = $('qs-st'), box = v.closest('.qs-box');
+  const v = $('qs-v'), st = $('qs-st'), box = $('qs-box'), dn = $('qs-deny');
   let bad = '';   // పాస్‌బుక్ కాని QR (ఉదా. UPI QR) → హెచ్చరిక చూపి స్కానింగ్ కొనసాగుతుంది, కెమెరా ఆగదు
   const done = txt => { if (run !== QS.run) return true; if (txt === bad) return false; if (onText(txt) === false) { bad = txt; st.innerHTML = '⚠️ ' + esc(tt('cw_bad')); return false; } qsBeep(); qsStop(); return true; };
   $('qs-go').onclick = () => { const t = $('cw-url').value.trim(); if (t) onText(t); };
   $('qs-x').onclick = () => { qsStop(); closeModal(); };
   $('qs-photo').onclick = () => $('qs-file').click();
-  $('qs-file').onchange = async e => {
+  $('qs-cap').onclick = () => $('qs-capf').click();
+  const onFile = async e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     st.textContent = '⏳'; let txt = null;
     try {
@@ -16838,38 +17167,70 @@ async function qrScan(onText, title) {
     if (!txt) st.innerHTML = '⚠️ ' + esc(tt('qs_nophoto')); else { bad = ''; done(txt); }
     e.target.value = '';
   };
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !/^https:$|^http:$/.test(location.protocol)) { box.hidden = true; st.innerHTML = '⚠️ ' + esc(tt('qs_nocam')); return; }
-  const start = async () => {
-    st.textContent = tt('qs_point'); box.hidden = false;
-    let s;
-    try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); }
-    catch (e) {
-      box.hidden = true;
-      const n = e && e.name, k = n === 'NotAllowedError' || n === 'SecurityError' ? 'qs_denied' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'qs_nocam' : 'qs_err';
-      st.innerHTML = '⚠️ ' + esc(tt(k)) + (k === 'qs_nocam' ? '' : `<br><button type="button" class="btn btn-sec mt8" id="qs-retry">🔄 ${tt('qs_retry')}</button>`);
-      const r = $('qs-retry'); if (r) r.onclick = start;
-      return;
+  $('qs-file').onchange = onFile; $('qs-capf').onchange = onFile;
+  const permState = async () => { try { const r = await navigator.permissions.query({ name: 'camera' }); return r; } catch (e) { return null; } };
+  const showDeny = async kind => {   // kind: blocked | dismissed | nocam | err
+    box.hidden = true; $('qs-torch').hidden = true; $('qs-cap').hidden = true;
+    const sa = cuStandalone(), ios = cuIOS(), and = cuAndroid(), inApp = cuInApp(), step = (n, t) => `<div class="igs"><span>${n}</span><div>${t}</div></div>`;
+    const why = kind === 'nocam' ? 'qs_nocam' : kind === 'dismissed' ? 'qs_dismissed' : kind === 'err' ? 'qs_err' : 'qs_blocked';
+    let how = '';
+    if (kind === 'blocked' || kind === 'dismissed') {
+      if (inApp && and) how = `<a class="btn btn-p full mt8" href="${esc(cuChromeIntent())}">🌐 ${tt('ig_chrome')}</a>`;
+      how += `<details class="qd-how"${kind === 'blocked' ? ' open' : ''}><summary>⚙️ ${tt('qs_how')}</summary>` +
+        (ios ? step(1, esc(tt('qs_h_ios1'))) + step(2, esc(tt('qs_h_ios2'))) : sa ? step(1, esc(tt('qs_h_sa1'))) + step(2, esc(tt('qs_h_sa2'))) : step(1, esc(tt('qs_h_br1'))) + step(2, esc(tt('qs_h_br2')))) +
+        step(3, esc(tt('qs_h_3'))) + (and ? `<div class="note left">${esc(tt('qs_h_os'))}</div>` : '') + `</details>`;
     }
-    if (run !== QS.run || !document.body.contains(v)) { s.getTracks().forEach(t => t.stop()); return; }
-    QS.st = s; v.srcObject = s; try { await v.play(); } catch (e) {}
-    const tr = s.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
-    if (caps && caps.torch) { const tb = $('qs-torch'); tb.hidden = false; tb.onclick = async () => { QS.torch = !QS.torch; try { await tr.applyConstraints({ advanced: [{ torch: QS.torch }] }); } catch (e) {} tb.classList.toggle('on', QS.torch); }; }
-    const det = await qsDetector(); let n = 0;
-    const tick = async () => {
-      if (run !== QS.run) return;
-      if (!document.body.contains(v)) { qsStop(); return; }
-      let txt = null;
-      if (!document.hidden && v.readyState >= 2) {
-        if (det) { try { const r = await det.detect(v); txt = r && r[0] && r[0].rawValue || null; } catch (e) {} }
-        if (!txt && (!det || n % 3 === 0)) { const im = qsGrab(v, 720); txt = im ? qrDecode(im, { fast: n % 4 !== 3 }) : null; }
-      }
-      n++;
-      if (txt && done(txt)) return;
-      setTimeout(tick, det ? 140 : 70);
-    };
-    tick();
+    dn.hidden = false;
+    dn.innerHTML = `<div class="qs-deny"><div class="qd-i">📷</div><b>${esc(tt('qs_dn_h'))}</b><p>${esc(tt(why))}</p>` +
+      `<button type="button" class="btn btn-p full" id="qs-cap2">📸 ${tt('qs_cap')}</button>` +
+      (kind === 'nocam' ? '' : `<button type="button" class="btn btn-sec full mt8" id="qs-retry">🔄 ${tt('qs_retry')}</button>`) + how + `</div>`;
+    const c2 = $('qs-cap2'); if (c2) c2.onclick = () => $('qs-capf').click();
+    const r = $('qs-retry'); if (r) r.onclick = () => start(true);
+    st.textContent = '';
   };
-  start();
+  const noCam = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !/^https:$|^http:$/.test(location.protocol);
+  if (noCam) { showDeny('nocam'); return; }
+  let starting = false;
+  const start = async manual => {
+    if (starting || run !== QS.run || QS.st) return; starting = true;
+    try {
+      const ps = await permState();
+      if (ps && ps.state === 'denied') { await showDeny('blocked'); return; }
+      dn.hidden = true; box.hidden = false; $('qs-cap').hidden = false; st.textContent = ps && ps.state === 'prompt' ? tt('qs_wait') : tt('qs_point');
+      let s;
+      try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); }
+      catch (e) {
+        if (run !== QS.run) return;
+        const n = e && e.name, p2 = await permState();
+        await showDeny(n === 'NotAllowedError' || n === 'SecurityError' ? (p2 && p2.state === 'prompt' ? 'dismissed' : 'blocked') : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'nocam' : 'err');
+        return;
+      }
+      if (run !== QS.run || !document.body.contains(v)) { s.getTracks().forEach(t => t.stop()); return; }
+      QS.st = s; v.srcObject = s; try { await v.play(); } catch (e) {}
+      st.textContent = tt('qs_point');
+      const tr = s.getVideoTracks()[0], caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+      if (caps && caps.torch) { const tb = $('qs-torch'); tb.hidden = false; tb.onclick = async () => { QS.torch = !QS.torch; try { await tr.applyConstraints({ advanced: [{ torch: QS.torch }] }); } catch (e) {} tb.classList.toggle('on', QS.torch); }; }
+      const det = await qsDetector(); let n = 0;
+      const tick = async () => {
+        if (run !== QS.run) return;
+        if (!document.body.contains(v)) { qsStop(); return; }
+        let txt = null;
+        if (!document.hidden && v.readyState >= 2) {
+          if (det) { try { const r = await det.detect(v); txt = r && r[0] && r[0].rawValue || null; } catch (e) {} }
+          if (!txt && (!det || n % 3 === 0)) { const im = qsGrab(v, 720); txt = im ? qrDecode(im, { fast: n % 4 !== 3 }) : null; }
+        }
+        n++;
+        if (txt && done(txt)) return;
+        setTimeout(tick, det ? 140 : 70);
+      };
+      tick();
+    } finally { starting = false; }
+  };
+  // సెట్టింగ్స్‌లో అనుమతి ఇచ్చి తిరిగి వచ్చిన వెంటనే (లేదా అనుమతి మారగానే) కెమెరా తనంతట తానే మొదలవుతుంది
+  const again = () => { if (run === QS.run && !QS.st && !document.hidden) start(false); };
+  document.addEventListener('visibilitychange', again); QS.cl.push(() => document.removeEventListener('visibilitychange', again));
+  permState().then(ps => { if (ps && run === QS.run) { ps.onchange = () => { if (ps.state === 'granted') again(); }; QS.cl.push(() => { ps.onchange = null; }); } });
+  start(false);
 }
 const pbAdd = () => qrScan(t => pbGoLink(t), tt('cw_add'));
 document.addEventListener('click', e => { if (e.target.closest('[data-pbadd]')) pbAdd(); });
@@ -18087,6 +18448,7 @@ function clReloginModal() {
 // <chit-engine>
 const chP = x => Math.round(num(x) * 100), chRP = p => rs(num(p) / 100);
 const CHP = {   // గ్రూప్ రకం ప్రీసెట్లు (ప్రతి గ్రూప్‌కు మార్చుకోవచ్చు)
+  step:     { mode: 'manual',  comm: 5, extra: 0,   to: 'winner', dv: 'all', wp: false },   // 💼 కమిషన్ చిట్టి: తీసుకున్నవారు నెలనెలా +X ఎక్కువ కడతారు → తీసుకునే మొత్తం ప్రతి నెల +X పెరుగుతుంది, ఏజెంట్ కమిషన్ స్థిరం
   equal:    { mode: 'draw',    comm: 0, extra: 0,   to: 'winner', dv: 'all', wp: false },
   late:     { mode: 'draw',    comm: 0, extra: 100, to: 'winner', dv: 'all', wp: false },
   auction:  { mode: 'auction', comm: 0, extra: 0,   to: 'winner', dv: 'all', wp: false },
@@ -18134,6 +18496,14 @@ function chLed(g, id, now) {
   }
   return { rows, due: due + fee, paid, pend: due + fee - paid, full, cm: ms.length, fee, late };
 }
+// ముందు తీసుకున్నవారు ఎంత వడ్డీ కడుతున్నట్టు? B = అప్పటివరకు కట్టినదానికంటే ఎక్కువగా అందిన సొమ్ము, rem = మిగిలిన వాయిదాలు. వాటి వర్తమాన విలువ B అయ్యే నెలవారీ రేటు. నష్టం లేకపోతే (rem ≤ B) null
+function chIntRate(B, rem) {
+  if (!(B > 0) || !rem.length || rem.reduce((a, b) => a + b, 0) <= B) return null;
+  const pv = r => rem.reduce((s, v, i) => s + v / Math.pow(1 + r, i + 1), 0);
+  let lo = 0, hi = 1; while (pv(hi) > B && hi < 64) hi *= 2;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (pv(m) > B) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
 // 📊 ప్లాన్: పూర్తయిన వాయిదాలు నిజమైన లెక్కలతో, మిగతావి అంచనాతో (పాటలో అంచనా పాట % తో). "kవ వాయిదాలో తీసుకుంటే లాభం/నష్టం" కూడా.
 function chPlan(g, bidPct) {
   const N = g.mem.length, G = JSON.parse(JSON.stringify(g)), rows = [], V = chP(g.mo) * N;
@@ -18157,6 +18527,8 @@ function chPlan(g, bidPct) {
   rows.forEach(r => {   // kవ వాయిదాలో తీసుకునే వ్యక్తి: ముందు (k వరకు) a0, తర్వాత a1 కడతాడు
     let pay = 0; rows.forEach(s => { pay += s.k <= r.k ? num(s.a0) : num(s.a1 == null ? s.a0 : s.a1); });
     r.pay = pay; r.gain = r.po - pay;
+    const paid = rows.filter(s => s.k <= r.k).reduce((a, s) => a + num(s.a0), 0);
+    r.irr = chIntRate(num(r.po) - paid, rows.filter(s => s.k > r.k).map(s => num(s.a1 == null ? s.a0 : s.a1)));
   });
   return rows;
 }
@@ -18179,7 +18551,7 @@ const chBy = id => { const g = DB.get('cg:' + id); return g ? JSON.parse(JSON.st
 const chAll = () => DB.list('cg:').map(g => JSON.parse(JSON.stringify(g)));
 const chSave = g => { g.t = Date.now(); DB.put('cg:' + g.id, g); };
 const chNextM = g => Math.max(0, ...Object.keys(g.cy).map(Number)) + 1;
-const chMd = g => g.mode === 'auction' ? 'a' : g.mode === 'manual' ? 'm' : num(g.rule.prizedExtra) > 0 ? 'l' : 'd';
+const chMd = g => g.stp ? 's' : g.mode === 'auction' ? 'a' : g.mode === 'manual' ? 'm' : num(g.rule.prizedExtra) > 0 ? 'l' : 'd';
 const chModeTxt = g => tt('ch_mode_' + chMd(g));
 const chExpMs = g => chDate(g, g.mem.length) + 62 * 864e5 + Math.max(0, Math.floor(num(cfg().grace))) * 864e5;
 const chMem = (g, mid) => g && g.mem.find(y => y.id === mid);
@@ -18336,6 +18708,7 @@ function chGroupPage(el) {
     `<div class="row"><span>${tt('ch_each_inst')} · ${esc(chPerTxt(g.per))}</span><b>${chRP(chP(g.mo))}${chA1(g) !== chP(g.mo) ? ' → ' + chRP(chA1(g)) + ' 🎯' : ''}</b></div>` +
     `<div class="row"><span>${s.cm >= s.N ? tt('ch_done') : esc(chKn(g.per, s.cm + 1)) + ' / ' + s.N}</span><b>${s.nd ? bdi(dmy(s.nd)) : ''}</b></div>` +
     (lc ? `<div class="row"><span>${esc(chKn(g.per, last))} · 🎯 ${bdi(esc(lw ? lw.name : ''))}</span><b>${chRP(lc.po)}</b></div>` : '') +
+    (num(g.comm) > 0 || s.cm && Object.values(g.cy).some(c => num(c.cm) > 0) ? `<div class="row"><span>💼 ${tt('ch_agent_sofar')}</span><b>${chRP(Object.values(g.cy).reduce((a, c) => a + num(c.cm) + num(c.rm), 0))}${(() => { try { return ' / ' + chRP(chPlan(g, 0).reduce((a, r) => a + num(r.cm), 0)); } catch (e) { return ''; } })()}</b></div>` : '') +
     `<div class="row"><span>${tt('ch_paid_now')}</span><b>${s.paidNow} / ${s.N}</b></div><div class="row"><span>${tt('ch_bal')}</span><b style="color:var(--${s.pend > 0 ? 'er' : 'ok'})">${chRP(s.pend)}</b></div></div>` +
     `<div class="chbar"><i style="width:${Math.round(100 * s.cm / s.N)}%"></i></div>` +
     (s.cm < s.N ? `<button type="button" class="btn btn-p full mt12" data-ch="month" data-g="${id}">${tt('ch_next_i', esc(chKn(g.per, s.cm + 1)))}</button>` : '') +
@@ -18351,7 +18724,7 @@ function chBack() { CHV.v = 'list'; closeModal(); chRender(); try { window.scrol
 
 // ---- గ్రూప్ ఫారమ్ (కొత్తది / మార్చడం) — ఒకే ఫారమ్
 function chForm(g) {
-  const ed = !!g, started = ed && Object.keys(g.cy).length > 0, pk = ed ? (g.mode === 'manual' ? 'manual' : g.mode === 'auction' ? (num(g.comm) > 0 ? 'auctionC' : 'auction') : (num(g.rule.prizedExtra) > 0 ? 'late' : 'equal')) : 'equal';
+  const ed = !!g, started = ed && Object.keys(g.cy).length > 0, pk = ed ? (g.stp ? 'step' : g.mode === 'manual' ? 'manual' : g.mode === 'auction' ? (num(g.comm) > 0 ? 'auctionC' : 'auction') : (num(g.rule.prizedExtra) > 0 ? 'late' : 'equal')) : 'step';
   const v = (k, d) => esc(String(ed ? (g[k] == null ? d : g[k]) : d));
   openModal(`<h3>${ed ? '✏️ ' + tt('ch_gedit') : tt('ch_new')}</h3><div class="g2"><div class="full2"><label for="cn-name">${tt('ch_name')}</label><input id="cn-name" autocomplete="off" value="${v('name', '')}"></div>` +
     `<div><label for="cn-mo">${tt('ch_monthly')}</label><input id="cn-mo" type="number" inputmode="decimal" min="1" value="${v('mo', '')}"></div>` +
@@ -18359,8 +18732,11 @@ function chForm(g) {
     `<div><label for="cn-per">${tt('ch_per')}</label><select id="cn-per">${CH_PER.map(p => `<option value="${p}"${(ed ? chPer(g) : '1') === p ? ' selected' : ''}>${esc(chPerTxt(p))}</option>`).join('')}</select></div>` +
     `<div><label for="cn-st">${tt('ch_start')}</label><input id="cn-st" type="date" value="${ed ? esc(g.start) : ymd(Date.now())}"></div>` +
     `<div class="full2"><label for="cn-pre">${tt('ch_preset')}</label><select id="cn-pre"${started ? ' disabled' : ''}>${Object.keys(CHP).map(k => `<option value="${k}"${k === pk ? ' selected' : ''}>${esc(tt('ch_p_' + k))}</option>`).join('')}</select></div>` +
+    `<div class="full2" id="cn-stw"><label>${tt('ch_vchips')}</label><div class="seg" id="cn-vch">${[25000, 50000, 100000].map(v => `<button type="button" data-v="${v}">${rs(v)}</button>`).join('')}</div></div>` +
     `<div id="cn-cmw"><label for="cn-cm">${tt('ch_comm')}</label><input id="cn-cm" type="number" inputmode="decimal" value="${ed ? num(g.comm) : 0}" min="0" max="50" step="any"></div>` +
     `<div id="cn-exw"><label for="cn-ex">${tt('ch_extra')}</label><input id="cn-ex" type="number" inputmode="decimal" value="${ed ? num(g.rule.prizedExtra) : 0}" min="0" step="any"></div>` +
+    `<div id="cn-sxw"><label for="cn-sx">${tt('ch_sx')}</label><input id="cn-sx" type="number" inputmode="decimal" min="0" step="any"${ed && g.stp ? ` data-man="1" value="${r2(num(g.mo1) - num(g.mo))}"` : ''}></div>` +
+    `<div class="note left full2" id="cn-stsum" style="margin:2px 0 0"></div>` +
     `<div id="cn-m1w"><label for="cn-m1">${tt('ch_mo1')}</label><input id="cn-m1" type="number" inputmode="decimal" min="0" step="any" value="${ed && num(g.mo1) > 0 ? num(g.mo1) : ''}"></div>` +
     `<div id="cn-pfw"><label for="cn-pf">${tt('ch_pofix')}</label><input id="cn-pf" type="number" inputmode="decimal" min="0" step="any" value="${ed && num(g.poFix) > 0 ? num(g.poFix) : ''}" placeholder="${esc(tt('ch_auto'))}"></div>` +
     `<div><label for="cn-lf">⏰ ${tt('ch_lf')}</label><input id="cn-lf" type="number" inputmode="decimal" min="0" step="any" value="${ed && num(g.lf) > 0 ? num(g.lf) : ''}" placeholder="0"></div>` +
@@ -18369,25 +18745,45 @@ function chForm(g) {
     `<div class="note left" id="cn-hint"></div>` + (ed ? `<div class="note left">${tt('ch_edit_note')}</div>` : `<div class="note left">${tt('ch_note')}</div>`) +
     `<button type="button" class="btn btn-sec full mt12" data-ch="fplan">📊 ${tt('ch_plan')}</button><div id="cn-plan"></div>` +
     `<button type="button" class="btn btn-p full mt8" data-ch="gsave"${ed ? ` data-g="${esc(g.id)}"` : ''}>${tt('btn_save2')}</button>`);
+  const stSync = auto => {   // 💼 కమిషన్ చిట్టి: చిట్టి విలువ ↔ నెలవారీ / పెరుగుదల / కమిషన్ — సారాంశం
+    if ($('cn-pre').value !== 'step') { $('cn-stsum').hidden = true; return; }
+    const mo = num($('cn-mo').value), n = Math.floor(num($('cn-n').value)), cm = num($('cn-cm').value), sx0 = $('cn-sx');
+    const V = r2(mo * n);
+    if (sx0 && (auto || !sx0.dataset.man) && V > 0) sx0.value = r2(V / 100);   // పెరుగుదల సాధారణంగా చిట్టి విలువలో 1%
+    const sx = num(sx0 && sx0.value), box = $('cn-stsum');
+    box.hidden = false;
+    if (!(V > 0 && n >= 2)) { box.textContent = ''; return; }
+    const ca = r2(V * cm / 100);
+    box.innerHTML = '💼 ' + esc(tt('ch_stsum', rs(V), cm, rs(ca), rs(V - ca), rs(V - ca + sx * (n - 1)), rs(mo), rs(mo + sx)));
+  };
   const pre = first => {
-    const k = $('cn-pre').value, p = CHP[k];
-    if (!first) { $('cn-cm').value = p.comm; $('cn-ex').value = p.extra; }
+    const k = $('cn-pre').value, p = CHP[k], stp = k === 'step';
+    if (!first) { $('cn-cm').value = p.comm; $('cn-ex').value = p.extra; if (stp) { const sx = $('cn-sx'); sx.dataset.man = ''; } }
     $('cn-cmw').hidden = !(p.mode === 'auction' || p.mode === 'manual'); $('cn-exw').hidden = p.mode === 'manual' || k === 'equal' || p.mode === 'auction';
-    $('cn-m1w').hidden = $('cn-pfw').hidden = p.mode !== 'manual'; $('cn-hint').innerHTML = esc(tt('ch_h_' + k));
+    $('cn-m1w').hidden = $('cn-pfw').hidden = p.mode !== 'manual' || stp; $('cn-stw').hidden = $('cn-sxw').hidden = !stp; $('cn-hint').innerHTML = esc(tt('ch_h_' + k)); stSync(false);
   };
   $('cn-pre').onchange = () => pre(false); pre(true);
+  ['cn-mo', 'cn-n', 'cn-cm'].forEach(i => { const e = $(i); if (e) e.addEventListener('input', () => stSync(false)); });
+  $('cn-sx').addEventListener('input', () => { $('cn-sx').dataset.man = '1'; stSync(false); });
+  $('cn-vch').addEventListener('click', e => {   // 25,000 / 50,000 / 1,00,000 — నెలవారీ = విలువ ÷ సభ్యులు
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    const V = num(b.dataset.v), n = Math.max(2, Math.floor(num($('cn-n').value)) || 20);
+    if (!$('cn-n').disabled && !(num($('cn-n').value) >= 2)) $('cn-n').value = n;
+    $('cn-mo').value = r2(V / n); $('cn-sx').dataset.man = ''; if (!(num($('cn-cm').value) > 0)) $('cn-cm').value = 5; stSync(true);
+    $$('#cn-vch button').forEach(x => x.classList.toggle('on', x === b));
+  });
 }
 function chFormRead(gOld) {
   const name = $('cn-name').value.trim().slice(0, 60), mo = num($('cn-mo').value), n = gOld ? gOld.mem.length : Math.floor(num($('cn-n').value));
-  const k = $('cn-pre').value, p = CHP[k], cm = num($('cn-cm').value), ex = num($('cn-ex').value), m1 = num($('cn-m1').value), pf = num($('cn-pf').value);
-  if (!name || !(mo >= 1) || !(n >= 2 && n <= 60) || !(cm >= 0 && cm <= 50) || !(ex >= 0) || !(m1 >= 0) || !(pf >= 0)) return null;
+  const k = $('cn-pre').value, p = CHP[k], cm = num($('cn-cm').value), ex = num($('cn-ex').value), m1 = num($('cn-m1').value), pf = num($('cn-pf').value), sx = num($('cn-sx').value);
+  if (!name || !(mo >= 1) || !(n >= 2 && n <= 60) || !(cm >= 0 && cm <= 50) || !(ex >= 0) || !(m1 >= 0) || !(pf >= 0) || (k === 'step' && !(sx >= 0))) return null;
   const g = gOld ? JSON.parse(JSON.stringify(gOld)) : { id: 'C' + Date.now().toString(36), mem: [], cy: {}, pays: [] };
   Object.assign(g, { name, mo: r2(mo), per: $('cn-per').value, start: $('cn-st').value || ymd(Date.now()), v: 2, lf: Math.max(0, r2(num($('cn-lf').value))), lgd: Math.max(0, Math.min(60, Math.floor(num($('cn-lgd').value)))) });
   if (num(g.lf) > 0 && (!gOld || num(gOld.lf) !== num(g.lf) || num(gOld.lgd) !== num(g.lgd))) g.lfFrom = Date.now();   // రుసుము పెట్టిన రోజు నుంచే (పాత వాయిదాలకు కాదు)
   if (!gOld || !Object.keys(gOld.cy).length) { g.mode = p.mode; }
   g.comm = g.mode === 'draw' ? 0 : cm;
   g.rule = Object.assign({ extraTo: p.to, dividendTo: p.dv, winnerCountsAsPrized: p.wp }, g.rule || {}, { prizedExtra: g.mode === 'draw' ? r2(k === 'equal' ? 0 : ex) : 0 });
-  if (g.mode === 'manual') { g.mo1 = m1 > 0 ? r2(m1) : 0; g.poFix = pf > 0 ? r2(pf) : 0; } else { delete g.mo1; delete g.poFix; }
+  if (g.mode === 'manual') { if (k === 'step') { g.mo1 = r2(mo + sx); g.poFix = 0; g.stp = 1; } else { g.mo1 = m1 > 0 ? r2(m1) : 0; g.poFix = pf > 0 ? r2(pf) : 0; delete g.stp; } } else { delete g.mo1; delete g.poFix; delete g.stp; }
   if (!gOld) {
     const lines = ($('cn-nm') ? $('cn-nm').value : '').split('\n').map(s => s.trim()).filter(Boolean);
     g.mem = Array.from({ length: n }, (_, i) => {
@@ -18411,9 +18807,22 @@ function chGroupSave(gid) {
   g.t = old ? old.t : Date.now(); chSave(g); chOpen(g.id);
 }
 // ---- 📊 ప్లాన్ / 🧮 కాలిక్యులేటర్
+const chMY = (g, t) => { const p = chPer(g); if (p === 'w' || p === 'f') return dm(t) + '/' + String(new Date(t).getFullYear()).slice(2); try { return new Date(t).toLocaleDateString(LANG === 'te' ? 'te-IN' : LANG === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short', year: '2-digit' }); } catch (e) { return dmy(t); } };
+function chPlanStep(g, rows, tot) {   // 💼 కమిషన్ చిట్టి: ఇరుకైన ఫోన్ స్క్రీన్‌కు సరిపోయే పట్టిక (కాలమ్‌లు 6)
+  const N = g.mem.length, a0 = chP(g.mo), a1 = chA1(g), col = rows.reduce((s, r) => s + num(r.po) + num(r.cm), 0);
+  return `<div class="kv"><div class="row"><span>${tt('ch_pot')}</span><b>${chRP(a0 * N)}</b></div><div class="row"><span>${tt('ch_col_a0')}</span><b>${chRP(a0)}</b></div><div class="row"><span>${tt('ch_col_a1')} 🎯</span><b>${chRP(a1)}</b></div>` +
+    `<div class="row"><span>💼 ${tt('ch_comm')}</span><b>${num(g.comm)}% = ${chRP(Math.round(a0 * N * num(g.comm) / 100))}</b></div></div>` +
+    `<div class="note left">${tt('ch_plan_note')}</div>` +
+    `<div class="chtbl stp"><table><thead><tr><th>#</th><th>${tt('csv_date')}</th><th>${tt('ch_col')}</th><th>${tt('ch_gets')}</th><th>${tt('ch_agent')}</th><th>${tt('ch_col_gain')}</th></tr></thead><tbody>` +
+    rows.map(r => `<tr class="${r.real ? 'real' : ''}"><td>${r.k}</td><td>${bdi(esc(chMY(g, r.dt)))}</td><td>${chRP(num(r.po) + num(r.cm))}</td><td><b>${chRP(r.po)}</b></td><td>${chRP(r.cm)}</td>` +
+      `<td style="color:var(--${r.gain >= 0 ? 'ok' : 'er'})">${r.gain >= 0 ? '+' : '−'}${chRP(Math.abs(r.gain))}${r.irr == null ? '' : `<small>${(r.irr * 100).toFixed(1)}%/${tt('ch_mo_s')}</small>`}</td></tr>`).join('') + `</tbody></table></div>` +
+    `<div class="kv mt8"><div class="row"><span>${tt('ch_col_tot')}</span><b>${chRP(col)}</b></div><div class="row"><span>💼 ${tt('ch_agent_tot')}</span><b>${chRP(tot)}</b></div></div>` +
+    `<div class="note left">${tt('ch_gain_note')} ${tt('ch_rate_note')}</div>`;
+}
 function chPlanHtml(g) {
   const N = g.mem.length, auc = g.mode === 'auction', bp = CHS.bp == null ? 20 : CHS.bp;
   const rows = chPlan(g, bp), tot = rows.reduce((s, r) => s + num(r.cm), 0);
+  if (g.stp) return chPlanStep(g, rows, tot);
   return `<div class="note left">${tt('ch_plan_note')}</div>` +
     (auc ? `<label for="cp-bp">${tt('ch_bidpct')}</label><input id="cp-bp" type="number" inputmode="decimal" min="0" max="60" value="${bp}">` : '') +
     `<div class="chtbl"><table><thead><tr><th>#</th><th>${tt('csv_date')}</th><th>${tt('ch_col_a0')}</th><th>${tt('ch_col_a1')}</th><th>${tt('ch_payout')}</th><th>${tt('ch_col_gain')}</th></tr></thead><tbody>` +
@@ -18425,7 +18834,7 @@ function chPlanHtml(g) {
 function chPlanModal(g, back) {
   let h; try { h = chPlanHtml(g); } catch (e) { toast(tt('ch_bad'), false); return; }
   CHS.plan = { g, back };
-  openModal(`<h3>📊 ${tt('ch_plan')} · ${bdi(esc(g.name || ''))}</h3><div id="cp-box">${h}</div>` +
+  openModal(`<h3 style="margin-bottom:22px">📊 ${tt('ch_plan')} · ${bdi(esc(g.name || ''))}</h3><div id="cp-box">${h}</div>` +
     `<button type="button" class="btn btn-sec full mt12" data-ch="x">${tt('x_close')}</button>`);
 }
 function chFormPlan() {
@@ -19561,7 +19970,7 @@ async function adRefresh(force) {
   if (AD.busy || (!force && Date.now() - AD.t < 6 * 36e5) || !/^https?:$/.test(location.protocol)) return;
   AD.busy = true;
   try {
-    const r = await lvFetch('app-config.json?ts=' + Math.floor(Date.now() / 36e5), {}, 8000);
+    const r = await lvFetch((window.DFP_SITE === 'pb' && window.DFP_MAIN ? window.DFP_MAIN : '') + 'app-config.json?ts=' + Math.floor(Date.now() / 36e5), {}, 8000);   // Passbook సైట్ కూడా Main సైట్ లోని ఒకే app-config.json వాడుతుంది
     if (r.ok) { const j = await r.json(), ads = adClean(j && j.promo && j.promo.ads); lvLS.set('dfp_promo', { t: Date.now(), ads }); const ch = JSON.stringify(ads) !== JSON.stringify(AD.list); AD.list = ads; AD.t = Date.now(); if (ch) adPaint(); }
   } catch (e) {} finally { AD.busy = false; }
 }
@@ -19580,13 +19989,56 @@ function adPaint() {
   if (!document.body.classList.contains('pbmode')) { try { if (curTab === 'chit') chRender(); else if (curTab === 'ml') mlRender(); } catch (e) {} adSettings(); }
   const pb = document.getElementById('ad-pb'); if (pb) pb.innerHTML = adSlot('customer', document.getElementById('cuh') ? 'wallet' : 'passbook');
 }
-function adSettings() { const el = $('s-ads'); if (!el) return; const L = adActive('agent'); el.hidden = !L.length; el.innerHTML = L.length ? `<h2>🧩 ${tt('ad_apps')}</h2>` + L.map(a => adCard(a, 'settings')).join('') : ''; }
+function adSettings() { try { psPaint(); } catch (e) {} const el = $('s-ads'); if (!el) return; const L = adActive('agent'); el.hidden = !L.length; el.innerHTML = L.length ? `<h2>🧩 ${tt('ad_apps')}</h2>` + L.map(a => adCard(a, 'settings')).join('') : ''; }
 function adCust() {   // కస్టమర్ పాస్‌బుక్ / వాలెట్ కింద (పేజీ మళ్లీ గీసినా మారదు)
+  try { psCust(); } catch (e) {}
   if (document.getElementById('ad-pb')) return; const d = document.createElement('div'); d.id = 'ad-pb'; d.className = 'wrap'; document.body.appendChild(d); d.innerHTML = adSlot('customer', document.getElementById('cuh') ? 'wallet' : 'passbook');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-adx]'); if (!b) return; e.preventDefault(); const m = adHidden(); m[b.dataset.adx] = Date.now() + 7 * 864e5; lvLS.set('dfp_ad_x', m); const s = b.closest('.adslot') || b.closest('.adc'); if (s) s.remove(); });
 setTimeout(() => { adLoad(); adSettings(); adRefresh(); }, 3500);
 // </v37ads>
+// <v38site> 📖 Passbook యాప్ + 🏪 Main యాప్ = రెండు వేర్వేరు చిరునామాలు (వేరే GitHub repo) → ఒకే ఫోన్‌లో రెండూ వేర్వేరు యాప్‌లుగా ఇన్‌స్టాల్ అవుతాయి.
+// ఒకే ఫోల్డర్‌లో రెండూ ఉంటే Android రెండో యాప్‌ను "ఇప్పటికే ఇన్‌స్టాల్" అనుకుంటుంది. Passbook సైట్ దొరికితే కొత్త లింకులు/QR అక్కడికే వెళ్తాయి; దొరకకపోతే ఇదే సైట్ (ఏమీ చెడిపోదు).
+const SITE = { pb: window.DFP_SITE === 'pb', main: String(window.DFP_MAIN || ''), pbDef: String(window.DFP_PB || ''), busy: false };
+const dirOf = u => String(u || '').split(/[?#]/)[0].replace(/[^/]*$/, '');
+const siteDir = u => { u = pbUrlNorm(u); if (!u) return ''; u = u.split(/[?#]/)[0]; return u.endsWith('/') ? u : /\.[a-z0-9]+$/i.test(u.split('/').pop()) ? dirOf(u) : u + '/'; };
+const pbsGet = () => { const o = lvLS.get('dfp_pbs'); return o && typeof o === 'object' ? o : {}; };
+function pbsActive() { const o = pbsGet(); return window.DFP_SITE !== 'pb' && o.ok && o.u && Date.now() - num(o.t) < 7 * 864e5 ? String(o.u) : ''; }   // సిద్ధంగా ఉన్న Passbook సైట్ (లేకపోతే '')
+async function pbsCheck(force) {
+  if (SITE.pb || SITE.busy || !/^https?:$/.test(location.protocol) || window.isSecureContext === false) return;
+  const o = pbsGet();
+  if (!force && o.t && Date.now() - num(o.t) < (o.ok ? 12 * 36e5 : 18e5)) return;   // ఉంటే 12 గంటలకోసారి, లేకపోతే అరగంటకోసారి చూస్తుంది
+  SITE.busy = true;
+  try {
+    let cfgU = o.cfg || '';   // app-config.json: "passbook": "https://…/passbook/"  ("off" = ఈ విభజన వద్దు)
+    try { const r = await lvFetch('app-config.json?ts=' + Math.floor(Date.now() / 36e5), {}, 8000); if (r.ok) { const j = await r.json(); cfgU = j && typeof j.passbook === 'string' ? j.passbook.trim() : ''; } } catch (e) {}
+    const u = cfgU === 'off' ? '' : siteDir(cfgU || SITE.pbDef); let ok = false;
+    if (u && u !== dirOf(location.href)) { try { const r = await lvFetch(u + 'customer.webmanifest?ts=' + Date.now(), {}, 8000); ok = !!r.ok; if (ok) { const j = await r.json(); ok = !!(j && j.start_url); } } catch (e) { ok = false; } }
+    lvLS.set('dfp_pbs', { cfg: cfgU, u, ok, t: Date.now() });
+  } finally { SITE.busy = false; }
+  try { psPaint(); } catch (e) {}
+}
+// Android: Chrome లో నేరుగా తెరవడానికి (ఇన్‌స్టాల్ చేసిన యాప్ లోపల నుంచి తెరిస్తే Chrome ట్యాబ్ — ఇన్‌స్టాల్ బటన్ అక్కడ పనిచేస్తుంది)
+function siteHref(u) { if (!/android/i.test(navigator.userAgent)) return u; try { const x = new URL(u); return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; } catch (e) { return u; } }
+function psPaint() {   // ⚙️ సెట్టింగ్స్ లో 📖 Passbook యాప్ కార్డ్ (Main సైట్ లోనే)
+  const el = $('s-pbs'); if (!el) return;
+  const o = pbsGet(), act = pbsActive(), cand = o.cfg === 'off' ? '' : siteDir(o.cfg || SITE.pbDef);
+  if (SITE.pb || !cand) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<h2>📖 ${tt('ps_h')}</h2><div class="note left">${act ? `<b class="ok">✅ ${esc(tt('ps_on'))}</b><br><small>${esc(act)}</small>` : `<b class="er">⚠️ ${esc(tt('ps_off'))}</b><br><small>${esc(tt('ps_how'))}</small>`}</div>` +
+    (act ? `<a class="btn btn-p full mt8" href="${esc(siteHref(act + '?app=c'))}" target="_blank" rel="noopener">📲 ${esc(tt('ps_open'))}</a>` : '') +
+    `<button type="button" class="btn btn-sec full mt8" id="ps-chk">🔄 ${esc(tt('ps_chk'))}</button><div class="note left">${esc(tt('ps_note'))}</div>`;
+}
+document.addEventListener('click', async e => { if (!e.target.closest('#ps-chk')) return; await pbsCheck(true); psPaint(); toast(pbsActive() ? '✅ ' + esc(tt('ps_on')) : '⚠️ ' + esc(tt('ps_off')), !!pbsActive()); });
+function psCust() {   // కస్టమర్ పాస్‌బుక్ / వాలెట్ కింద: "మీరే చిట్టి / అప్పుల వ్యాపారం చేస్తారా? Main యాప్ తీసుకోండి" (Passbook సైట్ లోనే)
+  if (!SITE.main || document.getElementById('ps-main')) return;
+  const hx = adHidden(); if (num(hx.psmain) > Date.now()) return;
+  const d = document.createElement('div'); d.id = 'ps-main'; d.className = 'wrap';
+  d.innerHTML = `<div class="adslot"><div class="adc"><a href="${esc(siteHref(SITE.main))}" target="_blank" rel="noopener" class="adl"><span class="adi">🏪</span><span class="adt"><b>${esc(tt('ps_main_h'))}</b><small>${esc(tt('ps_main_t'))}</small></span><span class="adgo">${esc(tt('ps_main_go'))}</span></a><button type="button" class="adx" data-adx="psmain" aria-label="✕">✕</button></div></div>`;
+  const ad = document.getElementById('ad-pb'); if (ad) document.body.insertBefore(d, ad); else document.body.appendChild(d);
+}
+setTimeout(() => pbsCheck(false), 2500);
+// </v38site>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
