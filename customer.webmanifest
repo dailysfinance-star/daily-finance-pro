@@ -2,7 +2,7 @@
   "id": "./?app=c",
   "name": "Passbook — Daily Finance",
   "short_name": "Passbook",
-  "description": "Your live loan passbook: schedule, payments, balance and UPI pay",
+  "description": "Your live passbook for chit, loan and EMI accounts: dues, payments, receipts and UPI pay — all your providers in one app",
   "start_url": "./?app=c",
   "scope": "./",
   "display": "standalone",
@@ -27,6 +27,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
+  "screenshots": [
+    {
+      "src": "shot-passbook.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Your live passbook — dues, payments and UPI pay"
     }
   ]
 }

@@ -1,9 +1,9 @@
-/* Daily Finance Pro v3.5 — service worker
+/* Daily Finance Pro v3.7 — service worker
    • తెరిచే వేగం: యాప్ ఫైల్ ఫోన్‌లోని కాపీ నుంచి వెంటనే తెరుచుకుంటుంది (నెట్ కోసం ఆగదు); వెనుక తాజా వెర్షన్ డౌన్‌లోడ్ అవుతుంది.
    • కొత్త వెర్షన్ దొరికితే: యాప్ తెరిచిన మొదటి 5 సెకన్లలో (మీరు ఏమీ నొక్కకపోతే) తనంతట తానే కొత్తదానికి మారుతుంది; లేకపోతే తర్వాత తెరిచినప్పుడు.
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
-const V = 'dfp-v36d';
+const V = 'dfp-v37a';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -33,6 +33,11 @@ async function refresh(r) {                         // నెట్ నుంచ
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin) return;
+  if (/\/app-config\.json$/.test(u.pathname)) {                 // యజమాని సెట్టింగ్స్ (Drive / 📣 ప్రకటనలు): ఎప్పుడూ తాజాది ముందు, నెట్ లేకపోతే కాపీ
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put('app-config.json', cp)).catch(() => {}); } return res; })
+      .catch(async () => (await caches.match('app-config.json')) || Response.error()));
+    return;
+  }
   e.respondWith((async () => {
     const hit = await caches.match(r.mode === 'navigate' ? 'index.html' : r, { ignoreSearch: true });
     const net = refresh(r);

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Daily Finance Pro",
   "short_name": "Finance",
-  "description": "Daily / weekly finance collection — loans, collections, passbooks and live customer sync",
+  "description": "Chit groups, loans & EMI (monthly interest, bank EMIs) and daily finance — every payment saved as proof, live customer passbooks",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -28,6 +28,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
+  "screenshots": [
+    {
+      "src": "shot-agent.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Loans & EMI — dues, interest and every payment as proof"
     }
   ]
 }
