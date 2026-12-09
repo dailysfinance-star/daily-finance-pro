@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Daily Finance Pro",
-  "short_name": "Finance",
-  "description": "Chit groups, loans & EMI (monthly interest, bank EMIs) and daily finance — every payment saved as proof, live customer passbooks",
+  "name": "Finance Pro — Daily Finance · Chits · Loans",
+  "short_name": "Finance Pro",
+  "description": "Daily finance collections, chit groups (commission chits) and loans & EMI in one app — every payment saved as proof, live customer passbooks",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

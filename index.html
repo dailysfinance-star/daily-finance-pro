@@ -35,7 +35,7 @@ try{if(window.DFP_SITE==='pb'&&!/[?&](app=c|lv=|pb=)/.test(location.search)&&!/^
   l.rel = 'manifest'; l.href = c ? 'customer.webmanifest' : 'manifest.webmanifest'; h.appendChild(l);
   a.rel = 'apple-touch-icon'; a.href = c ? 'icon-pb-192.png' : 'icon-192.png'; h.appendChild(a);
   if (c) { document.title = 'Passbook'; var m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m) m.content = 'Passbook'; } })();</script>
-<title>Daily Finance</title>
+<title>Finance Pro</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
 <style>
 :root{--p:#15803d;--pd:#166534;--pl:#bbf7d0;--px:#f0fdf4;--bg:#f4f6f5;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ok:#15803d;--er:#dc2626}
@@ -271,7 +271,7 @@ body.pbmode{padding:0!important}
 @media (min-width:768px){
   html:not(.vm-m) body{padding-bottom:0;padding-left:230px}
   html:not(.vm-m) .bnav{top:0;right:auto;width:230px;flex-direction:column;justify-content:flex-start;padding:68px 10px 0;border-top:0;background:linear-gradient(180deg,var(--pd),var(--p));box-shadow:2px 0 10px rgba(0,0,0,.12)}
-  html:not(.vm-m) .bnav:before{content:"💰 Daily Finance Pro";position:absolute;top:20px;left:18px;color:#fff;font-weight:700;font-size:17px}
+  html:not(.vm-m) .bnav:before{content:"💰 Finance Pro";position:absolute;top:20px;left:18px;color:#fff;font-weight:700;font-size:17px}
   html:not(.vm-m) .bnav button{flex:none;flex-direction:row;gap:12px;padding:13px 14px;font-size:14px;color:rgba(255,255,255,.82);border-radius:9px;justify-content:flex-start;margin-bottom:4px}
   html:not(.vm-m) .bnav button.on{background:rgba(255,255,255,.2);color:#fff}
   html:not(.vm-m) .bnav button.on:before{display:none}
@@ -286,7 +286,7 @@ body.pbmode{padding:0!important}
 }
 html.vm-d body{padding-bottom:0;padding-left:230px}
 html.vm-d .bnav{top:0;right:auto;width:230px;flex-direction:column;justify-content:flex-start;padding:68px 10px 0;border-top:0;background:linear-gradient(180deg,var(--pd),var(--p));box-shadow:2px 0 10px rgba(0,0,0,.12)}
-html.vm-d .bnav:before{content:"💰 Daily Finance Pro";position:absolute;top:20px;left:18px;color:#fff;font-weight:700;font-size:17px}
+html.vm-d .bnav:before{content:"💰 Finance Pro";position:absolute;top:20px;left:18px;color:#fff;font-weight:700;font-size:17px}
 html.vm-d .bnav button{flex:none;flex-direction:row;gap:12px;padding:13px 14px;font-size:14px;color:rgba(255,255,255,.82);border-radius:9px;justify-content:flex-start;margin-bottom:4px}
 html.vm-d .bnav button.on{background:rgba(255,255,255,.2);color:#fff}
 html.vm-d .bnav button.on:before{display:none}
@@ -454,10 +454,18 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
 .chtbl.stp th{white-space:normal;line-height:1.15;vertical-align:bottom}
 #cn-vch{display:flex;gap:6px;flex-wrap:wrap}#cn-vch button{flex:1 1 auto}
 </style>
+
+<style id="v39-css">
+.psmv{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:#eef2ff;border:1.5px solid #c7d2fe;font-weight:600;font-size:14px;line-height:1.4}
+.lrow.chtk{background:linear-gradient(90deg,rgba(22,163,74,.07),transparent 60%)}
+#cm-cmq{display:flex;flex-wrap:wrap;gap:6px}#cm-cmq button{flex:1 1 auto;font-size:12.5px;padding:7px 6px}
+#cn-vh{color:var(--mu,#64748b);font-weight:600}
+</style>
+<style>.lg-tag{font-size:13px;font-weight:700;opacity:.9;margin-top:4px;letter-spacing:.2px}.sp-tag{font-size:12.5px;opacity:.85;margin-top:6px;font-weight:600}</style>
 </head>
 <body>
-<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Daily Finance</div><div class="sp-bar"><i></i></div></div></div>
-<script>try{var _b=localStorage.getItem('dfp_biz');if(_b)document.getElementById('sp-nm').textContent=_b;}catch(e){}</script>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
+<script>try{var _b=localStorage.getItem('dfp_biz');if(_b&&_b!=='Daily Finance')document.getElementById('sp-nm').textContent=_b;var _t=localStorage.getItem('dfp_tag');document.getElementById('sp-tag').textContent=_t||'Daily Finance · Chits · Loans';}catch(e){}</script>
 <div id="lock" hidden><div class="lk-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="lk-nm"></div><div class="lk-h" data-i18n="lk_h">App locked</div>
   <button type="button" class="lk-fp" id="lk-go" data-i18n-aria="lk_btn" aria-label="Unlock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3 3 0 0 0-3 3c0 2.2-.4 4-1.2 5.6"/><path d="M12 7a7 7 0 0 0-7 7c0 1.5-.2 3-.7 4.3"/><path d="M15 14c0 3-.5 5.2-1.6 7"/><path d="M12 3a11 11 0 0 1 8.6 4.2"/><path d="M18.4 11.2c.4.9.6 1.8.6 2.8 0 1.2-.1 2.3-.4 3.4"/><path d="M12 14v1.5c0 2-.3 3.8-1 5.5"/></svg></button>
   <div class="lk-t" data-i18n="lk_touch">Use your fingerprint or screen lock to open</div><div class="lk-msg" id="lk-msg" role="status" aria-live="polite"></div>
@@ -465,7 +473,7 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
   <div id="lk-pinw" hidden><input id="lk-pin" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password"><button type="button" class="btn btn-p full mt8" id="lk-go2" data-i18n="li_go">🔐 Login</button></div></div></div>
 <header class="top">
   <div class="lg">💰</div>
-  <h1><span class="nm" id="hdr-name" dir="auto">Daily Finance</span><small id="hdr-sub" dir="auto"></small></h1>
+  <h1><span class="nm" id="hdr-name" dir="auto">Finance Pro</span><small id="hdr-sub" dir="auto"></small></h1>
   <button type="button" id="hdr-lv" class="sdot" hidden aria-label="Status"></button>
   <button type="button" class="hvm" id="hdr-vm" data-i18n-aria="vm_h" aria-label="View">📱</button>
   <select class="hsel" id="lang-sel" aria-label="Language"></select>
@@ -552,7 +560,7 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
   <!-- ============ 0. లాగిన్ (మొబైల్ / Gmail + PIN) ============ -->
   <section id="t-login" class="tab">
     <div class="lg-wrap">
-      <div class="lg-hero"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="lg-app">Daily Finance</div><div class="lg-sub" data-i18n="li_sub"></div></div>
+      <div class="lg-hero"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="lg-app">Finance Pro</div><div class="lg-tag" data-i18n="app_tag">Daily Finance · Chits · Loans</div><div class="lg-sub" data-i18n="li_sub"></div></div>
       <form class="card lg-card" id="li-form" novalidate autocomplete="on">
         <div class="seg" id="li-mode"><button type="button" data-m="m" class="on" data-i18n="li_m">📱 Mobile</button><button type="button" data-m="g" data-i18n="li_g">✉️ Gmail</button></div>
         <input id="li-id" name="username" type="tel" inputmode="numeric" maxlength="14" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="ID">
@@ -646,7 +654,7 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Daily Finance Pro v3.7</div>
+    <div class="note" id="s-ver">Finance Pro v3.9 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -1668,7 +1676,7 @@ const I18N = {
     ch_h_step: 'మన ఊరి చిట్టి పద్ధతి: తీసుకునే ముందు అందరూ ఒకేలా కడతారు; తీసుకున్నాక కొంచెం ఎక్కువ (ఎక్స్‌ట్రా) కడతారు. అందుకే తీసుకునే మొత్తం ప్రతి వాయిదాకు పెరుగుతుంది, ఏజెంట్‌కు ప్రతిసారీ స్థిర కమిషన్ (చిట్టి విలువలో 5%) వస్తుంది. ముందు తీసుకున్నవారు ఆ ఎక్స్‌ట్రా వడ్డీలా కడతారు; తర్వాత తీసుకున్నవారికి ఎక్కువ వస్తుంది.',
     ch_vchips: 'చిట్టి విలువ (త్వరగా ఎంచుకోండి)',
     ch_sx: 'తీసుకున్నాక ఎక్స్‌ట్రా (వాయిదాకు ₹)',
-    ch_stsum: 'చిట్టి విలువ {0} · ఏజెంట్ కమిషన్ {1}% = ప్రతి వాయిదాకు {2}. 1వ వాయిదాలో తీసుకునేవారికి {3}, చివరి వాయిదాలో {4} వరకు పెరుగుతుంది. తీసుకునే ముందు ఒక్కొక్కరు {5}; తీసుకున్నాక {6} కడతారు.',
+    ch_stsum: 'చిట్టి విలువ {0} · ఏజెంట్ కమిషన్ {1}% = ప్రతి వాయిదాకు {2}. 1వ వాయిదాలో తీసుకునేవారికి {3}, చివరి వాయిదాలో {4}. తీసుకునే ముందు ఒక్కొక్కరు {5}; తీసుకున్నాక {6} కడతారు.',
     ch_gets: 'అందేది',
     ch_agent: 'ఏజెంట్',
     ch_agent_tot: 'ఏజెంట్ కమిషన్ (మొత్తం)',
@@ -1678,14 +1686,25 @@ const I18N = {
     ch_rate_note: 'ఎరుపు నష్టం కింద చిన్న % = ముందు తీసుకున్నవారు వాడుకున్న సొమ్ముకు నెలకు కడుతున్న వడ్డీ. ఆకుపచ్చ = లాభం, వడ్డీ లేదు.',
     ps_h: 'Passbook యాప్',
     ps_on: 'వేరే Passbook యాప్ సిద్ధంగా ఉంది — కొత్త లింకులు, QR లు దానికే వెళ్తాయి.',
-    ps_off: 'వేరే Passbook సైట్ ఇంకా దొరకలేదు — కస్టమర్లు ఇదే సైట్ వాడుతున్నారు.',
+    ps_off: 'వేరే Passbook సైట్ ఇంకా దొరకలేదు — అందుకే ఫోన్‌లో ఒక్క యాప్ మాత్రమే (Main లేదా Passbook) ఉంటుంది. రెండు యాప్‌లు కావాలంటే GitHub లో “passbook” repo చేయండి.',
     ps_how: 'GitHub లో “passbook” పేరుతో రెండో repository చేసి, ZIP లోని “passbook” ఫోల్డర్ ఫైళ్లు అప్‌లోడ్ చేసి, Pages ఆన్ చేయండి (README స్టెప్ 2). ఈ చెక్ తనంతట తానే మళ్లీ జరుగుతుంది.',
     ps_open: 'Passbook యాప్ పేజీ తెరవండి (ఈ ఫోన్‌లో ఇన్‌స్టాల్)',
     ps_chk: 'మళ్లీ చెక్ చేయి',
     ps_note: 'కస్టమర్లకు Passbook యాప్, మీకు ఈ Main యాప్. ఒకే ఫోన్‌లో రెండూ ఇన్‌స్టాల్ అవుతాయి.',
     ps_main_h: 'మీరే చిట్టి / అప్పుల / ఫైనాన్స్ వ్యాపారం చేస్తారా?',
     ps_main_t: 'Main యాప్ తీసుకోండి — చిట్టి గ్రూపులు, అప్పులు & EMI, డైలీ ఫైనాన్స్.',
-    ps_main_go: 'తీసుకోండి ›'
+    ps_main_go: 'తీసుకోండి ›',
+    ch_value: 'చిట్టి విలువ ₹',
+    ch_value_ph: 'ఉదా: 150000 · 200000 · 300000 · 500000',
+    ch_lakh: 'లక్షలు',
+    ch_per_inst: 'ప్రతి వాయిదాకు',
+    ch_of_value: 'చిట్టి విలువలో',
+    ch_sx_note: '0 పెడితే ఎక్స్‌ట్రా లేదు. ఎంతైనా పెట్టుకోవచ్చు (ఎక్కువ / తక్కువ). మైనస్ (−) పెడితే తీసుకున్నాక తక్కువ కడతారు.',
+    ch_agent_c: 'ఏజెంట్ కమిషన్',
+    ps_mv_t: 'ఈ పాస్‌బుక్ వేరే Passbook యాప్‌లో తెరుచుకుంటుంది.',
+    ps_mv_old: 'కొత్త వేరే Passbook యాప్ సిద్ధం. దాన్ని ఇన్‌స్టాల్ చేయండి — తర్వాత ఈ పాత ఐకాన్ తీసేయవచ్చు.',
+    ps_mv_go: '📲 Passbook యాప్ తెరవండి',
+    app_tag: 'డైలీ ఫైనాన్స్ · చిట్టీలు · లోన్లు'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -2339,7 +2358,7 @@ const I18N = {
     ch_h_step: 'The usual local chit: everyone pays the same before taking; after taking, each pays a little extra. So the amount the taker gets rises every instalment, and the agent keeps a fixed commission (5% of the chit value) every time. Early takers pay the extra like interest; later takers get more.',
     ch_vchips: 'Chit value (quick pick)',
     ch_sx: 'Extra after taking (₹ per instalment)',
-    ch_stsum: 'Chit value {0} · agent commission {1}% = {2} every instalment. The taker gets {3} in the 1st instalment, rising to {4} in the last. Before taking each pays {5}; after taking {6}.',
+    ch_stsum: 'Chit value {0} · agent commission {1}% = {2} every instalment. The taker gets {3} in the 1st instalment and {4} in the last. Before taking each pays {5}; after taking {6}.',
     ch_gets: 'Taker gets',
     ch_agent: 'Agent',
     ch_agent_tot: 'Agent commission (total)',
@@ -2349,14 +2368,25 @@ const I18N = {
     ch_rate_note: 'The small % under a red loss = the monthly interest an early taker effectively pays on the money used. Green = gain, no interest.',
     ps_h: 'Passbook app',
     ps_on: 'Separate Passbook app is active — new links and QR codes open it.',
-    ps_off: 'Separate Passbook site not found yet — customers use this same site.',
+    ps_off: 'Separate Passbook site not found yet — so a phone can keep only ONE app (Main or Passbook). To get two apps, create the “passbook” repository.',
     ps_how: 'Create a second GitHub repository named “passbook”, upload the files of the ZIP\'s “passbook” folder and turn on Pages (README step 2). This check repeats by itself.',
     ps_open: 'Open Passbook app page (install on this phone)',
     ps_chk: 'Check again',
     ps_note: 'Customers get the Passbook app; you keep this Main app. One phone can have both installed.',
     ps_main_h: 'Run a chit, loan or finance business yourself?',
     ps_main_t: 'Get the Main app — chit groups, loans & EMI and daily finance.',
-    ps_main_go: 'Get ›'
+    ps_main_go: 'Get ›',
+    ch_value: 'Chit value ₹',
+    ch_value_ph: 'e.g. 150000 · 200000 · 300000 · 500000',
+    ch_lakh: 'lakh',
+    ch_per_inst: 'per instalment',
+    ch_of_value: 'of chit value',
+    ch_sx_note: '0 = no extra. Any amount works (more or less). A minus (−) amount means takers pay less after taking.',
+    ch_agent_c: 'Agent commission',
+    ps_mv_t: 'This passbook opens in the separate Passbook app.',
+    ps_mv_old: 'The new separate Passbook app is ready. Install it — after that you can remove this old icon.',
+    ps_mv_go: '📲 Open Passbook app',
+    app_tag: 'Daily Finance · Chits · Loans'
   }
 };
 // <i18n-packs>
@@ -3220,7 +3250,7 @@ I18N.hi = {
  "ch_h_step": "आम स्थानीय चिट: लेने से पहले सब बराबर भरते हैं; लेने के बाद थोड़ा ज़्यादा (एक्स्ट्रा) भरते हैं। इसलिए लेने वाले की रकम हर किस्त बढ़ती है और एजेंट को हर बार तय कमीशन (चिट मूल्य का 5%) मिलता है। पहले लेने वाले वह एक्स्ट्रा ब्याज की तरह भरते हैं; बाद में लेने वालों को ज़्यादा मिलता है।",
  "ch_vchips": "चिट मूल्य (जल्दी चुनें)",
  "ch_sx": "लेने के बाद एक्स्ट्रा (₹ प्रति किस्त)",
- "ch_stsum": "चिट मूल्य {0} · एजेंट कमीशन {1}% = हर किस्त {2}। पहली किस्त में लेने वाले को {3}, आख़िरी में बढ़कर {4}। लेने से पहले हर कोई {5}; लेने के बाद {6} भरता है।",
+ "ch_stsum": "चिट मूल्य {0} · एजेंट कमीशन {1}% = हर किस्त {2}। पहली किस्त में लेने वाले को {3}, आख़िरी में {4}। लेने से पहले हर कोई {5}; लेने के बाद {6} भरता है।",
  "ch_gets": "मिलता है",
  "ch_agent": "एजेंट",
  "ch_agent_tot": "एजेंट कमीशन (कुल)",
@@ -3230,14 +3260,25 @@ I18N.hi = {
  "ch_rate_note": "लाल हानि के नीचे छोटा % = जल्दी लेने वाला इस्तेमाल की गई रकम पर हर महीने जो ब्याज भरता है। हरा = लाभ, ब्याज नहीं।",
  "ps_h": "Passbook ऐप",
  "ps_on": "अलग Passbook ऐप चालू है — नए लिंक और QR इसी में खुलेंगे।",
- "ps_off": "अलग Passbook साइट अभी नहीं मिली — ग्राहक इसी साइट का उपयोग करेंगे।",
+ "ps_off": "अलग Passbook साइट अभी नहीं मिली — इसलिए फ़ोन में एक ही ऐप (मुख्य या Passbook) रहेगा। दो ऐप के लिए GitHub पर “passbook” रिपॉज़िटरी बनाएँ।",
  "ps_how": "GitHub पर “passbook” नाम की दूसरी रिपॉज़िटरी बनाएँ, ज़िप के “passbook” फ़ोल्डर की फ़ाइलें अपलोड करें और Pages चालू करें। यह जाँच अपने-आप दोहराई जाती है।",
  "ps_open": "Passbook ऐप पेज खोलें (इस फ़ोन पर इंस्टॉल करें)",
  "ps_chk": "फिर से जाँचें",
  "ps_note": "ग्राहकों को Passbook ऐप मिलेगा; आपके पास यह मुख्य ऐप रहेगा। एक फ़ोन में दोनों इंस्टॉल हो सकते हैं।",
  "ps_main_h": "क्या आप खुद चिट, लोन या फ़ाइनेंस का व्यवसाय चलाते हैं?",
  "ps_main_t": "मुख्य ऐप लें — चिट ग्रुप, लोन और EMI, रोज़ाना फ़ाइनेंस।",
- "ps_main_go": "लें ›"
+ "ps_main_go": "लें ›",
+ "ch_value": "चिट मूल्य ₹",
+ "ch_value_ph": "उदा: 150000 · 200000 · 300000 · 500000",
+ "ch_lakh": "लाख",
+ "ch_per_inst": "हर किस्त",
+ "ch_of_value": "चिट मूल्य का",
+ "ch_sx_note": "0 = कोई एक्स्ट्रा नहीं। कोई भी रकम रख सकते हैं (ज़्यादा / कम)। माइनस (−) रखें तो लेने के बाद कम भरेंगे।",
+ "ch_agent_c": "एजेंट कमीशन",
+ "ps_mv_t": "यह पासबुक अलग Passbook ऐप में खुलती है।",
+ "ps_mv_old": "नया अलग Passbook ऐप तैयार है। उसे इंस्टॉल करें — फिर यह पुराना आइकन हटा सकते हैं।",
+ "ps_mv_go": "📲 Passbook ऐप खोलें",
+ "app_tag": "दैनिक फ़ाइनेंस · चिट · लोन"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -3931,7 +3972,11 @@ I18N.mr = {
  "ps_note": "ग्राहकांना Passbook अॅप मिळेल; तुमच्याकडे हे मुख्य अॅप राहील. एका फोनमध्ये दोन्ही इंस्टॉल होऊ शकतात.",
  "ps_main_h": "तुम्ही स्वतः चिट, कर्ज किंवा फायनान्स व्यवसाय चालवता का?",
  "ps_main_t": "मुख्य अॅप घ्या — चिट ग्रुप, कर्ज आणि EMI, रोजचे फायनान्स.",
- "ps_main_go": "घ्या ›"
+ "ps_main_go": "घ्या ›",
+ "ps_mv_t": "हे पासबुक वेगळ्या Passbook अ‍ॅपमध्ये उघडते.",
+ "ps_mv_old": "नवीन वेगळे Passbook अ‍ॅप तयार आहे. ते इंस्टॉल करा — नंतर हा जुना आयकॉन काढू शकता.",
+ "ps_mv_go": "📲 Passbook अ‍ॅप उघडा",
+ "app_tag": "दैनिक फायनान्स · भिशी · कर्ज"
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -4625,7 +4670,11 @@ I18N.ta = {
  "ps_note": "வாடிக்கையாளர்களுக்கு Passbook செயலி; உங்களிடம் இந்த முதன்மைச் செயலி இருக்கும். ஒரே போனில் இரண்டையும் நிறுவலாம்.",
  "ps_main_h": "நீங்களே சீட்டு, கடன் அல்லது ஃபைனான்ஸ் தொழில் நடத்துகிறீர்களா?",
  "ps_main_t": "முதன்மைச் செயலியைப் பெறுங்கள் — சீட்டுக் குழுக்கள், கடன் & EMI, தினசரி ஃபைனான்ஸ்.",
- "ps_main_go": "பெறுங்கள் ›"
+ "ps_main_go": "பெறுங்கள் ›",
+ "ps_mv_t": "இந்த பாஸ்புக் தனி Passbook செயலியில் திறக்கும்.",
+ "ps_mv_old": "புதிய தனி Passbook செயலி தயார். அதை நிறுவுங்கள் — பின் இந்த பழைய ஐகானை நீக்கலாம்.",
+ "ps_mv_go": "📲 Passbook செயலியைத் திறக்கவும்",
+ "app_tag": "தினசரி நிதி · சீட்டு · கடன்"
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5319,7 +5368,11 @@ I18N.kn = {
  "ps_note": "ಗ್ರಾಹಕರಿಗೆ Passbook ಆ್ಯಪ್; ನಿಮ್ಮ ಬಳಿ ಈ ಮುಖ್ಯ ಆ್ಯಪ್ ಇರುತ್ತದೆ. ಒಂದೇ ಫೋನ್‌ನಲ್ಲಿ ಎರಡನ್ನೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬಹುದು.",
  "ps_main_h": "ನೀವೇ ಚೀಟಿ, ಸಾಲ ಅಥವಾ ಫೈನಾನ್ಸ್ ವ್ಯವಹಾರ ನಡೆಸುತ್ತೀರಾ?",
  "ps_main_t": "ಮುಖ್ಯ ಆ್ಯಪ್ ಪಡೆಯಿರಿ — ಚೀಟಿ ಗುಂಪುಗಳು, ಸಾಲ ಮತ್ತು EMI, ದೈನಂದಿನ ಫೈನಾನ್ಸ್.",
- "ps_main_go": "ಪಡೆಯಿರಿ ›"
+ "ps_main_go": "ಪಡೆಯಿರಿ ›",
+ "ps_mv_t": "ಈ ಪಾಸ್‌ಬುಕ್ ಪ್ರತ್ಯೇಕ Passbook ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.",
+ "ps_mv_old": "ಹೊಸ ಪ್ರತ್ಯೇಕ Passbook ಆ್ಯಪ್ ಸಿದ್ಧ. ಅದನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ — ನಂತರ ಈ ಹಳೆಯ ಐಕಾನ್ ತೆಗೆಯಬಹುದು.",
+ "ps_mv_go": "📲 Passbook ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
+ "app_tag": "ದೈನಂದಿನ ಫೈನಾನ್ಸ್ · ಚೀಟಿ · ಸಾಲ"
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -6013,7 +6066,11 @@ I18N.ml = {
  "ps_note": "ഉപഭോക്താക്കൾക്ക് Passbook ആപ്പ്; നിങ്ങൾക്ക് ഈ പ്രധാന ആപ്പ്. ഒരു ഫോണിൽ രണ്ടും ഇൻസ്റ്റാൾ ചെയ്യാം.",
  "ps_main_h": "ചിട്ടി, വായ്പ അല്ലെങ്കിൽ ഫിനാൻസ് ബിസിനസ് നിങ്ങൾ തന്നെ നടത്തുന്നുണ്ടോ?",
  "ps_main_t": "പ്രധാന ആപ്പ് നേടൂ — ചിട്ടി ഗ്രൂപ്പുകൾ, വായ്പ & EMI, ദിനസരി ഫിനാൻസ്.",
- "ps_main_go": "നേടൂ ›"
+ "ps_main_go": "നേടൂ ›",
+ "ps_mv_t": "ഈ പാസ്ബുക്ക് പ്രത്യേക Passbook ആപ്പിൽ തുറക്കും.",
+ "ps_mv_old": "പുതിയ പ്രത്യേക Passbook ആപ്പ് തയ്യാർ. അത് ഇൻസ്റ്റാൾ ചെയ്യൂ — പിന്നെ ഈ പഴയ ഐക്കൺ നീക്കാം.",
+ "ps_mv_go": "📲 Passbook ആപ്പ് തുറക്കുക",
+ "app_tag": "ദിവസ ഫിനാൻസ് · ചിട്ടി · വായ്പ"
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -6633,7 +6690,11 @@ I18N.bn = {
  "ps_note": "গ্রাহকরা Passbook অ্যাপ পাবেন; আপনার কাছে এই মূল অ্যাপ থাকবে। এক ফোনে দুটোই ইনস্টল করা যায়।",
  "ps_main_h": "আপনি নিজে কি চিট, ঋণ বা ফাইন্যান্সের ব্যবসা চালান?",
  "ps_main_t": "মূল অ্যাপ নিন — চিট গ্রুপ, ঋণ ও EMI, দৈনিক ফাইন্যান্স।",
- "ps_main_go": "নিন ›"
+ "ps_main_go": "নিন ›",
+ "ps_mv_t": "এই পাসবুক আলাদা Passbook অ্যাপে খুলবে।",
+ "ps_mv_old": "নতুন আলাদা Passbook অ্যাপ তৈরি। সেটি ইনস্টল করুন — তারপর এই পুরনো আইকন সরাতে পারেন।",
+ "ps_mv_go": "📲 Passbook অ্যাপ খুলুন",
+ "app_tag": "দৈনিক ফাইন্যান্স · চিট · ঋণ"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7253,7 +7314,11 @@ I18N.gu = {
  "ps_note": "ગ્રાહકોને Passbook એપ મળશે; તમારી પાસે આ મુખ્ય એપ રહેશે. એક ફોનમાં બંને ઇન્સ્ટૉલ થઈ શકે.",
  "ps_main_h": "શું તમે જાતે ચીટ, લોન કે ફાઇનાન્સનો ધંધો ચલાવો છો?",
  "ps_main_t": "મુખ્ય એપ મેળવો — ચીટ ગ્રુપ, લોન અને EMI, રોજનું ફાઇનાન્સ.",
- "ps_main_go": "મેળવો ›"
+ "ps_main_go": "મેળવો ›",
+ "ps_mv_t": "આ પાસબુક અલગ Passbook એપમાં ખુલે છે.",
+ "ps_mv_old": "નવી અલગ Passbook એપ તૈયાર છે. તેને ઇન્સ્ટૉલ કરો — પછી આ જૂનો આઇકન કાઢી શકો.",
+ "ps_mv_go": "📲 Passbook એપ ખોલો",
+ "app_tag": "રોજનું ફાઇનાન્સ · ચીટ · લોન"
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -7859,7 +7924,11 @@ I18N.pa = {
  "ps_note": "ਗਾਹਕਾਂ ਨੂੰ Passbook ਐਪ ਮਿਲੇਗੀ; ਤੁਹਾਡੇ ਕੋਲ ਇਹ ਮੁੱਖ ਐਪ ਰਹੇਗੀ। ਇੱਕ ਫ਼ੋਨ ਵਿੱਚ ਦੋਵੇਂ ਇੰਸਟਾਲ ਹੋ ਸਕਦੀਆਂ ਹਨ।",
  "ps_main_h": "ਕੀ ਤੁਸੀਂ ਆਪ ਚਿੱਟ, ਕਰਜ਼ਾ ਜਾਂ ਫ਼ਾਈਨਾਂਸ ਦਾ ਕਾਰੋਬਾਰ ਚਲਾਉਂਦੇ ਹੋ?",
  "ps_main_t": "ਮੁੱਖ ਐਪ ਲਵੋ — ਚਿੱਟ ਗਰੁੱਪ, ਕਰਜ਼ਾ ਤੇ EMI, ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ।",
- "ps_main_go": "ਲਵੋ ›"
+ "ps_main_go": "ਲਵੋ ›",
+ "ps_mv_t": "ਇਹ ਪਾਸਬੁੱਕ ਵੱਖਰੀ Passbook ਐਪ ਵਿੱਚ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
+ "ps_mv_old": "ਨਵੀਂ ਵੱਖਰੀ Passbook ਐਪ ਤਿਆਰ ਹੈ। ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ — ਫਿਰ ਇਹ ਪੁਰਾਣਾ ਆਈਕਨ ਹਟਾ ਸਕਦੇ ਹੋ।",
+ "ps_mv_go": "📲 Passbook ਐਪ ਖੋਲ੍ਹੋ",
+ "app_tag": "ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ · ਚਿੱਟ · ਕਰਜ਼ਾ"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -8465,7 +8534,11 @@ I18N.or = {
  "ps_note": "ଗ୍ରାହକ Passbook ଆପ୍ ପାଇବେ; ଆପଣଙ୍କ ପାଖରେ ଏହି ମୁଖ୍ୟ ଆପ୍ ରହିବ। ଗୋଟିଏ ଫୋନ୍‌ରେ ଦୁଇଟିଯାକ ଇନଷ୍ଟଲ୍ ହୋଇପାରେ।",
  "ps_main_h": "ଆପଣ ନିଜେ ଚିଟ୍, ଋଣ କିମ୍ବା ଫାଇନାନ୍ସ ବ୍ୟବସାୟ ଚଲାନ୍ତି କି?",
  "ps_main_t": "ମୁଖ୍ୟ ଆପ୍ ନିଅନ୍ତୁ — ଚିଟ୍ ଗ୍ରୁପ୍, ଋଣ ଓ EMI, ଦୈନିକ ଫାଇନାନ୍ସ।",
- "ps_main_go": "ନିଅନ୍ତୁ ›"
+ "ps_main_go": "ନିଅନ୍ତୁ ›",
+ "ps_mv_t": "ଏହି ପାସବୁକ୍ ଅଲଗା Passbook ଆପ୍‌ରେ ଖୋଲେ।",
+ "ps_mv_old": "ନୂଆ ଅଲଗା Passbook ଆପ୍ ପ୍ରସ୍ତୁତ। ଏହାକୁ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ — ପରେ ଏହି ପୁରୁଣା ଆଇକନ୍ ହଟାଇପାରିବେ।",
+ "ps_mv_go": "📲 Passbook ଆପ୍ ଖୋଲନ୍ତୁ",
+ "app_tag": "ଦୈନିକ ଫାଇନାନ୍ସ · ଚିଟ୍ · ଋଣ"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -9071,7 +9144,11 @@ I18N.ur = {
  "ps_note": "گاہکوں کو Passbook ایپ ملے گی؛ آپ کے پاس یہ مین ایپ رہے گی۔ ایک فون میں دونوں انسٹال ہو سکتی ہیں۔",
  "ps_main_h": "کیا آپ خود چٹ، قرض یا فائنانس کا کاروبار چلاتے ہیں؟",
  "ps_main_t": "مین ایپ لیں — چٹ گروپس، قرض اور EMI، روزانہ فائنانس۔",
- "ps_main_go": "لیں ›"
+ "ps_main_go": "لیں ›",
+ "ps_mv_t": "یہ پاس بک الگ Passbook ایپ میں کھلتی ہے۔",
+ "ps_mv_old": "نئی الگ Passbook ایپ تیار ہے۔ اسے انسٹال کریں — پھر یہ پرانا آئیکن ہٹا سکتے ہیں۔",
+ "ps_mv_go": "📲 Passbook ایپ کھولیں",
+ "app_tag": "روزانہ فائنانس · چٹ · قرض"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -9677,7 +9754,11 @@ I18N.as = {
  "ps_note": "গ্ৰাহকে Passbook এপ পাব; আপোনাৰ ওচৰত এই মূল এপ থাকিব। এটা ফোনত দুয়োটা ইনষ্টল কৰিব পাৰি।",
  "ps_main_h": "আপুনি নিজে চিট, ঋণ বা ফাইনান্সৰ ব্যৱসায় চলায়নে?",
  "ps_main_t": "মূল এপ লওক — চিট গ্ৰুপ, ঋণ আৰু EMI, দৈনিক ফাইনান্স।",
- "ps_main_go": "লওক ›"
+ "ps_main_go": "লওক ›",
+ "ps_mv_t": "এই পাছবুক পৃথক Passbook এপত খোলে।",
+ "ps_mv_old": "নতুন পৃথক Passbook এপ সাজু। ইয়াক ইনষ্টল কৰক — তাৰ পিছত এই পুৰণি আইকন আঁতৰাব পাৰে।",
+ "ps_mv_go": "📲 Passbook এপ খোলক",
+ "app_tag": "দৈনিক ফাইনান্স · চিট · ঋণ"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -10283,7 +10364,11 @@ I18N.ne = {
  "ps_note": "ग्राहकले Passbook एप पाउँछन्; तपाईंसँग यो मुख्य एप रहन्छ। एउटै फोनमा दुवै इन्स्टल गर्न सकिन्छ।",
  "ps_main_h": "के तपाईं आफै चिट, ऋण वा फाइनान्स व्यवसाय चलाउनुहुन्छ?",
  "ps_main_t": "मुख्य एप लिनुहोस् — चिट समूह, ऋण र EMI, दैनिक फाइनान्स।",
- "ps_main_go": "लिनुहोस् ›"
+ "ps_main_go": "लिनुहोस् ›",
+ "ps_mv_t": "यो पासबुक छुट्टै Passbook एपमा खुल्छ।",
+ "ps_mv_old": "नयाँ छुट्टै Passbook एप तयार छ। यसलाई इन्स्टल गर्नुहोस् — त्यसपछि यो पुरानो आइकन हटाउन सक्नुहुन्छ।",
+ "ps_mv_go": "📲 Passbook एप खोल्नुहोस्",
+ "app_tag": "दैनिक फाइनान्स · चिट · ऋण"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -10889,7 +10974,11 @@ I18N.sa = {
  "ps_note": "ग्राहकेभ्यः Passbook-अनुप्रयोगः; भवतः समीपे इदं मुख्यम् अनुप्रयोगम्। एकस्मिन् दूरभाषे उभौ स्थापयितुं शक्यते।",
  "ps_main_h": "किं भवान् स्वयं चिट्, ऋणं वा वित्तव्यवसायं करोति?",
  "ps_main_t": "मुख्य-अनुप्रयोगं गृह्णातु — चिट्-समूहाः, ऋणं EMI च, दैनिकं वित्तम्।",
- "ps_main_go": "गृह्णातु ›"
+ "ps_main_go": "गृह्णातु ›",
+ "ps_mv_t": "इयं पासबुक् पृथक् Passbook-अनुप्रयोगे उद्घाट्यते।",
+ "ps_mv_old": "नूतनः पृथक् Passbook-अनुप्रयोगः सिद्धः। तं स्थापयत — ततः इदं पुरातनं चिह्नं निष्कासयितुं शक्यते।",
+ "ps_mv_go": "📲 Passbook-अनुप्रयोगम् उद्घाटयत",
+ "app_tag": "दैनिकं वित्तम् · चिट् · ऋणम्"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -11495,7 +11584,11 @@ I18N.kok = {
  "ps_note": "ग्राहकांक Passbook अ‍ॅप मेळटलें; तुमकां हें मुखेल अ‍ॅप उरतलें. एका फोनार दोनीय इन्स्टॉल जाता.",
  "ps_main_h": "तुमी स्वता चिट, कर्ज वा फायनान्स धंदो चलयतात?",
  "ps_main_t": "मुखेल अ‍ॅप घेयात — चिट गट, कर्ज आनी EMI, दिसाचें फायनान्स.",
- "ps_main_go": "घेयात ›"
+ "ps_main_go": "घेयात ›",
+ "ps_mv_t": "हें पासबुक वेगळ्या Passbook अ‍ॅपांत उगडटा.",
+ "ps_mv_old": "नवें वेगळें Passbook अ‍ॅप तयार आसा. तें इन्स्टॉल करात — मागीर हो पोरनो आयकन काडूं येता.",
+ "ps_mv_go": "📲 Passbook अ‍ॅप उगडात",
+ "app_tag": "दिसाचें फायनान्स · चिट · कर्ज"
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -12101,7 +12194,11 @@ I18N.mai = {
  "ps_note": "ग्राहककेँ Passbook ऐप भेटतनि; अहाँ लग ई मुख्य ऐप रहत। एक फोन मे दुनू इंस्टॉल भऽ सकैत अछि।",
  "ps_main_h": "की अहाँ अपने चिट, कर्ज वा फाइनेंसक कारोबार चलबैत छी?",
  "ps_main_t": "मुख्य ऐप लिअ — चिट समूह, कर्ज आ EMI, दैनिक फाइनेंस।",
- "ps_main_go": "लिअ ›"
+ "ps_main_go": "लिअ ›",
+ "ps_mv_t": "ई पासबुक अलग Passbook ऐप मे खुजैत अछि।",
+ "ps_mv_old": "नव अलग Passbook ऐप तैयार अछि। एकरा इंस्टॉल करू — तकर बाद ई पुरान आइकन हटा सकैत छी।",
+ "ps_mv_go": "📲 Passbook ऐप खोलू",
+ "app_tag": "दैनिक फाइनेंस · चिट · कर्ज"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -12707,7 +12804,11 @@ I18N.doi = {
  "ps_note": "ग्राहकें गी Passbook ऐप मिलग; तुंदे कोल एह् मुक्ख ऐप रौह्ग। इक फोन उप्पर दोऐ इंस्टॉल होई सकदे न।",
  "ps_main_h": "के तुस अपने आप चिट, करजा जां फाइनेंस दा कम्म चलांदे ओ?",
  "ps_main_t": "मुक्ख ऐप लैओ — चिट समूह, करजा ते EMI, रोजाना फाइनेंस।",
- "ps_main_go": "लैओ ›"
+ "ps_main_go": "लैओ ›",
+ "ps_mv_t": "एह् पासबुक वक्खरे Passbook ऐप च खुलदी ऐ।",
+ "ps_mv_old": "नमां वक्खरा Passbook ऐप त्यार ऐ। उसी इंस्टॉल करो — फ्ही एह् पराना आइकन हटाई सकदे ओ।",
+ "ps_mv_go": "📲 Passbook ऐप खोलो",
+ "app_tag": "रोजाना फाइनेंस · चिट · करजा"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -13313,7 +13414,11 @@ I18N.sd = {
  "ps_note": "گراهڪن کي Passbook ايپ ملندي؛ توهان وٽ هيءَ مکيه ايپ رهندي. هڪ فون ۾ ٻئي انسٽال ٿي سگهن ٿيون.",
  "ps_main_h": "ڇا توهان پاڻ چٽ، قرض يا فنانس جو ڌنڌو هلائيندا آهيو؟",
  "ps_main_t": "مکيه ايپ وٺو — چٽ گروپ، قرض ۽ EMI، روزانو فنانس.",
- "ps_main_go": "وٺو ›"
+ "ps_main_go": "وٺو ›",
+ "ps_mv_t": "هي پاس بڪ الڳ Passbook ايپ ۾ کلندو آهي.",
+ "ps_mv_old": "نئين الڳ Passbook ايپ تيار آهي. ان کي انسٽال ڪريو — پوءِ هي پراڻو آئڪن هٽائي سگهو ٿا.",
+ "ps_mv_go": "📲 Passbook ايپ کوليو",
+ "app_tag": "روزانو فنانس · چٽ · قرض"
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -13859,7 +13964,11 @@ I18N.ks = {
  "ps_note": "گراہکن چھ Passbook ایپ میلان؛ توہہِ سٟتۍ ریہ یہ مین ایپ۔ اکس فونس منز ہیکن دۅشوے انسٹال گژھتھ۔",
  "ps_main_h": "کیا توہہ پانہ چِٹ، قرض یا فائنانس کاروبار چلاوان چھوا؟",
  "ps_main_t": "مین ایپ ہیچھو — چِٹ گروپ، قرض تہٕ EMI، روزانہ فائنانس۔",
- "ps_main_go": "ہیچھو ›"
+ "ps_main_go": "ہیچھو ›",
+ "ps_mv_t": "یہ پاس بُک چھ الگ Passbook ایپس منز کھُلان۔",
+ "ps_mv_old": "نوو الگ Passbook ایپ چھ تیار۔ یہ کرِو انسٹال — پتہٕ ہیکِو یہ پرون آئیکن ہٹٲوِتھ۔",
+ "ps_mv_go": "📲 Passbook ایپ کھولِو",
+ "app_tag": "روزانہ فائنانس · چِٹ · قرض"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -14403,7 +14512,11 @@ I18N.mni = {
  "ps_note": "গ্রাহকশিংগী মখা Passbook এপ; নহাক্কী মখা অসি মেইন এপ। ফোন অমদা অনিদগী ইনস্টল তৌনবা ঙম্মী।",
  "ps_main_h": "নহাক্ নখোয়দুনা চিট, লোন নত্ত্রগা ফাইন্যান্স বিজনেস তৌবনি ঝ?",
  "ps_main_t": "মেইন এপ ফওরু — চিট গ্রুপ, লোন অমসুং EMI, দৈনিক ফাইন্যান্স।",
- "ps_main_go": "ফওরু ›"
+ "ps_main_go": "ফওরু ›",
+ "ps_mv_t": "পাসবুক অসি Passbook এপ তোঙান অমদা হাংদোক্লগনি।",
+ "ps_mv_old": "অনৌবা Passbook এপ শেম্লে। মদু ইনস্টল তৌরু — মতুংদা অসি অরিবা আইকন লৌথোকপা ঙম্মী।",
+ "ps_mv_go": "📲 Passbook এপ হাংদোকউ",
+ "app_tag": "নুমিৎ খুদিংগী ফাইন্যান্স · চিট · লোন"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -14947,7 +15060,11 @@ I18N.sat = {
  "ps_note": "ᱜᱷᱟᱨᱚᱣᱟᱞ ᱠᱚ Passbook ᱮᱯ ᱧᱟᱢᱟ; ᱟᱢ ᱥᱟᱶ ᱱᱚᱶᱟ ᱢᱩᱬᱩᱛ ᱮᱯ ᱛᱟᱦᱮᱱᱟ। ᱢᱤᱫ ᱯᱷᱚᱱ ᱨᱮ ᱵᱟᱨᱟᱭᱟᱜ ᱤᱱᱥᱴᱚᱞ ᱠᱟᱱᱟ।",
  "ps_main_h": "ᱟᱢ ᱯᱷᱟᱹᱨᱟᱹᱛᱮ ᱪᱤᱴ, ᱨᱤᱱ ᱥᱮ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱠᱟᱢᱤ ᱪᱟᱞᱟᱜ-ᱟ ᱥᱮ?",
  "ps_main_t": "ᱢᱩᱬᱩᱛ ᱮᱯ ᱧᱟᱢ ᱢᱮ — ᱪᱤᱴ ᱫᱚᱞ, ᱨᱤᱱ ᱟᱨ EMI, ᱛᱮᱞᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ।",
- "ps_main_go": "ᱧᱟᱢ ᱢᱮ ›"
+ "ps_main_go": "ᱧᱟᱢ ᱢᱮ ›",
+ "ps_mv_t": "ᱱᱚᱶᱟ ᱯᱟᱥᱵᱩᱠ ᱵᱷᱮᱜᱟᱨ Passbook ᱮᱯ ᱨᱮ ᱡᱷᱤᱡᱽᱚᱜ-ᱟ ᱾",
+ "ps_mv_old": "ᱱᱟᱶᱟ ᱵᱷᱮᱜᱟᱨ Passbook ᱮᱯ ᱛᱮᱭᱟᱨ ᱾ ᱱᱚᱶᱟ ᱤᱱᱥᱴᱚᱞ ᱢᱮ — ᱛᱟᱭᱚᱢ ᱱᱚᱶᱟ ᱢᱟᱨᱮ ᱟᱭᱠᱚᱱ ᱚᱪᱚᱜ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ ᱾",
+ "ps_mv_go": "📲 Passbook ᱮᱯ ᱡᱷᱤᱡᱽ ᱢᱮ",
+ "app_tag": "ᱫᱤᱱᱟᱹᱢ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ · ᱪᱤᱴ · ᱨᱤᱱ"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -15491,7 +15608,11 @@ I18N.brx = {
  "ps_note": "ग्राहकखौ Passbook एप; नोंथाङाव बे मुख्य एप। इसे फोनआव निफ्राय इन्स्टल खालामनो हागौ।",
  "ps_main_h": "नोंथांआ थाखाय चिट, लोन नाथाय फाइनान्स बेसाद खालामो?",
  "ps_main_t": "मुख्य एप नाय — चिट दल, लोन आरो EMI, सानसिनि फाइनान्स।",
- "ps_main_go": "नाय ›"
+ "ps_main_go": "नाय ›",
+ "ps_mv_t": "बे पासबुकआ आलादा Passbook एपआव खेवनो।",
+ "ps_mv_old": "गोदान आलादा Passbook एप थियारि। बेखौ इन्स्टल खालाम — उनाव बे गोजाम आइकनखौ लाखार हागोन।",
+ "ps_mv_go": "📲 Passbook एप खेव",
+ "app_tag": "सानसिनि फाइनान्स · चिट · लोन"
 };
 // </i18n-packs>
 
@@ -15503,7 +15624,7 @@ I18N.brx = {
 const CFG_DEF = { biz: '', phone: '', addr: '', upi: '', cut: 10, cutU: '%', n: 100, f: 'd', ns: false, pre: 'LN-', seq: 1, lang: 'te', bk: 0, theme: 'emerald', pbUrl: '', grace: 30, reg: '', gcid: '', gd: 0, vlang: '' };
 const cfg = () => Object.assign({}, CFG_DEF, DB.get('cfg') || {});
 const setCfg = p => DB.put('cfg', Object.assign(cfg(), p));
-const bizName = () => String(cfg().biz || '').trim() || 'Daily Finance';
+const bizName = () => String(cfg().biz || '').trim() || 'Finance Pro';
 const MODES = ['Cash', 'UPI'];
 const MODE_IC = { Cash: '💵', UPI: '📱' };
 const modeTxt = (m, ic) => (ic ? (MODE_IC[m] || '') + ' ' : '') + tt('mode_' + (MODES.includes(m) ? m : 'Cash'));
@@ -15703,7 +15824,7 @@ function hdrPaint() {
   $('hdr-sub').textContent = [ag.town, ag.dist, ag.state].filter((v, i, a) => v && a.findIndex(z => String(z).trim().toLowerCase() === String(v).trim().toLowerCase()) === i).join(', ') || String(c.addr || '').trim() || tt('hdr_sub');
   $('hdr-date').textContent = hdrDate();
   document.title = bizName();
-  try { localStorage.setItem('dfp_biz', bizName()); } catch (e) {}
+  try { localStorage.setItem('dfp_biz', bizName()); localStorage.setItem('dfp_tag', tt('app_tag')); } catch (e) {}
   hdrDay = ymd(Date.now());
 }
 const stat = (label, val, cls, k) => `<button type="button" class="stat ${cls || ''}"${k ? ` data-k="${k}"` : ''}><b>${val}</b><span>${label}</span></button>`;
@@ -16553,7 +16674,7 @@ function pbRender(host, p, env) {
     (hist ? `<div class="legend">${tt('hist_h', (Array.isArray(p.h) ? p.h : []).length)}</div><div class="hist">${hist}</div>` : '') +
     `<div class="note left"><span id="lv-st">${lvStLine(env, p)}</span> · ${tt('pb_valid', dmy(parseIso(p.x)))}</div></div>`;
   bindLang(); cuPaintInstall(); pbVoice(l, c, p, env);
-  const pn = String(p.b || 'Daily Finance'), cleanRef = v => String(v || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 35);
+  const pn = String(p.b || 'Finance Pro'), cleanRef = v => String(v || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 35);
   if (live) {
     const sentBtn = (id, ok) => { const b = $(id); if (b) b.disabled = !ok; };
     env.paintClaims = () => {
@@ -16628,7 +16749,7 @@ function pbRender(host, p, env) {
 // 🔊 కస్టమర్ పాస్‌బుక్: "వినండి" బటన్ + ఫైనాన్సర్ పంపిన వాయిస్ రిమైండర్ (కస్టమర్ ఎంచుకున్న భాషలో)
 function pbVoice(l, c, p, env) {
   const box = $('pb-vo'); if (!box) return;
-  const pn = String(p.b || 'Daily Finance'), key = env && env.L ? 'dfp_vr_' + env.L.t : '', vr = num(p.vr);
+  const pn = String(p.b || 'Finance Pro'), key = env && env.L ? 'dfp_vr_' + env.L.t : '', vr = num(p.vr);
   const fresh = key && vr > 0 && vr > num(lvLS.get(key)) && Date.now() - vr < 3 * 864e5;
   const msg = () => (fresh ? tt('vo_rem', pn) + '. ' : '') + voDues(l, c);
   const ack = () => { if (key && vr) lvLS.set(key, vr); const b = $('pb-vbar'); if (b) b.remove(); };
@@ -17306,7 +17427,7 @@ function custHome() {
   const sum = p => {
     if (!p) return null;
     if (p.kd === 'ml') return { k: 'm', due: p.done ? 0 : Math.max(0, num(p.due)) / 100, nd: p.nd ? parseIso(p.nd) : 0, t: String(p.id || ''), paid: num(p.paid) };
-    if (p.kd === 'chit') { const pend = num(p.due) - num(p.paid); return { k: 'c', due: Math.max(0, pend) / 100, nd: p.nd ? parseIso(p.nd) : 0, t: String(p.gn || p.id || ''), paid: num(p.paid) }; }
+    if (p.kd === 'chit') { const pend = chPend(p); return { k: 'c', due: Math.max(0, pend) / 100, nd: p.nd ? parseIso(p.nd) : 0, t: String(p.gn || p.id || ''), paid: num(p.paid) }; }
     if (!p.id || !(num(p.a) > 0)) return null;
     const l = { id: String(p.id), name: String(p.nm || ''), amt: num(p.a), n: p.n, f: p.f === 'w' ? 'w' : 'd', ns: !!p.ns, start: String(p.s || ''), cut: 0,
       lg: num(p.g) > 0 ? [{ t: parseIso(p.s), a: num(p.g), k: 1 }] : [], sk: {} };
@@ -17318,7 +17439,7 @@ function custHome() {
     const L = cuMine(), kinds = new Set(L.map(x => x.k || 'l'));
     const V = L.map((x, i) => ({ x, i, p: (W.d[x.key] || {}).p, s: sum((W.d[x.key] || {}).p) })).filter(o => W.kf === 'all' || (o.x.k || 'l') === W.kf);
     const tot = V.reduce((s, o) => s + (o.s ? o.s.due : num(o.x.d)), 0), mu = mute(), groups = [];
-    V.forEach(o => { const k = pvKey(o.x, o.p); let g = groups.find(z => z.k === k); if (!g) groups.push(g = { k, b: (o.p && o.p.b) || o.x.b || 'Daily Finance', ph: digits(o.p && o.p.ph), it: [] }); g.it.push(o); });
+    V.forEach(o => { const k = pvKey(o.x, o.p); let g = groups.find(z => z.k === k); if (!g) groups.push(g = { k, b: (o.p && o.p.b) || o.x.b || 'Finance Pro', ph: digits(o.p && o.p.ph), it: [] }); g.it.push(o); });
     const seenAn = lvLS.get('dfp_w_seen') || {};
     host.innerHTML = `<div class="card"><h2>${tt('ci_mine')}</h2>` +
       (kinds.size > 1 ? `<div class="seg">${[['all', tt('fl_all')], ['l', tt('ch_k_l')], ['c', tt('ch_k_c')], ['m', tt('ml_k')]].filter(([k]) => k === 'all' || kinds.has(k)).map(([k, t]) => `<button type="button" data-kf="${k}" class="${W.kf === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '') +
@@ -17357,7 +17478,7 @@ function custHome() {
         W.d[x.key] = r; const p = r.p; if (!p) return;
         const s = sum(p), now = { pd: s ? s.paid : 0, an: p.an ? num(p.an.t) : 0, vr: num(p.vr) }, old = snap[x.key];
         if (old && !r.off && !mu[pvKey(x, p)]) {
-          const b = String(p.b || 'Daily Finance');
+          const b = String(p.b || 'Finance Pro');
           if (now.pd > old.pd) msgs.push(tt('cw_paid', b, String(r2((now.pd - old.pd) / (s.k === 'c' ? 100 : 1)))));
           if (now.an > old.an) msgs.push(tt('cw_ann', b) + ': ' + String(p.an.m || ''));
           if (now.vr > old.vr) msgs.push(tt('vo_rem', b));
@@ -18462,7 +18583,9 @@ function chCalcM(g, m, wid, o) {
   const net = {}, div = {}, ext = {};
   g.mem.forEach(x => { const t = !!(x.tm && x.tm < m); net[x.id] = t ? a1 : a0; div[x.id] = 0; ext[x.id] = t ? a1 - a0 : 0; });
   const col = Object.values(net).reduce((s, v) => s + v, 0);
-  const auto = num(g.poFix) > 0 ? Math.min(col, chP(g.poFix)) : Math.max(0, col - Math.round(chP(g.mo) * g.mem.length * num(g.comm) / 100));
+  const cm0 = o.cm != null && o.cm !== '' ? chP(o.cm) : Math.round(chP(g.mo) * g.mem.length * num(g.comm) / 100);   // ఈ వాయిదా కమిషన్ (మార్చుకోవచ్చు)
+  if (!(cm0 >= 0)) throw new Error('bad');
+  const auto = num(g.poFix) > 0 ? Math.min(col, chP(g.poFix)) : Math.max(0, col - cm0);
   const po = o.po != null && o.po !== '' ? chP(o.po) : auto;
   if (!(po >= 0)) throw new Error('po');
   return { m, D: 0, C: col - po, pool: 0, d: 0, rem: 0, payout: po, net, div, ext, wid, col, a0, a1, auto };
@@ -18483,7 +18606,23 @@ function chCalc(g, m, bid, wid, o) {
   if (sum !== payout + C + rem) throw new Error('balance');
   return { m, D, C, pool, d, rem, payout, net, div, ext, wid, col: sum, a0: B - d, a1: B + ex - d };
 }
+// v3.9: తదుపరి వాయిదా (ఇంకా నిర్వహించనిది) — డబ్బులు ముందు వసూలు, తర్వాత చిట్టి ఎత్తడం. దాని తేదీ వచ్చాక బాకీలో కలుస్తుంది.
+// చిట్టి తీసుకున్నవారికి "తీసుకున్నాక" మొత్తం (₹1,500), మిగతావారికి ₹1,250 — ఎవరు గెలిచినా మారదు (పాటలో పాట లేకుండా గరిష్టం).
+function chUpAmt(g, x, k) {
+  try { const fr = g.mem.find(y => !y.tm) || x; return chCalc(g, k, 0, fr.id, {}).net[x.id]; } catch (e) { return chP(x.tm && num(g.mo1) > 0 ? g.mo1 : g.mo); }
+}
 function chLed(g, id, now) {
+  const L = chLed0(g, id, now), x = g.mem.find(y => y.id === id), k = Math.max(0, ...Object.keys(g.cy).map(Number)) + 1, T = now || Date.now();
+  L.up = null; L.cmU = L.cm;
+  if (x && k <= g.mem.length) {
+    const a = chUpAmt(g, x, k), dt = chDate(g, k), on = dt <= T, dc = L.due - L.fee;
+    L.up = { k, a, dt, on };
+    if (on) { L.due += a; L.pend += a; L.cmU++; }
+    if (L.paid >= dc + a) L.full++;   // ముందే కట్టినా "కట్టిన వాయిదాలు" లో లెక్క
+  }
+  return L;
+}
+function chLed0(g, id, now) {
   const ms = Object.keys(g.cy).map(Number).sort((a, b) => a - b), mine = (g.pays || []).filter(p => p.mid === id);
   const paid = mine.reduce((s, p) => s + p.a, 0), lf = chP(g.lf), T = now || Date.now();
   let due = 0, full = 0, fee = 0, late = 0; const rows = [];
@@ -18555,6 +18694,7 @@ const chMd = g => g.stp ? 's' : g.mode === 'auction' ? 'a' : g.mode === 'manual'
 const chModeTxt = g => tt('ch_mode_' + chMd(g));
 const chExpMs = g => chDate(g, g.mem.length) + 62 * 864e5 + Math.max(0, Math.floor(num(cfg().grace))) * 864e5;
 const chMem = (g, mid) => g && g.mem.find(y => y.id === mid);
+const chOrd = g => g.mem.map((x, i) => ({ x, i })).sort((a, b) => (a.x.tm ? a.x.tm : 1e4 + a.i) - (b.x.tm ? b.x.tm : 1e4 + b.i)).map(o => o.x);   // 🎯 తీసుకున్నవారు పైన (తీసుకున్న క్రమంలో), తర్వాత మిగతావారు
 const chBrand = g => String(cfg().chName || '').trim() || (g && g.name) || tt('ch_h').replace(/^\S+\s/, '');
 const chSign = g => joinLines(['🪙 ' + chBrand(g), cfg().phone ? '📞 ' + cfg().phone : null]);
 function chLog(g, a, d) { g.log = (g.log || []).concat([{ t: Date.now(), a, d: String(d || '').slice(0, 300) }]).slice(-400); }
@@ -18563,11 +18703,11 @@ const chA1 = g => g.mode === 'manual' ? chP(num(g.mo1) > 0 ? g.mo1 : g.mo) : chP
 
 // ---------------------------------------------------------------- కస్టమర్ పాస్‌బుక్ డేటా + లైవ్ సింక్
 function chPayload(g, x) {
-  const L = chLed(g, x.id), N = g.mem.length, c = x.tm ? g.cy[x.tm] : null, nk = L.cm + 1;
-  const left = Array.from({ length: Math.max(0, N - L.cm) }, (_, i) => (x.tm ? chA1(g) : chP(g.mo))).reduce((s, v) => s + v, 0);
+  const L = chLed(g, x.id), N = g.mem.length, c = x.tm ? g.cy[x.tm] : null, nk = L.cmU + 1;
+  const left = Array.from({ length: Math.max(0, N - L.cmU) }, (_, i) => (x.tm ? chA1(g) : chP(g.mo))).reduce((s, v) => s + v, 0);
   const vpa = String(cfg().upi || '').trim();
   return { v: 2, kd: 'chit', id: g.name, nm: x.name, b: chBrand(g), ph: bizPhone(), gn: g.name, md: chMd(g), per: chPer(g), fee: L.fee, lf: chP(g.lf),
-    mo: chP(g.mo), N, cm: L.cm, full: L.full, due: L.due, paid: L.paid, tk: c ? [x.tm, c.po] : 0, rows: L.rows,
+    mo: chP(g.mo), N, cm: L.cm, full: L.full, due: L.due, up: L.up ? [L.up.k, L.up.a, L.up.on ? 1 : 0] : 0, paid: L.paid, tk: c ? [x.tm, c.po] : 0, rows: L.rows,
     left: Math.max(0, left - Math.max(0, -L.pend)), nd: nk <= N ? ymd(chDate(g, nk)) : '', u: UPI_RE.test(vpa) ? vpa : '',
     an: g.an && g.an.m ? { t: g.an.t, m: String(g.an.m).slice(0, 400) } : 0,
     h: (g.pays || []).filter(p => p.mid === x.id).slice(-12).map(p => [ymd(p.t), p.a]),
@@ -18687,11 +18827,12 @@ function chBkLine() {   // ☁️ చివరి సింక్ / 💾 Drive �
 }
 function chGroupPage(el) {
   const g = chBy(CHV.gid), s = chStats(g), id = esc(g.id), last = s.cm, lc = last ? g.cy[last] : null, lw = lc && chMem(g, lc.w), q = CHV.q.trim().toLowerCase();
-  const rows = g.mem.map(x => ({ x, L: chLed(g, x.id) })).filter(({ x, L }) => (!q || x.name.toLowerCase().includes(q) || String(x.ph || '').includes(q)) &&
+  const ord = chOrd(g);
+  const rows = ord.map(x => ({ x, L: chLed(g, x.id) })).filter(({ x, L }) => (!q || x.name.toLowerCase().includes(q) || String(x.ph || '').includes(q)) &&
     (CHV.f === 'all' || (CHV.f === 'due' && L.pend > 0) || (CHV.f === 'paid' && L.pend <= 0) || (CHV.f === 'tk' && x.tm) || (CHV.f === 'nt' && !x.tm))).map(({ x, L }) => {
-    const net = last ? (g.cy[last].net[x.id] || 0) : 0;
-    return `<div class="lrow${L.pend > 0 ? ' chdue' : ''}"><div class="mn" data-ch="mem" data-g="${id}" data-m="${esc(x.id)}" role="button" tabindex="0"><b>${bdi(esc(x.name))}</b>${x.tm ? ` <span class="pill ok">🎯 ${x.tm}</span>` : ''}${L.late ? ` <span class="pill due">⏰ ${L.late}</span>` : ''}` +
-      `<small>${tt('ch_this')} ${chRP(net)} · ${tt('ch_paid')} ${chRP(L.paid)} · ${chDueH(L.pend)}</small></div>` +
+    const net = L.up ? L.up.a : last ? (g.cy[last].net[x.id] || 0) : 0, nk = L.up ? L.up.k : last;
+    return `<div class="lrow${L.pend > 0 ? ' chdue' : ''}${x.tm ? ' chtk' : ''}"><div class="mn" data-ch="mem" data-g="${id}" data-m="${esc(x.id)}" role="button" tabindex="0"><b>${bdi(esc(x.name))}</b>${x.tm ? ` <span class="pill ok">🎯 ${x.tm}</span>` : ''}${L.late ? ` <span class="pill due">⏰ ${L.late}</span>` : ''}` +
+      `<small>${nk ? esc(chKn(g.per, nk)) : tt('ch_this')}: <b>${chRP(net)}</b>${x.tm && L.up ? ' 🎯' : ''} · ${tt('ch_paid')} ${chRP(L.paid)} · ${chDueH(L.pend)}</small></div>` +
       `<div class="acts2"><button type="button" class="qc" data-ch="pay" data-g="${id}" data-m="${esc(x.id)}" aria-label="${esc(tt('ch_paid'))}">💰</button>` +
       `<button type="button" class="qrt" data-ch="pb" data-g="${id}" data-m="${esc(x.id)}">${QR_ICO}<span>QR</span></button></div></div>`;
   }).join('') || `<div class="empty">—</div>`;
@@ -18727,15 +18868,18 @@ function chForm(g) {
   const ed = !!g, started = ed && Object.keys(g.cy).length > 0, pk = ed ? (g.stp ? 'step' : g.mode === 'manual' ? 'manual' : g.mode === 'auction' ? (num(g.comm) > 0 ? 'auctionC' : 'auction') : (num(g.rule.prizedExtra) > 0 ? 'late' : 'equal')) : 'step';
   const v = (k, d) => esc(String(ed ? (g[k] == null ? d : g[k]) : d));
   openModal(`<h3>${ed ? '✏️ ' + tt('ch_gedit') : tt('ch_new')}</h3><div class="g2"><div class="full2"><label for="cn-name">${tt('ch_name')}</label><input id="cn-name" autocomplete="off" value="${v('name', '')}"></div>` +
+    `<div class="full2" id="cn-vw"><label for="cn-v">💰 ${tt('ch_value')}</label><input id="cn-v" type="number" inputmode="numeric" min="0" step="any" placeholder="${esc(tt('ch_value_ph'))}" value="${ed ? r2(num(g.mo) * g.mem.length) : ''}"><small class="note left" id="cn-vh" style="display:block;margin:4px 0 0"></small></div>` +
     `<div><label for="cn-mo">${tt('ch_monthly')}</label><input id="cn-mo" type="number" inputmode="decimal" min="1" value="${v('mo', '')}"></div>` +
     `<div><label for="cn-n">${tt('ch_members')}</label><input id="cn-n" type="number" inputmode="numeric" value="${ed ? g.mem.length : 12}"${ed ? ' disabled' : ''}></div>` +
     `<div><label for="cn-per">${tt('ch_per')}</label><select id="cn-per">${CH_PER.map(p => `<option value="${p}"${(ed ? chPer(g) : '1') === p ? ' selected' : ''}>${esc(chPerTxt(p))}</option>`).join('')}</select></div>` +
     `<div><label for="cn-st">${tt('ch_start')}</label><input id="cn-st" type="date" value="${ed ? esc(g.start) : ymd(Date.now())}"></div>` +
     `<div class="full2"><label for="cn-pre">${tt('ch_preset')}</label><select id="cn-pre"${started ? ' disabled' : ''}>${Object.keys(CHP).map(k => `<option value="${k}"${k === pk ? ' selected' : ''}>${esc(tt('ch_p_' + k))}</option>`).join('')}</select></div>` +
-    `<div class="full2" id="cn-stw"><label>${tt('ch_vchips')}</label><div class="seg" id="cn-vch">${[25000, 50000, 100000].map(v => `<button type="button" data-v="${v}">${rs(v)}</button>`).join('')}</div></div>` +
-    `<div id="cn-cmw"><label for="cn-cm">${tt('ch_comm')}</label><input id="cn-cm" type="number" inputmode="decimal" value="${ed ? num(g.comm) : 0}" min="0" max="50" step="any"></div>` +
+    `<div id="cn-cmw"><label for="cn-cm">${tt('ch_comm')}</label><input id="cn-cm" type="number" inputmode="decimal" value="${ed ? num(g.comm) : CHP[pk].comm}" min="0" max="50" step="any"></div>` +
+    `<div id="cn-cmaw"><label for="cn-cma">= ₹ ${esc(tt('ch_per_inst'))}</label><input id="cn-cma" type="number" inputmode="decimal" min="0" step="any"></div>` +
     `<div id="cn-exw"><label for="cn-ex">${tt('ch_extra')}</label><input id="cn-ex" type="number" inputmode="decimal" value="${ed ? num(g.rule.prizedExtra) : 0}" min="0" step="any"></div>` +
-    `<div id="cn-sxw"><label for="cn-sx">${tt('ch_sx')}</label><input id="cn-sx" type="number" inputmode="decimal" min="0" step="any"${ed && g.stp ? ` data-man="1" value="${r2(num(g.mo1) - num(g.mo))}"` : ''}></div>` +
+    `<div id="cn-sxw"><label for="cn-sx">${tt('ch_sx')}</label><input id="cn-sx" type="number" inputmode="decimal" step="any"${ed && g.stp ? ` data-man="1" value="${r2(num(g.mo1) - num(g.mo))}"` : ''}></div>` +
+    `<div id="cn-sxpw"><label for="cn-sxp">= % ${esc(tt('ch_of_value'))}</label><input id="cn-sxp" type="number" inputmode="decimal" step="any"></div>` +
+    `<div class="note left full2" id="cn-sxn" style="margin:0">${esc(tt('ch_sx_note'))}</div>` +
     `<div class="note left full2" id="cn-stsum" style="margin:2px 0 0"></div>` +
     `<div id="cn-m1w"><label for="cn-m1">${tt('ch_mo1')}</label><input id="cn-m1" type="number" inputmode="decimal" min="0" step="any" value="${ed && num(g.mo1) > 0 ? num(g.mo1) : ''}"></div>` +
     `<div id="cn-pfw"><label for="cn-pf">${tt('ch_pofix')}</label><input id="cn-pf" type="number" inputmode="decimal" min="0" step="any" value="${ed && num(g.poFix) > 0 ? num(g.poFix) : ''}" placeholder="${esc(tt('ch_auto'))}"></div>` +
@@ -18745,38 +18889,47 @@ function chForm(g) {
     `<div class="note left" id="cn-hint"></div>` + (ed ? `<div class="note left">${tt('ch_edit_note')}</div>` : `<div class="note left">${tt('ch_note')}</div>`) +
     `<button type="button" class="btn btn-sec full mt12" data-ch="fplan">📊 ${tt('ch_plan')}</button><div id="cn-plan"></div>` +
     `<button type="button" class="btn btn-p full mt8" data-ch="gsave"${ed ? ` data-g="${esc(g.id)}"` : ''}>${tt('btn_save2')}</button>`);
-  const stSync = auto => {   // 💼 కమిషన్ చిట్టి: చిట్టి విలువ ↔ నెలవారీ / పెరుగుదల / కమిషన్ — సారాంశం
+  const F = { src: ed ? 'mo' : '' };   // చివరగా మార్చింది: చిట్టి విలువ ('v') లేదా నెలవారీ ('mo')
+  const V = () => r2(num($('cn-mo').value) * Math.floor(num($('cn-n').value)));
+  const vHint = () => { const v = num($('cn-v').value); $('cn-vh').textContent = v > 0 ? '= ' + rs(v) + (v >= 1e5 ? ' · ' + r2(v / 1e5) + ' ' + tt('ch_lakh') : '') + (num($('cn-mo').value) > 0 ? ' · ' + rs(num($('cn-mo').value)) + ' × ' + Math.floor(num($('cn-n').value)) : '') : ''; };
+  const cmA = () => { const c = $('cn-cma'); if (c && document.activeElement !== c) c.value = V() > 0 ? r2(V() * num($('cn-cm').value) / 100) : ''; };
+  const sxP = () => { const p = $('cn-sxp'), x = $('cn-sx'); if (p && document.activeElement !== p) p.value = V() > 0 && x.value !== '' ? r2(100 * num(x.value) / V()) : ''; };
+  const stSync = auto => {   // 💼 కమిషన్ చిట్టి: చిట్టి విలువ ↔ నెలవారీ / తీసుకున్నాక ఎక్స్‌ట్రా / కమిషన్ — సారాంశం
+    cmA(); vHint();
     if ($('cn-pre').value !== 'step') { $('cn-stsum').hidden = true; return; }
-    const mo = num($('cn-mo').value), n = Math.floor(num($('cn-n').value)), cm = num($('cn-cm').value), sx0 = $('cn-sx');
-    const V = r2(mo * n);
-    if (sx0 && (auto || !sx0.dataset.man) && V > 0) sx0.value = r2(V / 100);   // పెరుగుదల సాధారణంగా చిట్టి విలువలో 1%
+    const mo = num($('cn-mo').value), n = Math.floor(num($('cn-n').value)), cm = num($('cn-cm').value), sx0 = $('cn-sx'), Vv = V();
+    if (sx0 && (auto || !sx0.dataset.man) && Vv > 0) sx0.value = r2(Vv / 100);   // సాధారణంగా చిట్టి విలువలో 1% (మీరు మార్చుకోవచ్చు: 0 / ఎక్కువ / తక్కువ / మైనస్)
+    sxP();
     const sx = num(sx0 && sx0.value), box = $('cn-stsum');
     box.hidden = false;
-    if (!(V > 0 && n >= 2)) { box.textContent = ''; return; }
-    const ca = r2(V * cm / 100);
-    box.innerHTML = '💼 ' + esc(tt('ch_stsum', rs(V), cm, rs(ca), rs(V - ca), rs(V - ca + sx * (n - 1)), rs(mo), rs(mo + sx)));
+    if (!(Vv > 0 && n >= 2)) { box.textContent = ''; return; }
+    const ca = r2(Vv * cm / 100);
+    box.innerHTML = '💼 ' + esc(tt('ch_stsum', rs(Vv), cm, rs(ca), rs(Vv - ca), rs(Vv - ca + sx * (n - 1)), rs(mo), rs(mo + sx)));
   };
   const pre = first => {
     const k = $('cn-pre').value, p = CHP[k], stp = k === 'step';
     if (!first) { $('cn-cm').value = p.comm; $('cn-ex').value = p.extra; if (stp) { const sx = $('cn-sx'); sx.dataset.man = ''; } }
-    $('cn-cmw').hidden = !(p.mode === 'auction' || p.mode === 'manual'); $('cn-exw').hidden = p.mode === 'manual' || k === 'equal' || p.mode === 'auction';
-    $('cn-m1w').hidden = $('cn-pfw').hidden = p.mode !== 'manual' || stp; $('cn-stw').hidden = $('cn-sxw').hidden = !stp; $('cn-hint').innerHTML = esc(tt('ch_h_' + k)); stSync(false);
+    $('cn-cmw').hidden = $('cn-cmaw').hidden = !(p.mode === 'auction' || p.mode === 'manual'); $('cn-exw').hidden = p.mode === 'manual' || k === 'equal' || p.mode === 'auction';
+    $('cn-m1w').hidden = $('cn-pfw').hidden = p.mode !== 'manual' || stp; $('cn-sxw').hidden = $('cn-sxpw').hidden = $('cn-sxn').hidden = !stp; $('cn-hint').innerHTML = esc(tt('ch_h_' + k)); stSync(false);
   };
   $('cn-pre').onchange = () => pre(false); pre(true);
-  ['cn-mo', 'cn-n', 'cn-cm'].forEach(i => { const e = $(i); if (e) e.addEventListener('input', () => stSync(false)); });
-  $('cn-sx').addEventListener('input', () => { $('cn-sx').dataset.man = '1'; stSync(false); });
-  $('cn-vch').addEventListener('click', e => {   // 25,000 / 50,000 / 1,00,000 — నెలవారీ = విలువ ÷ సభ్యులు
-    const b = e.target.closest('[data-v]'); if (!b) return;
-    const V = num(b.dataset.v), n = Math.max(2, Math.floor(num($('cn-n').value)) || 20);
-    if (!$('cn-n').disabled && !(num($('cn-n').value) >= 2)) $('cn-n').value = n;
-    $('cn-mo').value = r2(V / n); $('cn-sx').dataset.man = ''; if (!(num($('cn-cm').value) > 0)) $('cn-cm').value = 5; stSync(true);
-    $$('#cn-vch button').forEach(x => x.classList.toggle('on', x === b));
+  $('cn-v').addEventListener('input', () => {   // చిట్టి విలువ (ఉదా: 1,50,000 / 2,00,000 / 3,00,000 / 5,00,000) → నెలవారీ = విలువ ÷ సభ్యులు
+    F.src = 'v'; const v = num($('cn-v').value), n = Math.floor(num($('cn-n').value));
+    if (v > 0 && n >= 2) $('cn-mo').value = r2(v / n);
+    if ($('cn-pre').value === 'step' && !(num($('cn-cm').value) > 0) && !$('cn-cm').dataset.man) $('cn-cm').value = 5;
+    stSync(false);
   });
+  $('cn-n').addEventListener('input', () => { const v = num($('cn-v').value), n = Math.floor(num($('cn-n').value)); if (F.src === 'v' && v > 0 && n >= 2) $('cn-mo').value = r2(v / n); else if (num($('cn-mo').value) > 0 && n >= 2) $('cn-v').value = V(); stSync(false); });
+  $('cn-mo').addEventListener('input', () => { F.src = 'mo'; $('cn-v').value = V() > 0 ? V() : ''; stSync(false); });
+  $('cn-cm').addEventListener('input', () => { $('cn-cm').dataset.man = '1'; stSync(false); });
+  $('cn-cma').addEventListener('input', () => { const c = num($('cn-cma').value); if (V() > 0 && c >= 0) $('cn-cm').value = r2(100 * c / V()); $('cn-cm').dataset.man = '1'; stSync(false); });
+  $('cn-sx').addEventListener('input', () => { $('cn-sx').dataset.man = '1'; stSync(false); });
+  $('cn-sxp').addEventListener('input', () => { const p = $('cn-sxp').value; $('cn-sx').dataset.man = '1'; if (p !== '' && V() > 0) $('cn-sx').value = r2(V() * num(p) / 100); stSync(false); });
 }
 function chFormRead(gOld) {
   const name = $('cn-name').value.trim().slice(0, 60), mo = num($('cn-mo').value), n = gOld ? gOld.mem.length : Math.floor(num($('cn-n').value));
   const k = $('cn-pre').value, p = CHP[k], cm = num($('cn-cm').value), ex = num($('cn-ex').value), m1 = num($('cn-m1').value), pf = num($('cn-pf').value), sx = num($('cn-sx').value);
-  if (!name || !(mo >= 1) || !(n >= 2 && n <= 60) || !(cm >= 0 && cm <= 50) || !(ex >= 0) || !(m1 >= 0) || !(pf >= 0) || (k === 'step' && !(sx >= 0))) return null;
+  if (!name || !(mo >= 1) || !(n >= 2 && n <= 60) || !(cm >= 0 && cm <= 50) || !(ex >= 0) || !(m1 >= 0) || !(pf >= 0) || (k === 'step' && !(isFinite(sx) && mo + sx >= 0))) return null;
   const g = gOld ? JSON.parse(JSON.stringify(gOld)) : { id: 'C' + Date.now().toString(36), mem: [], cy: {}, pays: [] };
   Object.assign(g, { name, mo: r2(mo), per: $('cn-per').value, start: $('cn-st').value || ymd(Date.now()), v: 2, lf: Math.max(0, r2(num($('cn-lf').value))), lgd: Math.max(0, Math.min(60, Math.floor(num($('cn-lgd').value)))) });
   if (num(g.lf) > 0 && (!gOld || num(gOld.lf) !== num(g.lf) || num(gOld.lgd) !== num(g.lgd))) g.lfFrom = Date.now();   // రుసుము పెట్టిన రోజు నుంచే (పాత వాయిదాలకు కాదు)
@@ -18858,20 +19011,38 @@ function chMonthModal(gid) {
     (g.mode === 'auction' ? `<label class="mt8" for="cm-b">${tt('ch_bid')}</label><input id="cm-b" type="number" inputmode="decimal" min="0" value="0">` : '') +
     (man ? `<div class="g2 mt8"><div><label for="cm-a0">${tt('ch_col_a0')} ₹</label><input id="cm-a0" type="number" inputmode="decimal" min="0" step="any" value="${num(g.mo)}"></div>` +
       `<div><label for="cm-a1">${tt('ch_col_a1')} ₹</label><input id="cm-a1" type="number" inputmode="decimal" min="0" step="any" value="${chA1(g) / 100}"${m === 1 ? ' disabled' : ''}></div>` +
+      (num(g.poFix) > 0 ? '' : `<div class="full2"><label for="cm-cm">💼 ${tt('ch_agent_c')} ₹</label><input id="cm-cm" type="number" inputmode="decimal" min="0" step="any" value="${Math.round(chP(g.mo) * g.mem.length * num(g.comm) / 100) / 100}">` +
+        `<div class="seg mt8" id="cm-cmq">${[...new Set([num(g.comm), 5, 4, 2, 0])].filter(v => v >= 0 && v <= 50).sort((a, b) => b - a).slice(0, 5).map(v => `<button type="button" data-pc="${v}">${v}% · ${chRP(Math.round(chP(g.mo) * g.mem.length * v / 100))}</button>`).join('')}</div></div>`) +
       `<div class="full2"><label for="cm-po">${tt('ch_payout')} ₹</label><input id="cm-po" type="number" inputmode="decimal" min="0" step="any" placeholder="${esc(tt('ch_auto'))}"></div></div>` : '') +
     `<div class="prev-card mt12" id="cm-pv"></div><label class="chk mt8"><input type="checkbox" id="cm-an" checked> 📣 ${tt('ch_ann_res')}</label>` +
     `<button type="button" class="btn btn-p full mt12" data-ch="msave">${tt('ch_save_m')}</button>` +
     `<button type="button" class="btn btn-sec full mt8" data-ch="x">${tt('pb_back')}</button>`);
   chPv();
 }
-const chMo = () => ({ a0: $('cm-a0') ? $('cm-a0').value : null, a1: $('cm-a1') && !$('cm-a1').disabled ? $('cm-a1').value : null, po: $('cm-po') ? $('cm-po').value : null });
+const chMo = () => ({ a0: $('cm-a0') ? $('cm-a0').value : null, a1: $('cm-a1') && !$('cm-a1').disabled ? $('cm-a1').value : null, po: $('cm-po') ? $('cm-po').value : null, cm: $('cm-cm') ? $('cm-cm').value : null });
+// 💼 కమిషన్ మార్చితే → తీసుకునేవారికి వచ్చేది వెంటనే (వసూలు − కమిషన్). తీసుకునేవారి మొత్తం టైప్ చేస్తే → కమిషన్ దానంతట అదే
+document.addEventListener('input', e => {
+  const id = e.target && e.target.id; if (!CHS.gid || !CHS.m || !['cm-cm', 'cm-po', 'cm-a0', 'cm-a1'].includes(id)) return;
+  if (id === 'cm-cm' && $('cm-po')) $('cm-po').value = '';
+  if (id === 'cm-po' && $('cm-cm') && $('cm-po').value !== '') { try { const g = chBy(CHS.gid), r = chCalc(g, CHS.m, 0, $('cm-w').value, Object.assign(chMo(), { po: '' })); $('cm-cm').value = Math.max(0, r.col - chP($('cm-po').value)) / 100; } catch (er) {} }
+  $$('#cm-cmq button').forEach(b => b.classList.remove('on'));
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('#cm-cmq [data-pc]'); if (!b || !CHS.gid) return;
+  const g = chBy(CHS.gid); if (!g) return;
+  $('cm-cm').value = Math.round(chP(g.mo) * g.mem.length * num(b.dataset.pc) / 100) / 100; if ($('cm-po')) $('cm-po').value = '';
+  $$('#cm-cmq button').forEach(x => x.classList.toggle('on', x === b)); chPv();
+});
 function chPv() {
   const g = chBy(CHS.gid), el = $('cm-pv'); if (!g || !el) return;
   try {
     const r = chCalc(g, CHS.m, $('cm-b') ? num($('cm-b').value) : 0, $('cm-w').value, chMo()), ln = (a, b, st) => `<div${st ? ` style="${st}"` : ''}><span>${a}</span><b>${b}</b></div>`;
     if (g.mode === 'manual') {
       if ($('cm-po') && $('cm-po').value === '') $('cm-po').placeholder = tt('ch_auto') + ' ' + chRP(r.auto);
-      el.innerHTML = ln(tt('ch_col'), chRP(r.col)) + ln(tt('ch_payout'), chRP(r.payout)) + ln(tt(r.C >= 0 ? 'ch_org' : 'ch_org_add'), chRP(Math.abs(r.C)), r.C < 0 ? 'color:var(--er)' : '');
+      const n1 = g.mem.filter(x => x.tm && x.tm < CHS.m).length, n0 = g.mem.length - n1;   // ఎంతమంది ఎంత కడతారు — ఒక్క చూపులో
+      el.innerHTML = `<div class="note left" style="margin:0 0 6px">${chRP(r.a0)} × ${n0}${n1 ? ` + ${chRP(r.a1)} × ${n1} 🎯` : ''} = <b>${chRP(r.col)}</b></div>` +
+        ln(tt('ch_col'), chRP(r.col)) + ln((r.C >= 0 && g.stp ? '💼 ' + tt('ch_agent_c') : tt(r.C >= 0 ? 'ch_org' : 'ch_org_add')), (r.C >= 0 && g.stp ? '− ' : '') + chRP(Math.abs(r.C)), r.C < 0 ? 'color:var(--er)' : '') +
+        ln('🎯 ' + tt('ch_payout'), chRP(r.payout), 'font-size:1.08em;color:var(--ok)');
       return;
     }
     const w = r.net[r.wid];
@@ -18895,8 +19066,11 @@ function chMonthSave() {
 function chPayModal(gid, mid) {
   const g = chBy(gid), x = chMem(g, mid); if (!x) return;
   const L = chLed(g, mid); CHS = { gid, mid };
-  openModal(`<h3>💰 ${bdi(esc(x.name))} · ${bdi(esc(g.name))}</h3><div class="kv"><div class="row"><span>${tt('ch_paid')}</span><b>${chRP(L.paid)}</b></div><div class="row"><span>${tt('ch_bal')}</span><b>${chRP(L.pend)}</b></div></div>` +
-    `<label for="cp-a">${tt('amt_paid')}</label><input id="cp-a" type="number" inputmode="decimal" min="1" step="any" value="${L.pend > 0 ? L.pend / 100 : ''}">` +
+  const u = L.up, need = L.pend > 0 ? L.pend : u && !u.on ? Math.max(0, L.pend + u.a) : 0;   // తేదీ రాకముందే కడుతున్నా తదుపరి వాయిదా మొత్తం (తీసుకున్నవారికి ఎక్కువ)
+  openModal(`<h3>💰 ${bdi(esc(x.name))} · ${bdi(esc(g.name))}</h3><div class="kv"><div class="row"><span>${tt('ch_paid')}</span><b>${chRP(L.paid)}</b></div>` +
+    (u ? `<div class="row"><span>📅 ${esc(chKn(g.per, u.k))} · ${bdi(dmy(u.dt))}${x.tm ? ' · 🎯 ' + esc(tt('ch_col_a1')) : ''}</span><b>${chRP(u.a)}</b></div>` : '') +
+    `<div class="row"><span>${L.pend < 0 ? tt('ch_adv') : tt('ch_bal')}</span>${chDueH(L.pend, true).replace(tt('ch_adv') + ' ', '')}</div></div>` +
+    `<label for="cp-a">${tt('amt_paid')}</label><input id="cp-a" type="number" inputmode="decimal" min="1" step="any" value="${need > 0 ? need / 100 : ''}">` +
     `<div class="seg mt8" id="cp-md"><button type="button" class="on" data-md="Cash">💵 Cash</button><button type="button" data-md="UPI">📲 UPI</button></div>` +
     `<button type="button" class="btn btn-p full mt12" data-ch="psave" data-g="${esc(gid)}" data-m="${esc(mid)}">${tt('btn_save_coll')}</button>`);
   setTimeout(() => { const f = $('cp-a'); if (f) { f.focus(); f.select(); } }, 80);
@@ -18935,10 +19109,10 @@ function chEditSave(gid, mid) {
   if (x.name !== n || (x.ph || '') !== (digits(ph) ? phone10(ph) : '')) chLog(g, '👤', `${x.name} ${x.ph || ''} → ${n} ${digits(ph) ? phone10(ph) : ''}`);
   x.name = n; x.ph = digits(ph) ? phone10(ph) : ''; chSave(g); chRender(); chMemModal(gid, mid);
 }
-const chRemMsg = (g, x) => { const L = chLed(g, x.id); return joinLines([tt('w_hi', x.name), tt('ch_rem_msg', g.name, chRP(Math.max(0, L.pend)), dmy(chDate(g, Math.max(1, L.cm)))), L.fee ? '⏰ ' + tt('ch_fee') + ': ' + chRP(L.fee) : null, x.tk ? '📖 ' + chLink(g.id, x.id) : null, '', chSign(g)]); };
-const chUpMsg = (g, x, k) => joinLines([tt('w_hi', x.name), tt('ch_rem_up', g.name, chRP(x.tm && x.tm < k ? chA1(g) : chP(g.mo)), dmy(chDate(g, k))), x.tk ? '📖 ' + chLink(g.id, x.id) : null, '', chSign(g)]);
+const chRemMsg = (g, x) => { const L = chLed(g, x.id); return joinLines([tt('w_hi', x.name), tt('ch_rem_msg', g.name, chRP(Math.max(0, L.pend)), dmy(L.up && L.up.on ? L.up.dt : chDate(g, Math.max(1, L.cm)))), L.fee ? '⏰ ' + tt('ch_fee') + ': ' + chRP(L.fee) : null, x.tk ? '📖 ' + chLink(g.id, x.id) : null, '', chSign(g)]); };
+const chUpMsg = (g, x, k) => joinLines([tt('w_hi', x.name), tt('ch_rem_up', g.name, chRP(chUpAmt(g, x, k)), dmy(chDate(g, k))), x.tk ? '📖 ' + chLink(g.id, x.id) : null, '', chSign(g)]);
 function chRcptMsg(g, x) {
-  const L = chLed(g, x.id), p = (g.pays || []).filter(q => q.mid === x.id).slice(-1)[0], nk = L.cm + 1;
+  const L = chLed(g, x.id), p = (g.pays || []).filter(q => q.mid === x.id).slice(-1)[0], nk = L.cmU + 1;
   return joinLines(['🧾 *' + tt('ch_rcpt') + '* — ' + chBrand(g), '', '👤 ' + x.name, '🪙 ' + g.name, p ? '✅ ' + tt('ch_rc_paid', chRP(p.a), dmyhm(p.t)) + (p.md ? ' · ' + p.md : '') : null,
     tt('ch_paid') + ': ' + chRP(L.paid), L.pend < 0 ? tt('ch_adv') + ': ' + chRP(-L.pend) : tt('ch_bal') + ': ' + chRP(L.pend), nk <= g.mem.length ? '📅 ' + tt('ch_next_d') + ': ' + dmy(chDate(g, nk)) : null,
     x.tk ? '📖 ' + chLink(g.id, x.id) : null, '', chSign(g)]);
@@ -18960,11 +19134,11 @@ function chSumMsg(g) {
 function chRemModal(gid) {
   const g = chBy(gid); if (!g) return;
   const due = g.mem.filter(x => chLed(g, x.id).pend > 0), s = chStats(g), nk = s.cm + 1, soon = s.nd && s.nd - today0() <= 3 * 864e5;
-  const up = soon ? g.mem.filter(x => { const L = chLed(g, x.id); return L.pend <= 0 && -L.pend < (x.tm ? chA1(g) : chP(g.mo)); }) : [];
+  const up = soon ? g.mem.filter(x => { const L = chLed(g, x.id); return L.up && !L.up.on && L.pend <= 0 && -L.pend < L.up.a; }) : [];
   const row = (x, wa, extra) => `<div class="lrow"><div class="mn"><b>${bdi(esc(x.name))}</b><small>${extra}${x.ph ? ' · ' + esc(x.ph) : ''}</small></div><div class="acts2"><button type="button" class="btn btn-wa btn-sm" ${wa}>WhatsApp</button></div></div>`;
   openModal(`<h3>🔔 ${tt('ch_remind')} · ${bdi(esc(g.name))}</h3><div class="note left">${tt('ch_rem_note')}</div>` +
     (due.length ? `<div class="legend">⚠️ ${tt('ch_bal')} (${due.length})</div>` + due.map(x => row(x, `data-ch="wa1" data-g="${esc(gid)}" data-m="${esc(x.id)}"`, chDueH(chLed(g, x.id).pend))).join('') : `<div class="note">✅ ${tt('vo_nodue')}</div>`) +
-    (up.length ? `<div class="legend mt12">📅 ${tt('ch_rem_soon', bdi(dmy(s.nd)))} (${up.length})</div>` + up.map(x => row(x, `data-ch="wa2" data-g="${esc(gid)}" data-m="${esc(x.id)}" data-k="${nk}"`, chRP(x.tm ? chA1(g) : chP(g.mo)))).join('') : '') +
+    (up.length ? `<div class="legend mt12">📅 ${tt('ch_rem_soon', bdi(dmy(s.nd)))} (${up.length})</div>` + up.map(x => row(x, `data-ch="wa2" data-g="${esc(gid)}" data-m="${esc(x.id)}" data-k="${nk}"`, chRP(chUpAmt(g, x, nk)))).join('') : '') +
     (due.length ? `<button type="button" class="btn btn-sec full mt12" data-ch="remcopy" data-g="${esc(gid)}">📋 ${tt('ch_rem_copy')}</button>` : '') +
     `<button type="button" class="btn btn-sec full mt8" data-ch="x">${tt('x_close')}</button>`);
 }
@@ -19082,7 +19256,7 @@ document.addEventListener('click', e => { const b = e.target.closest('#ch-page [
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[data-ch][role="button"]')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('input', e => {
   const id = e.target && e.target.id;
-  if (id === 'cm-b' || id === 'cm-a0' || id === 'cm-a1' || id === 'cm-po') chPv();
+  if (id === 'cm-b' || id === 'cm-a0' || id === 'cm-a1' || id === 'cm-po' || id === 'cm-cm') chPv();
   else if (id === 'ch-q') { CHV.q = e.target.value; const g = chBy(CHV.gid); if (g) { const pos = e.target.selectionStart; chRender(); const f = $('ch-q'); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (x) {} } } }
   else if (id === 'cp-bp') {
     CHS.bp = num(e.target.value);
@@ -19158,15 +19332,15 @@ function chLedPrint() {
 function chPrintGroup(gid) {
   const g = chBy(gid); if (!g) return; const N = g.mem.length;
   printHtml(chPh('🪙 ' + esc(g.name), `${chRP(chP(g.mo) * N)} · ${chRP(chP(g.mo))} × ${N} · ${esc(chPerTxt(g.per))} · ${esc(chModeTxt(g))} · ${esc(tt('ch_start'))}: ${dmy(parseIso(g.start))}`, '🪙 ' + chBrand(g)) +
-    chPt(['#', tt('csv_date'), '🎯', tt('ch_bid'), tt('ch_payout'), tt('ch_org')].map(esc), Object.keys(g.cy).map(Number).sort((a, b) => a - b).map(k => { const c = g.cy[k], w = chMem(g, c.w); return [k, dmy(chDate(g, k)), esc(w ? w.name : ''), chRP(c.b), chRP(c.po), chRP(num(c.cm) + num(c.rm))]; })) +
-    chPt([tt('ch_mname'), tt('ch_ph'), '🎯', tt('ch_full'), tt('ch_paid'), tt('ch_bal')].map(esc), g.mem.map(x => { const L = chLed(g, x.id); return [esc(x.name), esc(x.ph || ''), x.tm ? esc(chKn(g.per, x.tm)) + ' · ' + chRP(g.cy[x.tm].po) : '', L.full + ' / ' + N, chRP(L.paid), chRP(L.pend)]; })) +
+    chPt(['#', tt('csv_date'), '🎯', g.mode === 'auction' ? tt('ch_bid') : tt('ch_col'), tt('ch_payout'), g.stp ? tt('ch_agent_c') : tt('ch_org')].map(esc), Object.keys(g.cy).map(Number).sort((a, b) => a - b).map(k => { const c = g.cy[k], w = chMem(g, c.w); return [k, dmy(chDate(g, k)), esc(w ? w.name : ''), g.mode === 'auction' ? chRP(c.b) : chRP(Object.values(c.net || {}).reduce((a, v) => a + num(v), 0)), chRP(c.po), chRP(num(c.cm) + num(c.rm))]; })) +
+    chPt([tt('ch_mname'), tt('ch_ph'), '🎯', tt('ch_full'), tt('ch_paid'), tt('ch_bal')].map(esc), chOrd(g).map(x => { const L = chLed(g, x.id); return [esc(x.name), esc(x.ph || ''), x.tm ? esc(chKn(g.per, x.tm)) + ' · ' + chRP(g.cy[x.tm].po) : '', L.full + ' / ' + N, chRP(L.paid), L.pend < 0 ? `<span style="color:#15803d">${esc(tt('ch_adv'))} ${chRP(-L.pend)}</span>` : L.pend > 0 ? `<b style="color:#b91c1c">${chRP(L.pend)}</b>` : chRP(0)]; })) +
     chPt([tt('csv_date'), tt('ch_mname'), tt('csv_amt'), tt('pay_mode')].map(esc), (g.pays || []).map(p => { const x = chMem(g, p.mid); return [dmyhm(p.t), esc(x ? x.name : ''), chRP(p.a), esc((p.md || '') + (p.r ? ' ' + p.r : ''))]; })) + chPf());
 }
 function chPrintMem(gid, mid) {
   const g = chBy(gid), x = chMem(g, mid); if (!x) return; const L = chLed(g, mid), N = g.mem.length;
   printHtml(chPh('👤 ' + esc(x.name) + ' · 🪙 ' + esc(g.name), `${esc(x.ph || '')} · ${chRP(chP(g.mo) * N)} · ${esc(chPerTxt(g.per))} · ${esc(chModeTxt(g))}`, '🪙 ' + chBrand(g)) +
     chPt([tt('ch_full'), tt('ch_paid'), L.pend < 0 ? tt('ch_adv') : tt('ch_bal'), '🎯'].map(esc), [[L.full + ' / ' + N, chRP(L.paid), chRP(Math.abs(L.pend)) + (L.fee ? ' (⏰ ' + chRP(L.fee) + ')' : ''), x.tm ? esc(chKn(g.per, x.tm)) + ' · ' + chRP(g.cy[x.tm].po) : '—']]) +
-    chPt(['#', tt('csv_date'), tt('ch_this'), tt('ch_div')].map(esc), L.rows.map(r => [esc(chKn(g.per, r[0])), dmy(chDate(g, r[0])), chRP(r[1]), chRP(r[2])])) +
+    chPt(['#', tt('csv_date'), tt('ch_this'), tt('ch_div')].map(esc), L.rows.map(r => [esc(chKn(g.per, r[0])), dmy(chDate(g, r[0])), chRP(r[1]), chRP(r[2])]).concat(L.up && L.up.on ? [[esc(chKn(g.per, L.up.k)), dmy(L.up.dt), chRP(L.up.a), '—']] : [])) +
     chPt([tt('csv_date'), tt('csv_amt'), tt('pay_mode')].map(esc), (g.pays || []).filter(p => p.mid === mid).map(p => [dmyhm(p.t), chRP(p.a), esc((p.md || '') + (p.r ? ' ' + p.r : ''))])) + chPf());
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-chp]'); if (!b) return; CHV.per = b.dataset.chp; if (CHV.per === 'custom' && !CHV.from) { CHV.from = ymd(Date.now() - 30 * 864e5); CHV.to = ymd(Date.now()); } chRender(); });
@@ -19198,10 +19372,13 @@ function chitLedgerCsv() {
   return csvTxt(rows);
 }
 // ---------------------------------------------------------------- కస్టమర్ పాస్‌బుక్ (చిట్టి కార్డు) — pbRender మొదట్లో kd === 'chit' అయితే ఇది
+// కస్టమర్ వైపు: పంపిన తర్వాత తదుపరి వాయిదా తేదీ వచ్చేసినా బాకీలో కలపాలి (ఏజెంట్ మళ్లీ పంపకపోయినా)
+const chUpP = p => { const u = Array.isArray(p.up) && p.up.length === 3 ? p.up.map(num) : null; if (u && !u[2] && p.nd && u[0] === num(p.cm) + 1 && parseIso(p.nd) <= Date.now()) u[2] = 2; return u; };
+const chPend = p => { const u = chUpP(p); return num(p.due) - num(p.paid) + (u && u[2] === 2 ? u[1] : 0); };
 function chitRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const N = Math.max(1, Math.min(60, Math.floor(num(p.N)))), mo = num(p.mo), rows = Array.isArray(p.rows) ? p.rows : [], per = p.per || '1';
-  const tel = digits(p.ph), pend = num(p.due) - num(p.paid), live = !!(env && env.live && env.L);
+  const tel = digits(p.ph), pend = chPend(p), live = !!(env && env.live && env.L);
   const langSel = `<select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🪙 ${esc(p.b || p.gn || '')}</h2>${langSel}</div>` +
     (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('ch_call')}</a>` : '') +
@@ -19219,10 +19396,12 @@ function chitRender(host, p, env) {
   cuRemember(p, Math.max(0, pend) / 100);
   const row = (a, b, st) => `<div class="row"${st ? ` style="${st}"` : ''}><span>${a}</span><b>${b}</b></div>`;
   let cum = 0; const by = {}; rows.forEach(r => { cum += num(r[1]); by[r[0]] = [num(r[1]), cum]; });
+  const up = chUpP(p);   // v3.9: తదుపరి వాయిదా (తేదీ వచ్చి ఉంటే బాకీలో కలిసింది)
+  if (up && up[2]) { cum += up[1]; by[up[0]] = [up[1], cum]; }
   let grid = '';
   for (let k = 1; k <= N; k++) {
     const r = by[k], cls = r ? (num(p.paid) >= r[1] ? 'paid' : 'due') : 'fut';
-    grid += `<div class="cell ${cls}${k === num(p.cm) ? ' today' : ''}"><b>${esc(tt('ch_m', k))}</b><div class="s">${r ? (p.tk && p.tk[0] === k ? '🎯 ' : '') + chRP(r[0]) : chRP(mo)}</div></div>`;
+    grid += `<div class="cell ${cls}${k === num(p.cm) ? ' today' : ''}"><b>${esc(tt('ch_m', k))}</b><div class="s">${r ? (p.tk && p.tk[0] === k ? '🎯 ' : '') + chRP(r[0]) : chRP(up && (k === up[0] || p.tk) ? up[1] : mo)}</div></div>`;
   }
   const last = rows.slice(-1)[0], divs = rows.filter(r => num(r[2]) > 0).map(r => `<div><span>${esc(chKn(per, r[0]))}</span><b>${chRP(r[2])}</b></div>`).join('');
   const hist = (Array.isArray(p.h) ? p.h : []).slice().reverse().map(h => { const t = parseIso(String(h[0] || '')); return `<div><span>${bdi(esc(isFinite(t) ? dmy(t) : String(h[0] || '')))}</span><b>${chRP(h[1])}</b></div>`; }).join('');
@@ -19236,7 +19415,7 @@ function chitRender(host, p, env) {
     `<div class="card"><h2>🪙 ${bdi(esc(p.gn || p.id))}</h2><div class="pbst-pill"><span class="pill ${pend > 0 ? 'due' : 'ok'}">${pend > 0 ? tt('ch_bal') + ' ' + chRP(pend) : '✅ ' + tt('vo_nodue')}</span></div>` +
     `<div class="kv">${row('👤', bdi(esc(p.nm)))}${row(tt('ch_pot'), chRP(mo * N) + ' · ' + esc(tt('ch_mode_' + (p.md || 'd'))))}${row(tt('ch_each_inst') + ' · ' + esc(chPerTxt(per)), chRP(mo))}` +
     row(tt('ch_full'), `${num(p.full)} / ${N}`, 'color:var(--ok)') +
-    (last ? row(tt('ch_this') + ' (' + esc(chKn(per, last[0])) + ')', chRP(last[1])) : '') + (p.nd ? row(tt('ch_next_d'), bdi(dmy(parseIso(p.nd)))) : '') +
+    (up && up[2] ? row(tt('ch_this') + ' (' + esc(chKn(per, up[0])) + ')', chRP(up[1])) : last ? row(tt('ch_this') + ' (' + esc(chKn(per, last[0])) + ')', chRP(last[1])) : '') + (p.nd ? row(tt('ch_next_d'), bdi(dmy(parseIso(p.nd)))) : '') +
     (pend < 0 ? row(tt('ch_adv'), chRP(-pend), 'color:var(--ok)') : '') + (num(p.fee) > 0 ? row('⏰ ' + tt('ch_fee'), chRP(p.fee), 'color:var(--er)') : '') +
     (p.tk ? row('🎯 ' + tt('ch_taken', esc(chKn(per, p.tk[0]))), chRP(p.tk[1])) : '') + row(tt('ch_paid'), chRP(p.paid)) + row(tt('ch_left'), chRP(p.left)) + `</div>` +
     `<div class="grid">${grid}</div>` + (divs ? `<div class="legend">${tt('ch_divh')}</div><div class="hist">${divs}</div>` : '') +
@@ -20039,6 +20218,28 @@ function psCust() {   // కస్టమర్ పాస్‌బుక్ / వ
 }
 setTimeout(() => pbsCheck(false), 2500);
 // </v38site>
+// <v39site> 📖🏪 రెండు యాప్‌లు నిజంగా వేర్వేరుగా: Main సైట్‌లో కస్టమర్ పాస్‌బుక్ లింక్ తెరిస్తే → Passbook సైట్‌కు (అక్కడే Passbook యాప్ ఇన్‌స్టాల్).
+// ఒకే సైట్‌లో రెండూ ఉంటే Android ఒక్క యాప్‌నే ఉంచుతుంది ("దాంట్లోనే మారిపోవడం"). ఇన్‌స్టాల్ చేసిన Main యాప్ లోపల బలవంతం చేయదు — "Passbook యాప్ తెరవండి" బటన్ మాత్రమే.
+const pbUrlLike = () => /^#(pb|lv)=/.test(location.hash) || /[?&](app=c|pb=|lv=)/.test(location.search);
+const appStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+function psMoveBar(dest) {
+  if (document.getElementById('ps-mv')) return;
+  const old = /[?&]app=c(&|$)/.test(location.search);   // పాత Passbook ఐకాన్ (Main సైట్ నుంచే ఇన్‌స్టాల్ అయినది)
+  const d = document.createElement('div'); d.id = 'ps-mv'; d.className = 'wrap';
+  d.innerHTML = `<div class="psmv"><span>📖 ${esc(tt(old ? 'ps_mv_old' : 'ps_mv_t'))}</span><a class="btn btn-p full mt8" href="${esc(siteHref(dest))}" target="_blank" rel="noopener">${esc(tt('ps_mv_go'))}</a></div>`;
+  document.body.insertBefore(d, document.body.firstChild);
+}
+async function psMove() {
+  if (SITE.pb || !pbUrlLike() || !/^https?:$/.test(location.protocol)) return;
+  let u = pbsActive();
+  if (!u) { await pbsCheck(true); u = pbsActive(); }   // ఈ ఫోన్‌లో మొదటిసారి: ఒక్కసారి చూస్తుంది (ఒకే ఆరిజిన్ — వేగంగా)
+  if (!u || u === dirOf(location.href)) return;
+  const dest = u + location.search + location.hash;
+  if (appStandalone()) { psMoveBar(dest); return; }
+  try { location.replace(dest); } catch (e) {}
+}
+setTimeout(() => { psMove().catch(() => {}); }, 60);
+// </v39site>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
@@ -20156,9 +20357,9 @@ async function lkSupported() {
 }
 async function lkEnroll() {
   if (!(await lkSupported())) throw new Error('NA');
-  const nm = bizName() || 'Daily Finance';
+  const nm = bizName() || 'Finance Pro';
   const cr = await navigator.credentials.create({ publicKey: {
-    challenge: lkRnd(32), rp: { name: 'Daily Finance Pro' }, user: { id: lkRnd(16), name: nm, displayName: nm },
+    challenge: lkRnd(32), rp: { name: 'Finance Pro' }, user: { id: lkRnd(16), name: nm, displayName: nm },
     pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
     authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
   if (!cr) throw new Error('NOCRED');
