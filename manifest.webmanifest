@@ -43,5 +43,11 @@
       "form_factor": "narrow",
       "label": "Loans & EMI — dues, interest and every payment as proof"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://dailysfinance-star.github.io/daily-finance-pro/manifest.webmanifest"
+    }
   ]
 }

@@ -1,10 +1,10 @@
-/* Daily Finance Pro v3.9 — service worker (Main సైట్ + Passbook సైట్ రెండింటికీ ఇదే ఫైల్; కాష్ పేర్లు సైట్ వారీగా వేరు)
+/* Finance Pro v4.1 — service worker (Main సైట్ + Passbook సైట్ రెండింటికీ ఇదే ఫైల్; కాష్ పేర్లు సైట్ వారీగా వేరు)
    • తెరిచే వేగం: యాప్ ఫైల్ ఫోన్‌లోని కాపీ నుంచి వెంటనే తెరుచుకుంటుంది (నెట్ కోసం ఆగదు); వెనుక తాజా వెర్షన్ డౌన్‌లోడ్ అవుతుంది.
    • కొత్త వెర్షన్ దొరికితే: యాప్ తెరిచిన మొదటి 5 సెకన్లలో (మీరు ఏమీ నొక్కకపోతే) తనంతట తానే కొత్తదానికి మారుతుంది; లేకపోతే తర్వాత తెరిచినప్పుడు.
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
 const SC = new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, '-');   // ఒకే ఆరిజిన్‌లో Main + Passbook సైట్లు ఉంటే కాష్‌లు కలవవు
-const V = 'dfp' + SC + 'v39a';
+const V = 'dfp' + SC + 'v41a';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

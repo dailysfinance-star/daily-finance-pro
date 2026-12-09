@@ -6,7 +6,7 @@
 <script>
 function vmGet(){try{var v=localStorage.getItem('dfp_vm');return v==='m'||v==='d'?v:'';}catch(e){return '';}}
 function vmApply(){var v=vmGet(),h=document.documentElement,mt=document.querySelector('meta[name=viewport]');
- if(/^#(pb|lv)=/.test(location.hash)||/[?&]app=c(&|$)/.test(location.search))v='';
+ if(/^#(pb|lv)=/.test(location.hash)||/[?&]app=c(&|$)/.test(location.search)){try{v=localStorage.getItem('dfp_pbvm')||''}catch(e){v=''}if(v!=='m'&&v!=='d')v='';}
  h.classList.toggle('vm-m',v==='m');h.classList.toggle('vm-d',v==='d');h.style.zoom='';
  if(mt)mt.setAttribute('content',v==='d'&&screen.width<768?'width=1200':'width=device-width, initial-scale=1, viewport-fit=cover');
  var W=window.innerWidth,S=Math.min(screen.width,screen.height)||W,ph=S<768&&W>S*1.4;
@@ -462,6 +462,43 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
 #cn-vh{color:var(--mu,#64748b);font-weight:600}
 </style>
 <style>.lg-tag{font-size:13px;font-weight:700;opacity:.9;margin-top:4px;letter-spacing:.2px}.sp-tag{font-size:12.5px;opacity:.85;margin-top:6px;font-weight:600}</style>
+<style>.more-s{height:1px}</style>
+<style id="v40-css">
+:root[data-theme="teal"]{--p:#0f766e;--pd:#115e59;--pl:#99f6e4;--px:#f0fdfa;--bg:#f4fbfa}
+:root[data-theme="sky"]{--p:#0369a1;--pd:#075985;--pl:#bae6fd;--px:#f0f9ff;--bg:#f4f9fd}
+:root[data-theme="indigo"]{--p:#4338ca;--pd:#3730a3;--pl:#c7d2fe;--px:#eef2ff;--bg:#f5f6fd}
+:root[data-theme="rose"]{--p:#be123c;--pd:#9f1239;--pl:#fecdd3;--px:#fff1f2;--bg:#fdf6f7}
+:root[data-theme="fuchsia"]{--p:#a21caf;--pd:#86198f;--pl:#f5d0fe;--px:#fdf4ff;--bg:#fcf7fd}
+:root[data-theme="orange"]{--p:#c2410c;--pd:#9a3412;--pl:#fed7aa;--px:#fff7ed;--bg:#fdf9f5}
+.swatches .sw{transition:transform .12s}.swatches .sw:active{transform:scale(.9)}
+.pbtools{display:flex;gap:6px;align-items:center;max-width:58%;flex:none}.pbtools select{max-width:100%!important;min-width:0}
+.pbg{flex:none;width:36px;height:34px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;font-size:16px;cursor:pointer;padding:0}
+html.clk-on body>*:not(#clk):not(script):not(style){visibility:hidden!important}
+#clk{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(160deg,var(--pd),var(--p));color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+.clk-in{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.clk-in.shake{animation:clksh .35s}@keyframes clksh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.clk-ic{width:72px;height:72px;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}.clk-ic.e{display:flex;align-items:center;justify-content:center;font-size:40px}
+.clk-h{font-size:22px;font-weight:800;margin-top:4px}.clk-q{font-size:15px;opacity:.95;font-weight:600}
+.clk-fp{width:84px;height:84px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);font-size:40px;color:#fff;cursor:pointer;margin-top:8px}
+.clk-s{font-size:12.5px;opacity:.9}
+.clk-pin{width:190px;text-align:center;font-size:30px;letter-spacing:14px;padding:10px 8px;border-radius:14px;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.12);color:#fff;margin-top:10px}
+.clk-pin::placeholder{font-size:14px;letter-spacing:0;color:rgba(255,255,255,.8)}
+#modal .clk-pin{color:var(--tx);border-color:var(--pl);background:var(--px);display:block;margin:12px auto 0}
+#modal .clk-q{text-align:center;color:var(--tx);margin-top:4px}
+.clk-e{min-height:18px;font-size:13px;font-weight:700;color:#fecaca}#modal .clk-e{color:var(--er);text-align:center}
+.clk-l{background:none;border:0;color:#fff;text-decoration:underline;font-size:13px;opacity:.9;cursor:pointer;margin-top:6px}
+.ip-box{text-align:center}.ip-ic{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.18);margin:4px auto 6px;display:block}
+.ip-box h3{justify-content:center;font-size:19px}.ip-l{list-style:none;padding:0;margin:8px auto 14px;text-align:start;max-width:320px;font-size:14px;line-height:1.9;font-weight:600;color:var(--tx)}
+.ip-go{font-size:17px;padding:14px}
+</style>
+<script>try{var u=location;if(localStorage.getItem('dfp_cl')&&!sessionStorage.getItem('dfp_cl_ok')&&(/^#(lv|pb)=/.test(u.hash)||/[?&](app=c|lv=|pb=)/.test(u.search)))document.documentElement.classList.add('clk-on')}catch(e){}</script>
+<style id="v41-css">
+.pbvm:before{content:"🖥️"}html.vm-d .pbvm:before{content:"📱"}@media(min-width:900px){html:not(.vm-m) .pbvm:before{content:"📱"}}
+html.vm-m body.pbmode .wrap,html.vm-m body.pbmode #cu-ibar{max-width:480px;margin-left:auto;margin-right:auto}
+html.vm-d body.pbmode .wrap{max-width:1040px;padding:16px 24px}
+html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}html.vm-d body.pbmode #cuh .card>*:not(.cwg){grid-column:1/-1}
+@media(min-width:900px){html:not(.vm-m) body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}html:not(.vm-m) body.pbmode #cuh .card>*:not(.cwg){grid-column:1/-1}}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
@@ -654,7 +691,7 @@ body:not(.m-c) .bnav [data-tab="chit"],body:not(.m-m) .bnav [data-tab="ml"],body
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v3.9 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.1 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -727,6 +764,29 @@ const DB = (() => {
   const NS = APP.ns, LSP = APP.lsp, SKIP = new Set(APP.legacy || []);
   const mem = new Map();
   let idb = null, mode = 'mem', errAt = 0, remoteCb = null, bc = null, putHook = null;
+  // 🪣 బకెట్లు: గుంపు కీలు (ln:/cg:/…) ఒక్కో రికార్డుగా కాకుండా 128 JSON బకెట్లలో — IndexedDB లో రికార్డుకు అయ్యే ఖర్చు తప్పుతుంది
+  const BKT = 128, bkEl = k => typeof k === 'string' && /^[a-z]{1,8}:/.test(k);
+  const bkOf = k => { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) | 0; return '~b' + k.slice(0, k.indexOf(':') + 1) + ((h >>> 0) % BKT); };   // గుంపు వారీ బకెట్లు (ln: వేరు, cg: వేరు)
+  const BIDX = new Map(), BDIRTY = new Set(); let bfl = 0;
+  const bAdd = k => { const b = bkOf(k); let s = BIDX.get(b); if (!s) BIDX.set(b, s = new Set()); s.add(k); return b; };
+  const bDel = k => { const b = bkOf(k), s = BIDX.get(b); if (s) s.delete(k); return b; };
+  function bFlush(dels) {
+    bfl = 0; if (mode !== 'idb') { BDIRTY.clear(); return; }
+    if (!BDIRTY.size && !(dels && dels.length)) return;
+    try {
+      const tx = idb.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+      (dels || []).forEach(k => st.delete(k));
+      for (const b of BDIRTY) { const s = BIDX.get(b); if (!s || !s.size) { st.delete(b); BIDX.delete(b); continue; } const o = {}; for (const k of s) if (mem.has(k)) o[k] = mem.get(k); st.put(JSON.stringify(o), b); }
+      BDIRTY.clear();
+      tx.onerror = () => fail(tx.error); tx.onabort = () => fail(tx.error);
+      if (tx.commit) try { tx.commit(); } catch (e) {}
+    } catch (e) { fail(e); }
+  }
+  // 🧮 గుంపు వెర్షన్ (ఏ గుంపు మారిందో — రెండర్ కాష్‌ల కోసం) + list కాష్
+  const GEN = new Map(), LC = new Map();
+  const CHG = new Map();   // గుంపు → మారిన కీలు (null = అన్నీ మారాయి)
+  const touch = k => { const i = typeof k === 'string' ? k.indexOf(':') : -1, p = i > 0 ? k.slice(0, i + 1) : '*'; GEN.set(p, (GEN.get(p) || 0) + 1); GEN.set('#', (GEN.get('#') || 0) + 1); for (const q of LC.keys()) if (String(k).startsWith(q)) LC.delete(q); const c = CHG.get(p); if (c) c.add(k); };
+  const touchAll = () => { for (const p of [...GEN.keys(), 'ln:', '#']) GEN.set(p, (GEN.get(p) || 0) + 1); LC.clear(); for (const p of CHG.keys()) CHG.set(p, null); };
   try { bc = new BroadcastChannel(NS); } catch (e) { bc = null; }
   function fail(e) {
     console.error(e);
@@ -745,7 +805,12 @@ const DB = (() => {
   function loadIdb() {
     return new Promise((res, rej) => {
       const tx = idb.transaction('kv', 'readonly'), st = tx.objectStore('kv'), ks = st.getAllKeys(), vs = st.getAll();
-      tx.oncomplete = () => { ks.result.forEach((k, i) => mem.set(k, vs.result[i])); res(); };
+      tx.oncomplete = () => {   // ముందు బకెట్లు, తర్వాత విడి రికార్డులు (విడిగా ఉన్నవి కొత్తవి → గెలుస్తాయి, తర్వాత బకెట్లకు మారతాయి)
+        const mig = [];
+        ks.result.forEach((k, i) => { if (typeof k === 'string' && k.startsWith('~b')) { try { const v = vs.result[i], o = typeof v === 'string' ? JSON.parse(v) : v; for (const kk in o) { mem.set(kk, o[kk]); bAdd(kk); } } catch (e) { console.warn('bucket', k, e); } } });
+        ks.result.forEach((k, i) => { if (typeof k === 'string' && k.startsWith('~b')) return; mem.set(k, vs.result[i]); if (bkEl(k)) { mig.push(k); BDIRTY.add(bAdd(k)); } });
+        res(mig);
+      };
       tx.onerror = tx.onabort = () => rej(tx.error);
     });
   }
@@ -753,7 +818,8 @@ const DB = (() => {
     try {
       if (!window.indexedDB) throw new Error('no indexedDB');
       idb = await Promise.race([openIdb(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000))]);
-      await loadIdb();
+      const mig = await loadIdb();
+      if (mig && mig.length) { mode = 'idb'; bFlush(mig); }   // పాత నిల్వ → బకెట్లు (ఒకే ట్రాన్సాక్షన్)
       idb.onversionchange = () => { try { idb.close(); } catch (e) {} };
       mode = 'idb';
     } catch (e) {
@@ -774,13 +840,20 @@ const DB = (() => {
       const m = ev.data || {};
       if (m.k === '*reload*') { location.reload(); return; }
       if (!m.k) return;
-      if (m.d) mem.delete(m.k); else mem.set(m.k, m.v);
+      if (m.d) { mem.delete(m.k); if (bkEl(m.k)) bDel(m.k); } else { mem.set(m.k, m.v); if (bkEl(m.k)) bAdd(m.k); }
+      touch(m.k);
       if (remoteCb) remoteCb(m.k);
     };
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    touchAll();   // లోడ్ కాకముందు ఎవరైనా list() అడిగి ఉంటే ఆ ఖాళీ కాష్ తీసేయడం
     return mode;
   }
   function write(k, v) {
+    if (mode === 'idb' && bkEl(k)) {   // బకెట్: ఈ టాస్క్‌లోని అన్ని మార్పులు కలిపి ఒక్కసారే రాయడం
+      BDIRTY.add(v === undefined ? bDel(k) : bAdd(k));
+      if (!bfl) { bfl = 1; queueMicrotask(() => bFlush()); }
+      return;
+    }
     if (mode === 'idb') {
       try {
         const tx = idb.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
@@ -797,18 +870,23 @@ const DB = (() => {
     init,
     get mode() { return mode; },
     get: (k, def) => mem.has(k) ? mem.get(k) : def,
-    put(k, v) { v = JSON.parse(JSON.stringify(v)); mem.set(k, v); write(k, v); post({ k, v }); if (putHook) try { putHook(k); } catch (e) {} },
-    del(k) { if (!mem.has(k)) return; mem.delete(k); write(k, undefined); post({ k, d: 1 }); if (putHook) try { putHook(k); } catch (e) {} },
-    list(prefix) { const out = []; for (const [k, v] of mem) if (k.startsWith(prefix)) out.push(v); return out; },
+    put(k, v) { v = JSON.parse(JSON.stringify(v)); mem.set(k, v); touch(k); write(k, v); post({ k, v }); if (putHook) try { putHook(k); } catch (e) {} },
+    del(k) { if (!mem.has(k)) return; mem.delete(k); touch(k); write(k, undefined); post({ k, d: 1 }); if (putHook) try { putHook(k); } catch (e) {} },
+    list(prefix) { let a = LC.get(prefix); if (!a) { a = []; for (const [k, v] of mem) if (k.startsWith(prefix)) a.push(v); LC.set(prefix, a); } return a.slice(); },
+    gen: p => GEN.get(p || '#') || 0,
+    changes(p) { const c = CHG.has(p) ? CHG.get(p) : null; CHG.set(p, new Set()); return c; },   // మొదటిసారి / అన్నీ మారితే null
+    flush: () => bFlush(),
     count(prefix) { let n = 0; for (const k of mem.keys()) if (k.startsWith(prefix)) n++; return n; },
     dump: () => Object.fromEntries(mem),
     async replaceAll(obj) {
-      mem.clear();
+      mem.clear(); BIDX.clear(); BDIRTY.clear(); touchAll();
       Object.keys(obj || {}).forEach(k => mem.set(k, obj[k]));
       if (mode === 'idb') {
         await new Promise((res, rej) => {
           const tx = idb.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
-          st.clear(); for (const [k, v] of mem) st.put(v, k);
+          st.clear(); for (const [k, v] of mem) { if (bkEl(k)) BDIRTY.add(bAdd(k)); else st.put(v, k); }
+          for (const b of BDIRTY) { const o = {}; for (const k of BIDX.get(b)) o[k] = mem.get(k); st.put(JSON.stringify(o), b); }
+          BDIRTY.clear();
           tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error);
         });
       }
@@ -895,7 +973,7 @@ const LANGS = [
 ];
 let LANG = 'te';
 function tt(key, ...args) {
-  let s = (I18N[LANG] || {})[key];
+  let s = (I18N[window.TT_OVR || LANG] || {})[key];
   if (s == null) s = I18N.en[key];
   if (s == null) s = I18N.te[key];
   if (s == null) s = key;
@@ -1218,7 +1296,7 @@ const I18N = {
     ag_pin_weak: 'ఈ PIN సులభంగా ఊహించవచ్చు (123456 / 000000 లాంటివి) — వేరేది పెట్టండి',
     ag_acc_exists: 'ఈ Gmail కు ఇప్పటికే ఖాతా ఉంది — దానితో లాగిన్ అవ్వండి (PIN మర్చిపోతే Gmail తో రీసెట్)',
     ag_acc_ok: '☁️ ఖాతా తయారైంది — ఆటో బ్యాకప్ ఆన్',
-    cl_h: '☁️ ఖాతా · ఆటో బ్యాకప్ · లైవ్ సింక్',
+    cl_h: 'పాస్‌బుక్ లాక్ అయింది',
     cl_acc: '👤 ఖాతా',
     cl_bk: '☁️ ఆటో బ్యాకప్',
     cl_bk_ok: '✅ సేవ్ అయింది {0}',
@@ -1704,7 +1782,40 @@ const I18N = {
     ps_mv_t: 'ఈ పాస్‌బుక్ వేరే Passbook యాప్‌లో తెరుచుకుంటుంది.',
     ps_mv_old: 'కొత్త వేరే Passbook యాప్ సిద్ధం. దాన్ని ఇన్‌స్టాల్ చేయండి — తర్వాత ఈ పాత ఐకాన్ తీసేయవచ్చు.',
     ps_mv_go: '📲 Passbook యాప్ తెరవండి',
-    app_tag: 'డైలీ ఫైనాన్స్ · చిట్టీలు · లోన్లు'
+    app_tag: 'డైలీ ఫైనాన్స్ · చిట్టీలు · లోన్లు',
+    cs_h: 'పాస్‌బుక్ సెట్టింగ్స్',
+    cs_theme: '🎨 రంగు థీమ్',
+    cs_lock: '🔒 యాప్ లాక్',
+    cs_lock_on: 'లాక్ ఆన్‌లో ఉంది',
+    cs_bio: '👆 వేలిముద్ర / ఫేస్‌తో తెరవడం',
+    cs_lock_ch: 'PIN మార్చండి',
+    cs_lock_off: 'లాక్ తీసేయండి',
+    cs_lock_t: 'పాస్‌బుక్ తెరిచిన ప్రతిసారీ PIN (లేదా వేలిముద్ర / ఫేస్) అడుగుతుంది.',
+    cs_lock_set: 'PIN లాక్ పెట్టండి',
+    cl_bio_no: 'ఈ ఫోన్‌లో వేలిముద్ర / ఫేస్ అందుబాటులో లేదు',
+    cs_pin1: '4 అంకెల PIN ఇవ్వండి',
+    cs_pin2: 'అదే PIN మళ్లీ ఇవ్వండి',
+    cs_pin_bad: 'PIN లు సరిపోలలేదు — మళ్లీ ప్రయత్నించండి',
+    cs_off_q: 'లాక్ తీసేయాలా?',
+    cl_bio: 'వేలిముద్ర / ఫేస్ వాడండి',
+    cl_t: 'PIN ఇవ్వండి',
+    cl_forgot: 'PIN మర్చిపోయారా?',
+    cl_wait: 'చాలా ప్రయత్నాలు — {0} సె. ఆగండి',
+    cl_wrong: 'తప్పు PIN',
+    cl_forgot_q: 'లాక్ తీసేయాలా? ఈ ఫోన్‌లోని పాస్‌బుక్‌లు తీసేయబడతాయి — మీ ఫైనాన్స్‌ను లింక్ మళ్లీ పంపమని అడగండి.',
+    ip_h: 'Passbook యాప్ ఇన్‌స్టాల్ చేయండి',
+    ip_mh: 'Finance Pro యాప్ ఇన్‌స్టాల్ చేయండి',
+    ip_t1: 'హోమ్ స్క్రీన్ నుంచి నేరుగా తెరుచుకుంటుంది',
+    ip_t2: 'లైవ్ బాకీ, చెల్లింపు అలర్ట్‌లు, రసీదులు',
+    ip_t3: 'వేలిముద్ర, ఫేస్ లేదా PIN తో లాక్',
+    ip_m1: 'హోమ్ స్క్రీన్ నుంచి నేరుగా తెరుచుకుంటుంది',
+    ip_m2: 'డైలీ ఫైనాన్స్, చిట్టీలు, లోన్లు ఒకే యాప్‌లో',
+    ip_m3: 'వేలిముద్ర లాక్ · మీ Google Drive లో బ్యాకప్',
+    ip_go: 'ఇన్‌స్టాల్',
+    ip_later: 'తర్వాత',
+    ip_chrome: 'Chrome లో తెరుచుకుంటుంది — అక్కడ Install నొక్కండి.',
+    ip_inst: 'Passbook యాప్ ఈ ఫోన్‌లో ఇప్పటికే ఉంది.',
+    ip_open: '📖 Passbook యాప్ తెరవండి'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -1900,7 +2011,7 @@ const I18N = {
     ag_pin_weak: 'This PIN is too easy to guess (like 123456 / 000000) — choose another',
     ag_acc_exists: 'This Gmail already has an account — login with it (forgot PIN? reset it by Gmail)',
     ag_acc_ok: '☁️ Account created — auto backup is on',
-    cl_h: '☁️ Account · auto backup · live sync',
+    cl_h: 'Passbook is locked',
     cl_acc: '👤 Account',
     cl_bk: '☁️ Auto backup',
     cl_bk_ok: '✅ saved {0}',
@@ -2386,7 +2497,40 @@ const I18N = {
     ps_mv_t: 'This passbook opens in the separate Passbook app.',
     ps_mv_old: 'The new separate Passbook app is ready. Install it — after that you can remove this old icon.',
     ps_mv_go: '📲 Open Passbook app',
-    app_tag: 'Daily Finance · Chits · Loans'
+    app_tag: 'Daily Finance · Chits · Loans',
+    cs_h: 'Passbook settings',
+    cs_theme: '🎨 Colour theme',
+    cs_lock: '🔒 App lock',
+    cs_lock_on: 'Lock is on',
+    cs_bio: '👆 Unlock with fingerprint / face',
+    cs_lock_ch: 'Change PIN',
+    cs_lock_off: 'Turn off lock',
+    cs_lock_t: 'Ask for a PIN (or fingerprint / face) every time the Passbook opens.',
+    cs_lock_set: 'Set PIN lock',
+    cl_bio_no: 'Fingerprint / face is not available on this phone',
+    cs_pin1: 'Enter a 4-digit PIN',
+    cs_pin2: 'Enter the same PIN again',
+    cs_pin_bad: 'PINs did not match — try again',
+    cs_off_q: 'Turn off the lock?',
+    cl_bio: 'Use fingerprint / face',
+    cl_t: 'Enter PIN',
+    cl_forgot: 'Forgot PIN?',
+    cl_wait: 'Too many tries — wait {0} s',
+    cl_wrong: 'Wrong PIN',
+    cl_forgot_q: 'Remove the lock? Your passbooks will be removed from this phone — ask your finance to send the link again.',
+    ip_h: 'Install Passbook app',
+    ip_mh: 'Install Finance Pro app',
+    ip_t1: 'Opens straight from your home screen',
+    ip_t2: 'Live dues, payment alerts and receipts',
+    ip_t3: 'Lock with fingerprint, face or PIN',
+    ip_m1: 'Opens straight from your home screen',
+    ip_m2: 'Daily finance, chits and loans in one app',
+    ip_m3: 'Fingerprint lock · backup to your Google Drive',
+    ip_go: 'Install',
+    ip_later: 'Later',
+    ip_chrome: 'It opens in Chrome — tap Install there.',
+    ip_inst: 'Passbook app is already installed on this phone.',
+    ip_open: '📖 Open Passbook app'
   }
 };
 // <i18n-packs>
@@ -2818,7 +2962,7 @@ I18N.hi = {
  "ag_pin_weak": "यह PIN आसानी से अंदाज़ा लगाया जा सकता है (जैसे 123456 / 000000) — दूसरा चुनें",
  "ag_acc_exists": "इस Gmail का खाता पहले से है — उसी से लॉगिन करें (PIN भूल गए? Gmail से रीसेट करें)",
  "ag_acc_ok": "☁️ खाता बन गया — ऑटो बैकअप चालू",
- "cl_h": "☁️ खाता · ऑटो बैकअप · लाइव सिंक",
+ "cl_h": "पासबुक लॉक है",
  "cl_acc": "👤 खाता",
  "cl_bk": "☁️ ऑटो बैकअप",
  "cl_bk_ok": "✅ सेव हुआ {0}",
@@ -3278,7 +3422,40 @@ I18N.hi = {
  "ps_mv_t": "यह पासबुक अलग Passbook ऐप में खुलती है।",
  "ps_mv_old": "नया अलग Passbook ऐप तैयार है। उसे इंस्टॉल करें — फिर यह पुराना आइकन हटा सकते हैं।",
  "ps_mv_go": "📲 Passbook ऐप खोलें",
- "app_tag": "दैनिक फ़ाइनेंस · चिट · लोन"
+ "app_tag": "दैनिक फ़ाइनेंस · चिट · लोन",
+ "cs_h": "पासबुक सेटिंग्स",
+ "cs_theme": "🎨 रंग थीम",
+ "cs_lock": "🔒 ऐप लॉक",
+ "cs_lock_on": "लॉक चालू है",
+ "cs_bio": "👆 फ़िंगरप्रिंट / फ़ेस से खोलें",
+ "cs_lock_ch": "PIN बदलें",
+ "cs_lock_off": "लॉक बंद करें",
+ "cs_lock_t": "हर बार पासबुक खोलने पर PIN (या फ़िंगरप्रिंट / फ़ेस) माँगेगा।",
+ "cs_lock_set": "PIN लॉक लगाएँ",
+ "cl_bio_no": "इस फ़ोन पर फ़िंगरप्रिंट / फ़ेस उपलब्ध नहीं",
+ "cs_pin1": "4 अंकों का PIN डालें",
+ "cs_pin2": "वही PIN फिर से डालें",
+ "cs_pin_bad": "PIN मेल नहीं खाए — फिर कोशिश करें",
+ "cs_off_q": "लॉक बंद करें?",
+ "cl_bio": "फ़िंगरप्रिंट / फ़ेस इस्तेमाल करें",
+ "cl_t": "PIN डालें",
+ "cl_forgot": "PIN भूल गए?",
+ "cl_wait": "बहुत कोशिशें — {0} सेकंड रुकें",
+ "cl_wrong": "गलत PIN",
+ "cl_forgot_q": "लॉक हटाएँ? इस फ़ोन से आपकी पासबुक हट जाएँगी — अपने फ़ाइनेंस से लिंक फिर भेजने को कहें।",
+ "ip_h": "Passbook ऐप इंस्टॉल करें",
+ "ip_mh": "Finance Pro ऐप इंस्टॉल करें",
+ "ip_t1": "होम स्क्रीन से सीधे खुलता है",
+ "ip_t2": "लाइव बकाया, भुगतान अलर्ट और रसीदें",
+ "ip_t3": "फ़िंगरप्रिंट, फ़ेस या PIN से लॉक",
+ "ip_m1": "होम स्क्रीन से सीधे खुलता है",
+ "ip_m2": "दैनिक फ़ाइनेंस, चिट और लोन एक ऐप में",
+ "ip_m3": "फ़िंगरप्रिंट लॉक · आपकी Google Drive में बैकअप",
+ "ip_go": "इंस्टॉल",
+ "ip_later": "बाद में",
+ "ip_chrome": "Chrome में खुलेगा — वहाँ Install दबाएँ।",
+ "ip_inst": "Passbook ऐप इस फ़ोन में पहले से है।",
+ "ip_open": "📖 Passbook ऐप खोलें"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -3707,7 +3884,7 @@ I18N.mr = {
  "ag_pin_weak": "हा PIN सहज ओळखता येतो (उदा. 123456 / 000000) — दुसरा निवडा",
  "ag_acc_exists": "या Gmail चे खाते आधीच आहे — त्यानेच लॉगिन करा (PIN विसरलात? Gmail ने रीसेट करा)",
  "ag_acc_ok": "☁️ खाते तयार झाले — ऑटो बॅकअप चालू",
- "cl_h": "☁️ खाते · ऑटो बॅकअप · लाइव्ह सिंक",
+ "cl_h": "पासबुक लॉक आहे",
  "cl_acc": "👤 खाते",
  "cl_bk": "☁️ ऑटो बॅकअप",
  "cl_bk_ok": "✅ सेव्ह झाले {0}",
@@ -3976,7 +4153,40 @@ I18N.mr = {
  "ps_mv_t": "हे पासबुक वेगळ्या Passbook अ‍ॅपमध्ये उघडते.",
  "ps_mv_old": "नवीन वेगळे Passbook अ‍ॅप तयार आहे. ते इंस्टॉल करा — नंतर हा जुना आयकॉन काढू शकता.",
  "ps_mv_go": "📲 Passbook अ‍ॅप उघडा",
- "app_tag": "दैनिक फायनान्स · भिशी · कर्ज"
+ "app_tag": "दैनिक फायनान्स · भिशी · कर्ज",
+ "cs_h": "पासबुक सेटिंग्ज",
+ "cs_theme": "🎨 रंग थीम",
+ "cs_lock": "🔒 अ‍ॅप लॉक",
+ "cs_lock_on": "लॉक चालू आहे",
+ "cs_bio": "👆 फिंगरप्रिंट / फेसने उघडा",
+ "cs_lock_ch": "PIN बदला",
+ "cs_lock_off": "लॉक बंद करा",
+ "cs_lock_t": "पासबुक उघडताना प्रत्येक वेळी PIN (किंवा फिंगरप्रिंट / फेस) विचारेल.",
+ "cs_lock_set": "PIN लॉक लावा",
+ "cl_bio_no": "या फोनवर फिंगरप्रिंट / फेस उपलब्ध नाही",
+ "cs_pin1": "4 अंकी PIN टाका",
+ "cs_pin2": "तोच PIN पुन्हा टाका",
+ "cs_pin_bad": "PIN जुळले नाहीत — पुन्हा प्रयत्न करा",
+ "cs_off_q": "लॉक बंद करायचा?",
+ "cl_bio": "फिंगरप्रिंट / फेस वापरा",
+ "cl_t": "PIN टाका",
+ "cl_forgot": "PIN विसरलात?",
+ "cl_wait": "खूप प्रयत्न — {0} सेकंद थांबा",
+ "cl_wrong": "चुकीचा PIN",
+ "cl_forgot_q": "लॉक काढायचा? या फोनवरील पासबुक काढली जातील — तुमच्या फायनान्सला लिंक पुन्हा पाठवायला सांगा.",
+ "ip_h": "Passbook अ‍ॅप इंस्टॉल करा",
+ "ip_mh": "Finance Pro अ‍ॅप इंस्टॉल करा",
+ "ip_t1": "होम स्क्रीनवरून थेट उघडते",
+ "ip_t2": "थेट बाकी, पेमेंट सूचना आणि पावत्या",
+ "ip_t3": "फिंगरप्रिंट, फेस किंवा PIN ने लॉक",
+ "ip_m1": "होम स्क्रीनवरून थेट उघडते",
+ "ip_m2": "दैनिक फायनान्स, भिशी आणि कर्ज एकाच अ‍ॅपमध्ये",
+ "ip_m3": "फिंगरप्रिंट लॉक · तुमच्या Google Drive मध्ये बॅकअप",
+ "ip_go": "इंस्टॉल",
+ "ip_later": "नंतर",
+ "ip_chrome": "Chrome मध्ये उघडेल — तिथे Install दाबा.",
+ "ip_inst": "Passbook अ‍ॅप या फोनवर आधीच आहे.",
+ "ip_open": "📖 Passbook अ‍ॅप उघडा"
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -4405,7 +4615,7 @@ I18N.ta = {
  "ag_pin_weak": "இந்த PIN எளிதில் ஊகிக்கக்கூடியது (123456 / 000000 போல) — வேறு தேர்ந்தெடுங்கள்",
  "ag_acc_exists": "இந்த Gmail-க்கு ஏற்கனவே கணக்கு உள்ளது — அதனுடன் உள்நுழையுங்கள் (PIN மறந்தால் Gmail மூலம் மீட்டமை)",
  "ag_acc_ok": "☁️ கணக்கு உருவானது — தானியங்கி காப்புப்பிரதி இயக்கத்தில்",
- "cl_h": "☁️ கணக்கு · தானியங்கி காப்புப்பிரதி · நேரடி ஒத்திசைவு",
+ "cl_h": "பாஸ்புக் பூட்டப்பட்டுள்ளது",
  "cl_acc": "👤 கணக்கு",
  "cl_bk": "☁️ தானியங்கி காப்புப்பிரதி",
  "cl_bk_ok": "✅ சேமிக்கப்பட்டது {0}",
@@ -4674,7 +4884,40 @@ I18N.ta = {
  "ps_mv_t": "இந்த பாஸ்புக் தனி Passbook செயலியில் திறக்கும்.",
  "ps_mv_old": "புதிய தனி Passbook செயலி தயார். அதை நிறுவுங்கள் — பின் இந்த பழைய ஐகானை நீக்கலாம்.",
  "ps_mv_go": "📲 Passbook செயலியைத் திறக்கவும்",
- "app_tag": "தினசரி நிதி · சீட்டு · கடன்"
+ "app_tag": "தினசரி நிதி · சீட்டு · கடன்",
+ "cs_h": "பாஸ்புக் அமைப்புகள்",
+ "cs_theme": "🎨 வண்ணத் தீம்",
+ "cs_lock": "🔒 செயலி பூட்டு",
+ "cs_lock_on": "பூட்டு இயக்கத்தில்",
+ "cs_bio": "👆 கைரேகை / முகத்தால் திறக்க",
+ "cs_lock_ch": "PIN மாற்று",
+ "cs_lock_off": "பூட்டை அணை",
+ "cs_lock_t": "பாஸ்புக்கைத் திறக்கும் ஒவ்வொரு முறையும் PIN (அல்லது கைரேகை / முகம்) கேட்கும்.",
+ "cs_lock_set": "PIN பூட்டு அமை",
+ "cl_bio_no": "இந்த போனில் கைரேகை / முகம் இல்லை",
+ "cs_pin1": "4 இலக்க PIN இடுக",
+ "cs_pin2": "அதே PIN மீண்டும் இடுக",
+ "cs_pin_bad": "PIN பொருந்தவில்லை — மீண்டும் முயலவும்",
+ "cs_off_q": "பூட்டை அணைக்கவா?",
+ "cl_bio": "கைரேகை / முகம் பயன்படுத்து",
+ "cl_t": "PIN இடுக",
+ "cl_forgot": "PIN மறந்துவிட்டதா?",
+ "cl_wait": "பல முயற்சிகள் — {0} வி. காத்திருக்கவும்",
+ "cl_wrong": "தவறான PIN",
+ "cl_forgot_q": "பூட்டை நீக்கவா? இந்த போனிலிருந்து பாஸ்புக்குகள் நீக்கப்படும் — உங்கள் ஃபைனான்ஸிடம் லிங்க்கை மீண்டும் கேளுங்கள்.",
+ "ip_h": "Passbook செயலியை நிறுவு",
+ "ip_mh": "Finance Pro செயலியை நிறுவு",
+ "ip_t1": "முகப்புத் திரையிலிருந்து நேரடியாகத் திறக்கும்",
+ "ip_t2": "நேரடி நிலுவை, கட்டண அறிவிப்புகள், ரசீதுகள்",
+ "ip_t3": "கைரேகை, முகம் அல்லது PIN பூட்டு",
+ "ip_m1": "முகப்புத் திரையிலிருந்து நேரடியாகத் திறக்கும்",
+ "ip_m2": "தினசரி நிதி, சீட்டு, கடன் ஒரே செயலியில்",
+ "ip_m3": "கைரேகை பூட்டு · உங்கள் Google Drive-இல் காப்பு",
+ "ip_go": "நிறுவு",
+ "ip_later": "பிறகு",
+ "ip_chrome": "Chrome-இல் திறக்கும் — அங்கே Install அழுத்தவும்.",
+ "ip_inst": "Passbook செயலி ஏற்கனவே இந்த போனில் உள்ளது.",
+ "ip_open": "📖 Passbook செயலியைத் திற"
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5103,7 +5346,7 @@ I18N.kn = {
  "ag_pin_weak": "ಈ PIN ಸುಲಭವಾಗಿ ಊಹಿಸಬಹುದು (123456 / 000000 ಹಾಗೆ) — ಬೇರೆಯದನ್ನು ಆರಿಸಿ",
  "ag_acc_exists": "ಈ Gmail ಗೆ ಈಗಾಗಲೇ ಖಾತೆ ಇದೆ — ಅದರಿಂದಲೇ ಲಾಗಿನ್ ಆಗಿ (PIN ಮರೆತರೆ Gmail ಮೂಲಕ ರೀಸೆಟ್)",
  "ag_acc_ok": "☁️ ಖಾತೆ ರಚನೆಯಾಯಿತು — ಆಟೋ ಬ್ಯಾಕಪ್ ಆನ್",
- "cl_h": "☁️ ಖಾತೆ · ಆಟೋ ಬ್ಯಾಕಪ್ · ಲೈವ್ ಸಿಂಕ್",
+ "cl_h": "ಪಾಸ್‌ಬುಕ್ ಲಾಕ್ ಆಗಿದೆ",
  "cl_acc": "👤 ಖಾತೆ",
  "cl_bk": "☁️ ಆಟೋ ಬ್ಯಾಕಪ್",
  "cl_bk_ok": "✅ ಸೇವ್ ಆಗಿದೆ {0}",
@@ -5372,7 +5615,40 @@ I18N.kn = {
  "ps_mv_t": "ಈ ಪಾಸ್‌ಬುಕ್ ಪ್ರತ್ಯೇಕ Passbook ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.",
  "ps_mv_old": "ಹೊಸ ಪ್ರತ್ಯೇಕ Passbook ಆ್ಯಪ್ ಸಿದ್ಧ. ಅದನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ — ನಂತರ ಈ ಹಳೆಯ ಐಕಾನ್ ತೆಗೆಯಬಹುದು.",
  "ps_mv_go": "📲 Passbook ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
- "app_tag": "ದೈನಂದಿನ ಫೈನಾನ್ಸ್ · ಚೀಟಿ · ಸಾಲ"
+ "app_tag": "ದೈನಂದಿನ ಫೈನಾನ್ಸ್ · ಚೀಟಿ · ಸಾಲ",
+ "cs_h": "ಪಾಸ್‌ಬುಕ್ ಸೆಟ್ಟಿಂಗ್ಸ್",
+ "cs_theme": "🎨 ಬಣ್ಣದ ಥೀಮ್",
+ "cs_lock": "🔒 ಆ್ಯಪ್ ಲಾಕ್",
+ "cs_lock_on": "ಲಾಕ್ ಆನ್ ಆಗಿದೆ",
+ "cs_bio": "👆 ಬೆರಳಚ್ಚು / ಮುಖದಿಂದ ತೆರೆಯಿರಿ",
+ "cs_lock_ch": "PIN ಬದಲಿಸಿ",
+ "cs_lock_off": "ಲಾಕ್ ಆಫ್ ಮಾಡಿ",
+ "cs_lock_t": "ಪಾಸ್‌ಬುಕ್ ತೆರೆಯುವಾಗ ಪ್ರತಿಸಲ PIN (ಅಥವಾ ಬೆರಳಚ್ಚು / ಮುಖ) ಕೇಳುತ್ತದೆ.",
+ "cs_lock_set": "PIN ಲಾಕ್ ಹಾಕಿ",
+ "cl_bio_no": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಬೆರಳಚ್ಚು / ಮುಖ ಲಭ್ಯವಿಲ್ಲ",
+ "cs_pin1": "4 ಅಂಕಿಯ PIN ನೀಡಿ",
+ "cs_pin2": "ಅದೇ PIN ಮತ್ತೆ ನೀಡಿ",
+ "cs_pin_bad": "PIN ಹೊಂದಲಿಲ್ಲ — ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+ "cs_off_q": "ಲಾಕ್ ಆಫ್ ಮಾಡಬೇಕೆ?",
+ "cl_bio": "ಬೆರಳಚ್ಚು / ಮುಖ ಬಳಸಿ",
+ "cl_t": "PIN ನೀಡಿ",
+ "cl_forgot": "PIN ಮರೆತಿರಾ?",
+ "cl_wait": "ಹಲವು ಪ್ರಯತ್ನಗಳು — {0} ಸೆ. ಕಾಯಿರಿ",
+ "cl_wrong": "ತಪ್ಪು PIN",
+ "cl_forgot_q": "ಲಾಕ್ ತೆಗೆಯಬೇಕೆ? ಈ ಫೋನ್‌ನಿಂದ ಪಾಸ್‌ಬುಕ್‌ಗಳು ತೆಗೆಯಲ್ಪಡುತ್ತವೆ — ನಿಮ್ಮ ಫೈನಾನ್ಸ್‌ಗೆ ಲಿಂಕ್ ಮತ್ತೆ ಕಳುಹಿಸಲು ಹೇಳಿ.",
+ "ip_h": "Passbook ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+ "ip_mh": "Finance Pro ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+ "ip_t1": "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ನೇರವಾಗಿ ತೆರೆಯುತ್ತದೆ",
+ "ip_t2": "ಲೈವ್ ಬಾಕಿ, ಪಾವತಿ ಅಲರ್ಟ್‌ಗಳು, ರಸೀದಿಗಳು",
+ "ip_t3": "ಬೆರಳಚ್ಚು, ಮುಖ ಅಥವಾ PIN ಲಾಕ್",
+ "ip_m1": "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ನೇರವಾಗಿ ತೆರೆಯುತ್ತದೆ",
+ "ip_m2": "ದೈನಂದಿನ ಫೈನಾನ್ಸ್, ಚೀಟಿ, ಸಾಲ ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ",
+ "ip_m3": "ಬೆರಳಚ್ಚು ಲಾಕ್ · ನಿಮ್ಮ Google Drive ನಲ್ಲಿ ಬ್ಯಾಕಪ್",
+ "ip_go": "ಇನ್‌ಸ್ಟಾಲ್",
+ "ip_later": "ನಂತರ",
+ "ip_chrome": "Chrome ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ — ಅಲ್ಲಿ Install ಒತ್ತಿರಿ.",
+ "ip_inst": "Passbook ಆ್ಯಪ್ ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ.",
+ "ip_open": "📖 Passbook ಆ್ಯಪ್ ತೆರೆಯಿರಿ"
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -5801,7 +6077,7 @@ I18N.ml = {
  "ag_pin_weak": "ഈ PIN എളുപ്പം ഊഹിക്കാം (123456 / 000000 പോലെ) — മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക",
  "ag_acc_exists": "ഈ Gmail-ന് ഇതിനകം അക്കൗണ്ട് ഉണ്ട് — അതുപയോഗിച്ച് ലോഗിൻ ചെയ്യുക (PIN മറന്നോ? Gmail വഴി റീസെറ്റ്)",
  "ag_acc_ok": "☁️ അക്കൗണ്ട് സൃഷ്ടിച്ചു — ഓട്ടോ ബാക്കപ്പ് ഓൺ",
- "cl_h": "☁️ അക്കൗണ്ട് · ഓട്ടോ ബാക്കപ്പ് · ലൈവ് സിങ്ക്",
+ "cl_h": "പാസ്ബുക്ക് ലോക്ക് ആണ്",
  "cl_acc": "👤 അക്കൗണ്ട്",
  "cl_bk": "☁️ ഓട്ടോ ബാക്കപ്പ്",
  "cl_bk_ok": "✅ സേവ് ചെയ്തു {0}",
@@ -6070,7 +6346,40 @@ I18N.ml = {
  "ps_mv_t": "ഈ പാസ്ബുക്ക് പ്രത്യേക Passbook ആപ്പിൽ തുറക്കും.",
  "ps_mv_old": "പുതിയ പ്രത്യേക Passbook ആപ്പ് തയ്യാർ. അത് ഇൻസ്റ്റാൾ ചെയ്യൂ — പിന്നെ ഈ പഴയ ഐക്കൺ നീക്കാം.",
  "ps_mv_go": "📲 Passbook ആപ്പ് തുറക്കുക",
- "app_tag": "ദിവസ ഫിനാൻസ് · ചിട്ടി · വായ്പ"
+ "app_tag": "ദിവസ ഫിനാൻസ് · ചിട്ടി · വായ്പ",
+ "cs_h": "പാസ്ബുക്ക് ക്രമീകരണങ്ങൾ",
+ "cs_theme": "🎨 നിറ തീം",
+ "cs_lock": "🔒 ആപ്പ് ലോക്ക്",
+ "cs_lock_on": "ലോക്ക് ഓണാണ്",
+ "cs_bio": "👆 വിരലടയാളം / മുഖം കൊണ്ട് തുറക്കുക",
+ "cs_lock_ch": "PIN മാറ്റുക",
+ "cs_lock_off": "ലോക്ക് ഓഫാക്കുക",
+ "cs_lock_t": "പാസ്ബുക്ക് തുറക്കുമ്പോഴെല്ലാം PIN (അല്ലെങ്കിൽ വിരലടയാളം / മുഖം) ചോദിക്കും.",
+ "cs_lock_set": "PIN ലോക്ക് ഇടുക",
+ "cl_bio_no": "ഈ ഫോണിൽ വിരലടയാളം / മുഖം ലഭ്യമല്ല",
+ "cs_pin1": "4 അക്ക PIN നൽകുക",
+ "cs_pin2": "അതേ PIN വീണ്ടും നൽകുക",
+ "cs_pin_bad": "PIN പൊരുത്തപ്പെട്ടില്ല — വീണ്ടും ശ്രമിക്കുക",
+ "cs_off_q": "ലോക്ക് ഓഫാക്കണോ?",
+ "cl_bio": "വിരലടയാളം / മുഖം ഉപയോഗിക്കുക",
+ "cl_t": "PIN നൽകുക",
+ "cl_forgot": "PIN മറന്നോ?",
+ "cl_wait": "ഒരുപാട് ശ്രമങ്ങൾ — {0} സെ. കാത്തിരിക്കുക",
+ "cl_wrong": "തെറ്റായ PIN",
+ "cl_forgot_q": "ലോക്ക് നീക്കണോ? ഈ ഫോണിൽ നിന്ന് പാസ്ബുക്കുകൾ നീക്കും — ലിങ്ക് വീണ്ടും അയയ്ക്കാൻ നിങ്ങളുടെ ഫിനാൻസിനോട് ആവശ്യപ്പെടുക.",
+ "ip_h": "Passbook ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
+ "ip_mh": "Finance Pro ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
+ "ip_t1": "ഹോം സ്ക്രീനിൽ നിന്ന് നേരിട്ട് തുറക്കും",
+ "ip_t2": "ലൈവ് കുടിശ്ശിക, പേയ്‌മെന്റ് അലേർട്ടുകൾ, രസീതുകൾ",
+ "ip_t3": "വിരലടയാളം, മുഖം അല്ലെങ്കിൽ PIN ലോക്ക്",
+ "ip_m1": "ഹോം സ്ക്രീനിൽ നിന്ന് നേരിട്ട് തുറക്കും",
+ "ip_m2": "ദിവസ ഫിനാൻസ്, ചിട്ടി, വായ്പ ഒരേ ആപ്പിൽ",
+ "ip_m3": "വിരലടയാള ലോക്ക് · നിങ്ങളുടെ Google Drive-ൽ ബാക്കപ്പ്",
+ "ip_go": "ഇൻസ്റ്റാൾ",
+ "ip_later": "പിന്നീട്",
+ "ip_chrome": "Chrome-ൽ തുറക്കും — അവിടെ Install അമർത്തുക.",
+ "ip_inst": "Passbook ആപ്പ് ഈ ഫോണിൽ ഇതിനകം ഉണ്ട്.",
+ "ip_open": "📖 Passbook ആപ്പ് തുറക്കുക"
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -6499,7 +6808,7 @@ I18N.bn = {
  "ag_pin_weak": "এই PIN সহজে আন্দাজ করা যায় (যেমন 123456 / 000000) — অন্যটা বেছে নিন",
  "ag_acc_exists": "এই Gmail-এর অ্যাকাউন্ট আগে থেকেই আছে — সেটা দিয়েই লগইন করুন (PIN ভুলে গেলে Gmail দিয়ে রিসেট)",
  "ag_acc_ok": "☁️ অ্যাকাউন্ট তৈরি হয়েছে — অটো ব্যাকআপ চালু",
- "cl_h": "☁️ অ্যাকাউন্ট · অটো ব্যাকআপ · লাইভ সিঙ্ক",
+ "cl_h": "পাসবুক লক করা",
  "cl_acc": "👤 অ্যাকাউন্ট",
  "cl_bk": "☁️ অটো ব্যাকআপ",
  "cl_bk_ok": "✅ সেভ হয়েছে {0}",
@@ -6694,7 +7003,40 @@ I18N.bn = {
  "ps_mv_t": "এই পাসবুক আলাদা Passbook অ্যাপে খুলবে।",
  "ps_mv_old": "নতুন আলাদা Passbook অ্যাপ তৈরি। সেটি ইনস্টল করুন — তারপর এই পুরনো আইকন সরাতে পারেন।",
  "ps_mv_go": "📲 Passbook অ্যাপ খুলুন",
- "app_tag": "দৈনিক ফাইন্যান্স · চিট · ঋণ"
+ "app_tag": "দৈনিক ফাইন্যান্স · চিট · ঋণ",
+ "cs_h": "পাসবুক সেটিংস",
+ "cs_theme": "🎨 রঙের থিম",
+ "cs_lock": "🔒 অ্যাপ লক",
+ "cs_lock_on": "লক চালু আছে",
+ "cs_bio": "👆 আঙুলের ছাপ / মুখ দিয়ে খুলুন",
+ "cs_lock_ch": "PIN বদলান",
+ "cs_lock_off": "লক বন্ধ করুন",
+ "cs_lock_t": "প্রতিবার পাসবুক খুললে PIN (বা আঙুলের ছাপ / মুখ) চাইবে।",
+ "cs_lock_set": "PIN লক দিন",
+ "cl_bio_no": "এই ফোনে আঙুলের ছাপ / মুখ নেই",
+ "cs_pin1": "4 অঙ্কের PIN দিন",
+ "cs_pin2": "একই PIN আবার দিন",
+ "cs_pin_bad": "PIN মেলেনি — আবার চেষ্টা করুন",
+ "cs_off_q": "লক বন্ধ করবেন?",
+ "cl_bio": "আঙুলের ছাপ / মুখ ব্যবহার করুন",
+ "cl_t": "PIN দিন",
+ "cl_forgot": "PIN ভুলে গেছেন?",
+ "cl_wait": "অনেক চেষ্টা — {0} সেকেন্ড অপেক্ষা করুন",
+ "cl_wrong": "ভুল PIN",
+ "cl_forgot_q": "লক সরাবেন? এই ফোন থেকে পাসবুক সরে যাবে — আপনার ফাইন্যান্সকে লিংক আবার পাঠাতে বলুন।",
+ "ip_h": "Passbook অ্যাপ ইনস্টল করুন",
+ "ip_mh": "Finance Pro অ্যাপ ইনস্টল করুন",
+ "ip_t1": "হোম স্ক্রিন থেকে সরাসরি খোলে",
+ "ip_t2": "লাইভ বকেয়া, পেমেন্ট অ্যালার্ট ও রসিদ",
+ "ip_t3": "আঙুলের ছাপ, মুখ বা PIN দিয়ে লক",
+ "ip_m1": "হোম স্ক্রিন থেকে সরাসরি খোলে",
+ "ip_m2": "দৈনিক ফাইন্যান্স, চিট ও ঋণ এক অ্যাপে",
+ "ip_m3": "আঙুলের ছাপ লক · আপনার Google Drive-এ ব্যাকআপ",
+ "ip_go": "ইনস্টল",
+ "ip_later": "পরে",
+ "ip_chrome": "Chrome-এ খুলবে — সেখানে Install চাপুন।",
+ "ip_inst": "Passbook অ্যাপ এই ফোনে আগে থেকেই আছে।",
+ "ip_open": "📖 Passbook অ্যাপ খুলুন"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7123,7 +7465,7 @@ I18N.gu = {
  "ag_pin_weak": "આ PIN સહેલાઈથી અનુમાની શકાય (જેમ કે 123456 / 000000) — બીજો પસંદ કરો",
  "ag_acc_exists": "આ Gmail નું ખાતું પહેલેથી છે — તેનાથી જ લૉગિન કરો (PIN ભૂલી ગયા? Gmail થી રીસેટ)",
  "ag_acc_ok": "☁️ ખાતું બન્યું — ઑટો બેકઅપ ચાલુ",
- "cl_h": "☁️ ખાતું · ઑટો બેકઅપ · લાઇવ સિંક",
+ "cl_h": "પાસબુક લૉક છે",
  "cl_acc": "👤 ખાતું",
  "cl_bk": "☁️ ઑટો બેકઅપ",
  "cl_bk_ok": "✅ સેવ થયું {0}",
@@ -7318,7 +7660,40 @@ I18N.gu = {
  "ps_mv_t": "આ પાસબુક અલગ Passbook એપમાં ખુલે છે.",
  "ps_mv_old": "નવી અલગ Passbook એપ તૈયાર છે. તેને ઇન્સ્ટૉલ કરો — પછી આ જૂનો આઇકન કાઢી શકો.",
  "ps_mv_go": "📲 Passbook એપ ખોલો",
- "app_tag": "રોજનું ફાઇનાન્સ · ચીટ · લોન"
+ "app_tag": "રોજનું ફાઇનાન્સ · ચીટ · લોન",
+ "cs_h": "પાસબુક સેટિંગ્સ",
+ "cs_theme": "🎨 રંગ થીમ",
+ "cs_lock": "🔒 એપ લૉક",
+ "cs_lock_on": "લૉક ચાલુ છે",
+ "cs_bio": "👆 ફિંગરપ્રિન્ટ / ફેસથી ખોલો",
+ "cs_lock_ch": "PIN બદલો",
+ "cs_lock_off": "લૉક બંધ કરો",
+ "cs_lock_t": "પાસબુક ખોલતી વખતે દર વખતે PIN (અથવા ફિંગરપ્રિન્ટ / ફેસ) માગશે.",
+ "cs_lock_set": "PIN લૉક મૂકો",
+ "cl_bio_no": "આ ફોનમાં ફિંગરપ્રિન્ટ / ફેસ ઉપલબ્ધ નથી",
+ "cs_pin1": "4 અંકનો PIN નાખો",
+ "cs_pin2": "એ જ PIN ફરી નાખો",
+ "cs_pin_bad": "PIN મેળ ન ખાધા — ફરી પ્રયાસ કરો",
+ "cs_off_q": "લૉક બંધ કરવું છે?",
+ "cl_bio": "ફિંગરપ્રિન્ટ / ફેસ વાપરો",
+ "cl_t": "PIN નાખો",
+ "cl_forgot": "PIN ભૂલી ગયા?",
+ "cl_wait": "ઘણા પ્રયાસ — {0} સેકન્ડ રાહ જુઓ",
+ "cl_wrong": "ખોટો PIN",
+ "cl_forgot_q": "લૉક હટાવવું છે? આ ફોનમાંથી પાસબુક હટી જશે — તમારા ફાઇનાન્સને લિંક ફરી મોકલવા કહો.",
+ "ip_h": "Passbook એપ ઇન્સ્ટૉલ કરો",
+ "ip_mh": "Finance Pro એપ ઇન્સ્ટૉલ કરો",
+ "ip_t1": "હોમ સ્ક્રીનથી સીધી ખૂલે છે",
+ "ip_t2": "લાઇવ બાકી, ચુકવણી અલર્ટ અને રસીદ",
+ "ip_t3": "ફિંગરપ્રિન્ટ, ફેસ અથવા PIN લૉક",
+ "ip_m1": "હોમ સ્ક્રીનથી સીધી ખૂલે છે",
+ "ip_m2": "રોજનું ફાઇનાન્સ, ચીટ અને લોન એક જ એપમાં",
+ "ip_m3": "ફિંગરપ્રિન્ટ લૉક · તમારી Google Drive માં બેકઅપ",
+ "ip_go": "ઇન્સ્ટૉલ",
+ "ip_later": "પછી",
+ "ip_chrome": "Chrome માં ખૂલશે — ત્યાં Install દબાવો.",
+ "ip_inst": "Passbook એપ આ ફોનમાં પહેલેથી છે.",
+ "ip_open": "📖 Passbook એપ ખોલો"
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -7747,7 +8122,7 @@ I18N.pa = {
  "ag_pin_weak": "ਇਹ PIN ਆਸਾਨੀ ਨਾਲ ਅੰਦਾਜ਼ਾ ਲੱਗ ਸਕਦਾ ਹੈ (ਜਿਵੇਂ 123456 / 000000) — ਹੋਰ ਚੁਣੋ",
  "ag_acc_exists": "ਇਸ Gmail ਦਾ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਹੈ — ਉਸੇ ਨਾਲ ਲੌਗਇਨ ਕਰੋ (PIN ਭੁੱਲ ਗਏ? Gmail ਨਾਲ ਰੀਸੈੱਟ)",
  "ag_acc_ok": "☁️ ਖਾਤਾ ਬਣ ਗਿਆ — ਆਟੋ ਬੈਕਅੱਪ ਚਾਲੂ",
- "cl_h": "☁️ ਖਾਤਾ · ਆਟੋ ਬੈਕਅੱਪ · ਲਾਈਵ ਸਿੰਕ",
+ "cl_h": "ਪਾਸਬੁੱਕ ਲਾਕ ਹੈ",
  "cl_acc": "👤 ਖਾਤਾ",
  "cl_bk": "☁️ ਆਟੋ ਬੈਕਅੱਪ",
  "cl_bk_ok": "✅ ਸੇਵ ਹੋਇਆ {0}",
@@ -7928,7 +8303,40 @@ I18N.pa = {
  "ps_mv_t": "ਇਹ ਪਾਸਬੁੱਕ ਵੱਖਰੀ Passbook ਐਪ ਵਿੱਚ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
  "ps_mv_old": "ਨਵੀਂ ਵੱਖਰੀ Passbook ਐਪ ਤਿਆਰ ਹੈ। ਇਸਨੂੰ ਇੰਸਟਾਲ ਕਰੋ — ਫਿਰ ਇਹ ਪੁਰਾਣਾ ਆਈਕਨ ਹਟਾ ਸਕਦੇ ਹੋ।",
  "ps_mv_go": "📲 Passbook ਐਪ ਖੋਲ੍ਹੋ",
- "app_tag": "ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ · ਚਿੱਟ · ਕਰਜ਼ਾ"
+ "app_tag": "ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ · ਚਿੱਟ · ਕਰਜ਼ਾ",
+ "cs_h": "ਪਾਸਬੁੱਕ ਸੈਟਿੰਗਾਂ",
+ "cs_theme": "🎨 ਰੰਗ ਥੀਮ",
+ "cs_lock": "🔒 ਐਪ ਲਾਕ",
+ "cs_lock_on": "ਲਾਕ ਚਾਲੂ ਹੈ",
+ "cs_bio": "👆 ਫਿੰਗਰਪ੍ਰਿੰਟ / ਚਿਹਰੇ ਨਾਲ ਖੋਲ੍ਹੋ",
+ "cs_lock_ch": "PIN ਬਦਲੋ",
+ "cs_lock_off": "ਲਾਕ ਬੰਦ ਕਰੋ",
+ "cs_lock_t": "ਹਰ ਵਾਰ ਪਾਸਬੁੱਕ ਖੋਲ੍ਹਣ ’ਤੇ PIN (ਜਾਂ ਫਿੰਗਰਪ੍ਰਿੰਟ / ਚਿਹਰਾ) ਮੰਗੇਗਾ।",
+ "cs_lock_set": "PIN ਲਾਕ ਲਗਾਓ",
+ "cl_bio_no": "ਇਸ ਫ਼ੋਨ ’ਤੇ ਫਿੰਗਰਪ੍ਰਿੰਟ / ਚਿਹਰਾ ਉਪਲਬਧ ਨਹੀਂ",
+ "cs_pin1": "4 ਅੰਕਾਂ ਦਾ PIN ਪਾਓ",
+ "cs_pin2": "ਉਹੀ PIN ਦੁਬਾਰਾ ਪਾਓ",
+ "cs_pin_bad": "PIN ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ — ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+ "cs_off_q": "ਲਾਕ ਬੰਦ ਕਰਨਾ ਹੈ?",
+ "cl_bio": "ਫਿੰਗਰਪ੍ਰਿੰਟ / ਚਿਹਰਾ ਵਰਤੋ",
+ "cl_t": "PIN ਪਾਓ",
+ "cl_forgot": "PIN ਭੁੱਲ ਗਏ?",
+ "cl_wait": "ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ — {0} ਸਕਿੰਟ ਰੁਕੋ",
+ "cl_wrong": "ਗਲਤ PIN",
+ "cl_forgot_q": "ਲਾਕ ਹਟਾਉਣਾ ਹੈ? ਇਸ ਫ਼ੋਨ ਤੋਂ ਪਾਸਬੁੱਕਾਂ ਹਟ ਜਾਣਗੀਆਂ — ਆਪਣੇ ਫ਼ਾਈਨਾਂਸ ਨੂੰ ਲਿੰਕ ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕਹੋ।",
+ "ip_h": "Passbook ਐਪ ਇੰਸਟਾਲ ਕਰੋ",
+ "ip_mh": "Finance Pro ਐਪ ਇੰਸਟਾਲ ਕਰੋ",
+ "ip_t1": "ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਸਿੱਧੀ ਖੁੱਲ੍ਹਦੀ ਹੈ",
+ "ip_t2": "ਲਾਈਵ ਬਕਾਇਆ, ਭੁਗਤਾਨ ਅਲਰਟ ਅਤੇ ਰਸੀਦਾਂ",
+ "ip_t3": "ਫਿੰਗਰਪ੍ਰਿੰਟ, ਚਿਹਰਾ ਜਾਂ PIN ਲਾਕ",
+ "ip_m1": "ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਸਿੱਧੀ ਖੁੱਲ੍ਹਦੀ ਹੈ",
+ "ip_m2": "ਰੋਜ਼ਾਨਾ ਫ਼ਾਈਨਾਂਸ, ਚਿੱਟ ਅਤੇ ਕਰਜ਼ਾ ਇੱਕ ਐਪ ਵਿੱਚ",
+ "ip_m3": "ਫਿੰਗਰਪ੍ਰਿੰਟ ਲਾਕ · ਤੁਹਾਡੀ Google Drive ਵਿੱਚ ਬੈਕਅੱਪ",
+ "ip_go": "ਇੰਸਟਾਲ",
+ "ip_later": "ਬਾਅਦ ਵਿੱਚ",
+ "ip_chrome": "Chrome ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ — ਉੱਥੇ Install ਦਬਾਓ।",
+ "ip_inst": "Passbook ਐਪ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਹੈ।",
+ "ip_open": "📖 Passbook ਐਪ ਖੋਲ੍ਹੋ"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -8357,7 +8765,7 @@ I18N.or = {
  "ag_pin_weak": "ଏହି PIN ସହଜରେ ଅନୁମାନ କରାଯାଇପାରେ (ଯେପରି 123456 / 000000) — ଅନ୍ୟଟି ବାଛନ୍ତୁ",
  "ag_acc_exists": "ଏହି Gmail ର ଖାତା ପୂର୍ବରୁ ଅଛି — ସେଥିରେ ଲଗଇନ୍ କରନ୍ତୁ (PIN ଭୁଲିଗଲେ Gmail ଦେଇ ରିସେଟ୍)",
  "ag_acc_ok": "☁️ ଖାତା ତିଆରି ହେଲା — ଅଟୋ ବ୍ୟାକଅପ୍ ଚାଲୁ",
- "cl_h": "☁️ ଖାତା · ଅଟୋ ବ୍ୟାକଅପ୍ · ଲାଇଭ୍ ସିଙ୍କ",
+ "cl_h": "ପାସବୁକ୍ ଲକ୍ ଅଛି",
  "cl_acc": "👤 ଖାତା",
  "cl_bk": "☁️ ଅଟୋ ବ୍ୟାକଅପ୍",
  "cl_bk_ok": "✅ ସେଭ୍ ହେଲା {0}",
@@ -8538,7 +8946,40 @@ I18N.or = {
  "ps_mv_t": "ଏହି ପାସବୁକ୍ ଅଲଗା Passbook ଆପ୍‌ରେ ଖୋଲେ।",
  "ps_mv_old": "ନୂଆ ଅଲଗା Passbook ଆପ୍ ପ୍ରସ୍ତୁତ। ଏହାକୁ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ — ପରେ ଏହି ପୁରୁଣା ଆଇକନ୍ ହଟାଇପାରିବେ।",
  "ps_mv_go": "📲 Passbook ଆପ୍ ଖୋଲନ୍ତୁ",
- "app_tag": "ଦୈନିକ ଫାଇନାନ୍ସ · ଚିଟ୍ · ଋଣ"
+ "app_tag": "ଦୈନିକ ଫାଇନାନ୍ସ · ଚିଟ୍ · ଋଣ",
+ "cs_h": "ପାସବୁକ୍ ସେଟିଂସ୍",
+ "cs_theme": "🎨 ରଙ୍ଗ ଥିମ୍",
+ "cs_lock": "🔒 ଆପ୍ ଲକ୍",
+ "cs_lock_on": "ଲକ୍ ଚାଲୁ ଅଛି",
+ "cs_bio": "👆 ଆଙ୍ଗୁଠି ଛାପ / ମୁହଁରେ ଖୋଲନ୍ତୁ",
+ "cs_lock_ch": "PIN ବଦଳାନ୍ତୁ",
+ "cs_lock_off": "ଲକ୍ ବନ୍ଦ କରନ୍ତୁ",
+ "cs_lock_t": "ପ୍ରତି ଥର ପାସବୁକ୍ ଖୋଲିଲେ PIN (କିମ୍ବା ଆଙ୍ଗୁଠି ଛାପ / ମୁହଁ) ମାଗିବ।",
+ "cs_lock_set": "PIN ଲକ୍ ଦିଅନ୍ତୁ",
+ "cl_bio_no": "ଏହି ଫୋନ୍‌ରେ ଆଙ୍ଗୁଠି ଛାପ / ମୁହଁ ନାହିଁ",
+ "cs_pin1": "4 ଅଙ୍କ PIN ଦିଅନ୍ତୁ",
+ "cs_pin2": "ସେହି PIN ପୁଣି ଦିଅନ୍ତୁ",
+ "cs_pin_bad": "PIN ମେଳ ଖାଇଲା ନାହିଁ — ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+ "cs_off_q": "ଲକ୍ ବନ୍ଦ କରିବେ?",
+ "cl_bio": "ଆଙ୍ଗୁଠି ଛାପ / ମୁହଁ ବ୍ୟବହାର କରନ୍ତୁ",
+ "cl_t": "PIN ଦିଅନ୍ତୁ",
+ "cl_forgot": "PIN ଭୁଲିଗଲେ?",
+ "cl_wait": "ଅନେକ ଚେଷ୍ଟା — {0} ସେ. ଅପେକ୍ଷା କରନ୍ତୁ",
+ "cl_wrong": "ଭୁଲ PIN",
+ "cl_forgot_q": "ଲକ୍ ହଟାଇବେ? ଏହି ଫୋନ୍‌ରୁ ପାସବୁକ୍ ହଟିଯିବ — ଆପଣଙ୍କ ଫାଇନାନ୍ସକୁ ଲିଙ୍କ୍ ପୁଣି ପଠାଇବାକୁ କୁହନ୍ତୁ।",
+ "ip_h": "Passbook ଆପ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ",
+ "ip_mh": "Finance Pro ଆପ୍ ଇନଷ୍ଟଲ୍ କରନ୍ତୁ",
+ "ip_t1": "ହୋମ୍ ସ୍କ୍ରିନ୍‌ରୁ ସିଧା ଖୋଲେ",
+ "ip_t2": "ଲାଇଭ୍ ବକେୟା, ପେମେଣ୍ଟ ଆଲର୍ଟ ଓ ରସିଦ",
+ "ip_t3": "ଆଙ୍ଗୁଠି ଛାପ, ମୁହଁ କିମ୍ବା PIN ଲକ୍",
+ "ip_m1": "ହୋମ୍ ସ୍କ୍ରିନ୍‌ରୁ ସିଧା ଖୋଲେ",
+ "ip_m2": "ଦୈନିକ ଫାଇନାନ୍ସ, ଚିଟ୍ ଓ ଋଣ ଗୋଟିଏ ଆପ୍‌ରେ",
+ "ip_m3": "ଆଙ୍ଗୁଠି ଛାପ ଲକ୍ · ଆପଣଙ୍କ Google Drive ରେ ବ୍ୟାକଅପ୍",
+ "ip_go": "ଇନଷ୍ଟଲ୍",
+ "ip_later": "ପରେ",
+ "ip_chrome": "Chrome ରେ ଖୋଲିବ — ସେଠାରେ Install ଦବାନ୍ତୁ।",
+ "ip_inst": "Passbook ଆପ୍ ଏହି ଫୋନ୍‌ରେ ଆଗରୁ ଅଛି।",
+ "ip_open": "📖 Passbook ଆପ୍ ଖୋଲନ୍ତୁ"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -8967,7 +9408,7 @@ I18N.ur = {
  "ag_pin_weak": "یہ PIN آسانی سے اندازہ لگایا جا سکتا ہے (جیسے 123456 / 000000) — کوئی اور چنیں",
  "ag_acc_exists": "اس Gmail کا اکاؤنٹ پہلے سے ہے — اسی سے لاگ اِن کریں (PIN بھول گئے؟ Gmail سے ری سیٹ)",
  "ag_acc_ok": "☁️ اکاؤنٹ بن گیا — آٹو بیک اپ آن",
- "cl_h": "☁️ اکاؤنٹ · آٹو بیک اپ · لائیو سنک",
+ "cl_h": "پاس بک لاک ہے",
  "cl_acc": "👤 اکاؤنٹ",
  "cl_bk": "☁️ آٹو بیک اپ",
  "cl_bk_ok": "✅ محفوظ ہوا {0}",
@@ -9148,7 +9589,40 @@ I18N.ur = {
  "ps_mv_t": "یہ پاس بک الگ Passbook ایپ میں کھلتی ہے۔",
  "ps_mv_old": "نئی الگ Passbook ایپ تیار ہے۔ اسے انسٹال کریں — پھر یہ پرانا آئیکن ہٹا سکتے ہیں۔",
  "ps_mv_go": "📲 Passbook ایپ کھولیں",
- "app_tag": "روزانہ فائنانس · چٹ · قرض"
+ "app_tag": "روزانہ فائنانس · چٹ · قرض",
+ "cs_h": "پاس بک سیٹنگز",
+ "cs_theme": "🎨 رنگ تھیم",
+ "cs_lock": "🔒 ایپ لاک",
+ "cs_lock_on": "لاک آن ہے",
+ "cs_bio": "👆 فنگر پرنٹ / چہرے سے کھولیں",
+ "cs_lock_ch": "PIN بدلیں",
+ "cs_lock_off": "لاک بند کریں",
+ "cs_lock_t": "ہر بار پاس بک کھولنے پر PIN (یا فنگر پرنٹ / چہرہ) مانگے گا۔",
+ "cs_lock_set": "PIN لاک لگائیں",
+ "cl_bio_no": "اس فون پر فنگر پرنٹ / چہرہ دستیاب نہیں",
+ "cs_pin1": "4 ہندسوں کا PIN ڈالیں",
+ "cs_pin2": "وہی PIN دوبارہ ڈالیں",
+ "cs_pin_bad": "PIN میل نہیں کھائے — دوبارہ کوشش کریں",
+ "cs_off_q": "لاک بند کریں؟",
+ "cl_bio": "فنگر پرنٹ / چہرہ استعمال کریں",
+ "cl_t": "PIN ڈالیں",
+ "cl_forgot": "PIN بھول گئے؟",
+ "cl_wait": "بہت کوششیں — {0} سیکنڈ رکیں",
+ "cl_wrong": "غلط PIN",
+ "cl_forgot_q": "لاک ہٹائیں؟ اس فون سے پاس بکس ہٹ جائیں گی — اپنے فائنانس سے لنک دوبارہ بھیجنے کو کہیں۔",
+ "ip_h": "Passbook ایپ انسٹال کریں",
+ "ip_mh": "Finance Pro ایپ انسٹال کریں",
+ "ip_t1": "ہوم اسکرین سے سیدھا کھلتا ہے",
+ "ip_t2": "لائیو بقایا، ادائیگی الرٹ اور رسیدیں",
+ "ip_t3": "فنگر پرنٹ، چہرہ یا PIN لاک",
+ "ip_m1": "ہوم اسکرین سے سیدھا کھلتا ہے",
+ "ip_m2": "روزانہ فائنانس، چٹ اور قرض ایک ایپ میں",
+ "ip_m3": "فنگر پرنٹ لاک · آپ کی Google Drive میں بیک اپ",
+ "ip_go": "انسٹال",
+ "ip_later": "بعد میں",
+ "ip_chrome": "Chrome میں کھلے گا — وہاں Install دبائیں۔",
+ "ip_inst": "Passbook ایپ اس فون میں پہلے سے ہے۔",
+ "ip_open": "📖 Passbook ایپ کھولیں"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -9577,7 +10051,7 @@ I18N.as = {
  "ag_pin_weak": "এই PIN সহজে অনুমান কৰিব পাৰি (যেনে 123456 / 000000) — আন এটা বাছক",
  "ag_acc_exists": "এই Gmail ৰ একাউণ্ট আগৰে পৰা আছে — তাৰে লগইন কৰক (PIN পাহৰিলে Gmail দি ৰিছেট)",
  "ag_acc_ok": "☁️ একাউণ্ট তৈয়াৰ হ'ল — অটো বেকআপ অন",
- "cl_h": "☁️ একাউণ্ট · অটো বেকআপ · লাইভ চিংক",
+ "cl_h": "পাছবুক লক কৰা আছে",
  "cl_acc": "👤 একাউণ্ট",
  "cl_bk": "☁️ অটো বেকআপ",
  "cl_bk_ok": "✅ ছেভ হ'ল {0}",
@@ -9758,7 +10232,20 @@ I18N.as = {
  "ps_mv_t": "এই পাছবুক পৃথক Passbook এপত খোলে।",
  "ps_mv_old": "নতুন পৃথক Passbook এপ সাজু। ইয়াক ইনষ্টল কৰক — তাৰ পিছত এই পুৰণি আইকন আঁতৰাব পাৰে।",
  "ps_mv_go": "📲 Passbook এপ খোলক",
- "app_tag": "দৈনিক ফাইনান্স · চিট · ঋণ"
+ "app_tag": "দৈনিক ফাইনান্স · চিট · ঋণ",
+ "cs_h": "পাছবুক ছেটিংছ",
+ "cs_theme": "🎨 ৰঙৰ থীম",
+ "cs_lock": "🔒 এপ লক",
+ "cl_bio": "আঙুলিৰ ছাপ / মুখ ব্যৱহাৰ কৰক",
+ "cl_t": "PIN দিয়ক",
+ "cl_forgot": "PIN পাহৰিলে?",
+ "cl_wrong": "ভুল PIN",
+ "ip_h": "Passbook এপ ইনষ্টল কৰক",
+ "ip_go": "ইনষ্টল",
+ "ip_later": "পিছত",
+ "ip_t1": "হোম স্ক্ৰীণৰ পৰা পোনপটীয়াকৈ খোলে",
+ "ip_t2": "লাইভ বাকী, পেমেণ্ট এলাৰ্ট আৰু ৰচিদ",
+ "ip_t3": "আঙুলিৰ ছাপ, মুখ বা PIN লক"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -10187,7 +10674,7 @@ I18N.ne = {
  "ag_pin_weak": "यो PIN सजिलै अनुमान गर्न सकिन्छ (जस्तै 123456 / 000000) — अर्को रोज्नुहोस्",
  "ag_acc_exists": "यो Gmail को खाता पहिल्यै छ — त्यसैबाट लगइन गर्नुहोस् (PIN बिर्सनुभयो? Gmail बाट रिसेट)",
  "ag_acc_ok": "☁️ खाता बन्यो — अटो ब्याकअप खुला",
- "cl_h": "☁️ खाता · अटो ब्याकअप · लाइभ सिंक",
+ "cl_h": "पासबुक लक छ",
  "cl_acc": "👤 खाता",
  "cl_bk": "☁️ अटो ब्याकअप",
  "cl_bk_ok": "✅ सेभ भयो {0}",
@@ -10368,7 +10855,20 @@ I18N.ne = {
  "ps_mv_t": "यो पासबुक छुट्टै Passbook एपमा खुल्छ।",
  "ps_mv_old": "नयाँ छुट्टै Passbook एप तयार छ। यसलाई इन्स्टल गर्नुहोस् — त्यसपछि यो पुरानो आइकन हटाउन सक्नुहुन्छ।",
  "ps_mv_go": "📲 Passbook एप खोल्नुहोस्",
- "app_tag": "दैनिक फाइनान्स · चिट · ऋण"
+ "app_tag": "दैनिक फाइनान्स · चिट · ऋण",
+ "cs_h": "पासबुक सेटिङ",
+ "cs_theme": "🎨 रङ थिम",
+ "cs_lock": "🔒 एप लक",
+ "cl_bio": "औँठाछाप / अनुहार प्रयोग गर्नुहोस्",
+ "cl_t": "PIN हाल्नुहोस्",
+ "cl_forgot": "PIN बिर्सनुभयो?",
+ "cl_wrong": "गलत PIN",
+ "ip_h": "Passbook एप इन्स्टल गर्नुहोस्",
+ "ip_go": "इन्स्टल",
+ "ip_later": "पछि",
+ "ip_t1": "होम स्क्रिनबाट सिधै खुल्छ",
+ "ip_t2": "लाइभ बाँकी, भुक्तानी अलर्ट र रसिद",
+ "ip_t3": "औँठाछाप, अनुहार वा PIN लक"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -10797,7 +11297,7 @@ I18N.sa = {
  "ag_pin_weak": "एतत् PIN सुलभतया अनुमेयम् (यथा 123456 / 000000) — अन्यत् चिनोतु",
  "ag_acc_exists": "अस्य Gmail इत्यस्य खातं पूर्वमेव अस्ति — तेनैव प्रविशतु (PIN विस्मृतम्? Gmail द्वारा पुनःस्थापयतु)",
  "ag_acc_ok": "☁️ खातं निर्मितम् — स्वचालित-प्रतिलिपिः सक्रिया",
- "cl_h": "☁️ खातम् · स्वचालित-प्रतिलिपिः · सजीव-समन्वयः",
+ "cl_h": "पासबुक् तालितम्",
  "cl_acc": "👤 खातम्",
  "cl_bk": "☁️ स्वचालित-प्रतिलिपिः",
  "cl_bk_ok": "✅ रक्षितम् {0}",
@@ -10978,7 +11478,20 @@ I18N.sa = {
  "ps_mv_t": "इयं पासबुक् पृथक् Passbook-अनुप्रयोगे उद्घाट्यते।",
  "ps_mv_old": "नूतनः पृथक् Passbook-अनुप्रयोगः सिद्धः। तं स्थापयत — ततः इदं पुरातनं चिह्नं निष्कासयितुं शक्यते।",
  "ps_mv_go": "📲 Passbook-अनुप्रयोगम् उद्घाटयत",
- "app_tag": "दैनिकं वित्तम् · चिट् · ऋणम्"
+ "app_tag": "दैनिकं वित्तम् · चिट् · ऋणम्",
+ "cs_h": "पासबुक्-व्यवस्था",
+ "cs_theme": "🎨 वर्णविषयः",
+ "cs_lock": "🔒 अनुप्रयोग-तालः",
+ "cl_bio": "अङ्गुलिमुद्रां / मुखं प्रयुङ्क्ष्व",
+ "cl_t": "PIN लिखत",
+ "cl_forgot": "PIN विस्मृतम्?",
+ "cl_wrong": "अशुद्धं PIN",
+ "ip_h": "Passbook-अनुप्रयोगं स्थापयत",
+ "ip_go": "स्थापयत",
+ "ip_later": "पश्चात्",
+ "ip_t1": "मुखपटलात् साक्षात् उद्घाट्यते",
+ "ip_t2": "सद्यः शेषः, देयसूचनाः, पत्राणि च",
+ "ip_t3": "अङ्गुलिमुद्रा, मुखं PIN वा तालः"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -11407,7 +11920,7 @@ I18N.kok = {
  "ag_pin_weak": "हो PIN सोंपेपणान अदमास करूं येता (उदा. 123456 / 000000) — दुसरो वेंचात",
  "ag_acc_exists": "ह्या Gmail चें खातें आदींच आसा — तातूंतल्यानूच लॉगिन करात (PIN विसरलो? Gmail न रिसेट)",
  "ag_acc_ok": "☁️ खातें तयार जालें — ऑटो बॅकअप चालू",
- "cl_h": "☁️ खातें · ऑटो बॅकअप · लायव सिंक",
+ "cl_h": "पासबुक लॉक आसा",
  "cl_acc": "👤 खातें",
  "cl_bk": "☁️ ऑटो बॅकअप",
  "cl_bk_ok": "✅ सेव जालें {0}",
@@ -11588,7 +12101,20 @@ I18N.kok = {
  "ps_mv_t": "हें पासबुक वेगळ्या Passbook अ‍ॅपांत उगडटा.",
  "ps_mv_old": "नवें वेगळें Passbook अ‍ॅप तयार आसा. तें इन्स्टॉल करात — मागीर हो पोरनो आयकन काडूं येता.",
  "ps_mv_go": "📲 Passbook अ‍ॅप उगडात",
- "app_tag": "दिसाचें फायनान्स · चिट · कर्ज"
+ "app_tag": "दिसाचें फायनान्स · चिट · कर्ज",
+ "cs_h": "पासबुक सेटिंग्ज",
+ "cs_theme": "🎨 रंग थीम",
+ "cs_lock": "🔒 अ‍ॅप लॉक",
+ "cl_bio": "फिंगरप्रिंट / तोंड वापरात",
+ "cl_t": "PIN घालात",
+ "cl_forgot": "PIN विसरलो?",
+ "cl_wrong": "चुकीचो PIN",
+ "ip_h": "Passbook अ‍ॅप इन्स्टॉल करात",
+ "ip_go": "इन्स्टॉल",
+ "ip_later": "मागीर",
+ "ip_t1": "होम स्क्रीनावयल्यान थेट उगडटा",
+ "ip_t2": "लायव्ह बाकी, पेमेंट अलर्ट आनी पावत्यो",
+ "ip_t3": "फिंगरप्रिंट, तोंड वा PIN लॉक"
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -12017,7 +12543,7 @@ I18N.mai = {
  "ag_pin_weak": "ई PIN आसानीसँ अंदाज लगाओल जा सकैत अछि (जेना 123456 / 000000) — दोसर चुनू",
  "ag_acc_exists": "एहि Gmail क खाता पहिनेसँ अछि — ओहीसँ लॉगिन करू (PIN बिसरलहुँ? Gmail सँ रीसेट)",
  "ag_acc_ok": "☁️ खाता बनि गेल — ऑटो बैकअप चालू",
- "cl_h": "☁️ खाता · ऑटो बैकअप · लाइव सिंक",
+ "cl_h": "पासबुक लॉक अछि",
  "cl_acc": "👤 खाता",
  "cl_bk": "☁️ ऑटो बैकअप",
  "cl_bk_ok": "✅ सेव भेल {0}",
@@ -12198,7 +12724,20 @@ I18N.mai = {
  "ps_mv_t": "ई पासबुक अलग Passbook ऐप मे खुजैत अछि।",
  "ps_mv_old": "नव अलग Passbook ऐप तैयार अछि। एकरा इंस्टॉल करू — तकर बाद ई पुरान आइकन हटा सकैत छी।",
  "ps_mv_go": "📲 Passbook ऐप खोलू",
- "app_tag": "दैनिक फाइनेंस · चिट · कर्ज"
+ "app_tag": "दैनिक फाइनेंस · चिट · कर्ज",
+ "cs_h": "पासबुक सेटिंग",
+ "cs_theme": "🎨 रंग थीम",
+ "cs_lock": "🔒 ऐप लॉक",
+ "cl_bio": "फिंगरप्रिंट / मुँह प्रयोग करू",
+ "cl_t": "PIN देल जाउ",
+ "cl_forgot": "PIN बिसरि गेलहुँ?",
+ "cl_wrong": "गलत PIN",
+ "ip_h": "Passbook ऐप इंस्टॉल करू",
+ "ip_go": "इंस्टॉल",
+ "ip_later": "बाद मे",
+ "ip_t1": "होम स्क्रीन सँ सोझे खुजैत अछि",
+ "ip_t2": "लाइव बकाया, भुगतान अलर्ट आ रसीद",
+ "ip_t3": "फिंगरप्रिंट, मुँह वा PIN लॉक"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -12627,7 +13166,7 @@ I18N.doi = {
  "ag_pin_weak": "एह् PIN सौखा अंदाजा लग्गी सकदा ऐ (जि'यां 123456 / 000000) — होर चुनो",
  "ag_acc_exists": "इस Gmail दा खाता पैह्लें थमां ऐ — उस्सै कन्नै लॉगिन करो (PIN भुल्ली गे? Gmail कन्नै रीसैट)",
  "ag_acc_ok": "☁️ खाता बनी गेआ — आटो बैकअप चालू",
- "cl_h": "☁️ खाता · आटो बैकअप · लाइव सिंक",
+ "cl_h": "पासबुक लॉक ऐ",
  "cl_acc": "👤 खाता",
  "cl_bk": "☁️ आटो बैकअप",
  "cl_bk_ok": "✅ सेव होआ {0}",
@@ -12808,7 +13347,20 @@ I18N.doi = {
  "ps_mv_t": "एह् पासबुक वक्खरे Passbook ऐप च खुलदी ऐ।",
  "ps_mv_old": "नमां वक्खरा Passbook ऐप त्यार ऐ। उसी इंस्टॉल करो — फ्ही एह् पराना आइकन हटाई सकदे ओ।",
  "ps_mv_go": "📲 Passbook ऐप खोलो",
- "app_tag": "रोजाना फाइनेंस · चिट · करजा"
+ "app_tag": "रोजाना फाइनेंस · चिट · करजा",
+ "cs_h": "पासबुक सैटिंग",
+ "cs_theme": "🎨 रंग थीम",
+ "cs_lock": "🔒 ऐप लॉक",
+ "cl_bio": "फिंगरप्रिंट / मुंह बरतो",
+ "cl_t": "PIN पाओ",
+ "cl_forgot": "PIN भुल्ली गे?",
+ "cl_wrong": "गलत PIN",
+ "ip_h": "Passbook ऐप इंस्टॉल करो",
+ "ip_go": "इंस्टॉल",
+ "ip_later": "बाद च",
+ "ip_t1": "होम स्क्रीन थमां सिद्धा खुलदा ऐ",
+ "ip_t2": "लाइव बकाया, भुगतान अलर्ट ते रसीदां",
+ "ip_t3": "फिंगरप्रिंट, मुंह जां PIN लॉक"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -13237,7 +13789,7 @@ I18N.sd = {
  "ag_pin_weak": "هي PIN آسانيءَ سان اندازو لڳائي سگهجي ٿو (جهڙوڪ 123456 / 000000) — ٻيو چونڊيو",
  "ag_acc_exists": "هن Gmail جو کاتو اڳ ۾ ئي آهي — انهيءَ سان لاگ اِن ٿيو (PIN وسري ويو؟ Gmail سان ري سيٽ)",
  "ag_acc_ok": "☁️ کاتو ٺهي ويو — آٽو بيڪ اپ چالو",
- "cl_h": "☁️ کاتو · آٽو بيڪ اپ · لائيو سنڪ",
+ "cl_h": "پاس بڪ لاڪ آهي",
  "cl_acc": "👤 کاتو",
  "cl_bk": "☁️ آٽو بيڪ اپ",
  "cl_bk_ok": "✅ محفوظ ٿيو {0}",
@@ -13418,7 +13970,20 @@ I18N.sd = {
  "ps_mv_t": "هي پاس بڪ الڳ Passbook ايپ ۾ کلندو آهي.",
  "ps_mv_old": "نئين الڳ Passbook ايپ تيار آهي. ان کي انسٽال ڪريو — پوءِ هي پراڻو آئڪن هٽائي سگهو ٿا.",
  "ps_mv_go": "📲 Passbook ايپ کوليو",
- "app_tag": "روزانو فنانس · چٽ · قرض"
+ "app_tag": "روزانو فنانس · چٽ · قرض",
+ "cs_h": "پاس بڪ سيٽنگون",
+ "cs_theme": "🎨 رنگ ٿيم",
+ "cs_lock": "🔒 ايپ لاڪ",
+ "cl_bio": "آڱر جو نشان / چهرو استعمال ڪريو",
+ "cl_t": "PIN وجھو",
+ "cl_forgot": "PIN وسري ويو؟",
+ "cl_wrong": "غلط PIN",
+ "ip_h": "Passbook ايپ انسٽال ڪريو",
+ "ip_go": "انسٽال",
+ "ip_later": "پوءِ",
+ "ip_t1": "هوم اسڪرين تان سڌو کلي ٿو",
+ "ip_t2": "لائيو بقايا، ادائگي الرٽ ۽ رسيدون",
+ "ip_t3": "آڱر جو نشان، چهرو يا PIN لاڪ"
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -13847,7 +14412,7 @@ I18N.ks = {
  "ag_pin_weak": "یہِ PIN ہیٚکہِ آسٲنی سان اندازٕ لگاونہٕ (یِتھہٕ 123456 / 000000) — بیٚیہ ژارِو",
  "ag_acc_exists": "یتھ Gmail ہُند کھاتہٕ چھُ گۄڈٕے — تمِے سٟتۍ کٔرِو لاگ اِن (PIN مَشِتھ گوو؟ Gmail سٟتۍ ری سیٹ)",
  "ag_acc_ok": "☁️ کھاتہٕ بنیوو — آٹو بیک اپ آن",
- "cl_h": "☁️ کھاتہٕ · آٹو بیک اپ · لائیو سنک",
+ "cl_h": "پاس بُک چھ لاک",
  "cl_acc": "👤 کھاتہٕ",
  "cl_bk": "☁️ آٹو بیک اپ",
  "cl_bk_ok": "✅ محفوظ گوو {0}",
@@ -13968,7 +14533,23 @@ I18N.ks = {
  "ps_mv_t": "یہ پاس بُک چھ الگ Passbook ایپس منز کھُلان۔",
  "ps_mv_old": "نوو الگ Passbook ایپ چھ تیار۔ یہ کرِو انسٹال — پتہٕ ہیکِو یہ پرون آئیکن ہٹٲوِتھ۔",
  "ps_mv_go": "📲 Passbook ایپ کھولِو",
- "app_tag": "روزانہ فائنانس · چِٹ · قرض"
+ "app_tag": "روزانہ فائنانس · چِٹ · قرض",
+ "cs_h": "پاس بُک سیٹنگ",
+ "cs_theme": "🎨 رنگ تھیم",
+ "cs_lock": "🔒 ایپ لاک",
+ "cl_bio": "فنگر پرنٹ / بُتھ استعمال کرِو",
+ "cl_t": "PIN دِیِو",
+ "cl_forgot": "PIN مَشِتھ گوو؟",
+ "cl_wrong": "غلط PIN",
+ "ip_h": "Passbook ایپ انسٹال کرِو",
+ "ip_go": "انسٹال",
+ "ip_later": "پتہٕ",
+ "ip_t1": "ہوم سکرینہٕ پؠٹھہٕ سیدِ کھُلان",
+ "ip_t2": "لائیو بقایا، ادائیگی الرٹ تہٕ رسید",
+ "ip_t3": "فنگر پرنٹ، بُتھ یا PIN لاک",
+ "cw_ann": "{0}: نوو اعلان",
+ "cw_paid": "{0}: {1} رۄپیہ ادائیگی درج",
+ "cw_vo": "{0}, {1}: {2} رۄپیہ بقایا"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -14397,7 +14978,7 @@ I18N.mni = {
  "ag_pin_weak": "PIN অসি লায়না খনবা ঙম্মি (123456 / 000000 মদুগুম্বা) — অতোপ্পা খনবিযু",
  "ag_acc_exists": "Gmail অসিগী একাউন্ট হান্নদগী লৈরে — মদুনা লগইন তৌবিযু (PIN কাউখ্রবরা? Gmail না রিসেত)",
  "ag_acc_ok": "☁️ একাউন্ট শেমখ্রে — অতো বেকঅপ অন",
- "cl_h": "☁️ একাউন্ট · অতো বেকঅপ · লাইভ সিংক",
+ "cl_h": "পাসবুক লক তৌরে",
  "cl_acc": "👤 একাউন্ট",
  "cl_bk": "☁️ অতো বেকঅপ",
  "cl_bk_ok": "✅ সেভ তৌরে {0}",
@@ -14516,7 +15097,23 @@ I18N.mni = {
  "ps_mv_t": "পাসবুক অসি Passbook এপ তোঙান অমদা হাংদোক্লগনি।",
  "ps_mv_old": "অনৌবা Passbook এপ শেম্লে। মদু ইনস্টল তৌরু — মতুংদা অসি অরিবা আইকন লৌথোকপা ঙম্মী।",
  "ps_mv_go": "📲 Passbook এপ হাংদোকউ",
- "app_tag": "নুমিৎ খুদিংগী ফাইন্যান্স · চিট · লোন"
+ "app_tag": "নুমিৎ খুদিংগী ফাইন্যান্স · চিট · লোন",
+ "cs_h": "পাসবুক সেত্তিং",
+ "cs_theme": "🎨 মচু থীম",
+ "cs_lock": "🔒 এপ লক",
+ "cl_bio": "খুৎমপান / মমৈ শিজিন্নবিয়ু",
+ "cl_t": "PIN হাপচিনবিয়ু",
+ "cl_forgot": "PIN কাউখ্রবা?",
+ "cl_wrong": "অশোকপা PIN",
+ "ip_h": "Passbook এপ ইনস্টল তৌবিয়ু",
+ "ip_go": "ইনস্টল",
+ "ip_later": "মতুংদা",
+ "ip_t1": "হোম স্ক্রিনদগী চৎথনা হাংদোকই",
+ "ip_t2": "লাইভ বাকি, পেমেন্ট এলার্ট অমসুং রসিদ",
+ "ip_t3": "খুৎমপান, মমৈ নত্ত্রগা PIN লক",
+ "cw_ann": "{0}: অনৌবা খংহনবা",
+ "cw_paid": "{0}: {1} রুপী পীখ্রে",
+ "cw_vo": "{0}, {1}: {2} রুপী বাকি"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -14945,7 +15542,7 @@ I18N.sat = {
  "ag_pin_weak": "ᱱᱚᱶᱟ PIN ᱟᱞᱜᱟ ᱛᱮ ᱟᱸᱫᱟᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ (ᱡᱮᱞᱮᱠᱟ 123456 / 000000) — ᱮᱴᱟᱜ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
  "ag_acc_exists": "ᱱᱚᱶᱟ Gmail ᱨᱮᱭᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱢᱮᱱᱟᱜᱼᱟ — ᱚᱱᱟ ᱛᱮᱜᱮ ᱞᱚᱜᱤᱱ ᱢᱮ (PIN ᱦᱤᱲᱤᱧ ᱮᱱᱟ? Gmail ᱛᱮ ᱨᱤᱥᱮᱴ)",
  "ag_acc_ok": "☁️ ᱮᱠᱟᱣᱩᱱᱴ ᱵᱮᱱᱟᱣ ᱮᱱᱟ — ᱚᱴᱚ ᱵᱮᱠᱟᱯ ᱚᱱ",
- "cl_h": "☁️ ᱮᱠᱟᱣᱩᱱᱴ · ᱚᱴᱚ ᱵᱮᱠᱟᱯ · ᱞᱟᱭᱤᱵ ᱥᱤᱝᱠ",
+ "cl_h": "ᱯᱟᱥᱵᱩᱠ ᱞᱚᱠ ᱢᱮᱱᱟᱜ-ᱟ",
  "cl_acc": "👤 ᱮᱠᱟᱣᱩᱱᱴ",
  "cl_bk": "☁️ ᱚᱴᱚ ᱵᱮᱠᱟᱯ",
  "cl_bk_ok": "✅ ᱥᱮᱵᱷ ᱮᱱᱟ {0}",
@@ -15064,7 +15661,23 @@ I18N.sat = {
  "ps_mv_t": "ᱱᱚᱶᱟ ᱯᱟᱥᱵᱩᱠ ᱵᱷᱮᱜᱟᱨ Passbook ᱮᱯ ᱨᱮ ᱡᱷᱤᱡᱽᱚᱜ-ᱟ ᱾",
  "ps_mv_old": "ᱱᱟᱶᱟ ᱵᱷᱮᱜᱟᱨ Passbook ᱮᱯ ᱛᱮᱭᱟᱨ ᱾ ᱱᱚᱶᱟ ᱤᱱᱥᱴᱚᱞ ᱢᱮ — ᱛᱟᱭᱚᱢ ᱱᱚᱶᱟ ᱢᱟᱨᱮ ᱟᱭᱠᱚᱱ ᱚᱪᱚᱜ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ ᱾",
  "ps_mv_go": "📲 Passbook ᱮᱯ ᱡᱷᱤᱡᱽ ᱢᱮ",
- "app_tag": "ᱫᱤᱱᱟᱹᱢ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ · ᱪᱤᱴ · ᱨᱤᱱ"
+ "app_tag": "ᱫᱤᱱᱟᱹᱢ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ · ᱪᱤᱴ · ᱨᱤᱱ",
+ "cs_h": "ᱯᱟᱥᱵᱩᱠ ᱥᱮᱴᱤᱝ",
+ "cs_theme": "🎨 ᱨᱚᱝ ᱛᱷᱤᱢ",
+ "cs_lock": "🔒 ᱮᱯ ᱞᱚᱠ",
+ "cl_bio": "ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ / ᱢᱩᱬᱦᱟᱹᱛ ᱵᱮᱵᱷᱟᱨ ᱢᱮ",
+ "cl_t": "PIN ᱮᱢ ᱢᱮ",
+ "cl_forgot": "PIN ᱦᱤᱲᱤᱧ ᱮᱱᱟ?",
+ "cl_wrong": "ᱵᱷᱩᱞ PIN",
+ "ip_h": "Passbook ᱮᱯ ᱤᱱᱥᱴᱚᱞ ᱢᱮ",
+ "ip_go": "ᱤᱱᱥᱴᱚᱞ",
+ "ip_later": "ᱛᱟᱭᱚᱢ",
+ "ip_t1": "ᱚᱲᱟᱜ ᱥᱠᱨᱤᱱ ᱠᱷᱚᱱ ᱥᱚᱡᱷᱮ ᱡᱷᱤᱡᱽᱚᱜ-ᱟ",
+ "ip_t2": "ᱞᱟᱭᱤᱵ ᱵᱟᱠᱤ, ᱯᱮᱢᱮᱱᱴ ᱥᱩᱪᱱᱟ ᱟᱨ ᱨᱚᱥᱤᱫ",
+ "ip_t3": "ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ, ᱢᱩᱬᱦᱟᱹᱛ ᱥᱮ PIN ᱞᱚᱠ",
+ "cw_ann": "{0}: ᱱᱟᱶᱟ ᱥᱩᱪᱱᱟ",
+ "cw_paid": "{0}: {1} ᱴᱟᱠᱟ ᱮᱢ ᱮᱱᱟ",
+ "cw_vo": "{0}, {1}: {2} ᱴᱟᱠᱟ ᱵᱟᱠᱤ"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -15493,7 +16106,7 @@ I18N.brx = {
  "ag_pin_weak": "बे PIN खौ गोरलैयै साननो हायो (बिदिन्थि 123456 / 000000) — गुबुन सायख",
  "ag_acc_exists": "बे Gmail नि एकाउन्ट सिगाङावनो दं — बेजों लगइन खालाम (PIN बावगारनाय? Gmail जों रिसेट)",
  "ag_acc_ok": "☁️ एकाउन्ट सोरजिबाय — अटो बेकआप अन",
- "cl_h": "☁️ एकाउन्ट · अटो बेकआप · लाइभ सिंक",
+ "cl_h": "पासबुक लक जादों",
  "cl_acc": "👤 एकाउन्ट",
  "cl_bk": "☁️ अटो बेकआप",
  "cl_bk_ok": "✅ सेभ जाबाय {0}",
@@ -15612,7 +16225,23 @@ I18N.brx = {
  "ps_mv_t": "बे पासबुकआ आलादा Passbook एपआव खेवनो।",
  "ps_mv_old": "गोदान आलादा Passbook एप थियारि। बेखौ इन्स्टल खालाम — उनाव बे गोजाम आइकनखौ लाखार हागोन।",
  "ps_mv_go": "📲 Passbook एप खेव",
- "app_tag": "सानसिनि फाइनान्स · चिट · लोन"
+ "app_tag": "सानसिनि फाइनान्स · चिट · लोन",
+ "cs_h": "पासबुक सेटिं",
+ "cs_theme": "🎨 गाब थिम",
+ "cs_lock": "🔒 एप लक",
+ "cl_bio": "आसिनि चिन / मुखाङ बाहाय",
+ "cl_t": "PIN हो",
+ "cl_forgot": "PIN बावखानाय?",
+ "cl_wrong": "गोरोब्लिया PIN",
+ "ip_h": "Passbook एप इन्स्टल खालाम",
+ "ip_go": "इन्स्टल",
+ "ip_later": "उनाव",
+ "ip_t1": "होम स्क्रिन निफ्राय सिधा खेवो",
+ "ip_t2": "लाइभ बाकि, पेमेन्ट एलार्ट आरो रसिद",
+ "ip_t3": "आसिनि चिन, मुखाङ एबा PIN लक",
+ "cw_ann": "{0}: गोदान सोदोब",
+ "cw_paid": "{0}: {1} रां होनाय लिरनाय",
+ "cw_vo": "{0}, {1}: {2} रां बाकि"
 };
 // </i18n-packs>
 
@@ -15632,7 +16261,8 @@ const loans = () => DB.list('ln:');
 const loanBy = id => DB.get('ln:' + id) || null;
 const loanCopy = id => { const l = loanBy(id); return l ? JSON.parse(JSON.stringify(l)) : null; };   // మార్పులు కాపీపై — సేవ్ అయ్యాకే అసలు మారుతుంది
 const parseIso = s => { const [y, m, d] = String(s || '').split('-').map(Number); return new Date(y || 1970, (m || 1) - 1, d || 1).getTime(); };
-const today0 = () => dayStart(Date.now());
+let T0C = [0, 0];
+const today0 = () => { const n = Date.now(); if (n >= T0C[1] && n < T0C[0]) return T0C[1]; const v = dayStart(n), x = new Date(v); x.setDate(x.getDate() + 1); T0C = [x.getTime(), v]; return v; };
 const dm = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
 const freqTxt = l => tt(l.f === 'w' ? 'f_w' : 'f_d');
 const instLbl = (l, k) => (l.f === 'w' ? tt('w_short') : tt('d_short')) + k;
@@ -15645,7 +16275,11 @@ const SCH = new Map();
 function sched(l) {   // ప్రతి వాయిదా తేదీ (అర్ధరాత్రి ms), 0 → వాయిదా 1
   const N = nInst(l), key = [l.start, l.f, l.ns ? 1 : 0, N].join('|'), c = SCH.get(l.id);
   if (c && c.key === key) return c.d;
-  const d = [], s = new Date(parseIso(l.start));
+  const d = [], s = new Date(parseIso(l.start)), s0 = s.getTime(), stp = (l.f === 'w' ? 7 : 1) * 864e5;
+  if (!(l.f !== 'w' && l.ns) && N > 1) {   // ⚡ ఆదివారం దాటవేయనప్పుడు: చివరి తేదీ సరిపోలితే (DST లేదు) నేరుగా గుణకారం
+    const e = new Date(s0); e.setDate(e.getDate() + (l.f === 'w' ? 7 : 1) * (N - 1));
+    if (e.getTime() - s0 === stp * (N - 1)) { for (let k = 0; k < N; k++) d.push(s0 + stp * k); SCH.set(l.id, { key, d }); return d; }
+  }
   if (l.f === 'w') for (let k = 0; k < N; k++) { const x = new Date(s.getTime()); x.setDate(s.getDate() + 7 * k); d.push(x.getTime()); }
   else {
     const x = new Date(s.getTime());
@@ -15686,12 +16320,12 @@ function calcRaw(l) {
   const overdue = Math.max(0, r2(Math.min(expPrev, amt) - got));                       // నిన్నటి వరకు కట్టనిది
   const behind = Math.max(0, r2(Math.min(expected, amt) - got));                        // ఈరోజు వాయిదాతో కలిపి
   const t1 = t0 + 864e5;
-  const paidToday = r2((l.lg || []).filter(e => e.t >= t0 && e.t < t1).reduce((s, e) => s + num(e.a), 0));
+  const lgT = (l.lg || []).filter(e => e.t >= t0 && e.t < t1), paidToday = r2(lgT.reduce((s, e) => s + num(e.a), 0)), entToday = lgT.length;
   const bal = Math.max(0, r2(amt - got)), cut = r2(num(l.cut));
   return {
     N, emi, pa, d, amt, got, bal, cut, inHand: r2(amt - cut), dueN, expected, overdue, dueToday: r2(behind - overdue), behind,
     behindN: emi ? Math.ceil(behind / emi - 0.001) : 0, overN: emi ? Math.ceil(overdue / emi - 0.001) : 0, ahead: Math.max(0, r2(got - expected)),
-    full, part, skipN: Object.keys(l.sk || {}).length, first, todayK, paidToday, done: bal <= 0.001, end: d[N - 1],
+    full, part, skipN: Object.keys(l.sk || {}).length, first, todayK, paidToday, entToday, done: bal <= 0.001, end: d[N - 1],
     last: (l.lg || []).length ? l.lg[l.lg.length - 1].t : 0
   };
 }
@@ -15837,41 +16471,90 @@ function statusPill(l, c) {
   if (c.ahead > 0) return `<span class="pill ok">${tt('st_ahead', rs(c.ahead))}</span>`;
   return `<span class="pill">${tt('st_none_today')}</span>`;
 }
+// ⚡ అన్ని ఖాతాల లెక్కలు + మొత్తాలు: ఖాతాలు మారినప్పుడు / రోజు మారినప్పుడు మాత్రమే
+const RC = { g: -1, day: 0, all: null, agg: null };
+const COLL_CMP = { compare: (a, b) => a < b ? -1 : a > b ? 1 : 0 };   // ముందే చిన్నబడి అక్షరాలుగా మార్చిన పేర్లు — Intl కంటే చాలా వేగం
+// ⚡ పొడవైన జాబితా: ముందు 60 వరుసలు, స్క్రోల్ చేస్తుంటే మిగతావి (ఒకేసారి 300 వరుసలు గీయడం కాదు)
+function lazyRows(host, list, rowH, from) {
+  const s = host && host.querySelector('.more-s'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.insertAdjacentHTML('beforebegin', list.slice(from).map(rowH).join('')); s.remove(); return; }
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting) || !s.isConnected) return; io.disconnect();
+    s.insertAdjacentHTML('beforebegin', list.slice(from, from + 120).map(rowH).join(''));
+    if (from + 120 < list.length) lazyRows(host, list, rowH, from + 120); else s.remove();
+  }, { rootMargin: '800px' });
+  io.observe(s);
+}
+const RMSENT = () => { const day = ymd(Date.now()), rk = DB.get('rm') || {}; return rk.d === day ? rk.ids || [] : []; };
+function collCon(l, c, t0) {   // ఒక్క ఖాతా వాటా (మొత్తాలకు) — మారిన ఖాతాకు పాతది తీసేసి కొత్తది కలపడం
+  const o = { coll: c.paidToday, ent: c.entToday, target: 0, over: 0, mkt: 0, need: 0, act: 0, rm: 0 };
+  if (!c.done) { o.act = 1; if (c.todayK) o.target = instAmt(l, c.todayK); o.over = c.overdue; o.mkt = c.bal; if (c.paidToday <= 0 && c.behind > 0) { o.need = 1; if (waNum(l.ph) && !(l.pr && l.pr.d && parseIso(l.pr.d) >= t0)) o.rm = 1; } }
+  return o;
+}
+const AGK = ['coll', 'ent', 'target', 'over', 'mkt', 'need', 'act', 'rm'];
+function collAll() {
+  const g = DB.gen('ln:'), d = today0();
+  if (RC.all && RC.g === g && RC.day === d) return RC;
+  const ch = DB.changes('ln:');
+  if (RC.all && RC.day === d && ch) {   // ⚡ మారిన ఖాతాలు మాత్రమే (1 లక్షలో ఒక్కటి మారితే ఒక్కటే)
+    const A = RC.acc;
+    for (const k of ch) {
+      const id = k.slice(3), i = RC.idx.get(id), l = DB.get(k);
+      if (i != null) { const o = RC.all[i]; AGK.forEach(x => { A[x] -= o.k[x]; }); }
+      if (!l) { if (i != null) { const last = RC.all.pop(); if (i < RC.all.length) { RC.all[i] = last; RC.idx.set(last.l.id, i); } RC.idx.delete(id); } continue; }
+      const c = calc(l), e = { l, c, nk: String(l.name || '').toLowerCase(), k: collCon(l, c, d) };
+      AGK.forEach(x => { A[x] += e.k[x]; });
+      if (i != null) RC.all[i] = e; else { RC.idx.set(id, RC.all.length); RC.all.push(e); }
+    }
+  } else {
+    const all = [], idx = new Map(), A = { coll: 0, ent: 0, target: 0, over: 0, mkt: 0, need: 0, act: 0, rm: 0 };
+    for (const l of loans()) { const c = calc(l), e = { l, c, nk: String(l.name || '').toLowerCase(), k: collCon(l, c, d) }; idx.set(l.id, all.length); all.push(e); AGK.forEach(x => { A[x] += e.k[x]; }); }
+    RC.all = all; RC.idx = idx; RC.acc = A;
+  }
+  const A = RC.acc;
+  RC.g = g; RC.day = d; RC.agg = { coll: r2(A.coll), ent: A.ent, target: r2(A.target), over: r2(A.over), mkt: r2(A.mkt), need: A.need, act: A.act, rm: A.rm };
+  return RC;
+}
+// పోలిక ప్రకారం పైన ఉన్న K మాత్రమే (మొత్తం సార్ట్ కాకుండా) — 1 లక్షలో 300
+function topK(arr, ok, cmp, K) {
+  const top = []; let n = 0;
+  for (const x of arr) {
+    if (!ok(x)) continue; n++;
+    if (top.length >= K && cmp(x, top[K - 1]) >= 0) continue;
+    let lo = 0, hi = top.length; while (lo < hi) { const m = (lo + hi) >> 1; if (cmp(x, top[m]) < 0) hi = m; else lo = m + 1; }
+    top.splice(lo, 0, x); if (top.length > K) top.pop();
+  }
+  return { top, n };
+}
 function refreshBadges() {
-  let n = 0;
-  for (const l of loans()) { const c = calc(l); if (!c.done && c.paidToday <= 0 && c.behind > 0) n++; }
+  const n = collAll().agg.need;
   const b = $('bd-coll'); b.hidden = !n; b.textContent = n;
 }
 
 // ---------------------------------------------------------------- 1. వసూలు ట్యాబ్
 const FLTS = [['all', 'fl_all'], ['due', 'fl_due'], ['over', 'fl_over'], ['paid', 'fl_paid'], ['done', 'fl_done']];
 function renderColl() {
-  const all = loans().map(l => ({ l, c: calc(l) }));
-  let coll = 0, ent = 0, target = 0, over = 0, mkt = 0;
-  const t0 = today0(), t1 = t0 + 864e5;
-  for (const { l, c } of all) {
-    for (const e of l.lg || []) if (e.t >= t0 && e.t < t1) { coll += num(e.a); ent++; }
-    if (!c.done) { if (c.todayK) target += instAmt(l, c.todayK); over += c.overdue; mkt += c.bal; }
-  }
+  const R = collAll(), all = R.all, { coll, ent, target, over, mkt } = R.agg;
   $('c-dash').innerHTML = stat(tt('s_coll_today') + (ent ? ` (${ent})` : ''), rs(coll), 'ok') + stat(tt('s_target'), rs(target)) +
     stat(tt('s_over'), rs(over), over ? 'warn' : '', 'over') + stat(tt('s_market'), rs(mkt));
   $('c-flt').innerHTML = FLTS.map(([k, lb]) => `<button type="button" class="cat-btn${UI.flt === k ? ' on' : ''}" data-f="${k}">${esc(tt(lb))}</button>`).join('');
   const q = normTxt($('c-q').value), qd = digits(q);
-  let list = all.filter(({ l }) => matchLoan(l, q, qd));
-  list = list.filter(({ c }) => UI.flt === 'done' ? c.done : !c.done && (UI.flt === 'all' || (UI.flt === 'due' && c.behind > 0 && c.paidToday <= 0) ||
-    (UI.flt === 'over' && c.overdue > 0) || (UI.flt === 'paid' && c.paidToday > 0)));
-  const need = c => !c.done && c.paidToday <= 0 && c.behind > 0;
-  list.sort((x, y) => (need(y.c) - need(x.c)) || (y.c.overdue - x.c.overdue) || (y.c.dueToday - x.c.dueToday) || String(x.l.name).localeCompare(String(y.l.name)));
-  $('c-cnt').textContent = tt('n_acc', list.length);
+  const fl = UI.flt, need = c => !c.done && c.paidToday <= 0 && c.behind > 0;
+  const ok = ({ l, c }) => (fl === 'done' ? c.done : !c.done && (fl === 'all' || (fl === 'due' && c.behind > 0 && c.paidToday <= 0) ||
+    (fl === 'over' && c.overdue > 0) || (fl === 'paid' && c.paidToday > 0))) && matchLoan(l, q, qd);
+  const { top: list, n: cnt } = topK(all, ok, (x, y) => (need(y.c) - need(x.c)) || (y.c.overdue - x.c.overdue) || (y.c.dueToday - x.c.dueToday) || COLL_CMP.compare(x.nk, y.nk), 300);
+  $('c-cnt').textContent = tt('n_acc', cnt);
   const cf0 = cfg(), lastSave = Math.max(cf0.bk || 0, cf0.gd || 0, lvOn() ? Date.now() : 0);   // ఆటో బ్యాకప్ ఆన్ అయితే ఈ హెచ్చరిక అవసరం లేదు
   $('c-inbox').innerHTML = lvBannerHtml();
   $('c-banner').innerHTML = '';
-  $('c-list').innerHTML = list.slice(0, 300).map(({ l, c }) => {
+  const CROW = ({ l, c }) => {
     const nx = c.done ? 0 : Math.min(r2(instAmt(l, c.first || 1) - (c.pa[c.first] || 0)), c.bal);
     return `<div class="lrow${c.overdue > 0 && !c.done ? ' behind' : ''}" data-id="${esc(l.id)}">${qrTile(c)}<div class="mn" data-act="open" role="button" tabindex="0">` +
       `<b>${bdi(esc(l.name))}</b> ${statusPill(l, c)}${promPill(l)}${scPill(l)}<small>${bdi(esc(l.id))} · ${esc(tt('emi_s', rs(c.emi), freqTxt(l)))} · ${c.full}/${c.N} · ${esc(tt('bal_s', rs(c.bal)))}${l.ph ? ' · 📞' : ''}</small></div>` +
       (c.done ? '' : `<div class="acts2"><button type="button" class="qc${c.paidToday > 0 && !c.behind ? ' lite' : ''}" data-act="quick">✅ ${rs(nx)}</button><button type="button" class="ib" data-act="pay" aria-label="${esc(tt('btn_other_amt'))}">✎</button></div>`) + `</div>`;
-  }).join('') || `<div class="empty">${loans().length ? tt('none_found') : tt('no_loans')}</div>`;
+  };
+  $('c-list').innerHTML = (list.slice(0, 60).map(CROW).join('') + (list.length > 60 ? '<div class="more-s" aria-hidden="true"></div>' : '')) || `<div class="empty">${all.length ? tt('none_found') : tt('no_loans')}</div>`;
+  lazyRows($('c-list'), list, CROW, 60);
 }
 
 // ---------------------------------------------------------------- లోన్ వివరాలు (షెడ్యూల్ గ్రిడ్)
@@ -16064,24 +16747,31 @@ function perRange0(p) {
   return p === 'today' ? [t0, t0 + D] : p === 'yday' ? [dayStart(t0 - D / 2), t0] : p === '7' ? [dayStart(t0 - 6 * D + D / 2), Infinity] : p === '30' ? [dayStart(t0 - 29 * D + D / 2), Infinity] : [0, Infinity];
 }
 const LFLTS = [['act', 'lf_act'], ['over', 'lf_over'], ['done', 'lf_done'], ['all', 'lf_all']];
-function ledgerList() {
-  const q = normTxt($('l-q').value), qd = digits(q);
-  return loans().map(l => ({ l, c: calc(l) })).filter(({ l, c }) => matchLoan(l, q, qd) &&
-    (UI.lf === 'all' || (UI.lf === 'act' && !c.done) || (UI.lf === 'done' && c.done) || (UI.lf === 'over' && !c.done && c.overdue > 0)))
-    .sort((x, y) => (x.c.done - y.c.done) || (y.c.overdue - x.c.overdue) || String(x.l.name).localeCompare(String(y.l.name)));
+const LDC = { k: '', v: null };
+function ledgerList(K) {
+  const q = normTxt($('l-q').value), qd = digits(q), R = collAll(), k = [R.g, R.day, UI.lf, q, K || 0].join('|');
+  if (LDC.k === k) return LDC.v;
+  const ok = ({ l, c }) => (UI.lf === 'all' || (UI.lf === 'act' && !c.done) || (UI.lf === 'done' && c.done) || (UI.lf === 'over' && !c.done && c.overdue > 0)) && matchLoan(l, q, qd);
+  const cmp = (x, y) => (x.c.done - y.c.done) || (y.c.overdue - x.c.overdue) || COLL_CMP.compare(x.nk, y.nk);
+  let out;
+  if (K) { const sums = { amt: 0, got: 0, bal: 0 }; const r = topK(R.all, x => { if (!ok(x)) return false; sums.amt += x.c.amt; sums.got += x.c.got; sums.bal += x.c.bal; return true; }, cmp, K); out = Object.assign(r.top, { n: r.n, sums }); }
+  else out = R.all.filter(ok).sort(cmp);
+  LDC.k = k; LDC.v = out; return out;
 }
+const LGC = { k: '', v: null };
 function renderLedger() {
   $$('#l-per button, #l-per2 [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === UI.per));
   $('l-cust').hidden = UI.per !== 'custom'; if (UI.per === 'custom') { if (!UI.from) UI.from = ymd(Date.now() - 30 * 864e5); if (!UI.to) UI.to = ymd(Date.now()); $('l-from').value = UI.from; $('l-to').value = UI.to; }
-  const [a, b] = perRange(UI.per), all = loans();
+  const [a, b] = perRange(UI.per), R = collAll(), all = R.all, lk = [R.g, R.day, a, b].join('|');
   let coll = 0, cnt = 0, newN = 0, newAmt = 0, inHand = 0, cutInc = 0, mkt = 0, over = 0, act = 0, done = 0;
-  const days = {};
-  for (const l of all) {
-    const c = calc(l);
+  let days = {};
+  if (LGC.k === lk) ({ coll, cnt, newN, newAmt, inHand, cutInc, mkt, over, act, done, days } = LGC.v);
+  else for (const { l, c } of all) {
     if (l.t >= a && l.t < b) { newN++; newAmt += c.amt; inHand += c.inHand; cutInc += c.cut; }
     for (const e of l.lg || []) if (e.t >= a && e.t < b) { coll += num(e.a); cnt++; const k = ymd(e.t); const r = days[k] || (days[k] = { n: 0, a: 0, t: e.t }); r.n++; r.a += num(e.a); }
     if (c.done) done++; else { act++; mkt += c.bal; over += c.overdue; }
   }
+  LGC.k = lk; LGC.v = { coll, cnt, newN, newAmt, inHand, cutInc, mkt, over, act, done, days };
   $('l-dash').innerHTML = stat(tt('s_coll_per') + (cnt ? ` (${cnt})` : ''), rs(coll), 'ok') + stat(tt('s_new', newN), rs(newAmt)) +
     stat(tt('inhand'), rs(inHand)) + stat(tt('s_cut_inc'), rs(cutInc)) + stat(tt('s_market'), rs(mkt)) + stat(tt('s_over'), rs(over), over ? 'warn' : '') +
     stat(tt('s_active'), act) + stat(tt('s_done'), done);
@@ -16090,12 +16780,14 @@ function renderLedger() {
     dl.slice(0, 92).map(r => `<tr><td>${dmy(r.t)}</td><td class="r">${r.n}</td><td class="r">${rs(r.a)}</td></tr>`).join('') +
     `<tr><th>${tt('total')}</th><th class="r">${cnt}</th><th class="r">${rs(coll)}</th></tr></table>` : `<div class="empty">${tt('no_coll')}</div>`;
   $('l-flt').innerHTML = LFLTS.map(([k, lb]) => `<button type="button" class="cat-btn${UI.lf === k ? ' on' : ''}" data-f="${k}">${esc(tt(lb))}</button>`).join('');
-  const list = ledgerList();
-  $('l-sum').textContent = tt('l_sum', list.length, rs(list.reduce((s, x) => s + x.c.amt, 0)), rs(list.reduce((s, x) => s + x.c.got, 0)), rs(list.reduce((s, x) => s + x.c.bal, 0)));
-  $('l-list').innerHTML = list.slice(0, 300).map(({ l, c }) => `<div class="lrow${c.overdue > 0 && !c.done ? ' behind' : ''}" data-id="${esc(l.id)}">${qrTile(c)}<div class="mn" data-act="open" role="button" tabindex="0">` +
+  const list = ledgerList(300);
+  $('l-sum').textContent = tt('l_sum', list.n, rs(list.sums.amt), rs(list.sums.got), rs(list.sums.bal));
+  const LROW = ({ l, c }) => `<div class="lrow${c.overdue > 0 && !c.done ? ' behind' : ''}" data-id="${esc(l.id)}">${qrTile(c)}<div class="mn" data-act="open" role="button" tabindex="0">` +
     `<b>${bdi(esc(l.name))}</b> ${statusPill(l, c)}${promPill(l)}${scPill(l)}<small>${bdi(esc(l.id))} · ${esc(tt('w_loan'))} ${rs(c.amt)} · ${esc(tt('w_total'))} ${rs(c.got)} · ${dmy(c.d[0])}</small></div>` +
-    `<div class="rt" style="text-align:right;font-weight:700;white-space:nowrap">${rs(c.bal)}<small style="display:block;font-weight:400;color:var(--mu);font-size:10.5px">${esc(tt('bal_short'))}</small></div></div>`).join('') ||
+    `<div class="rt" style="text-align:right;font-weight:700;white-space:nowrap">${rs(c.bal)}<small style="display:block;font-weight:400;color:var(--mu);font-size:10.5px">${esc(tt('bal_short'))}</small></div></div>`;
+  $('l-list').innerHTML = (list.slice(0, 60).map(LROW).join('') + (list.length > 60 ? '<div class="more-s" aria-hidden="true"></div>' : '')) ||
     `<div class="empty">${all.length ? tt('none_found') : tt('no_loans')}</div>`;
+  lazyRows($('l-list'), list, LROW, 60);
 }
 // యజమానికి వసూలు రిపోర్ట్ (WhatsApp టెక్స్ట్): ఎవరు ఎంత కట్టారు + మార్కెట్ బాకీ
 // 🖨️ ఫైనాన్స్ లెడ్జర్ PDF (ఎంచుకున్న కాలం): సారాంశం + ప్రతి చెల్లింపు + ఖాతాల జాబితా
@@ -16147,7 +16839,7 @@ function renderSettings() {
   paintPbStatus(); lvPaint(); agInstPaint();
   $('s-lang').value = LANG;
   $('s-theme').innerHTML = Object.keys(THEME_SW).map(k => `<button type="button" class="sw${(c.theme || 'emerald') === k ? ' on' : ''}" data-th="${k}" style="background:${THEME_SW[k]}" aria-label="${k}"></button>`).join('');
-  const all = loans(), act = all.filter(l => !calc(l).done).length;
+  const R = collAll(), all = R.all, act = R.agg.act;
   $('s-info').innerHTML = clInfoHtml(c, all, act);
 }
 function saveCfgField(el) {
@@ -16275,7 +16967,7 @@ async function boot() {
   $('c-inbox').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'lvinbox') lvInbox(); else if (b.dataset.go === 'rmq') rmOpen(); else clGo(b.dataset.go); });
   $('a-restore').onclick = () => $('s-file').click();   // కొత్త (హోస్ట్ చేసిన) లింక్‌లో మొదటిసారి: ప్రొఫైల్ నింపకుండానే బ్యాకప్ రీస్టోర్
   $('s-ns').addEventListener('change', e => setCfg({ ns: e.target.checked }));
-  $('s-votest').onclick = () => voSay(LANG, tt('vo_paid', tt('name_ph').replace(/^[^:]*:\s*/, '') || 'Ramesh', '200'));
+  $('s-votest').onclick = () => voSay(LANG, voPre() || tt('vo_paid', tt('name_ph').replace(/^[^:]*:\s*/, '') || 'Ramesh', '200'));
   $('s-lang').onchange = e => setLang(e.target.value);
   $('s-theme').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
   $('a-save').onclick = saveAgent;
@@ -16302,7 +16994,7 @@ async function boot() {
     else if (a === 'psave') savePay(id, +b.dataset.k);
     else if (a === 'pskip') { toggleSkip(id, +b.dataset.k); payBack(id); }
     else if (a === 'remind' && l) sendTo(l, reminderText(l));
-    else if (a === 'say' && l) voSay(LANG, voDues(l, calc(l)));
+    else if (a === 'say' && l) voSay(LANG, voPre() || voDues(l, calc(l)));
     else if (a === 'vrem' && l) vremSend(id);
     else if (a === 'stmt' && l) sendTo(l, statementText(l));
     else if (a === 'card' && l) makePdf(passCardHtml(l), 210, `${l.id}_${String(l.name).replace(/[^\p{L}\p{M}\p{N}_-]+/gu, '_')}_card.pdf`);
@@ -16358,8 +17050,8 @@ async function boot() {
 // ====================================================================================================
 // v2 — భవిష్యత్తు కోసం విస్తరణ: థీమ్స్ · 23 భాషలు · ఏజెంట్ ప్రొఫైల్ · QR పాస్‌బుక్ · Google Drive సింక్
 // ====================================================================================================
-const THEMES = { emerald: '#166534', royal: '#1e40af', charcoal: '#1e293b', amber: '#92400e', violet: '#5b21b6' };
-const THEME_SW = { emerald: '#15803d', royal: '#1d4ed8', charcoal: '#475569', amber: '#b45309', violet: '#6d28d9' };
+const THEMES = { emerald: '#166534', royal: '#1e40af', violet: '#5b21b6', teal: '#115e59', sky: '#075985', indigo: '#3730a3', rose: '#9f1239', fuchsia: '#86198f', orange: '#9a3412', amber: '#92400e', charcoal: '#1e293b' };
+const THEME_SW = { emerald: '#15803d', royal: '#1d4ed8', violet: '#6d28d9', teal: '#0f766e', sky: '#0369a1', indigo: '#4338ca', rose: '#be123c', fuchsia: '#a21caf', orange: '#c2410c', amber: '#b45309', charcoal: '#475569' };
 function applyTheme(t) {
   if (!THEMES[t]) t = 'emerald';
   document.documentElement.dataset.theme = t; try { localStorage.setItem('dfp_th', t); } catch (e) {}
@@ -16616,7 +17308,7 @@ function pbRender(host, p, env) {
     lg: num(p.g) > 0 ? [{ t: parseIso(p.s), a: num(p.g), k: 1 }] : [], sk: {} };
   (Array.isArray(p.sk) ? p.sk : []).forEach(k => { l.sk[Math.floor(num(k))] = 1; });
   const c = calc(l), expired = Date.now() >= parseIso(p.x) + 864e5, tel = digits(p.ph);
-  const langSel = `<select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🏦 ${esc(p.b || 'Daily Finance')}</h2>${langSel}</div>` +
     `${tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('pb_call')}</a>` : ''}` +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') + `<button type="button" class="btn btn-sec full" style="margin-top:8px" data-pbadd="1">📷 ${tt('pb_add2')}</button><div id="pb-vo"></div><div id="cu-inst"></div></div>`;
@@ -16687,7 +17379,7 @@ function pbRender(host, p, env) {
       const ok = Object.keys(env.claims || {}).filter(id => { const x = env.claims[id]; return x && x.k === 'paid' && x.st === 'ok' && num(x.rt) > Date.now() - 6 * 36e5 && !heard.has(id); });
       if (ok.length) {
         const sum = r2(ok.reduce((s2, id) => s2 + num(env.claims[id].a), 0));
-        voSay(LANG, tt('vo_got', voN(sum), pn), done => { if (done) { ok.forEach(id => heard.add(id)); lvLS.set(hk, [...heard].slice(-50)); } });
+        voSay(LANG, voPre() || tt('vo_got', voN(sum), pn), done => { if (done) { ok.forEach(id => heard.add(id)); lvLS.set(hk, [...heard].slice(-50)); } });
       }
     };
     env.paintClaims();
@@ -16707,7 +17399,7 @@ function pbRender(host, p, env) {
     };
     if ($('lv-psend')) $('lv-psend').onclick = async () => {
       const ref = cleanRef($('pay-ref').value), cl = { k: 'paid', a: amt }; if (ref) cl.r = ref;
-      if (await send(cl, $('lv-psend'))) { voSay(LANG, tt('vo_sent', voN(amt), pn)); PBS.form = false; PBS.ref = ''; $('pay-form').hidden = true; $('pay-done').hidden = false; $('pay-ref').value = ''; toast(tt('lv_sent')); }
+      if (await send(cl, $('lv-psend'))) { voSay(LANG, voPre() || tt('vo_sent', voN(amt), pn)); PBS.form = false; PBS.ref = ''; $('pay-form').hidden = true; $('pay-done').hidden = false; $('pay-ref').value = ''; toast(tt('lv_sent')); }
     };
   }
   if (!payBox) return;
@@ -16739,7 +17431,7 @@ function pbRender(host, p, env) {
     const link = location.href.split('#')[0] + '#pay=' + b64e(JSON.stringify(cl));
     waOpen(p.ph, joinLines([tt('pay_msg_h'), `👤 ${l.name} · ${l.id}`, `💰 ${rs(amt)} · ${dmyhm(cl.t)}`, ref ? tt('pay_msg_ref', ref) : null, '', tt('pay_msg_link'), link]));
     if (!live) { pbClaims(l.id, cl); pend(); }
-    voSay(LANG, tt('vo_sent', voN(amt), pn));
+    voSay(LANG, voPre() || tt('vo_sent', voN(amt), pn));
     PBS.form = false; $('pay-form').hidden = true; $('pay-done').hidden = false; $('pay-ref').value = ''; PBS.ref = '';
   };
   if (PBS.own) { const f = $('pay-amt'); f.hidden = false; f.value = amt; }
@@ -16755,13 +17447,13 @@ function pbVoice(l, c, p, env) {
   const ack = () => { if (key && vr) lvLS.set(key, vr); const b = $('pb-vbar'); if (b) b.remove(); };
   box.innerHTML = (fresh ? `<button type="button" class="banner warn" id="pb-vbar" style="width:100%;margin-top:8px;text-align:start;font-weight:700">${tt('vrem_new', esc(pn))}</button>` : '') +
     `<button type="button" class="btn btn-sec full" id="pb-say" style="margin-top:8px">${tt('btn_vo')}</button>`;
-  const play = () => { voSay(LANG, msg(), () => {}); ack(); try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
+  const play = () => { voSay(LANG, voPre() || msg(), () => {}); ack(); try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
   $('pb-say').onclick = play; if ($('pb-vbar')) $('pb-vbar').onclick = play;
   if (fresh && env.vrTry !== vr) {   // పేజీ తెరిచి ఉంటే వెంటనే పలుకుతుంది; బ్రౌజర్ అనుమతించకపోతే బ్యానర్ నొక్కగానే
     env.vrTry = vr;
     try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
     try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(pn, { body: tt('vrem_new', pn).replace(/<[^>]+>/g, ''), tag: 'dfp-vr' }); } catch (e) {}
-    voSay(LANG, msg(), ok => { if (ok) ack(); });
+    voSay(LANG, voPre() || msg(), ok => { if (ok) ack(); });
   }
 }
 // 🔴 లైవ్ పాస్‌బుక్: అనామక (anonymous) సైన్-ఇన్ → pb/<ఏజెంట్>/<టోకెన్> స్ట్రీమ్ → ఏజెంట్ మార్చిన వెంటనే పేజీ మారుతుంది
@@ -16776,7 +17468,7 @@ function pbGot(host, p, env) {
   try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
   try { const A = new (window.AudioContext || window.webkitAudioContext)(), o = A.createOscillator(), gn = A.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(880, A.currentTime); o.frequency.setValueAtTime(1320, A.currentTime + 0.12); gn.gain.setValueAtTime(0.18, A.currentTime); gn.gain.exponentialRampToValueAtTime(0.001, A.currentTime + 0.45); o.connect(gn); gn.connect(A.destination); o.start(); o.stop(A.currentTime + 0.5); } catch (e) {}
   const viaClaim = Object.values(env.claims || {}).some(x => x && x.k === 'paid' && x.st === 'ok' && num(x.rt) > Date.now() - 120000);
-  if (!viaClaim) try { voSay(LANG, tt('vo_got', voN(env.got.a), String(p.b || ''))); } catch (e) {}
+  if (!viaClaim) try { voSay(LANG, voPre() || tt('vo_got', voN(env.got.a), String(p.b || ''))); } catch (e) {}
 }
 async function lvCustomer(host) {
   let L = null; try { L = JSON.parse(b64d(location.hash.slice(4))); } catch (e) {}
@@ -17414,7 +18106,7 @@ window.addEventListener('beforeinstallprompt', () => setTimeout(() => {
 function custHome() {
   ['header.top', 'main.wrap', 'nav.bnav', '#float-mic-btn'].forEach(q => { const el = document.querySelector(q); if (el) el.hidden = true; });
   document.body.classList.add('pbmode');
-  const open = h => { try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) { location.hash = h; } location.reload(); };
+  const open = h => { try { history.pushState({ fw: 1 }, '', location.pathname + location.search + h); } catch (e) { location.hash = h; } location.reload(); };
   const L0 = cuMine();
   if (L0.length === 1) { try { history.replaceState(null, '', location.pathname + location.search + L0[0].h); } catch (e) {} passbookMode(); return; }
   applyI18n(pbLangPick(null)); swReg();
@@ -17423,7 +18115,7 @@ function custHome() {
   const W = { kf: 'all', d: {}, at: 0, first: true };
   const mute = () => { const m = lvLS.get('dfp_w_mute'); return m && typeof m === 'object' ? m : {}; };
   const lvOf = h => { if (!/^#lv=/.test(h)) return null; try { return JSON.parse(b64d(h.slice(4))); } catch (e) { return null; } };
-  const pvKey = (x, p) => { const L = lvOf(x.h); return String((p && p.b) || x.b || '') + '|' + (L ? L.a : ''); };
+  const pvKey = (x, p) => { const L = lvOf(x.h); return L && L.a ? 'a|' + L.a : String((p && p.b) || x.b || '') + '|'; };
   const sum = p => {
     if (!p) return null;
     if (p.kd === 'ml') return { k: 'm', due: p.done ? 0 : Math.max(0, num(p.due)) / 100, nd: p.nd ? parseIso(p.nd) : 0, t: String(p.id || ''), paid: num(p.paid) };
@@ -17439,9 +18131,9 @@ function custHome() {
     const L = cuMine(), kinds = new Set(L.map(x => x.k || 'l'));
     const V = L.map((x, i) => ({ x, i, p: (W.d[x.key] || {}).p, s: sum((W.d[x.key] || {}).p) })).filter(o => W.kf === 'all' || (o.x.k || 'l') === W.kf);
     const tot = V.reduce((s, o) => s + (o.s ? o.s.due : num(o.x.d)), 0), mu = mute(), groups = [];
-    V.forEach(o => { const k = pvKey(o.x, o.p); let g = groups.find(z => z.k === k); if (!g) groups.push(g = { k, b: (o.p && o.p.b) || o.x.b || 'Finance Pro', ph: digits(o.p && o.p.ph), it: [] }); g.it.push(o); });
+    V.forEach(o => { const k = pvKey(o.x, o.p), u = num((W.d[o.x.key] || {}).u), b = (o.p && o.p.b) || o.x.b || 'Finance Pro'; let g = groups.find(z => z.k === k); if (!g) groups.push(g = { k, b, u, ph: digits(o.p && o.p.ph), it: [] }); else if (u > g.u) { g.b = b; g.u = u; if (o.p && o.p.ph) g.ph = digits(o.p.ph); } g.it.push(o); });   // తాజా పేరు
     const seenAn = lvLS.get('dfp_w_seen') || {};
-    host.innerHTML = `<div class="card"><h2>${tt('ci_mine')}</h2>` +
+    host.innerHTML = `<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${tt('ci_mine')}</span><span class="pbtools"><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span></h2>` +
       (kinds.size > 1 ? `<div class="seg">${[['all', tt('fl_all')], ['l', tt('ch_k_l')], ['c', tt('ch_k_c')], ['m', tt('ml_k')]].filter(([k]) => k === 'all' || kinds.has(k)).map(([k, t]) => `<button type="button" data-kf="${k}" class="${W.kf === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '') +
       (V.length ? `<div class="kv"><div class="row"><span>${tt('cw_total')}</span><b style="color:var(--${tot > 0 ? 'er' : 'ok'})">${rs(tot)}</b></div></div>` +
         `<button type="button" class="btn btn-sec full" data-w="say">${tt('btn_vo')}</button>` : '') +
@@ -17466,7 +18158,7 @@ function custHome() {
     try {
       const node = await lvDb('anon', c, 'GET', `pb/${L.a}/${L.t}`);
       if (!node || typeof node.s !== 'string') return { gone: true };
-      lvLS.set(ck, node); return { p: JSON.parse(node.s) };
+      lvLS.set(ck, node); return { p: JSON.parse(node.s), u: num(node.u) };
     } catch (e) { const ch = lvLS.get(ck); try { return ch ? { p: JSON.parse(ch.s), off: true } : { off: true }; } catch (x2) { return { off: true }; } }
   };
   const refresh = async () => {
@@ -17490,7 +18182,7 @@ function custHome() {
       if (msgs.length) {
         toast('🔔 ' + esc(msgs.join(' · ')), true, 10000);
         try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
-        try { voSay(LANG, msgs.join('. ')); } catch (e) {}
+        try { voSay(LANG, voPre() || msgs.join('. ')); } catch (e) {}
         try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(tt('ci_mine'), { body: msgs.join(' · '), tag: 'dfp-w' }); } catch (e) {}
       }
     } finally { W.busy = false; draw(); }
@@ -17507,7 +18199,7 @@ function custHome() {
       else if (a === 'say') {
         const L = cuMine(), parts = [];
         L.forEach(x => { const p = (W.d[x.key] || {}).p, s = sum(p); const due = s ? s.due : num(x.d); if (due > 0) parts.push(tt('cw_vo', String((p && p.b) || x.b || ''), s && s.t ? s.t : x.id, voN(due))); });
-        voSay(LANG, parts.length ? parts.join('. ') : tt('vo_nodue'));
+        voSay(LANG, voPre() || parts.length ? parts.join('. ') : tt('vo_nodue'));
       }
       return;
     }
@@ -17730,7 +18422,8 @@ function lvReset(id) {
   const x = loanCopy(id); x.lt = lvRand(16); DB.put('ln:' + id, x); lvFlushSoon(0);
 }
 // ---------------------------------------------------------------- 📥 కస్టమర్ అభ్యర్థనలు (ఏజెంట్)
-const lvTok2Loan = () => { const m = {}; loans().forEach(l => { if (l.lt) m[l.lt] = l; }); return m; };
+const LTC = { g: -1, m: null };
+const lvTok2Loan = () => { const g = DB.gen('ln:'); if (LTC.g !== g || !LTC.m) { const m = {}; loans().forEach(l => { if (l.lt) m[l.lt] = l; }); LTC.g = g; LTC.m = m; } return LTC.m; };
 function lvPending() {
   const out = [], m = lvTok2Loan();
   for (const tok of Object.keys(LV.claims || {})) {
@@ -17966,17 +18659,24 @@ function lvDoAll() {
 // 📅 వాగ్దానం చేసిన తేదీ (లిస్ట్‌లో చిన్న పిల్) — తేదీ దాటాక దానంతట అదే మాయమవుతుంది
 const promPill = l => l.pr && l.pr.d && parseIso(l.pr.d) >= today0() ? `<span class="pill x">📅 ${dm(parseIso(l.pr.d))}</span>` : '';
 // ---------------------------------------------------------------- 🔔 గుర్తు క్యూ (WhatsApp) — వాగ్దానం చేసినవారిని దాటవేస్తుంది
-function rmList() {
-  const day = ymd(Date.now()), rk = DB.get('rm') || {}, done = rk.d === day ? rk.ids || [] : [], t0 = today0();
-  return loans().map(l => ({ l, c: calc(l) }))
-    .filter(({ l, c }) => !c.done && c.paidToday <= 0 && c.behind > 0 && waNum(l.ph) && !(l.pr && l.pr.d && parseIso(l.pr.d) >= t0))
-    .sort((a, b) => b.c.overdue - a.c.overdue || b.c.behind - a.c.behind)
-    .map(x => Object.assign(x, { sent: done.includes(x.l.id) }));
+const RMC = { k: '', v: null, s: null };
+function rmBase() {
+  const day = ymd(Date.now()), rk = DB.get('rm') || {}, done = new Set(rk.d === day ? rk.ids || [] : []), t0 = today0(), R = collAll();
+  const k = [R.g, R.day, day, rk.d, done.size].join('|');
+  if (RMC.k !== k) {
+    RMC.k = k; RMC.s = null;
+    RMC.v = R.all.filter(({ l, c }) => !c.done && c.paidToday <= 0 && c.behind > 0 && waNum(l.ph) && !(l.pr && l.pr.d && parseIso(l.pr.d) >= t0)).map(x => ({ l: x.l, c: x.c, sent: done.has(x.l.id) }));
+  }
+  return RMC;
 }
+function rmList() { const R = rmBase(); if (!R.s) R.s = R.v.slice().sort((a, b) => b.c.overdue - a.c.overdue || b.c.behind - a.c.behind); return R.s; }
+const rmCount = () => { const R = collAll(), t0 = today0(); let n = R.agg.rm; for (const id of new Set(RMSENT())) { const i = R.idx.get(id); if (i != null && R.all[i].k.rm) n--; } return Math.max(0, n); };
 function rmOpen() {
   const L = rmList(), nx = L.find(x => !x.sent);
-  const rows = L.map(({ l, c, sent }) => `<div class="lrow" data-id="${esc(l.id)}"><div class="mn"><b>${bdi(esc(l.name))}</b><small>${bdi(esc(l.id))} · ${rs(c.behind)}${c.overdue > 0 ? ' · ⚠️ ' + rs(c.overdue) : ''}</small></div>` +
-    `<div class="acts2"><button type="button" class="qc${sent ? ' lite' : ''}" data-act="rmsend" data-id="${esc(l.id)}">${sent ? '✓' : '📲'}</button></div></div>`).join('');
+  const RMROW = ({ l, c, sent }) => `<div class="lrow" data-id="${esc(l.id)}"><div class="mn"><b>${bdi(esc(l.name))}</b><small>${bdi(esc(l.id))} · ${rs(c.behind)}${c.overdue > 0 ? ' · ⚠️ ' + rs(c.overdue) : ''}</small></div>` +
+    `<div class="acts2"><button type="button" class="qc${sent ? ' lite' : ''}" data-act="rmsend" data-id="${esc(l.id)}">${sent ? '✓' : '📲'}</button></div></div>`;
+  const rows = `<div id="rm-rows">${L.slice(0, 60).map(RMROW).join('')}${L.length > 60 ? '<div class="more-s" aria-hidden="true"></div>' : ''}</div>`;
+  setTimeout(() => lazyRows($('rm-rows'), L, RMROW, 60), 0);
   openModal(`<h3>${tt('rm_h')}</h3>` + (L.length ? rows : `<div class="note" style="font-size:34px;text-align:center">🎉</div>`) +
     (nx ? `<button type="button" class="btn btn-wa full mt12" data-act="rmnext" data-id="${esc(nx.l.id)}">${tt('rm_next', esc(nx.l.name))}</button>` : '') +
     `<button type="button" class="btn btn-sec full mt12" data-act="ucx">${tt('x_close')}</button>`);
@@ -18005,7 +18705,7 @@ function scPill(l) {
   return `<span class="pill ${r.pct >= 90 ? 'ok' : r.pct >= 70 ? 'wn' : 'due'}">⭐${r.pct}%</span>`;
 }
 function lvBannerHtml() {
-  const n = lvOn() ? lvPending().length : 0, rm = rmList().filter(x => !x.sent).length;
+  const n = lvOn() ? lvPending().length : 0, rm = rmCount();
   return clBannerHtml() + (n ? `<button type="button" class="btn btn-p full" data-go="lvinbox" style="margin-bottom:8px">${tt('lv_inbox_n', n)}</button>` : '') +
     (rm ? `<button type="button" class="btn btn-sec full" data-go="rmq" style="margin-bottom:8px">${tt('rm_n', rm)}</button>` : '');
 }
@@ -18770,7 +19470,7 @@ function chClaims() {
     const it = nw[0];
     toast(`📥 🪙 ${esc(it.x.name)} · ${esc(it.g.name)}: ${chRP(chP(it.cl.a))}` + (nw.length > 1 ? ` (+${nw.length - 1})` : '') + `<br><button type="button" class="mbtn" data-tact="chin">${tt('lv_inbox')}</button>`, true, 12000, { chin: () => chInbox() });
     try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
-    try { voSay(LANG, tt('vo_paid', it.x.name, String(r2(num(it.cl.a))))); } catch (e) {}
+    try { voSay(LANG, voPre() || tt('vo_paid', it.x.name, String(r2(num(it.cl.a))))); } catch (e) {}
   }
   if (curTab === 'chit' && !($('modal') && !$('modal').hidden)) chRender();
 }
@@ -19379,7 +20079,7 @@ function chitRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const N = Math.max(1, Math.min(60, Math.floor(num(p.N)))), mo = num(p.mo), rows = Array.isArray(p.rows) ? p.rows : [], per = p.per || '1';
   const tel = digits(p.ph), pend = chPend(p), live = !!(env && env.live && env.L);
-  const langSel = `<select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🪙 ${esc(p.b || p.gn || '')}</h2>${langSel}</div>` +
     (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('ch_call')}</a>` : '') +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') +
@@ -19388,7 +20088,7 @@ function chitRender(host, p, env) {
   const voTxt = () => [tt('vo_hi', p.nm), tt('ch_vo_m', num(p.full), N), pend > 0 ? tt('vo_bal', voN(pend / 100)) : tt('vo_nodue')].join('. ');
   const bind = () => {
     $('pb-lang').onchange = e => { lvLS.set('dfp_pb_lg', e.target.value); applyI18n(e.target.value); if (env && env.redo) env.redo(); else chitRender(host, p, env); };
-    const sb = $('pb-say'); if (sb) sb.onclick = () => voSay(LANG, voTxt());
+    const sb = $('pb-say'); if (sb) sb.onclick = () => voSay(LANG, voPre() || voTxt());
     const ab = $('pb-an'); if (ab) ab.onclick = () => { voSay(p.lg || LANG, an.m); if (anKey) lvLS.set(anKey, num(an.t)); ab.classList.remove('warn'); };
     cuPaintInstall();
   };
@@ -19640,7 +20340,7 @@ function mlClaims() {
     const it = nw[0];
     toast(`📥 💳 ${esc(it.a.name)}: ${rs(num(it.cl.a))}` + (nw.length > 1 ? ` (+${nw.length - 1})` : '') + `<br><button type="button" class="mbtn" data-tact="mlin">${tt('lv_inbox')}</button>`, true, 12000, { mlin: () => mlInbox() });
     try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
-    try { voSay(LANG, tt('vo_paid', it.a.name, String(r2(num(it.cl.a))))); } catch (e) {}
+    try { voSay(LANG, voPre() || tt('vo_paid', it.a.name, String(r2(num(it.cl.a))))); } catch (e) {}
   }
   if (curTab === 'ml' && !($('modal') && !$('modal').hidden)) mlRender();
 }
@@ -20061,7 +20761,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 function mlCustRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const tel = digits(p.ph), live = !!(env && env.live && env.L), g = p.dir !== 't', due = num(p.due), done = !!p.done;
-  const langSel = `<select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">💳 ${esc(p.b || '')}</h2>${langSel}</div>` +
     (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('pb_call')}</a>` : '') +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') +
@@ -20070,7 +20770,7 @@ function mlCustRender(host, p, env) {
   const voTxt = () => [tt('vo_hi', p.nm), done ? tt('ml_closed') : due > 0 ? tt('vo_bal', voN(due / 100)) : tt('vo_nodue'), p.nd && !done ? tt('ml_next', voDate(p.nd), voN(num(p.na) / 100)) : ''].filter(Boolean).join('. ');
   const bind = () => {
     $('pb-lang').onchange = e => { lvLS.set('dfp_pb_lg', e.target.value); applyI18n(e.target.value); if (env && env.redo) env.redo(); else mlCustRender(host, p, env); };
-    $('pb-say').onclick = () => voSay(LANG, voTxt());
+    $('pb-say').onclick = () => voSay(LANG, voPre() || voTxt());
     cuPaintInstall();
   };
   if (Date.now() >= parseIso(p.x) + 864e5) { cuForget(p); host.innerHTML = head + `<div class="card" style="text-align:center"><div style="font-weight:700">${tt('pb_expired')}</div></div>`; bind(); return; }
@@ -20240,6 +20940,213 @@ async function psMove() {
 }
 setTimeout(() => { psMove().catch(() => {}); }, 60);
 // </v39site>
+// <v40pb> 📖 Passbook యాప్: 🎨 రంగుల థీమ్‌లు · ⬅️ బ్యాక్ బటన్ · 🔒 PIN / వేలిముద్ర / ఫేస్ లాక్ · 📲 తెరవగానే ఇన్‌స్టాల్ పాపప్
+const isPbView = () => document.body.classList.contains('pbmode');
+const cuLS = { get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// ---------------------------------------------------------------- 🎨 థీమ్ (పాస్‌బుక్‌కు వేరు — ఏజెంట్ యాప్ రంగు మారదు)
+const pbTheme = () => { const t = cuLS.get('dfp_pbth'); return THEMES[t] ? t : (THEMES[cfg().theme] ? cfg().theme : 'emerald'); };
+function pbThemeApply() { if (isPbView()) applyTheme(pbTheme()); }
+
+// ---------------------------------------------------------------- ⚙️ పాస్‌బుక్ సెట్టింగ్స్ షీట్
+async function cuSettings() {
+  const L = cuLS.get('dfp_cl'), bio = await clkBioOK(), th = pbTheme();
+  openModal(`<h3>⚙️ ${esc(tt('cs_h'))}</h3>` +
+    `<label>${esc(tt('cs_theme'))}</label><div class="swatches pbsw">${Object.keys(THEME_SW).map(k => `<button type="button" class="sw${th === k ? ' on' : ''}" data-pth="${k}" style="background:${THEME_SW[k]}" aria-label="${k}"></button>`).join('')}</div>` +
+    `<label class="mt12">📱 / 🖥️</label><div class="seg">${[['m', 'vm_m'], ['d', 'vm_d']].map(([v, k]) => `<button type="button" data-pbvmset="${v}" class="${(pbVmIsDesk() ? 'd' : 'm') === v ? 'on' : ''}">${esc(tt(k))}</button>`).join('')}</div>` +
+    `<label class="mt12">${esc(tt('cs_lock'))}</label>` +
+    (L ? `<div class="kv"><div class="row"><span>🔒 ${esc(tt('cs_lock_on'))}</span><b style="color:var(--ok)">✓</b></div></div>` +
+      (bio ? `<label class="chk mt8"><input type="checkbox" id="cs-bio"${L.cid ? ' checked' : ''}> ${esc(tt('cs_bio'))}</label>` : '') +
+      `<div class="acts"><button type="button" class="btn btn-sec" data-cs="pin">🔁 ${esc(tt('cs_lock_ch'))}</button><button type="button" class="btn btn-danger" data-cs="off">${esc(tt('cs_lock_off'))}</button></div>`
+      : `<div class="note left">${esc(tt('cs_lock_t'))}</div><button type="button" class="btn btn-p full mt8" data-cs="pin">🔒 ${esc(tt('cs_lock_set'))}</button>`) +
+    (cuStandalone() ? '' : `<button type="button" class="btn btn-sec full mt12" data-cs="inst">📲 ${esc(tt('ip_h'))}</button>`) +
+    `<button type="button" class="btn btn-sec full mt12" data-ch="x">${tt('x_close')}</button>`);
+  const b = $('cs-bio');
+  if (b) b.onchange = async () => {
+    const L2 = cuLS.get('dfp_cl'); if (!L2) return;
+    if (b.checked) { try { L2.cid = await clkEnroll(); cuLS.set('dfp_cl', L2); toast('👆 ✓'); } catch (e) { b.checked = false; toast(tt('cl_bio_no'), false); } }
+    else { delete L2.cid; cuLS.set('dfp_cl', L2); }
+  };
+}
+const sha = async s => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); };
+function cuPinSet() {   // 4 అంకెల PIN రెండుసార్లు
+  let first = '';
+  const ask = (msg, err) => {
+    openModal(`<h3>🔒 ${esc(tt('cs_lock_set'))}</h3><div class="clk-q">${esc(msg)}</div>${err ? `<div class="clk-e">${esc(err)}</div>` : ''}` +
+      `<input id="cs-pin" class="clk-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">` +
+      `<button type="button" class="btn btn-sec full mt12" data-ch="x">${tt('x_close')}</button>`);
+    const i = $('cs-pin'); setTimeout(() => i.focus(), 60);
+    i.oninput = async () => {
+      i.value = i.value.replace(/\D/g, '').slice(0, 4); if (i.value.length < 4) return;
+      if (!first) { first = i.value; ask(tt('cs_pin2')); return; }
+      if (i.value !== first) { first = ''; ask(tt('cs_pin1'), tt('cs_pin_bad')); return; }
+      const s = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x => x.toString(16).padStart(2, '0')).join(''), old = cuLS.get('dfp_cl') || {};
+      cuLS.set('dfp_cl', { s, h: await sha(s + first), n: 4, cid: old.cid || null, t: Date.now() });
+      try { sessionStorage.setItem('dfp_cl_ok', '1'); } catch (e) {}
+      toast('🔒 ' + esc(tt('cs_lock_on'))); cuSettings();
+    };
+  };
+  ask(tt('cs_pin1'));
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-cset]')) { e.preventDefault(); cuSettings(); return; }
+  const th = e.target.closest('[data-pth]');
+  if (th) { cuLS.set('dfp_pbth', th.dataset.pth); applyTheme(th.dataset.pth); $$('.pbsw .sw').forEach(x => x.classList.toggle('on', x === th)); return; }
+  const c = e.target.closest('[data-cs]'); if (!c) return;
+  const a = c.dataset.cs;
+  if (a === 'pin') cuPinSet();
+  else if (a === 'off') { if (confirm(tt('cs_off_q'))) { cuLS.set('dfp_cl', null); cuSettings(); } }
+  else if (a === 'inst') { closeModal(); ipShow(true); }
+});
+
+// ---------------------------------------------------------------- 🔒 లాక్ (వేలిముద్ర / ఫేస్ = ఫోన్ సొంత సెక్యూరిటీ; PIN హాష్ మాత్రమే ఫోన్‌లో)
+const CLK = { hid: 0, bad: 0, until: 0, busy: 0 };
+async function clkBioOK() { try { return !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; } }
+async function clkEnroll() {
+  const cr = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Passbook' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'passbook', displayName: 'Passbook' },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000, attestation: 'none' } });
+  if (!cr) throw new Error('NOCRED');
+  return u8b64(new Uint8Array(cr.rawId));
+}
+async function clkBio() {
+  const L = cuLS.get('dfp_cl'); if (!L || !L.cid || CLK.busy) return;
+  CLK.busy = 1;
+  try { const r = await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: b64u8(L.cid), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } }); if (r) clkOpen(); }
+  catch (e) {} finally { CLK.busy = 0; }
+}
+function clkOpen() {
+  try { sessionStorage.setItem('dfp_cl_ok', '1'); } catch (e) {}
+  CLK.bad = 0; const o = $('clk'); if (o) o.remove();
+  document.documentElement.classList.remove('clk-on');
+  setTimeout(ipAuto, 400);
+}
+function clkShow() {
+  const L = cuLS.get('dfp_cl'); if (!L || !L.h) { document.documentElement.classList.remove('clk-on'); return; }
+  if ($('clk')) return;
+  try { sessionStorage.removeItem('dfp_cl_ok'); } catch (e) {}
+  document.documentElement.classList.add('clk-on');
+  const o = document.createElement('div'); o.id = 'clk'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+  o.innerHTML = `<div class="clk-in"><img src="icon-pb-192.png" alt="" class="clk-ic" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'clk-ic e',textContent:'📖'}))">` +
+    `<div class="clk-h">Passbook</div><div class="clk-q">🔒 ${esc(tt('cl_h'))}</div>` +
+    (L.cid ? `<button type="button" class="clk-fp" id="clk-fp" aria-label="${esc(tt('cl_bio'))}">👆</button><div class="clk-s">${esc(tt('cl_bio'))}</div>` : '') +
+    `<input id="clk-pin" class="clk-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="${L.n || 4}" autocomplete="off" aria-label="PIN" placeholder="${esc(tt('cl_t'))}">` +
+    `<div class="clk-e" id="clk-e" role="status" aria-live="polite"></div><button type="button" class="clk-l" id="clk-fg">${esc(tt('cl_forgot'))}</button></div>`;
+  document.body.appendChild(o);
+  const i = $('clk-pin');
+  i.oninput = async () => {
+    i.value = i.value.replace(/\D/g, '').slice(0, L.n || 4); if (i.value.length < (L.n || 4)) return;
+    if (Date.now() < CLK.until) { $('clk-e').textContent = tt('cl_wait', Math.ceil((CLK.until - Date.now()) / 1000)); i.value = ''; return; }
+    if (await sha(L.s + i.value) === L.h) { clkOpen(); return; }
+    CLK.bad++; i.value = ''; o.querySelector('.clk-in').classList.remove('shake'); void o.offsetWidth; o.querySelector('.clk-in').classList.add('shake');
+    if (CLK.bad >= 5) { CLK.until = Date.now() + 30000; CLK.bad = 0; $('clk-e').textContent = tt('cl_wait', 30); } else $('clk-e').textContent = tt('cl_wrong');
+  };
+  if ($('clk-fp')) $('clk-fp').onclick = clkBio;
+  $('clk-fg').onclick = () => { if (!confirm(tt('cl_forgot_q'))) return; cuLS.set('dfp_cl', null); cuLS.set('dfp_my_pb', []); clkOpen(); location.replace(location.pathname + '?app=c'); };
+  if (L.cid) setTimeout(clkBio, 250); else setTimeout(() => i.focus(), 120);
+}
+function clkBoot() {
+  if (!isPbView()) { document.documentElement.classList.remove('clk-on'); return; }
+  let ok = ''; try { ok = sessionStorage.getItem('dfp_cl_ok') || ''; } catch (e) {}
+  if (cuLS.get('dfp_cl') && !ok) clkShow(); else document.documentElement.classList.remove('clk-on');
+}
+document.addEventListener('visibilitychange', () => {
+  if (!isPbView() || !cuLS.get('dfp_cl')) return;
+  if (document.hidden) { CLK.hid = Date.now(); return; }
+  if (CLK.hid && Date.now() - CLK.hid > 60000 && !$('clk')) clkShow();   // 1 నిమిషం కంటే ఎక్కువ బయట ఉంటే మళ్లీ లాక్
+});
+
+// ---------------------------------------------------------------- ⬅️ బ్యాక్ బటన్: పాస్‌బుక్ → "నా పాస్‌బుక్‌లు" జాబితా → బయటకు
+window.addEventListener('popstate', () => {
+  if (!isPbView() || $('clk')) return;
+  if (!/^#(lv|pb)=/.test(location.hash) && /[?&]app=c(&|$)/.test(location.search) && !document.getElementById('cuh')) location.reload();
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="./?app=c"]'); if (!a || !isPbView()) return;
+  if (history.state && history.state.fw) { e.preventDefault(); history.back(); }
+});
+
+// ---------------------------------------------------------------- 📲 తెరవగానే ఇన్‌స్టాల్ పాపప్ (Chrome లో: ఒక్క నొక్కు · WhatsApp / ఇతర యాప్‌ల లోపల: Chrome లో తెరిచి అక్కడ ఒక్క నొక్కు)
+const IP = { shown: 0, inst: false };
+const ipKind = () => isPbView() ? 'pb' : 'main';
+const ipBip = () => ipKind() === 'pb' ? CU.bip : AGI.bip;
+const ipOK = () => (location.protocol === 'https:' || window.__ipForce) && !cuStandalone() && !(num(cuLS.get('dfp_ip_off')) > Date.now());
+async function ipInstalled() { try { if (!navigator.getInstalledRelatedApps) return false; const r = await navigator.getInstalledRelatedApps(); return r.some(x => x.platform === 'webapp'); } catch (e) { return false; } }
+function ipIntent(inst) {   // అదే పేజీ Chrome లో (+ inst=1 → అక్కడ తెరవగానే ఇన్‌స్టాల్ పాపప్)
+  const m = location.hash.match(/^#(lv|pb)=(.*)$/), q = new URLSearchParams(location.search);
+  if (m) q.set(m[1], m[2]); if (inst) q.set('inst', '1');
+  const qs = q.toString(), path = location.host + location.pathname + (qs ? '?' + qs : '');
+  return 'intent://' + path + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+}
+async function ipShow(force) {
+  if ($('clk') || (!force && (IP.shown || !$('modal').hidden))) return;
+  IP.shown = 1;
+  const pb = ipKind() === 'pb', bip = ipBip(), ios = cuIOS(), and = cuAndroid();
+  const pts = pb ? ['ip_t1', 'ip_t2', 'ip_t3'] : ['ip_m1', 'ip_m2', 'ip_m3'];
+  let act;
+  if (bip) act = `<button type="button" class="btn btn-p full ip-go" id="ip-go">📲 ${esc(tt('ip_go'))}</button>`;
+  else if (ios) act = `<div class="igs"><span>1</span><div>${esc(tt('ig_ios1'))}</div></div><div class="igs"><span>2</span><div>${esc(tt('ig_ios2'))}</div></div><div class="igs"><span>3</span><div>${esc(tt('ig_ios3'))}</div></div>`;
+  else if (and && await ipInstalled()) act = `<div class="note">${esc(tt('ip_inst'))}</div><a class="btn btn-p full ip-go" href="${esc('intent://' + location.host + location.pathname + location.search + location.hash.replace(/^#/, '%23') + '#Intent;scheme=https;end')}">${esc(tt('ip_open'))}</a>`;
+  else if (and) act = `<a class="btn btn-p full ip-go" href="${esc(ipIntent(true))}">📲 ${esc(tt('ip_go'))}</a><div class="note">${esc(tt('ip_chrome'))}</div>`;
+  else act = `<div class="note">${esc(tt('ig_desk'))}</div>`;
+  openModal(`<div class="ip-box"><img src="${pb ? 'icon-pb-192.png' : 'icon-192.png'}" alt="" class="ip-ic" onerror="this.style.display='none'"><h3>${esc(tt(pb ? 'ip_h' : 'ip_mh'))}</h3>` +
+    `<ul class="ip-l">${pts.map(k => `<li>✓ ${esc(tt(k))}</li>`).join('')}</ul>${act}` +
+    `<button type="button" class="btn btn-sec full mt8" id="ip-x">${esc(tt('ip_later'))}</button></div>`);
+  const g = $('ip-go');
+  if (g && g.tagName === 'BUTTON') g.onclick = async () => {
+    const ev = ipBip(); if (!ev) return; if (pb) CU.bip = null; else AGI.bip = null;
+    try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === 'accepted') { IP.inst = true; toast('✅ ' + esc(tt('ci_done'))); } } catch (e) {}
+    closeModal(); try { cuPaintInstall(); agInstPaint(); } catch (e) {}
+  };
+  $('ip-x').onclick = () => { cuLS.set('dfp_ip_off', Date.now() + 2 * 864e5); closeModal(); };
+}
+function ipAuto() {   // తెరిచిన వెంటనే (లాక్ తెరిచాక): Chrome సిద్ధమైతే వెంటనే; లేదంటే 2.5 సె. చూసి
+  if (!ipOK() || IP.shown || $('clk')) return;
+  if (!isPbView() && !(typeof curTab !== 'undefined' && curTab === 'login') && !/[?&]inst=1/.test(location.search)) return;   // ఏజెంట్ యాప్: లాగిన్ పేజీలో మాత్రమే
+  if (ipBip()) { ipShow(); return; }
+  setTimeout(() => { if (!IP.shown && ipOK() && !$('clk') && $('modal').hidden) ipShow(); }, ipBip() ? 0 : 2500);
+}
+window.addEventListener('beforeinstallprompt', () => setTimeout(() => {
+  if (!ipOK() || $('clk')) return;
+  if (!IP.shown || /[?&]inst=1/.test(location.search)) { if (!$('modal').hidden && !document.querySelector('.ip-box')) return; ipShow(true); }
+  else { const box = document.querySelector('.ip-box'); if (box) ipShow(true); }
+}, 30));
+window.addEventListener('appinstalled', () => { IP.inst = true; if (document.querySelector('.ip-box')) closeModal(); });
+
+// ---------------------------------------------------------------- బూట్: పాస్‌బుక్ వ్యూ అయితే థీమ్ + లాక్ + పాపప్
+const B40 = { done: 0 };
+function pb40Boot() {
+  if (B40.done) return; B40.done = 1;
+  if (!isPbView()) { document.documentElement.classList.remove('clk-on'); setTimeout(ipAuto, 1200); return; }
+  pbThemeApply(); clkBoot();
+  if (!$('clk')) setTimeout(ipAuto, 700);
+}
+setTimeout(pb40Boot, 0);
+// </v40pb>
+// <v41> 📱/🖥️ పాస్‌బుక్‌లో మొబైల్ / డెస్క్‌టాప్ వ్యూ · 🔊 23 భాషల్లో వాయిస్ (ఫోన్‌లో ఆ భాష వాయిస్ లేకపోతే అదే లిపి వాయిస్, అదీ లేకపోతే హిందీ)
+function pbVmIsDesk() { const h = document.documentElement; return h.classList.contains('vm-d') || (!h.classList.contains('vm-m') && window.innerWidth >= 900); }
+function pbVmSet(v) { try { localStorage.setItem('dfp_pbvm', v); } catch (e) {} try { vmApply(); } catch (e) {} $$('[data-pbvmset]').forEach(b => b.classList.toggle('on', b.dataset.pbvmset === v)); }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-pbvm]')) { pbVmSet(pbVmIsDesk() ? 'm' : 'd'); return; }
+  const s = e.target.closest('[data-pbvmset]'); if (s) pbVmSet(s.dataset.pbvmset);
+});
+// 🔊 వాయిస్ ఎంపిక: ఖచ్చిత భాష → అదే లిపి భాష → హిందీ (అప్పుడు వాక్యం హిందీలోనే తయారవుతుంది)
+const VO_FB = { mai: ['hi'], doi: ['hi'], kok: ['mr', 'hi'], sa: ['hi', 'mr'], brx: ['hi'], ne: ['hi'], mr: ['hi'], ks: ['ur'], sd: ['ur'], ur: [], mni: ['bn'], as: ['bn'], bn: [], or: [], sat: [], pa: [] };
+const voLo = s => String(s || '').replace('_', '-').toLowerCase();
+function voFind(code) {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], b = voLo(voBcp(code)), base = b.split('-')[0];
+  return vs.find(x => voLo(x.lang) === b) || vs.find(x => voLo(x.lang).split('-')[0] === base) || null;
+}
+function voPlan(code) {   // → { code: పలికే భాష, v: వాయిస్, re: వాక్యం వేరే భాషలో తయారు చేయాలా }
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  if (!vs.length) return { code, v: null, re: '' };   // వాయిస్‌లు ఇంకా లోడ్ కాలేదు → ఫోన్ డిఫాల్ట్‌కు వదిలేయడం
+  let v = voFind(code); if (v) return { code, v, re: '' };
+  for (const f of VO_FB[code] || []) { v = voFind(f); if (v) return { code: f, v, re: '' }; }   // అదే లిపి: వాక్యం మారదు
+  for (const f of ['hi', 'en']) { v = voFind(f); if (v && f !== code) return { code: f, v, re: f }; }
+  return { code, v: null, re: '' };
+}
+function voPre() { try { const p = voPlan(LANG); window.TT_OVR = p.re || ''; } catch (e) { window.TT_OVR = ''; } return ''; }
+try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } catch (e) {}
+// </v41>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
@@ -20817,11 +21724,10 @@ function voSay(code, text, cb) {
   let done = false; const fin = ok => { if (!done) { done = true; if (cb) try { cb(ok); } catch (e) {} } };
   try {
     if (!('speechSynthesis' in window) || !text) { fin(false); return; }
-    const bcp = voBcp(code), u = new SpeechSynthesisUtterance(text);
-    u.lang = bcp; u.rate = 0.95;
-    const vs = speechSynthesis.getVoices() || [], lo = s => String(s || '').replace('_', '-').toLowerCase();
-    const v = vs.find(x => lo(x.lang) === lo(bcp)) || vs.find(x => lo(x.lang).split('-')[0] === lo(bcp).split('-')[0]);
-    if (v) u.voice = v;
+    const ov = window.TT_OVR; window.TT_OVR = '';
+    const pl = typeof voPlan === 'function' ? voPlan(ov || code) : { code, v: null }, bcp = voBcp(pl.code), u = new SpeechSynthesisUtterance(text);
+    u.lang = pl.v ? pl.v.lang : bcp; u.rate = 0.95;
+    if (pl.v) try { u.voice = pl.v; } catch (e) {}
     u.onend = () => fin(true);
     u.onerror = e => fin(!(e && (e.error === 'not-allowed' || e.error === 'interrupted' || e.error === 'canceled')));
     speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -20843,7 +21749,7 @@ function voDues(l, c) {
 function voAnnounce(nw) {
   if (String(cfg().voice) === '0' || !nw || !nw.length) return;
   const one = it => it.cl.k === 'paid' ? tt('vo_paid', it.l.name, voN(it.cl.a)) : it.cl.k === 'skip' ? tt('vo_skip', it.l.name) : tt('vo_prom', it.l.name, it.cl.d ? voDate(it.cl.d) : '');
-  voSay(LANG, nw.slice(0, 3).map(one).join('. '));
+  voSay(LANG, voPre() || nw.slice(0, 3).map(one).join('. '));
 }
 // 🔔 ఏజెంట్ → కస్టమర్ పాస్‌బుక్‌కు వాయిస్ రిమైండర్ (పాస్‌బుక్ తెరిచి ఉంటే వెంటనే, లేకపోతే తెరవగానే వినిపిస్తుంది)
 function vremSend(id) {
