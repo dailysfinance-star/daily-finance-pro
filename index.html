@@ -691,7 +691,7 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.1 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.2 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -17282,7 +17282,10 @@ async function sharePayQr(id, amt) {
 }
 // కస్టమర్ ఫోన్‌లో (#pb=... స్నాప్‌షాట్ లేదా #lv=... లైవ్) తెరిచినప్పుడు: యాప్ డేటాబేస్ తెరవకుండా చదవడానికి మాత్రమే పాస్‌బుక్
 const PBS = { amt: 0, own: false, form: false, ref: '', prom: false };   // లైవ్ అప్‌డేట్‌తో పేజీ మళ్లీ గీసినా కస్టమర్ ఎంచుకున్నవి పోకుండా
-const pbLangPick = p => { const o = lvLS.get('dfp_pb_lg'); return o && LANGS.some(x => x.code === o) ? o : (p && p.lg) || lvLS.get('dfp_lv_lg') || 'te'; };
+const pbPhoneLg = () => { try { for (const l of (navigator.languages || [navigator.language])) { const b = String(l || '').toLowerCase().split('-')[0]; if (b && b !== 'en' && LANGS.some(x => x.code === b)) return b; } } catch (e) {} return ''; };
+const pbLangPick = p => { const o = lvLS.get('dfp_pb_lg'); return o && LANGS.some(x => x.code === o) ? o : (p && p.lg) || lvLS.get('dfp_lv_lg') || pbPhoneLg() || 'te'; };
+const PB_TOP6 = ['te', 'hi', 'ta', 'kn', 'ml', 'en'];
+const pbLgOpts = cur => { const o = x => `<option value="${x.code}"${x.code === cur ? ' selected' : ''}>${esc(x.name)}</option>`, top = PB_TOP6.map(c => LANGS.find(x => x.code === c)).filter(Boolean); return top.map(o).join('') + `<optgroup label="🌐 +${LANGS.length - top.length}">` + LANGS.filter(x => !PB_TOP6.includes(x.code)).map(o).join('') + '</optgroup>'; };
 function passbookMode() {
   const live = /^#lv=/.test(location.hash);
   let p = null;
@@ -17308,7 +17311,7 @@ function pbRender(host, p, env) {
     lg: num(p.g) > 0 ? [{ t: parseIso(p.s), a: num(p.g), k: 1 }] : [], sk: {} };
   (Array.isArray(p.sk) ? p.sk : []).forEach(k => { l.sk[Math.floor(num(k))] = 1; });
   const c = calc(l), expired = Date.now() >= parseIso(p.x) + 864e5, tel = digits(p.ph);
-  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${pbLgOpts(LANG)}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🏦 ${esc(p.b || 'Daily Finance')}</h2>${langSel}</div>` +
     `${tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('pb_call')}</a>` : ''}` +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') + `<button type="button" class="btn btn-sec full" style="margin-top:8px" data-pbadd="1">📷 ${tt('pb_add2')}</button><div id="pb-vo"></div><div id="cu-inst"></div></div>`;
@@ -18133,7 +18136,7 @@ function custHome() {
     const tot = V.reduce((s, o) => s + (o.s ? o.s.due : num(o.x.d)), 0), mu = mute(), groups = [];
     V.forEach(o => { const k = pvKey(o.x, o.p), u = num((W.d[o.x.key] || {}).u), b = (o.p && o.p.b) || o.x.b || 'Finance Pro'; let g = groups.find(z => z.k === k); if (!g) groups.push(g = { k, b, u, ph: digits(o.p && o.p.ph), it: [] }); else if (u > g.u) { g.b = b; g.u = u; if (o.p && o.p.ph) g.ph = digits(o.p.ph); } g.it.push(o); });   // తాజా పేరు
     const seenAn = lvLS.get('dfp_w_seen') || {};
-    host.innerHTML = `<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${tt('ci_mine')}</span><span class="pbtools"><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span></h2>` +
+    host.innerHTML = `<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>${tt('ci_mine')}</span><span class="pbtools"><select id="cu-lang" aria-label="🌐" style="max-width:120px;padding:6px 8px;border-radius:9px;font-weight:700">${pbLgOpts(LANG)}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span></h2>` +
       (kinds.size > 1 ? `<div class="seg">${[['all', tt('fl_all')], ['l', tt('ch_k_l')], ['c', tt('ch_k_c')], ['m', tt('ml_k')]].filter(([k]) => k === 'all' || kinds.has(k)).map(([k, t]) => `<button type="button" data-kf="${k}" class="${W.kf === k ? 'on' : ''}">${t}</button>`).join('')}</div>` : '') +
       (V.length ? `<div class="kv"><div class="row"><span>${tt('cw_total')}</span><b style="color:var(--${tot > 0 ? 'er' : 'ok'})">${rs(tot)}</b></div></div>` +
         `<button type="button" class="btn btn-sec full" data-w="say">${tt('btn_vo')}</button>` : '') +
@@ -20079,7 +20082,7 @@ function chitRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const N = Math.max(1, Math.min(60, Math.floor(num(p.N)))), mo = num(p.mo), rows = Array.isArray(p.rows) ? p.rows : [], per = p.per || '1';
   const tel = digits(p.ph), pend = chPend(p), live = !!(env && env.live && env.L);
-  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${pbLgOpts(LANG)}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">🪙 ${esc(p.b || p.gn || '')}</h2>${langSel}</div>` +
     (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('ch_call')}</a>` : '') +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') +
@@ -20761,7 +20764,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 function mlCustRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const tel = digits(p.ph), live = !!(env && env.live && env.L), g = p.dir !== 't', due = num(p.due), done = !!p.done;
-  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${LANGS.map(x => `<option value="${x.code}"${x.code === LANG ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
+  const langSel = `<span class="pbtools"><select id="pb-lang" aria-label="Language" style="width:auto;max-width:44%;padding:6px 8px;font-size:12.5px;border-radius:8px;border:1px solid #cbd5e1;background:#fff">${pbLgOpts(LANG)}</select><button type="button" class="pbg pbvm" data-pbvm="1" aria-label="📱 / 🖥️"></button><button type="button" class="pbg" data-cset="1" aria-label="⚙️">⚙️</button></span>`;
   const head = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="border:0;margin:0;padding:0">💳 ${esc(p.b || '')}</h2>${langSel}</div>` +
     (tel ? `<a class="btn btn-sec full" style="margin-top:8px" href="tel:${esc(tel)}">${tt('pb_call')}</a>` : '') +
     (cuMine().length > 1 ? `<a class="btn btn-sec full" style="margin-top:8px" href="./?app=c">${tt('ci_mine')} (${cuMine().length})</a>` : '') +
@@ -21146,6 +21149,7 @@ function voPlan(code) {   // → { code: పలికే భాష, v: వాయ
 }
 function voPre() { try { const p = voPlan(LANG); window.TT_OVR = p.re || ''; } catch (e) { window.TT_OVR = ''; } return ''; }
 try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } catch (e) {}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'cu-lang') { lvLS.set('dfp_pb_lg', e.target.value); location.reload(); } });
 // </v41>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
