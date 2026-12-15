@@ -90,6 +90,19 @@
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
   function installed() { return standalone() || (!BIP && !!S.get('inst')); }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  // 📲 ఇన్‌స్టాల్ అయిన యాప్ లోపల (Android) మామూలు లింక్ Chrome "Custom Tab" (పైన X + అడ్రస్) లో తెరుచుకుంటుంది.
+  // intent:// లింక్ అయితే Android ఆ వెబ్‌సైట్ యాప్ (ఇన్‌స్టాల్ అయి ఉంటే) నేరుగా తెరుస్తుంది — Chrome బార్ లేకుండా.
+  // package పెట్టం (పెడితే మన యాప్ పేజీనే మారుస్తుంది); నిజమైన <a> నొక్కుడుతోనే (స్క్రిప్ట్ location కాదు).
+  function isAndroid() { return /android/i.test(navigator.userAgent || ''); }
+  function appHref(u) {
+    if (!isAndroid() || !standalone()) return '';
+    var m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';
+    return 'intent://' + m[1] + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+  }
+  function aOpen(u, cls, inner, extra) {   // ఇంకో యాప్ లింక్: Android యాప్ లోపల intent (యాప్ నేరుగా), మిగతా చోట్ల కొత్త ట్యాబ్
+    var i = appHref(u);
+    return '<a class="' + cls + '" href="' + esc(i || u) + '"' + (i ? ' data-web="' + esc(u) + '"' : ' target="_blank" rel="noopener"') + (extra || '') + '>' + inner + '</a>';
+  }
   function inApp() { return /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || ''); }
   function install() {
     if (BIP) {
@@ -140,7 +153,7 @@
     var cards = mine.concat(rest).map(function (p) {
       var isMe = p.id === APP;
       var second = isMe ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install')) + '</button>')
-        : '<a class="ptnk-btn ptnk-in" href="' + esc(link(p, code, true)) + '" target="_blank" rel="noopener">📲 ' + esc(t('Install')) + '</a>';
+        : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')));
       return '<div class="ptnk-card" style="--pc:' + p.c + '" data-ptn="' + p.id + '"><span class="ptnk-ic" aria-hidden="true">' + p.ic + '</span><div class="ptnk-t"><b>' + esc(p.n) + '</b>' + (isMe ? '<span class="ptnk-me">' + esc(t('This app')) + '</span>' : '') + '<span>' + esc(t(p.who)) + '</span></div>'
         + '<div class="ptnk-b"><a class="ptnk-btn ptnk-wa" href="' + esc(wa(msg(p, code))) + '" target="_blank" rel="noopener">WhatsApp</a>' + second + '</div></div>';
     }).join('');
@@ -181,18 +194,19 @@
     var code = myCode(), L = LIST.filter(function (p) { return showAll || p.id !== APP; });
     return '<div class="ptnk-st-h">🤝 ' + esc(t('Our Partners')) + '</div><div class="ptnk-st-g">' + L.map(function (p) {
       var isMe = p.id === APP;
-      return '<a class="ptnk-st-a" style="--pc:' + p.c + '" data-ptn="' + p.id + '" href="' + esc(isMe ? '#' : link(p, code)) + '"' + (isMe ? ' data-k="me"' : ' target="_blank" rel="noopener"') + '>'
-        + '<span class="ptnk-st-i" aria-hidden="true">' + p.ic + '</span><b dir="ltr">' + esc(p.n) + '</b><small>' + esc(isMe ? t('This app') : t(p.who)) + '</small></a>';
+      var inner = '<span class="ptnk-st-i" aria-hidden="true">' + p.ic + '</span><b dir="ltr">' + esc(p.n) + '</b><small>' + esc(isMe ? t('This app') : t(p.who)) + '</small>';
+      return isMe ? '<a class="ptnk-st-a" style="--pc:' + p.c + '" data-ptn="' + p.id + '" href="#" data-k="me">' + inner + '</a>'
+        : aOpen(link(p, code), 'ptnk-st-a', inner, ' style="--pc:' + p.c + '" data-ptn="' + p.id + '"');
     }).join('') + '</div><p class="ptnk-st-s">' + esc(t('Apps for every kind of shop, from our team:').replace(/\s*[:：]\s*$/, '')) + '</p>';
   }
   function strip(el, showAll) {
     if (!el || !el.nodeType) return; css();
     if (showAll == null) showAll = el.getAttribute('data-ptnk-strip') === 'all';
-    el.classList.add('ptnk-st'); dir(el); el.setAttribute('data-on', L() + (myCode() || '-')); el.innerHTML = stripHTML(showAll);
+    el.classList.add('ptnk-st'); dir(el); el.setAttribute('data-on', L() + (myCode() || '-') + (appHref('https://x/') ? 'a' : '')); el.innerHTML = stripHTML(showAll);
     if (!el._ptnk) { el._ptnk = 1; el.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-k="me"]'); if (a) { e.preventDefault(); open(); } }); }
   }
   function fill() {   // every [data-ptnk-strip] on the page (new ones too, language / code changes)
-    var want = L() + (myCode() || '-'), q = document.querySelectorAll('[data-ptnk-strip]');
+    var want = L() + (myCode() || '-') + (appHref('https://x/') ? 'a' : ''), q = document.querySelectorAll('[data-ptnk-strip]');
     for (var i = 0; i < q.length; i++) if (q[i].getAttribute('data-on') !== want) strip(q[i]);
   }
   var fillQ = 0;

@@ -709,7 +709,7 @@ body.noscroll #ptnk-chip{display:none!important}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.4 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.5 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -21373,6 +21373,24 @@ function ptnPbFoot() {   // Passbook: పేజీ కింద (మళ్లీ
 }
 setTimeout(() => ptnLoad(), 900);   // యాప్ తెరవడం నెమ్మది కాకుండా — మొదటి స్క్రీన్ వచ్చాక   // యాప్ తెరవడం నెమ్మది కాకుండా — మొదటి స్క్రీన్ వచ్చాక
 // </v43ptn>
+// <v44open> 📲 Android లో ఇన్‌స్టాల్ అయిన యాప్ (Finance Pro / Passbook) లోపల నుంచి వేరే యాప్ లింక్ (Passbook ↔ Main, ప్రకటనలు, పార్ట్‌నర్ యాప్స్):
+// మామూలు లింక్ Chrome Custom Tab (పైన X + అడ్రస్ బార్) లో తెరుచుకుంటుంది. intent:// అయితే ఆ యాప్ ఫోన్‌లో ఇన్‌స్టాల్ అయి ఉంటే నేరుగా యాప్‌గానే తెరుచుకుంటుంది.
+const APPO = { and: /android/i.test(navigator.userAgent || '') };
+function appoStand() { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches; } catch (e) { return false; } }
+function appoIntent(u) {
+  const m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';
+  return 'intent://' + m[1] + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+}
+function appoInScope(u) { try { const x = new URL(u), me = new URL(dirOf(location.href)); return x.origin === me.origin && x.pathname.startsWith(me.pathname); } catch (e) { return true; } }
+document.addEventListener('click', e => {
+  if (!APPO.and || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !appoStand()) return;
+  const a = e.target.closest && e.target.closest('a[href^="https://"][target="_blank"]'); if (!a || a.hasAttribute('download')) return;
+  const u = a.href; if (appoInScope(u)) return;
+  const i = appoIntent(u); if (!i) return;
+  a.setAttribute('href', i); a.removeAttribute('target');   // ఈ నొక్కుడు intent తోనే వెళ్తుంది (నిజమైన లింక్ నొక్కుడు)
+  setTimeout(() => { a.setAttribute('href', u); a.setAttribute('target', '_blank'); }, 0);
+}, true);
+// </v44open>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
