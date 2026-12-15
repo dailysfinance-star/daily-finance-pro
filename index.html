@@ -499,6 +499,22 @@ html.vm-d body.pbmode .wrap{max-width:1040px;padding:16px 24px}
 html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}html.vm-d body.pbmode #cuh .card>*:not(.cwg){grid-column:1/-1}
 @media(min-width:900px){html:not(.vm-m) body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}html:not(.vm-m) body.pbmode #cuh .card>*:not(.cwg){grid-column:1/-1}}
 </style>
+<style id="v43-css">
+#s-ptn .ptn-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 2px}
+.ptn-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px 4px;border:0;background:transparent;border-radius:12px;cursor:pointer;font:inherit;color:var(--tx);min-width:0;-webkit-tap-highlight-color:transparent}
+.ptn-tile:active{background:rgba(0,0,0,.06)}
+.ptn-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:800;color:#fff;background:var(--pc);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.ptn-nm{font-size:10.5px;line-height:1.2;font-weight:700;text-align:center;color:#475569;overflow-wrap:anywhere}
+.ptn-me{position:absolute;top:1px;left:calc(50% + 12px);width:18px;height:18px;border-radius:50%;background:#fff;color:var(--pc);font:900 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#s-ptn-code{margin-top:8px;font-size:13.5px}#s-ptn-code:empty{display:none}
+#s-ptn-code b{font:800 15px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;border:1.5px dashed var(--p);border-radius:8px;padding:1px 8px;margin-inline-start:4px}
+.ptnk-card.ptn-hl{box-shadow:0 0 0 3px var(--pc);animation:ptnhl 1.1s ease-in-out 2}@keyframes ptnhl{50%{box-shadow:0 0 0 6px var(--pc)}}
+body.noscroll #ptnk-chip{display:none!important}
+</style>
+<style id="v44-css">
+.ptn-ft,#ptn-pbf{margin-top:6px}.ptn-ft{margin-bottom:76px}.ptn-ft .ptnk-st-h,#ptn-pbf .ptnk-st-h{color:var(--p)}
+.ptn-ft:empty,#ptn-pbf:empty{display:none}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
@@ -540,6 +556,7 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
       <div id="c-list"></div>
       <div class="note left" data-i18n="coll_note">✅ బటన్ = ఒక వాయిదా జమ (వరుసలో మొదటి కట్టని వాయిదాకు). ✎ = వేరే మొత్తం / స్కిప్. పేరుపై నొక్కితే పూర్తి ఖాతా, షెడ్యూల్ కనిపిస్తాయి.</div>
     </div>
+    <div class="ptn-ft" data-ptnk-strip></div>
   </section>
 
   <!-- ============ 2. కొత్త లోన్ ============ -->
@@ -567,8 +584,8 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
   </section>
 
   <!-- ============ 3. లెడ్జర్ ============ -->
-  <section id="t-chit" class="tab"><div id="ch-page"></div></section>
-  <section id="t-ml" class="tab"><div id="ml-page"></div></section>
+  <section id="t-chit" class="tab"><div id="ch-page"></div><div class="ptn-ft" data-ptnk-strip></div></section>
+  <section id="t-ml" class="tab"><div id="ml-page"></div><div class="ptn-ft" data-ptnk-strip></div></section>
   <section id="t-led" class="tab">
     <div class="seg" id="l-per">
       <button type="button" data-p="today" class="on" data-i18n="per_today">ఈరోజు</button>
@@ -646,6 +663,7 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
   <!-- ============ 5. సెట్టింగ్స్ ============ -->
   <section id="t-set" class="tab">
     <div class="card" id="s-prof"><div class="ch"><h2 data-i18n="prof_h">👤 ప్రొఫైల్ & నడిపే విభాగాలు</h2><button type="button" class="lnk" data-gotab="agent" data-i18n="prof_open">తెరవండి ›</button></div><div id="s-prof-b" class="note left"></div></div>
+    <div class="card" id="s-ptn" hidden><div class="ch"><h2>🤝 <span data-i18n="pt_h">మా పార్ట్‌నర్ యాప్స్</span></h2><button type="button" class="lnk" data-ptn-go="" data-i18n="prof_open">తెరవండి ›</button></div><div class="note left" data-i18n="pt_sub">ప్రతి రకం షాపుకు యాప్స్, మా టీమ్ నుండి</div><div class="ptn-row" id="s-ptn-row"></div><div id="s-ptn-code"></div></div>
     <div class="card" id="s-ads" hidden></div>
     <div class="card" id="s-pbs" hidden></div>
     <div class="card">
@@ -691,7 +709,7 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.2 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.4 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -982,6 +1000,7 @@ function tt(key, ...args) {
 function applyI18n(lang) {
   LANG = LANGS.some(x => x.code === lang) ? lang : 'te';
   document.documentElement.lang = LANG;
+  try { if (window.Partners) Partners.lang(LANG); } catch (e) {}   // 🤝 Our Partners వరుస కూడా అదే భాషలో
   $$('[data-i18n]').forEach(el => { el.textContent = tt(el.dataset.i18n); });
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = tt(el.dataset.i18nPh); });
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = tt(el.dataset.i18nHtml); });
@@ -1815,7 +1834,11 @@ const I18N = {
     ip_later: 'తర్వాత',
     ip_chrome: 'Chrome లో తెరుచుకుంటుంది — అక్కడ Install నొక్కండి.',
     ip_inst: 'Passbook యాప్ ఈ ఫోన్‌లో ఇప్పటికే ఉంది.',
-    ip_open: '📖 Passbook యాప్ తెరవండి'
+    ip_open: '📖 Passbook యాప్ తెరవండి',
+    pt_h: 'మా పార్ట్‌నర్ యాప్స్',
+    pt_sub: 'ప్రతి రకం షాపుకు యాప్స్, మా టీమ్ నుండి',
+    pt_code: 'మీ రిఫరల్ కోడ్',
+    ip_mdone: '✅ ఇన్‌స్టాల్ అయింది — హోమ్ స్క్రీన్‌లో “Finance Pro” తెరవండి'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -2530,7 +2553,11 @@ const I18N = {
     ip_later: 'Later',
     ip_chrome: 'It opens in Chrome — tap Install there.',
     ip_inst: 'Passbook app is already installed on this phone.',
-    ip_open: '📖 Open Passbook app'
+    ip_open: '📖 Open Passbook app',
+    pt_h: 'Our partner apps',
+    pt_sub: 'Apps from our team for every kind of shop',
+    pt_code: 'Your referral code',
+    ip_mdone: '✅ Installed — open “Finance Pro” from your home screen'
   }
 };
 // <i18n-packs>
@@ -3455,7 +3482,11 @@ I18N.hi = {
  "ip_later": "बाद में",
  "ip_chrome": "Chrome में खुलेगा — वहाँ Install दबाएँ।",
  "ip_inst": "Passbook ऐप इस फ़ोन में पहले से है।",
- "ip_open": "📖 Passbook ऐप खोलें"
+ "ip_open": "📖 Passbook ऐप खोलें",
+ "pt_h": "हमारे पार्टनर ऐप्स",
+ "pt_sub": "हर तरह की दुकान के लिए ऐप्स, हमारी टीम से",
+ "pt_code": "आपका रेफ़रल कोड",
+ "ip_mdone": "✅ इंस्टॉल हो गया — होम स्क्रीन पर “Finance Pro” खोलें"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -4186,7 +4217,11 @@ I18N.mr = {
  "ip_later": "नंतर",
  "ip_chrome": "Chrome मध्ये उघडेल — तिथे Install दाबा.",
  "ip_inst": "Passbook अ‍ॅप या फोनवर आधीच आहे.",
- "ip_open": "📖 Passbook अ‍ॅप उघडा"
+ "ip_open": "📖 Passbook अ‍ॅप उघडा",
+ "pt_h": "आमचे पार्टनर ॲप्स",
+ "pt_sub": "प्रत्येक प्रकारच्या दुकानासाठी ॲप्स, आमच्या टीमकडून",
+ "pt_code": "तुमचा रेफरल कोड",
+ "ip_mdone": "✅ इन्स्टॉल झाले — होम स्क्रीनवर “Finance Pro” उघडा"
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -4917,7 +4952,11 @@ I18N.ta = {
  "ip_later": "பிறகு",
  "ip_chrome": "Chrome-இல் திறக்கும் — அங்கே Install அழுத்தவும்.",
  "ip_inst": "Passbook செயலி ஏற்கனவே இந்த போனில் உள்ளது.",
- "ip_open": "📖 Passbook செயலியைத் திற"
+ "ip_open": "📖 Passbook செயலியைத் திற",
+ "pt_h": "எங்கள் பார்ட்னர் ஆப்கள்",
+ "pt_sub": "எல்லா வகைக் கடைகளுக்கும் ஆப்கள், எங்கள் குழுவிடமிருந்து",
+ "pt_code": "உங்கள் ரெஃபரல் குறியீடு",
+ "ip_mdone": "✅ நிறுவப்பட்டது — முகப்புத் திரையில் “Finance Pro” திறங்கள்"
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5648,7 +5687,11 @@ I18N.kn = {
  "ip_later": "ನಂತರ",
  "ip_chrome": "Chrome ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ — ಅಲ್ಲಿ Install ಒತ್ತಿರಿ.",
  "ip_inst": "Passbook ಆ್ಯಪ್ ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ.",
- "ip_open": "📖 Passbook ಆ್ಯಪ್ ತೆರೆಯಿರಿ"
+ "ip_open": "📖 Passbook ಆ್ಯಪ್ ತೆರೆಯಿರಿ",
+ "pt_h": "ನಮ್ಮ ಪಾರ್ಟ್ನರ್ ಆ್ಯಪ್‌ಗಳು",
+ "pt_sub": "ಎಲ್ಲಾ ರೀತಿಯ ಅಂಗಡಿಗಳಿಗೆ ಆ್ಯಪ್‌ಗಳು, ನಮ್ಮ ತಂಡದಿಂದ",
+ "pt_code": "ನಿಮ್ಮ ರೆಫರಲ್ ಕೋಡ್",
+ "ip_mdone": "✅ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು — ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ “Finance Pro” ತೆರೆಯಿರಿ"
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -6379,7 +6422,11 @@ I18N.ml = {
  "ip_later": "പിന്നീട്",
  "ip_chrome": "Chrome-ൽ തുറക്കും — അവിടെ Install അമർത്തുക.",
  "ip_inst": "Passbook ആപ്പ് ഈ ഫോണിൽ ഇതിനകം ഉണ്ട്.",
- "ip_open": "📖 Passbook ആപ്പ് തുറക്കുക"
+ "ip_open": "📖 Passbook ആപ്പ് തുറക്കുക",
+ "pt_h": "ഞങ്ങളുടെ പാർട്ണർ ആപ്പുകൾ",
+ "pt_sub": "എല്ലാതരം കടകൾക്കുമുള്ള ആപ്പുകൾ, ഞങ്ങളുടെ ടീമിൽ നിന്ന്",
+ "pt_code": "നിങ്ങളുടെ റഫറൽ കോഡ്",
+ "ip_mdone": "✅ ഇൻസ്റ്റാൾ ചെയ്തു — ഹോം സ്ക്രീനിൽ “Finance Pro” തുറക്കുക"
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -7036,7 +7083,11 @@ I18N.bn = {
  "ip_later": "পরে",
  "ip_chrome": "Chrome-এ খুলবে — সেখানে Install চাপুন।",
  "ip_inst": "Passbook অ্যাপ এই ফোনে আগে থেকেই আছে।",
- "ip_open": "📖 Passbook অ্যাপ খুলুন"
+ "ip_open": "📖 Passbook অ্যাপ খুলুন",
+ "pt_h": "আমাদের পার্টনার অ্যাপ",
+ "pt_sub": "সব ধরনের দোকানের জন্য অ্যাপ, আমাদের টিম থেকে",
+ "pt_code": "আপনার রেফারেল কোড",
+ "ip_mdone": "✅ ইনস্টল হয়েছে — হোম স্ক্রিনে “Finance Pro” খুলুন"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7693,7 +7744,11 @@ I18N.gu = {
  "ip_later": "પછી",
  "ip_chrome": "Chrome માં ખૂલશે — ત્યાં Install દબાવો.",
  "ip_inst": "Passbook એપ આ ફોનમાં પહેલેથી છે.",
- "ip_open": "📖 Passbook એપ ખોલો"
+ "ip_open": "📖 Passbook એપ ખોલો",
+ "pt_h": "અમારી પાર્ટનર ઍપ્સ",
+ "pt_sub": "દરેક પ્રકારની દુકાન માટે ઍપ્સ, અમારી ટીમ તરફથી",
+ "pt_code": "તમારો રેફરલ કોડ",
+ "ip_mdone": "✅ ઇન્સ્ટોલ થયું — હોમ સ્ક્રીન પર “Finance Pro” ખોલો"
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -8336,7 +8391,11 @@ I18N.pa = {
  "ip_later": "ਬਾਅਦ ਵਿੱਚ",
  "ip_chrome": "Chrome ਵਿੱਚ ਖੁੱਲ੍ਹੇਗੀ — ਉੱਥੇ Install ਦਬਾਓ।",
  "ip_inst": "Passbook ਐਪ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਹੈ।",
- "ip_open": "📖 Passbook ਐਪ ਖੋਲ੍ਹੋ"
+ "ip_open": "📖 Passbook ਐਪ ਖੋਲ੍ਹੋ",
+ "pt_h": "ਸਾਡੀਆਂ ਪਾਰਟਨਰ ਐਪਾਂ",
+ "pt_sub": "ਹਰ ਕਿਸਮ ਦੀ ਦੁਕਾਨ ਲਈ ਐਪਾਂ, ਸਾਡੀ ਟੀਮ ਵੱਲੋਂ",
+ "pt_code": "ਤੁਹਾਡਾ ਰੈਫ਼ਰਲ ਕੋਡ",
+ "ip_mdone": "✅ ਇੰਸਟਾਲ ਹੋ ਗਿਆ — ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ “Finance Pro” ਖੋਲ੍ਹੋ"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -8979,7 +9038,11 @@ I18N.or = {
  "ip_later": "ପରେ",
  "ip_chrome": "Chrome ରେ ଖୋଲିବ — ସେଠାରେ Install ଦବାନ୍ତୁ।",
  "ip_inst": "Passbook ଆପ୍ ଏହି ଫୋନ୍‌ରେ ଆଗରୁ ଅଛି।",
- "ip_open": "📖 Passbook ଆପ୍ ଖୋଲନ୍ତୁ"
+ "ip_open": "📖 Passbook ଆପ୍ ଖୋଲନ୍ତୁ",
+ "pt_h": "ଆମର ପାର୍ଟନର ଆପ୍",
+ "pt_sub": "ସବୁ ପ୍ରକାର ଦୋକାନ ପାଇଁ ଆପ୍, ଆମ ଟିମ୍‌ରୁ",
+ "pt_code": "ଆପଣଙ୍କ ରେଫରାଲ୍ କୋଡ୍",
+ "ip_mdone": "✅ ଇନଷ୍ଟଲ୍ ହେଲା — ହୋମ୍ ସ୍କ୍ରିନରେ “Finance Pro” ଖୋଲନ୍ତୁ"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -9622,7 +9685,11 @@ I18N.ur = {
  "ip_later": "بعد میں",
  "ip_chrome": "Chrome میں کھلے گا — وہاں Install دبائیں۔",
  "ip_inst": "Passbook ایپ اس فون میں پہلے سے ہے۔",
- "ip_open": "📖 Passbook ایپ کھولیں"
+ "ip_open": "📖 Passbook ایپ کھولیں",
+ "pt_h": "ہمارے پارٹنر ایپس",
+ "pt_sub": "ہر قسم کی دکان کے لیے ایپس، ہماری ٹیم کی طرف سے",
+ "pt_code": "آپ کا ریفرل کوڈ",
+ "ip_mdone": "✅ انسٹال ہو گیا — ہوم اسکرین پر “Finance Pro” کھولیں"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -10245,7 +10312,11 @@ I18N.as = {
  "ip_later": "পিছত",
  "ip_t1": "হোম স্ক্ৰীণৰ পৰা পোনপটীয়াকৈ খোলে",
  "ip_t2": "লাইভ বাকী, পেমেণ্ট এলাৰ্ট আৰু ৰচিদ",
- "ip_t3": "আঙুলিৰ ছাপ, মুখ বা PIN লক"
+ "ip_t3": "আঙুলিৰ ছাপ, মুখ বা PIN লক",
+ "pt_h": "আমাৰ পাৰ্টনাৰ এপ",
+ "pt_sub": "সকলো ধৰণৰ দোকানৰ বাবে এপ, আমাৰ দলৰ পৰা",
+ "pt_code": "আপোনাৰ ৰেফাৰেল ক'ড",
+ "ip_mdone": "✅ ইনষ্টল হ'ল — হোম স্ক্ৰীণত “Finance Pro” খোলক"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -10868,7 +10939,11 @@ I18N.ne = {
  "ip_later": "पछि",
  "ip_t1": "होम स्क्रिनबाट सिधै खुल्छ",
  "ip_t2": "लाइभ बाँकी, भुक्तानी अलर्ट र रसिद",
- "ip_t3": "औँठाछाप, अनुहार वा PIN लक"
+ "ip_t3": "औँठाछाप, अनुहार वा PIN लक",
+ "pt_h": "हाम्रा पार्टनर एपहरू",
+ "pt_sub": "हरेक किसिमको पसलका लागि एपहरू, हाम्रो टिमबाट",
+ "pt_code": "तपाईंको रेफरल कोड",
+ "ip_mdone": "✅ इन्स्टल भयो — होम स्क्रिनमा “Finance Pro” खोल्नुहोस्"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -11491,7 +11566,11 @@ I18N.sa = {
  "ip_later": "पश्चात्",
  "ip_t1": "मुखपटलात् साक्षात् उद्घाट्यते",
  "ip_t2": "सद्यः शेषः, देयसूचनाः, पत्राणि च",
- "ip_t3": "अङ्गुलिमुद्रा, मुखं PIN वा तालः"
+ "ip_t3": "अङ्गुलिमुद्रा, मुखं PIN वा तालः",
+ "pt_h": "अस्माकं सहयोगि-अनुप्रयोगाः",
+ "pt_sub": "सर्वप्रकारकाणाम् आपणानां कृते अनुप्रयोगाः, अस्माकं दलात्",
+ "pt_code": "भवतः सन्दर्भ-सङ्केतः",
+ "ip_mdone": "✅ स्थापितम् — मुख्यपटले “Finance Pro” उद्घाटयतु"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -12114,7 +12193,11 @@ I18N.kok = {
  "ip_later": "मागीर",
  "ip_t1": "होम स्क्रीनावयल्यान थेट उगडटा",
  "ip_t2": "लायव्ह बाकी, पेमेंट अलर्ट आनी पावत्यो",
- "ip_t3": "फिंगरप्रिंट, तोंड वा PIN लॉक"
+ "ip_t3": "फिंगरप्रिंट, तोंड वा PIN लॉक",
+ "pt_h": "आमचे पार्टनर ॲप्स",
+ "pt_sub": "दरेक तरेच्या दुकानाखातीर ॲप्स, आमच्या टिमा कडल्यान",
+ "pt_code": "तुमचो रेफरल कोड",
+ "ip_mdone": "✅ इन्स्टॉल जालें — होम स्क्रीनाचेर “Finance Pro” उगडात"
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -12737,7 +12820,11 @@ I18N.mai = {
  "ip_later": "बाद मे",
  "ip_t1": "होम स्क्रीन सँ सोझे खुजैत अछि",
  "ip_t2": "लाइव बकाया, भुगतान अलर्ट आ रसीद",
- "ip_t3": "फिंगरप्रिंट, मुँह वा PIN लॉक"
+ "ip_t3": "फिंगरप्रिंट, मुँह वा PIN लॉक",
+ "pt_h": "हमर पार्टनर ऐप्स",
+ "pt_sub": "सभ प्रकारक दोकानक लेल ऐप्स, हमर टीमसँ",
+ "pt_code": "अहाँक रेफरल कोड",
+ "ip_mdone": "✅ इंस्टॉल भ' गेल — होम स्क्रीनपर “Finance Pro” खोलू"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -13360,7 +13447,11 @@ I18N.doi = {
  "ip_later": "बाद च",
  "ip_t1": "होम स्क्रीन थमां सिद्धा खुलदा ऐ",
  "ip_t2": "लाइव बकाया, भुगतान अलर्ट ते रसीदां",
- "ip_t3": "फिंगरप्रिंट, मुंह जां PIN लॉक"
+ "ip_t3": "फिंगरप्रिंट, मुंह जां PIN लॉक",
+ "pt_h": "साढ़े पार्टनर ऐप्स",
+ "pt_sub": "हर किस्म दी हट्टी आस्तै ऐप्स, साढ़ी टीम पासेआ",
+ "pt_code": "तुंदा रेफरल कोड",
+ "ip_mdone": "✅ इंस्टाल होई गेआ — होम स्क्रीन पर “Finance Pro” खोल्लो"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -13983,7 +14074,11 @@ I18N.sd = {
  "ip_later": "پوءِ",
  "ip_t1": "هوم اسڪرين تان سڌو کلي ٿو",
  "ip_t2": "لائيو بقايا، ادائگي الرٽ ۽ رسيدون",
- "ip_t3": "آڱر جو نشان، چهرو يا PIN لاڪ"
+ "ip_t3": "آڱر جو نشان، چهرو يا PIN لاڪ",
+ "pt_h": "اسان جا پارٽنر ايپس",
+ "pt_sub": "هر قسم جي دڪان لاءِ ايپس، اسان جي ٽيم پاران",
+ "pt_code": "توهان جو ريفرل ڪوڊ",
+ "ip_mdone": "✅ انسٽال ٿي وئي — هوم اسڪرين تي “Finance Pro” کوليو"
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -14549,7 +14644,11 @@ I18N.ks = {
  "ip_t3": "فنگر پرنٹ، بُتھ یا PIN لاک",
  "cw_ann": "{0}: نوو اعلان",
  "cw_paid": "{0}: {1} رۄپیہ ادائیگی درج",
- "cw_vo": "{0}, {1}: {2} رۄپیہ بقایا"
+ "cw_vo": "{0}, {1}: {2} رۄپیہ بقایا",
+ "pt_h": "سٲنۍ پارٹنر ایپس",
+ "pt_sub": "ہر قسمٕچہِ دُکانہِ خٲطرٕ ایپس، سٲنِس ٹیمہٕ پؠٹھٕ",
+ "pt_code": "تُہُند ریفرل کوڈ",
+ "ip_mdone": "✅ انسٹال گیہِ — ہوم اسکرینس پیٹھ کھولِو “Finance Pro”"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -15113,7 +15212,11 @@ I18N.mni = {
  "ip_t3": "খুৎমপান, মমৈ নত্ত্রগা PIN লক",
  "cw_ann": "{0}: অনৌবা খংহনবা",
  "cw_paid": "{0}: {1} রুপী পীখ্রে",
- "cw_vo": "{0}, {1}: {2} রুপী বাকি"
+ "cw_vo": "{0}, {1}: {2} রুপী বাকি",
+ "pt_h": "ঐখোয়গী পার্টনর এপশিং",
+ "pt_sub": "দুকান খুদিংমক্কী এপশিং, ঐখোয়গী টীমদগী",
+ "pt_code": "নহাক্কী রেফরেল কোড",
+ "ip_mdone": "✅ ইনস্তল তৌরে — হোম স্ক্রিনদা “Finance Pro” হাংদোকপিযু"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -15677,7 +15780,11 @@ I18N.sat = {
  "ip_t3": "ᱠᱟᱹᱴᱩᱵ ᱪᱤᱱᱦᱟᱹ, ᱢᱩᱬᱦᱟᱹᱛ ᱥᱮ PIN ᱞᱚᱠ",
  "cw_ann": "{0}: ᱱᱟᱶᱟ ᱥᱩᱪᱱᱟ",
  "cw_paid": "{0}: {1} ᱴᱟᱠᱟ ᱮᱢ ᱮᱱᱟ",
- "cw_vo": "{0}, {1}: {2} ᱴᱟᱠᱟ ᱵᱟᱠᱤ"
+ "cw_vo": "{0}, {1}: {2} ᱴᱟᱠᱟ ᱵᱟᱠᱤ",
+ "pt_h": "ᱟᱵᱚᱣᱟᱜ ᱯᱟᱨᱴᱱᱟᱨ ᱮᱯ ᱠᱚ",
+ "pt_sub": "ᱡᱚᱛᱚ ᱞᱮᱠᱟᱱ ᱫᱩᱠᱟᱹᱱ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱠᱚ, ᱟᱵᱚᱣᱟᱜ ᱴᱤᱢ ᱠᱷᱚᱱ",
+ "pt_code": "ᱟᱢᱟᱜ ᱨᱮᱯᱷᱟᱨᱟᱞ ᱠᱳᱰ",
+ "ip_mdone": "✅ ᱤᱱᱥᱴᱚᱞ ᱮᱱᱟ — ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱨᱮ “Finance Pro” ᱡᱷᱤᱡᱽ ᱢᱮ"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -16241,7 +16348,11 @@ I18N.brx = {
  "ip_t3": "आसिनि चिन, मुखाङ एबा PIN लक",
  "cw_ann": "{0}: गोदान सोदोब",
  "cw_paid": "{0}: {1} रां होनाय लिरनाय",
- "cw_vo": "{0}, {1}: {2} रां बाकि"
+ "cw_vo": "{0}, {1}: {2} रां बाकि",
+ "pt_h": "जोंनि पार्टनार एपफोर",
+ "pt_sub": "गासै रोखोमनि दुखाननि थाखाय एपफोर, जोंनि टिमनिफ्राय",
+ "pt_code": "नोंथांनि रेफारेल कोड",
+ "ip_mdone": "✅ इनस्टल जाबाय — होम स्क्रिनआव “Finance Pro” खेव"
 };
 // </i18n-packs>
 
@@ -16841,6 +16952,8 @@ function renderSettings() {
   $('s-theme').innerHTML = Object.keys(THEME_SW).map(k => `<button type="button" class="sw${(c.theme || 'emerald') === k ? ' on' : ''}" data-th="${k}" style="background:${THEME_SW[k]}" aria-label="${k}"></button>`).join('');
   const R = collAll(), all = R.all, act = R.agg.act;
   $('s-info').innerHTML = clInfoHtml(c, all, act);
+  try { ptnPaint(); } catch (e) {}
+  try { psPaint(); } catch (e) {}   // భాష మార్చగానే 📖 Passbook కార్డ్ కూడా అదే భాషలో
 }
 function saveCfgField(el) {
   const k = el.dataset.cfg; let v = el.value;
@@ -19039,7 +19152,7 @@ async function clLogout() {
   if (LV.es) { LV.es.close(); LV.es = null; }
   const key = lvTkKey('agent', c); LV.tok[key] = null; lvLS.set(key, null); lvLS.set(clSK(), null); lvLS.set('dfp_last', null);
   for (const k of ['dfp_gd_tk', 'dfp_gd_ids', 'dfp_gd_no', 'dfp_dr_at', 'dfp_dr_h', 'dfp_dr_dt']) lvLS.set(k, null);   // ఈ ఫోన్‌లో తర్వాత లాగిన్ అయ్యే వేరే ఏజెంట్‌కు ఈ Drive వివరాలు వెళ్లకూడదు
-  try { crdPrevent(); sessionStorage.setItem('dfp_lo', '1'); sessionStorage.removeItem('dfp_unl'); } catch (e) {}
+  try { crdPrevent(); sessionStorage.setItem('dfp_lo', '1'); sessionStorage.removeItem('dfp_unl'); localStorage.removeItem('ptn_me'); } catch (e) {}
   try { await DB.replaceAll({}); } catch (e) {}
   location.reload();
 }
@@ -19185,7 +19298,10 @@ async function saveAgent() {
     busy(false); $('a-pin1').value = ''; $('a-pin2').value = '';
   }
   a.t = (old && old.t) || Date.now(); a.u = Date.now();
+  const ptnNew = !wasOK || !!acc;   // 🤝 కొత్త రిజిస్ట్రేషన్ (మొదటి ప్రొఫైల్ / కొత్త ఖాతా)
+  if (old && old.ref) a.ref = old.ref; else if (ptnNew) { const r = ptnRefIn(a); if (r) a.ref = r; }
   DB.put('agent', a); regPost(a); hdrPaint();
+  if (ptnNew && a.ref) ptnRefDone();
   if (acc) { clSession(acc.c, acc.email, acc.t, { pin: 1 }); clLoad(); clMarkAll(); lvStart(); clStart(); crdStore(a.ph, p1); try { syKick(); } catch (e) {} if (wantLock) lkEnroll().catch(() => {}); }
   else { toast(tt('ag_saved')); if (lvOn() && old && phone10(old.ph) !== a.ph) clDirPut(a.ph).catch(() => {}); }
   if (!wasOK) switchTab(homeTab()); else fillAgentForm();
@@ -20874,6 +20990,7 @@ function adPaint() {
 function adSettings() { try { psPaint(); } catch (e) {} const el = $('s-ads'); if (!el) return; const L = adActive('agent'); el.hidden = !L.length; el.innerHTML = L.length ? `<h2>🧩 ${tt('ad_apps')}</h2>` + L.map(a => adCard(a, 'settings')).join('') : ''; }
 function adCust() {   // కస్టమర్ పాస్‌బుక్ / వాలెట్ కింద (పేజీ మళ్లీ గీసినా మారదు)
   try { psCust(); } catch (e) {}
+  try { setTimeout(ptnPbFoot, 0); } catch (e) {}   // 🤝 Our Partners (ప్రకటన తర్వాత)
   if (document.getElementById('ad-pb')) return; const d = document.createElement('div'); d.id = 'ad-pb'; d.className = 'wrap'; document.body.appendChild(d); d.innerHTML = adSlot('customer', document.getElementById('cuh') ? 'wallet' : 'passbook');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-adx]'); if (!b) return; e.preventDefault(); const m = adHidden(); m[b.dataset.adx] = Date.now() + 7 * 864e5; lvLS.set('dfp_ad_x', m); const s = b.closest('.adslot') || b.closest('.adc'); if (s) s.remove(); });
@@ -21077,6 +21194,7 @@ async function ipInstalled() { try { if (!navigator.getInstalledRelatedApps) ret
 function ipIntent(inst) {   // అదే పేజీ Chrome లో (+ inst=1 → అక్కడ తెరవగానే ఇన్‌స్టాల్ పాపప్)
   const m = location.hash.match(/^#(lv|pb)=(.*)$/), q = new URLSearchParams(location.search);
   if (m) q.set(m[1], m[2]); if (inst) q.set('inst', '1');
+  try { const rf = typeof ptnRefIn === 'function' && !isPbView() ? ptnRefIn() : ''; if (rf && !q.has('ref')) q.set('ref', rf); } catch (e) {}
   const qs = q.toString(), path = location.host + location.pathname + (qs ? '?' + qs : '');
   return 'intent://' + path + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
 }
@@ -21097,7 +21215,7 @@ async function ipShow(force) {
   const g = $('ip-go');
   if (g && g.tagName === 'BUTTON') g.onclick = async () => {
     const ev = ipBip(); if (!ev) return; if (pb) CU.bip = null; else AGI.bip = null;
-    try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === 'accepted') { IP.inst = true; toast('✅ ' + esc(tt('ci_done'))); } } catch (e) {}
+    try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === 'accepted') { IP.inst = true; toast(esc(tt(pb ? 'ci_done' : 'ip_mdone'))); } } catch (e) {}
     closeModal(); try { cuPaintInstall(); agInstPaint(); } catch (e) {}
   };
   $('ip-x').onclick = () => { cuLS.set('dfp_ip_off', Date.now() + 2 * 864e5); closeModal(); };
@@ -21151,6 +21269,110 @@ function voPre() { try { const p = voPlan(LANG); window.TT_OVR = p.re || ''; } c
 try { if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } catch (e) {}
 document.addEventListener('change', e => { if (e.target && e.target.id === 'cu-lang') { lvLS.set('dfp_pb_lg', e.target.value); location.reload(); } });
 // </v41>
+// <v43ptn> 🤝 మా పార్ట్‌నర్ యాప్స్ — మీ "Our Partners kit" (partners.js) Main యాప్‌లో:
+//   • సెట్టింగ్స్‌లో 5 యాప్స్ కార్డ్ (ఏ యాప్ నొక్కినా లిస్ట్ షీట్ తెరిచి ఆ యాప్ దగ్గరకు)
+//   • రిఫరల్ కోడ్ ఏజెంట్ ప్రొఫైల్ (పేరు + మొబైల్) నుంచి ఆటోమేటిక్ — ఫారమ్ అడగదు
+//   • కొత్త రిజిస్ట్రేషన్‌లో ఎవరి కోడ్‌తో వచ్చారో agent.ref గా సేవ్ (క్లౌడ్ బ్యాకప్ + రిజిస్ట్రీ వెబ్‌హుక్‌కు కూడా)
+//   • ఫోన్ Back = షీట్ మూసివేత (యాప్ బయటకు వెళ్లదు) · ఇన్‌స్టాల్ = యాప్ సొంత పాపప్ (WhatsApp లోపల తెరిచినా Chrome కు కోడ్‌తో సహా)
+// partners.js ఫైల్ index.html పక్కనే (Main repo) ఉండాలి. లేకపోతే / నెట్ లేకపోతే కార్డ్ కనిపించదు — యాప్ మిగతాదంతా మామూలే.
+// Passbook (కస్టమర్) యాప్‌లో ఇది లోడ్ కాదు. partners.js ఫైల్‌ను మార్చకుండా వాడుతాం (అన్ని యాప్స్‌లో ఒకే ఫైల్).
+const PTN = { st: 0, q: [], back: 0, after: null, own: 0 };   // st: 0 లోడ్ కాలేదు · 1 లోడ్ అవుతోంది · 2 సిద్ధం · 3 దొరకలేదు
+const ptnOn = () => window.DFP_SITE !== 'pb' && !isPbView();   // ఏజెంట్ (కోడ్, సెట్టింగ్స్ కార్డ్)
+// v4.4: "Our Partners" వరుస (అన్ని యాప్స్ ఒకేసారి, స్క్రోల్ లేదు) — Main యాప్ (వసూలు / చిట్టి / అప్పులు కింద) + Passbook యాప్ (నా పాస్‌బుక్‌లు + ప్రతి పాస్‌బుక్ కింద)
+function ptnFlush(ok) { const q = PTN.q; PTN.q = []; q.forEach(f => { try { f(ok); } catch (e) {} }); }
+function ptnLoad(cb) {
+  if (window.Partners) { PTN.st = 2; if (cb) cb(true); return; }
+  if (cb) PTN.q.push(cb);
+  if (PTN.st === 1) return;
+  PTN.st = 1;
+  const s = document.createElement('script');
+  s.src = 'partners.js'; s.async = true; s.setAttribute('data-app', 'finance');   // data-fab లేదు: యాప్ సెట్టింగ్స్‌లోనే బటన్ (కింద 🎙️ బటన్‌తో ఢీకొనదు)
+  s.onload = () => { PTN.st = window.Partners ? 2 : 3; if (PTN.st === 2) { try { Partners.lang(LANG); } catch (e) {} ptnUser(); } ptnFlush(PTN.st === 2); ptnPaint(); };
+  s.onerror = () => { PTN.st = 3; s.remove(); ptnFlush(false); ptnPaint(); };
+  document.body.appendChild(s);
+}
+// ఏజెంట్ ప్రొఫైల్ పేరు + మొబైల్ → కోడ్ (Susheel, 9030118003 → SUS8003). పేరులో ఇంగ్లీష్ అక్షరాలు లేకపోతే (ఉదా: తెలుగు పేరు)
+// "XXX8003" లాంటి కోడ్ రాకుండా కిట్ ఒక్కసారి ఇంగ్లీష్ పేరు అడుగుతుంది — అన్ని యాప్స్‌లో ఒకే కోడ్ రావడానికి
+function ptnUser(a) {
+  if (!window.Partners || !ptnOn()) return;   // కస్టమర్ పాస్‌బుక్‌లో ఏజెంట్ కోడ్ వద్దు
+  a = a || DB.get('agent') || {};
+  const ph = phone10(a.ph), nm = String(a.name || '').trim(), lat = nm.normalize('NFD').replace(/[^A-Za-z]/g, '').length;
+  if (ph.length === 10 && lat >= 3) { try { Partners.setUser({ name: nm, phone: ph }); } catch (e) {} return; }
+  try { const me = JSON.parse(localStorage.getItem('ptn_me') || 'null'); if (me && ph.length === 10 && me.phone !== ph) localStorage.removeItem('ptn_me'); } catch (e) {}   // వేరే ఏజెంట్ కోడ్ కనిపించకూడదు
+}
+function ptnRefIn(a) {   // కొత్త రిజిస్ట్రేషన్: ఈ ఫోన్‌ను తీసుకొచ్చిన లింక్‌లోని కోడ్ (తన సొంత కోడ్ అయితే వద్దు)
+  try {
+    if (window.Partners) { ptnUser(a); return String(Partners.refIn() || ''); }
+    const o = JSON.parse(localStorage.getItem('ptn_ref') || 'null');   // partners.js ఇంకా లోడ్ కాకపోయినా అదే స్టోరేజ్ నుంచి
+    return o && o.c ? String(o.c).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12) : '';
+  } catch (e) { return ''; }
+}
+function ptnRefDone() { try { if (window.Partners) Partners.refDone(); else localStorage.removeItem('ptn_ref'); } catch (e) {} }
+function ptnPaint() {   // సెట్టింగ్స్ కార్డ్: 5 యాప్స్ (ఈ యాప్ ముందు) + మీ కోడ్
+  const el = $('s-ptn'); if (!el) return;
+  const L = window.Partners && Array.isArray(Partners.list) ? Partners.list : [];
+  el.hidden = !L.length || !ptnOn(); if (el.hidden) return;
+  try { Partners.lang(LANG); } catch (e) {}
+  ptnUser();
+  let code = ''; try { code = Partners.myCode() || ''; } catch (e) {}
+  const all = L.filter(p => p.id === 'finance').concat(L.filter(p => p.id !== 'finance'));
+  $('s-ptn-row').innerHTML = all.map(p => `<button type="button" class="ptn-tile" data-ptn-go="${esc(p.id)}" style="--pc:${/^#[0-9a-f]{3,8}$/i.test(String(p.c)) ? p.c : 'var(--p)'}">` +
+    `<span class="ptn-ic" aria-hidden="true">${esc(p.ic)}</span><span class="ptn-nm" dir="ltr">${esc(p.n)}</span>${p.id === 'finance' ? '<i class="ptn-me" aria-hidden="true">✓</i>' : ''}</button>`).join('');
+  $('s-ptn-code').innerHTML = code ? `🎁 ${esc(tt('pt_code'))}: <b dir="ltr">${esc(code)}</b>` : '';
+}
+function ptnOpen(id) {
+  ptnLoad(ok => {
+    if (!ok || !window.Partners) { toast(tt('li_net'), false); return; }
+    if (document.getElementById('ptnk-sheet')) return;
+    try { Partners.lang(LANG); } catch (e) {}
+    ptnUser();
+    Partners.open();
+    const sh = document.getElementById('ptnk-sheet'); if (!sh) return;
+    try { history.pushState({ ptn: 1 }, ''); } catch (e) {}   // ఫోన్ Back → షీట్ మాత్రమే మూసుకుంటుంది
+    const c = id && sh.querySelector('.ptnk-card[data-ptn="' + String(id).replace(/[^a-z0-9_-]/gi, '') + '"]');
+    if (c) { c.classList.add('ptn-hl'); requestAnimationFrame(() => { try { c.scrollIntoView({ block: 'center' }); } catch (e) {} }); }
+  });
+}
+function ptnClose(then) {   // షీట్ మూసి మన history ఎంట్రీ తీసేసి, తర్వాత then()
+  const s = document.getElementById('ptnk-sheet'); if (s && s.parentNode) { PTN.own = 1; s.remove(); }
+  if (history.state && history.state.ptn) { PTN.after = then || null; PTN.back = Date.now(); try { history.back(); } catch (e) { PTN.back = 0; PTN.after = null; if (then) then(); } }
+  else if (then) then();
+}
+window.addEventListener('popstate', () => {
+  if (PTN.back && Date.now() - PTN.back < 1500) { PTN.back = 0; const f = PTN.after; PTN.after = null; if (f) setTimeout(f, 0); return; }
+  PTN.back = 0;
+  const s = document.getElementById('ptnk-sheet'); if (s && s.parentNode) { PTN.own = 1; s.remove(); }
+});
+// కిట్ సొంత ✕ / బయట నొక్కడం / Esc తో మూసినప్పుడు: మన history ఎంట్రీ కూడా తీసేయాలి (లేకపోతే తర్వాతి Back ఏమీ చేయదు)
+new MutationObserver(ms => {
+  for (const m of ms) for (const n of m.removedNodes) {
+    if (n.id !== 'ptnk-sheet') continue;
+    if (PTN.own) { PTN.own = 0; continue; }
+    if (!document.getElementById('ptnk-sheet') && history.state && history.state.ptn) { PTN.back = Date.now(); PTN.after = null; try { history.back(); } catch (e) { PTN.back = 0; } }
+  }
+}).observe(document.body, { childList: true });
+// 📲 ఇన్‌స్టాల్ (షీట్‌లో "ఈ యాప్" / ?install=1 లింక్ చిప్): Chrome సిద్ధంగా ఉంటే ఒక్క నొక్కు; లేకపోతే యాప్ సొంత పాపప్
+// (WhatsApp / ఇతర యాప్ లోపల → Chrome లో తెరిచే బటన్, iPhone → స్టెప్స్, ఇప్పటికే ఇన్‌స్టాల్ → యాప్ తెరవండి)
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#ptnk-sheet [data-k="inst"], #ptnk-chip [data-k="i"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const inSheet = !!b.closest('#ptnk-sheet'), ev = AGI.bip;
+  if (!ev) { if (inSheet) ptnClose(() => ipShow(true)); else ipShow(true); return; }
+  AGI.bip = null; if (inSheet) ptnClose();
+  let p; try { p = Promise.resolve(ev.prompt()); } catch (x) { p = Promise.reject(x); }
+  p.then(() => ev.userChoice).then(r => { if (r && r.outcome === 'accepted') { IP.inst = true; toast(esc(tt('ip_mdone'))); } })
+    .catch(() => setTimeout(() => ipShow(true), 350)).then(() => { try { agInstPaint(); } catch (x) {} });
+}, true);
+document.addEventListener('click', e => { const b = e.target.closest('[data-ptn-go]'); if (!b || b.closest('#ptnk-sheet')) return; e.preventDefault(); ptnOpen(b.dataset.ptnGo || ''); });
+window.addEventListener('online', () => { if (PTN.st === 3) { PTN.st = 0; ptnLoad(); } });
+function ptnPbFoot() {   // Passbook: పేజీ కింద (మళ్లీ గీసినా పోదు)
+  if (document.getElementById('ptn-pbf')) return;
+  const d = document.createElement('div'); d.id = 'ptn-pbf'; d.className = 'wrap'; d.setAttribute('data-ptnk-strip', '');
+  const ad = document.getElementById('ad-pb'); if (ad && ad.parentNode) ad.parentNode.insertBefore(d, ad.nextSibling); else document.body.appendChild(d);
+  ptnLoad();
+}
+setTimeout(() => ptnLoad(), 900);   // యాప్ తెరవడం నెమ్మది కాకుండా — మొదటి స్క్రీన్ వచ్చాక   // యాప్ తెరవడం నెమ్మది కాకుండా — మొదటి స్క్రీన్ వచ్చాక
+// </v43ptn>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
