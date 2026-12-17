@@ -515,6 +515,22 @@ body.noscroll #ptnk-chip{display:none!important}
 .ptn-ft,#ptn-pbf{margin-top:6px}.ptn-ft{margin-bottom:76px}.ptn-ft .ptnk-st-h,#ptn-pbf .ptnk-st-h{color:var(--p)}
 .ptn-ft:empty,#ptn-pbf:empty{display:none}
 </style>
+<style id="v46-css">
+#li-vm.seg{background:rgba(0,0,0,.14)}#li-vm.seg button:not(.on){color:#fff;background:transparent;border-color:transparent}
+.infobox{background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;font-weight:600;margin-bottom:10px}
+#t-set .card{scroll-margin-top:72px}
+#t-set .card.acc{padding-top:0}
+#t-set .card.acc:not(.acc-open){padding-bottom:0}
+#t-set .card.acc:not(.acc-open)>:not(.acc-hd){display:none!important}
+#t-set .card.acc>.acc-hd{cursor:pointer;position:relative;margin:0 -14px;padding:15px 44px 15px 14px;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#t-set .card.acc>h2.acc-hd{display:block;border-bottom:0;margin-bottom:0}
+#t-set .card.acc-open>.acc-hd{margin-bottom:10px;border-bottom:1.5px solid var(--pl);border-radius:12px 12px 0 0}
+#t-set .card.acc>.acc-hd:active{background:var(--pl)}
+#t-set .card.acc>.acc-hd:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
+#t-set .card.acc>.acc-hd::after{content:'';position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-75%) rotate(45deg);opacity:.55;transition:transform .2s}
+#t-set .card.acc-open>.acc-hd::after{transform:translateY(-25%) rotate(-135deg)}
+#t-set .card.acc>.acc-hd[data-badge]:not([data-badge=""])::before{content:attr(data-badge);position:absolute;right:38px;top:50%;transform:translateY(-50%);font-size:14px;line-height:1}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
@@ -709,12 +725,12 @@ body.noscroll #ptnk-chip{display:none!important}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.5 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.7 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
         <h2 data-i18n="fb_h">☁️ Firebase (cloud)</h2>
-        <div class="kv"><div class="row"><span id="s-lvst"></span></div></div>
+        <div class="kv"><div class="row"><span id="s-lvst"></span></div><div class="row"><span id="s-gdst"></span></div></div>
       <button type="button" class="btn btn-sec full mt8" id="s-lvrules" data-i18n="lv_rules">📋 Copy Firebase rules</button>
       <details class="adv" id="s-lvadv"><summary data-i18n="lv_adv">⚙️ Advanced: Firebase project / sync password</summary>
       <div class="note left" data-i18n="lv_help"></div>
@@ -1838,7 +1854,19 @@ const I18N = {
     pt_h: 'మా పార్ట్‌నర్ యాప్స్',
     pt_sub: 'ప్రతి రకం షాపుకు యాప్స్, మా టీమ్ నుండి',
     pt_code: 'మీ రిఫరల్ కోడ్',
-    ip_mdone: '✅ ఇన్‌స్టాల్ అయింది — హోమ్ స్క్రీన్‌లో “Finance Pro” తెరవండి'
+    ip_mdone: '✅ ఇన్‌స్టాల్ అయింది — హోమ్ స్క్రీన్‌లో “Finance Pro” తెరవండి',
+    cl_bk_hold: '⏳ ఫోన్‌లో భద్రం · త్వరలో క్లౌడ్‌కు',
+    cl_hold_box: '☁️ క్లౌడ్ బ్యాకప్ దానంతట అదే మళ్లీ మొదలవుతుంది. మీ డేటా ఈ ఫోన్‌లో భద్రంగా ఉంది — యాప్ డేటా క్లియర్ చేయవద్దు.',
+    cl_retry: '🔄 మళ్లీ ప్రయత్నించండి',
+    cl_hold_login: '✅ లాగిన్ అయింది. క్లౌడ్ కనెక్ట్ కాగానే మీ డేటా దానంతట అదే వస్తుంది.',
+    rp_locked: '⚠️ ఇతర ఏజెంట్ల బ్యాకప్ ఆగిపోయింది: మీ Firebase rules మీ ఒక్క ఖాతాకే అనుమతిస్తున్నాయి. “కొత్త rules కాపీ” నొక్కి → Firebase console → Realtime Database → Rules → పాత టెక్స్ట్ తీసేసి → పేస్ట్ → Publish. ఒక్కసారే — తర్వాత ప్రతి ఏజెంట్‌కు ఆటోమేటిక్‌గా సింక్ అవుతుంది.',
+    rp_copy: '📋 కొత్త rules కాపీ',
+    rp_copied: '✅ కొత్త rules కాపీ అయ్యాయి. Firebase console → Realtime Database → Rules → పాత టెక్స్ట్ తీసేసి → పేస్ట్ → Publish.',
+    lv_st_rules: '🔒 Firebase rules ఈ ఖాతాను ఆపుతున్నాయి. యాప్ యజమాని కొత్త rules ఒక్కసారి Publish చేయాలి (Setup & tools → 📋 Copy Firebase rules).',
+    gd_st_ok: '✅ Google Drive: సిద్ధం — ప్రతి ఏజెంట్ ఒక్కసారి “Allow” నొక్కితే చాలు',
+    gd_st_nocfg: '⚪ Google Drive: సెటప్ కాలేదు (మెయిన్ repo లో app-config.json లేదు)',
+    gd_st_px: '⚠️ Google Drive: drive-proxy చేరడం లేదు — Apps Script → Deploy → Manage deployments → Who has access: Anyone',
+    gd_st_wait: '⏳ Google Drive: చూస్తోంది…'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -2557,7 +2585,19 @@ const I18N = {
     pt_h: 'Our partner apps',
     pt_sub: 'Apps from our team for every kind of shop',
     pt_code: 'Your referral code',
-    ip_mdone: '✅ Installed — open “Finance Pro” from your home screen'
+    ip_mdone: '✅ Installed — open “Finance Pro” from your home screen',
+    cl_bk_hold: '⏳ Safe on this phone · cloud soon',
+    cl_hold_box: '☁️ Cloud backup will resume by itself. Your data is safe on this phone — please don\'t clear the app\'s data.',
+    cl_retry: '🔄 Try again',
+    cl_hold_login: '✅ Logged in. Your saved data will appear by itself as soon as the cloud connects.',
+    rp_locked: '⚠️ Other agents can\'t back up: your Firebase rules allow only your own account. Tap “Copy new rules” → Firebase console → Realtime Database → Rules → delete the old text → paste → Publish. One time only — then every agent syncs automatically.',
+    rp_copy: '📋 Copy new rules',
+    rp_copied: '✅ New rules copied. Firebase console → Realtime Database → Rules → delete the old text → paste → Publish.',
+    lv_st_rules: '🔒 Firebase rules are blocking this account. The app owner must publish the new rules once (Setup & tools → 📋 Copy Firebase rules).',
+    gd_st_ok: '✅ Google Drive: ready — each agent taps “Allow” once',
+    gd_st_nocfg: '⚪ Google Drive: not set up (app-config.json missing in the main repo)',
+    gd_st_px: '⚠️ Google Drive: drive-proxy not reachable — Apps Script → Deploy → Manage deployments → Who has access: Anyone',
+    gd_st_wait: '⏳ Google Drive: checking…'
   }
 };
 // <i18n-packs>
@@ -3486,7 +3526,15 @@ I18N.hi = {
  "pt_h": "हमारे पार्टनर ऐप्स",
  "pt_sub": "हर तरह की दुकान के लिए ऐप्स, हमारी टीम से",
  "pt_code": "आपका रेफ़रल कोड",
- "ip_mdone": "✅ इंस्टॉल हो गया — होम स्क्रीन पर “Finance Pro” खोलें"
+ "ip_mdone": "✅ इंस्टॉल हो गया — होम स्क्रीन पर “Finance Pro” खोलें",
+ "cl_bk_hold": "⏳ जल्द अपलोड होगा — इस फ़ोन में सुरक्षित है",
+ "cl_hold_box": "☁️ क्लाउड बैकअप अपने-आप फिर शुरू होगा। आपका डेटा इस फ़ोन में सुरक्षित है — ऐप का डेटा क्लियर न करें।",
+ "cl_retry": "🔄 फिर कोशिश करें",
+ "cl_hold_login": "✅ लॉगिन हो गया। क्लाउड जुड़ते ही आपका डेटा अपने-आप आ जाएगा।",
+ "rp_locked": "⚠️ दूसरे एजेंटों का बैकअप रुका है: आपके Firebase rules सिर्फ़ आपके खाते को अनुमति देते हैं। “नए rules कॉपी” दबाएँ → Firebase console → Realtime Database → Rules → पुराना टेक्स्ट हटाएँ → पेस्ट → Publish। सिर्फ़ एक बार — फिर हर एजेंट अपने-आप सिंक होगा।",
+ "rp_copy": "📋 नए rules कॉपी",
+ "rp_copied": "✅ नए rules कॉपी हो गए। Firebase console → Realtime Database → Rules → पुराना टेक्स्ट हटाएँ → पेस्ट → Publish।",
+ "lv_st_rules": "🔒 Firebase rules इस खाते को रोक रहे हैं। ऐप मालिक को नए rules एक बार Publish करने होंगे।"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -4221,7 +4269,11 @@ I18N.mr = {
  "pt_h": "आमचे पार्टनर ॲप्स",
  "pt_sub": "प्रत्येक प्रकारच्या दुकानासाठी ॲप्स, आमच्या टीमकडून",
  "pt_code": "तुमचा रेफरल कोड",
- "ip_mdone": "✅ इन्स्टॉल झाले — होम स्क्रीनवर “Finance Pro” उघडा"
+ "ip_mdone": "✅ इन्स्टॉल झाले — होम स्क्रीनवर “Finance Pro” उघडा",
+ "cl_bk_hold": "⏳ लवकरच अपलोड होईल — या फोनमध्ये सुरक्षित आहे",
+ "cl_hold_box": "☁️ क्लाउड बॅकअप आपोआप पुन्हा सुरू होईल. तुमचा डेटा या फोनमध्ये सुरक्षित आहे — ॲपचा डेटा क्लिअर करू नका.",
+ "cl_retry": "🔄 पुन्हा प्रयत्न करा",
+ "cl_hold_login": "✅ लॉगिन झाले. क्लाउड जोडले जाताच तुमचा डेटा आपोआप येईल."
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -4956,7 +5008,11 @@ I18N.ta = {
  "pt_h": "எங்கள் பார்ட்னர் ஆப்கள்",
  "pt_sub": "எல்லா வகைக் கடைகளுக்கும் ஆப்கள், எங்கள் குழுவிடமிருந்து",
  "pt_code": "உங்கள் ரெஃபரல் குறியீடு",
- "ip_mdone": "✅ நிறுவப்பட்டது — முகப்புத் திரையில் “Finance Pro” திறங்கள்"
+ "ip_mdone": "✅ நிறுவப்பட்டது — முகப்புத் திரையில் “Finance Pro” திறங்கள்",
+ "cl_bk_hold": "⏳ விரைவில் பதிவேறும் — இந்த ஃபோனில் பாதுகாப்பாக உள்ளது",
+ "cl_hold_box": "☁️ கிளவுட் காப்புப்பிரதி தானாகவே மீண்டும் தொடங்கும். உங்கள் தரவு இந்த ஃபோனில் பாதுகாப்பாக உள்ளது — ஆப் தரவை அழிக்க வேண்டாம்.",
+ "cl_retry": "🔄 மீண்டும் முயலுங்கள்",
+ "cl_hold_login": "✅ உள்நுழைந்தது. கிளவுட் இணைந்தவுடன் உங்கள் தரவு தானாக வரும்."
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5691,7 +5747,11 @@ I18N.kn = {
  "pt_h": "ನಮ್ಮ ಪಾರ್ಟ್ನರ್ ಆ್ಯಪ್‌ಗಳು",
  "pt_sub": "ಎಲ್ಲಾ ರೀತಿಯ ಅಂಗಡಿಗಳಿಗೆ ಆ್ಯಪ್‌ಗಳು, ನಮ್ಮ ತಂಡದಿಂದ",
  "pt_code": "ನಿಮ್ಮ ರೆಫರಲ್ ಕೋಡ್",
- "ip_mdone": "✅ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು — ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ “Finance Pro” ತೆರೆಯಿರಿ"
+ "ip_mdone": "✅ ಇನ್‌ಸ್ಟಾಲ್ ಆಯಿತು — ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ “Finance Pro” ತೆರೆಯಿರಿ",
+ "cl_bk_hold": "⏳ ಶೀಘ್ರದಲ್ಲೇ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತದೆ — ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ",
+ "cl_hold_box": "☁️ ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್ ತಾನಾಗಿಯೇ ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ. ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿದೆ — ಆ್ಯಪ್ ಡೇಟಾ ಕ್ಲಿಯರ್ ಮಾಡಬೇಡಿ.",
+ "cl_retry": "🔄 ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+ "cl_hold_login": "✅ ಲಾಗಿನ್ ಆಯಿತು. ಕ್ಲೌಡ್ ಸಂಪರ್ಕವಾದ ತಕ್ಷಣ ನಿಮ್ಮ ಡೇಟಾ ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ."
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -6426,7 +6486,11 @@ I18N.ml = {
  "pt_h": "ഞങ്ങളുടെ പാർട്ണർ ആപ്പുകൾ",
  "pt_sub": "എല്ലാതരം കടകൾക്കുമുള്ള ആപ്പുകൾ, ഞങ്ങളുടെ ടീമിൽ നിന്ന്",
  "pt_code": "നിങ്ങളുടെ റഫറൽ കോഡ്",
- "ip_mdone": "✅ ഇൻസ്റ്റാൾ ചെയ്തു — ഹോം സ്ക്രീനിൽ “Finance Pro” തുറക്കുക"
+ "ip_mdone": "✅ ഇൻസ്റ്റാൾ ചെയ്തു — ഹോം സ്ക്രീനിൽ “Finance Pro” തുറക്കുക",
+ "cl_bk_hold": "⏳ ഉടൻ അപ്‌ലോഡ് ആകും — ഈ ഫോണിൽ സുരക്ഷിതം",
+ "cl_hold_box": "☁️ ക്ലൗഡ് ബാക്കപ്പ് സ്വയം വീണ്ടും തുടങ്ങും. നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ സുരക്ഷിതമാണ് — ആപ്പ് ഡാറ്റ ക്ലിയർ ചെയ്യരുത്.",
+ "cl_retry": "🔄 വീണ്ടും ശ്രമിക്കുക",
+ "cl_hold_login": "✅ ലോഗിൻ ചെയ്തു. ക്ലൗഡ് കണക്റ്റ് ആയാലുടൻ നിങ്ങളുടെ ഡാറ്റ സ്വയം വരും."
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -7087,7 +7151,11 @@ I18N.bn = {
  "pt_h": "আমাদের পার্টনার অ্যাপ",
  "pt_sub": "সব ধরনের দোকানের জন্য অ্যাপ, আমাদের টিম থেকে",
  "pt_code": "আপনার রেফারেল কোড",
- "ip_mdone": "✅ ইনস্টল হয়েছে — হোম স্ক্রিনে “Finance Pro” খুলুন"
+ "ip_mdone": "✅ ইনস্টল হয়েছে — হোম স্ক্রিনে “Finance Pro” খুলুন",
+ "cl_bk_hold": "⏳ শিগগির আপলোড হবে — এই ফোনে নিরাপদ",
+ "cl_hold_box": "☁️ ক্লাউড ব্যাকআপ নিজে থেকেই আবার শুরু হবে। আপনার ডেটা এই ফোনে নিরাপদ — অ্যাপের ডেটা ক্লিয়ার করবেন না।",
+ "cl_retry": "🔄 আবার চেষ্টা করুন",
+ "cl_hold_login": "✅ লগইন হয়েছে। ক্লাউড যুক্ত হলেই আপনার ডেটা নিজে থেকে চলে আসবে।"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7748,7 +7816,11 @@ I18N.gu = {
  "pt_h": "અમારી પાર્ટનર ઍપ્સ",
  "pt_sub": "દરેક પ્રકારની દુકાન માટે ઍપ્સ, અમારી ટીમ તરફથી",
  "pt_code": "તમારો રેફરલ કોડ",
- "ip_mdone": "✅ ઇન્સ્ટોલ થયું — હોમ સ્ક્રીન પર “Finance Pro” ખોલો"
+ "ip_mdone": "✅ ઇન્સ્ટોલ થયું — હોમ સ્ક્રીન પર “Finance Pro” ખોલો",
+ "cl_bk_hold": "⏳ જલ્દી અપલોડ થશે — આ ફોનમાં સુરક્ષિત છે",
+ "cl_hold_box": "☁️ ક્લાઉડ બેકઅપ આપમેળે ફરી શરૂ થશે. તમારો ડેટા આ ફોનમાં સુરક્ષિત છે — એપનો ડેટા ક્લિયર કરશો નહીં.",
+ "cl_retry": "🔄 ફરી પ્રયાસ કરો",
+ "cl_hold_login": "✅ લૉગિન થયું. ક્લાઉડ જોડાતાં જ તમારો ડેટા આપમેળે આવી જશે."
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -8395,7 +8467,11 @@ I18N.pa = {
  "pt_h": "ਸਾਡੀਆਂ ਪਾਰਟਨਰ ਐਪਾਂ",
  "pt_sub": "ਹਰ ਕਿਸਮ ਦੀ ਦੁਕਾਨ ਲਈ ਐਪਾਂ, ਸਾਡੀ ਟੀਮ ਵੱਲੋਂ",
  "pt_code": "ਤੁਹਾਡਾ ਰੈਫ਼ਰਲ ਕੋਡ",
- "ip_mdone": "✅ ਇੰਸਟਾਲ ਹੋ ਗਿਆ — ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ “Finance Pro” ਖੋਲ੍ਹੋ"
+ "ip_mdone": "✅ ਇੰਸਟਾਲ ਹੋ ਗਿਆ — ਹੋਮ ਸਕ੍ਰੀਨ ’ਤੇ “Finance Pro” ਖੋਲ੍ਹੋ",
+ "cl_bk_hold": "⏳ ਜਲਦੀ ਅੱਪਲੋਡ ਹੋਵੇਗਾ — ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ",
+ "cl_hold_box": "☁️ ਕਲਾਊਡ ਬੈਕਅੱਪ ਆਪਣੇ-ਆਪ ਫਿਰ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। ਤੁਹਾਡਾ ਡਾਟਾ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ — ਐਪ ਦਾ ਡਾਟਾ ਕਲੀਅਰ ਨਾ ਕਰੋ।",
+ "cl_retry": "🔄 ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+ "cl_hold_login": "✅ ਲੌਗਇਨ ਹੋ ਗਿਆ। ਕਲਾਊਡ ਜੁੜਦੇ ਹੀ ਤੁਹਾਡਾ ਡਾਟਾ ਆਪਣੇ-ਆਪ ਆ ਜਾਵੇਗਾ।"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -9042,7 +9118,11 @@ I18N.or = {
  "pt_h": "ଆମର ପାର୍ଟନର ଆପ୍",
  "pt_sub": "ସବୁ ପ୍ରକାର ଦୋକାନ ପାଇଁ ଆପ୍, ଆମ ଟିମ୍‌ରୁ",
  "pt_code": "ଆପଣଙ୍କ ରେଫରାଲ୍ କୋଡ୍",
- "ip_mdone": "✅ ଇନଷ୍ଟଲ୍ ହେଲା — ହୋମ୍ ସ୍କ୍ରିନରେ “Finance Pro” ଖୋଲନ୍ତୁ"
+ "ip_mdone": "✅ ଇନଷ୍ଟଲ୍ ହେଲା — ହୋମ୍ ସ୍କ୍ରିନରେ “Finance Pro” ଖୋଲନ୍ତୁ",
+ "cl_bk_hold": "⏳ ଶୀଘ୍ର ଅପଲୋଡ୍ ହେବ — ଏହି ଫୋନରେ ସୁରକ୍ଷିତ",
+ "cl_hold_box": "☁️ କ୍ଲାଉଡ୍ ବ୍ୟାକଅପ୍ ନିଜେ ନିଜେ ପୁଣି ଆରମ୍ଭ ହେବ। ଆପଣଙ୍କ ଡାଟା ଏହି ଫୋନରେ ସୁରକ୍ଷିତ — ଆପ୍ ଡାଟା କ୍ଲିୟର କରନ୍ତୁ ନାହିଁ।",
+ "cl_retry": "🔄 ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+ "cl_hold_login": "✅ ଲଗଇନ୍ ହେଲା। କ୍ଲାଉଡ୍ ଯୋଡ଼ି ହେବା ମାତ୍ରେ ଆପଣଙ୍କ ଡାଟା ନିଜେ ଆସିଯିବ।"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -9689,7 +9769,11 @@ I18N.ur = {
  "pt_h": "ہمارے پارٹنر ایپس",
  "pt_sub": "ہر قسم کی دکان کے لیے ایپس، ہماری ٹیم کی طرف سے",
  "pt_code": "آپ کا ریفرل کوڈ",
- "ip_mdone": "✅ انسٹال ہو گیا — ہوم اسکرین پر “Finance Pro” کھولیں"
+ "ip_mdone": "✅ انسٹال ہو گیا — ہوم اسکرین پر “Finance Pro” کھولیں",
+ "cl_bk_hold": "⏳ جلد اپ لوڈ ہوگا — اس فون میں محفوظ ہے",
+ "cl_hold_box": "☁️ کلاؤڈ بیک اپ خود بخود دوبارہ شروع ہوگا۔ آپ کا ڈیٹا اس فون میں محفوظ ہے — ایپ کا ڈیٹا کلیئر نہ کریں۔",
+ "cl_retry": "🔄 پھر کوشش کریں",
+ "cl_hold_login": "✅ لاگ اِن ہو گیا۔ کلاؤڈ جڑتے ہی آپ کا ڈیٹا خود بخود آ جائے گا۔"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -10316,7 +10400,11 @@ I18N.as = {
  "pt_h": "আমাৰ পাৰ্টনাৰ এপ",
  "pt_sub": "সকলো ধৰণৰ দোকানৰ বাবে এপ, আমাৰ দলৰ পৰা",
  "pt_code": "আপোনাৰ ৰেফাৰেল ক'ড",
- "ip_mdone": "✅ ইনষ্টল হ'ল — হোম স্ক্ৰীণত “Finance Pro” খোলক"
+ "ip_mdone": "✅ ইনষ্টল হ'ল — হোম স্ক্ৰীণত “Finance Pro” খোলক",
+ "cl_bk_hold": "⏳ সোনকালে আপলোড হ'ব — এই ফোনত সুৰক্ষিত",
+ "cl_hold_box": "☁️ ক্লাউড বেকআপ নিজে নিজে পুনৰ আৰম্ভ হ'ব। আপোনাৰ ডেটা এই ফোনত সুৰক্ষিত — এপৰ ডেটা ক্লিয়াৰ নকৰিব।",
+ "cl_retry": "🔄 আকৌ চেষ্টা কৰক",
+ "cl_hold_login": "✅ লগইন হ'ল। ক্লাউড সংযোগ হোৱাৰ লগে লগে আপোনাৰ ডেটা নিজে নিজে আহিব।"
 };
 I18N.ne = {
  "hdr_sub": "दैनिक र साप्ताहिक फाइनान्स असुली",
@@ -10943,7 +11031,11 @@ I18N.ne = {
  "pt_h": "हाम्रा पार्टनर एपहरू",
  "pt_sub": "हरेक किसिमको पसलका लागि एपहरू, हाम्रो टिमबाट",
  "pt_code": "तपाईंको रेफरल कोड",
- "ip_mdone": "✅ इन्स्टल भयो — होम स्क्रिनमा “Finance Pro” खोल्नुहोस्"
+ "ip_mdone": "✅ इन्स्टल भयो — होम स्क्रिनमा “Finance Pro” खोल्नुहोस्",
+ "cl_bk_hold": "⏳ छिट्टै अपलोड हुनेछ — यो फोनमा सुरक्षित छ",
+ "cl_hold_box": "☁️ क्लाउड ब्याकअप आफैं फेरि सुरु हुनेछ। तपाईंको डेटा यो फोनमा सुरक्षित छ — एपको डेटा क्लियर नगर्नुहोस्।",
+ "cl_retry": "🔄 फेरि प्रयास गर्नुहोस्",
+ "cl_hold_login": "✅ लगइन भयो। क्लाउड जोडिनेबित्तिकै तपाईंको डेटा आफैं आउनेछ।"
 };
 I18N.sa = {
  "hdr_sub": "दैनिक-साप्ताहिक-वित्त-सङ्ग्रहः",
@@ -11570,7 +11662,11 @@ I18N.sa = {
  "pt_h": "अस्माकं सहयोगि-अनुप्रयोगाः",
  "pt_sub": "सर्वप्रकारकाणाम् आपणानां कृते अनुप्रयोगाः, अस्माकं दलात्",
  "pt_code": "भवतः सन्दर्भ-सङ्केतः",
- "ip_mdone": "✅ स्थापितम् — मुख्यपटले “Finance Pro” उद्घाटयतु"
+ "ip_mdone": "✅ स्थापितम् — मुख्यपटले “Finance Pro” उद्घाटयतु",
+ "cl_bk_hold": "⏳ शीघ्रम् उपारोप्यते — अस्मिन् दूरवाण्यां सुरक्षितम्",
+ "cl_hold_box": "☁️ मेघ-प्रतिलिपिः स्वयमेव पुनः आरभ्यते। भवतः दत्तांशः अस्मिन् दूरवाण्यां सुरक्षितः — अनुप्रयोगस्य दत्तांशं मा मार्जयतु।",
+ "cl_retry": "🔄 पुनः प्रयततु",
+ "cl_hold_login": "✅ प्रविष्टम्। मेघे संयुक्ते सति भवतः दत्तांशः स्वयमेव आगमिष्यति।"
 };
 I18N.kok = {
  "hdr_sub": "दिसाळें आनी सुमानाळें फायनान्स वसुली",
@@ -12197,7 +12293,11 @@ I18N.kok = {
  "pt_h": "आमचे पार्टनर ॲप्स",
  "pt_sub": "दरेक तरेच्या दुकानाखातीर ॲप्स, आमच्या टिमा कडल्यान",
  "pt_code": "तुमचो रेफरल कोड",
- "ip_mdone": "✅ इन्स्टॉल जालें — होम स्क्रीनाचेर “Finance Pro” उगडात"
+ "ip_mdone": "✅ इन्स्टॉल जालें — होम स्क्रीनाचेर “Finance Pro” उगडात",
+ "cl_bk_hold": "⏳ बेगीनूच अपलोड जातलो — ह्या फोनांत सुरक्षीत आसा",
+ "cl_hold_box": "☁️ क्लाउड बॅकअप आपसूक परत सुरू जातलो. तुमचो डेटा ह्या फोनांत सुरक्षीत आसा — ॲपाचो डेटा क्लियर करूंक नाकात.",
+ "cl_retry": "🔄 परत यत्न करात",
+ "cl_hold_login": "✅ लॉगिन जालें. क्लाउड जोडटकूच तुमचो डेटा आपसूक येतलो."
 };
 I18N.mai = {
  "hdr_sub": "दैनिक आ साप्ताहिक फाइनेंस वसूली",
@@ -12824,7 +12924,11 @@ I18N.mai = {
  "pt_h": "हमर पार्टनर ऐप्स",
  "pt_sub": "सभ प्रकारक दोकानक लेल ऐप्स, हमर टीमसँ",
  "pt_code": "अहाँक रेफरल कोड",
- "ip_mdone": "✅ इंस्टॉल भ' गेल — होम स्क्रीनपर “Finance Pro” खोलू"
+ "ip_mdone": "✅ इंस्टॉल भ' गेल — होम स्क्रीनपर “Finance Pro” खोलू",
+ "cl_bk_hold": "⏳ जल्दी अपलोड होयत — एहि फोनमे सुरक्षित अछि",
+ "cl_hold_box": "☁️ क्लाउड बैकअप अपने-आप फेर शुरू होयत। अहाँक डेटा एहि फोनमे सुरक्षित अछि — ऐपक डेटा क्लियर नहि करू।",
+ "cl_retry": "🔄 फेर प्रयास करू",
+ "cl_hold_login": "✅ लॉगिन भ' गेल। क्लाउड जुड़िते अहाँक डेटा अपने-आप आबि जायत।"
 };
 I18N.doi = {
  "hdr_sub": "रोजाना ते हफ्तेवार फाइनेंस वसूली",
@@ -13451,7 +13555,11 @@ I18N.doi = {
  "pt_h": "साढ़े पार्टनर ऐप्स",
  "pt_sub": "हर किस्म दी हट्टी आस्तै ऐप्स, साढ़ी टीम पासेआ",
  "pt_code": "तुंदा रेफरल कोड",
- "ip_mdone": "✅ इंस्टाल होई गेआ — होम स्क्रीन पर “Finance Pro” खोल्लो"
+ "ip_mdone": "✅ इंस्टाल होई गेआ — होम स्क्रीन पर “Finance Pro” खोल्लो",
+ "cl_bk_hold": "⏳ छेती अपलोड होग — इस फोन च सुरक्षत ऐ",
+ "cl_hold_box": "☁️ क्लाउड बैकअप अपने-आप फ्ही शुरू होग। तुंदा डेटा इस फोन च सुरक्षत ऐ — ऐप दा डेटा क्लियर नेईं करो।",
+ "cl_retry": "🔄 फ्ही कोशश करो",
+ "cl_hold_login": "✅ लॉगिन होई गेआ। क्लाउड जुड़दे गै तुंदा डेटा अपने-आप आई जाग।"
 };
 I18N.sd = {
  "hdr_sub": "روزانو ۽ هفتيوار فائنانس وصولي",
@@ -14078,7 +14186,11 @@ I18N.sd = {
  "pt_h": "اسان جا پارٽنر ايپس",
  "pt_sub": "هر قسم جي دڪان لاءِ ايپس، اسان جي ٽيم پاران",
  "pt_code": "توهان جو ريفرل ڪوڊ",
- "ip_mdone": "✅ انسٽال ٿي وئي — هوم اسڪرين تي “Finance Pro” کوليو"
+ "ip_mdone": "✅ انسٽال ٿي وئي — هوم اسڪرين تي “Finance Pro” کوليو",
+ "cl_bk_hold": "⏳ جلد اپ لوڊ ٿيندو — هن فون ۾ محفوظ آهي",
+ "cl_hold_box": "☁️ ڪلائوڊ بيڪ اپ پاڻمرادو ٻيهر شروع ٿيندو. توهان جو ڊيٽا هن فون ۾ محفوظ آهي — ايپ جو ڊيٽا صاف نه ڪريو.",
+ "cl_retry": "🔄 ٻيهر ڪوشش ڪريو",
+ "cl_hold_login": "✅ لاگ اِن ٿي ويو. ڪلائوڊ ڳنڍجڻ سان ئي توهان جو ڊيٽا پاڻمرادو اچي ويندو."
 };
 I18N.ks = {
  "hdr_sub": "روزانہ تہٕ ہفتہٕ وار فائنانس وصولی",
@@ -14648,7 +14760,11 @@ I18N.ks = {
  "pt_h": "سٲنۍ پارٹنر ایپس",
  "pt_sub": "ہر قسمٕچہِ دُکانہِ خٲطرٕ ایپس، سٲنِس ٹیمہٕ پؠٹھٕ",
  "pt_code": "تُہُند ریفرل کوڈ",
- "ip_mdone": "✅ انسٹال گیہِ — ہوم اسکرینس پیٹھ کھولِو “Finance Pro”"
+ "ip_mdone": "✅ انسٹال گیہِ — ہوم اسکرینس پیٹھ کھولِو “Finance Pro”",
+ "cl_bk_hold": "⏳ جلد اپ لوڈ گژھہِ — یِتھ فونس منٛز محفوظ",
+ "cl_hold_box": "☁️ کلاوڈ بیک اپ گژھہِ پانہٕ پانس دوبارٕ شروٗع۔ تُہُند ڈیٹا چھُ یِتھ فونس منٛز محفوظ — ایپُک ڈیٹا مہ کٔرِو صاف۔",
+ "cl_retry": "🔄 دوبارٕ کوشِش کٔرِو",
+ "cl_hold_login": "✅ لاگ اِن گوو۔ کلاوڈ جُڑتے ہی یِیہِ تُہُند ڈیٹا پانہٕ پانس۔"
 };
 I18N.mni = {
  "hdr_sub": "নুমিৎ খুদিংগী অমসুং হপ্তা খুদিংগী ফাইনান্স শেল খোমজিনবা",
@@ -15216,7 +15332,11 @@ I18N.mni = {
  "pt_h": "ঐখোয়গী পার্টনর এপশিং",
  "pt_sub": "দুকান খুদিংমক্কী এপশিং, ঐখোয়গী টীমদগী",
  "pt_code": "নহাক্কী রেফরেল কোড",
- "ip_mdone": "✅ ইনস্তল তৌরে — হোম স্ক্রিনদা “Finance Pro” হাংদোকপিযু"
+ "ip_mdone": "✅ ইনস্তল তৌরে — হোম স্ক্রিনদা “Finance Pro” হাংদোকপিযু",
+ "cl_bk_hold": "⏳ থুনা আপলোড তৌগনি — ফোন অসিদা ঙাকথোক্লি",
+ "cl_hold_box": "☁️ ক্লাউদ বেকঅপ মশাগী মতৌদা অমুক হন্না হৌগনি। নখোয়গী দেতা ফোন অসিদা ঙাকথোক্লি — এপকী দেতা ক্লিয়র তৌবিগনু।",
+ "cl_retry": "🔄 অমুক হন্না হোৎনবিযু",
+ "cl_hold_login": "✅ লগইন তৌরে। ক্লাউদ শম্নবা মতমদা নখোয়গী দেতা মশাগী মতৌদা লাক্কনি।"
 };
 I18N.sat = {
  "hdr_sub": "ᱢᱟᱦᱟᱸ ᱢᱟᱦᱟᱸ ᱟᱨ ᱦᱟᱯᱛᱟ ᱦᱟᱯᱛᱟ ᱯᱷᱟᱭᱤᱱᱟᱱᱥ ᱛᱟᱠᱟ ᱡᱟᱣᱨᱟ",
@@ -15784,7 +15904,11 @@ I18N.sat = {
  "pt_h": "ᱟᱵᱚᱣᱟᱜ ᱯᱟᱨᱴᱱᱟᱨ ᱮᱯ ᱠᱚ",
  "pt_sub": "ᱡᱚᱛᱚ ᱞᱮᱠᱟᱱ ᱫᱩᱠᱟᱹᱱ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱠᱚ, ᱟᱵᱚᱣᱟᱜ ᱴᱤᱢ ᱠᱷᱚᱱ",
  "pt_code": "ᱟᱢᱟᱜ ᱨᱮᱯᱷᱟᱨᱟᱞ ᱠᱳᱰ",
- "ip_mdone": "✅ ᱤᱱᱥᱴᱚᱞ ᱮᱱᱟ — ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱨᱮ “Finance Pro” ᱡᱷᱤᱡᱽ ᱢᱮ"
+ "ip_mdone": "✅ ᱤᱱᱥᱴᱚᱞ ᱮᱱᱟ — ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱨᱮ “Finance Pro” ᱡᱷᱤᱡᱽ ᱢᱮ",
+ "cl_bk_hold": "⏳ ᱞᱚᱜᱚᱱ ᱟᱯᱞᱚᱰ ᱦᱩᱭᱩᱜᱼᱟ — ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱨᱮ ᱵᱟᱧᱪᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ",
+ "cl_hold_box": "☁️ ᱠᱞᱟᱣᱰ ᱵᱮᱠᱟᱯ ᱟᱡ ᱛᱮ ᱫᱚᱦᱲᱟ ᱮᱦᱚᱵᱚᱜᱼᱟ ᱾ ᱟᱢᱟᱜ ᱰᱟᱴᱟ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱨᱮ ᱵᱟᱧᱪᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ — ᱮᱯ ᱨᱮᱭᱟᱜ ᱰᱟᱴᱟ ᱟᱞᱚᱢ ᱢᱮᱴᱟᱣᱟ ᱾",
+ "cl_retry": "🔄 ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ",
+ "cl_hold_login": "✅ ᱞᱚᱜᱤᱱ ᱮᱱᱟ ᱾ ᱠᱞᱟᱣᱰ ᱡᱚᱲᱟᱣ ᱠᱷᱟᱱ ᱟᱢᱟᱜ ᱰᱟᱴᱟ ᱟᱡ ᱛᱮ ᱦᱤᱡᱩᱜᱼᱟ ᱾"
 };
 I18N.brx = {
  "hdr_sub": "सानफ्रोम आरो सप्ताहफ्रोम फाइनान्स रां बुथुमनाय",
@@ -16352,7 +16476,11 @@ I18N.brx = {
  "pt_h": "जोंनि पार्टनार एपफोर",
  "pt_sub": "गासै रोखोमनि दुखाननि थाखाय एपफोर, जोंनि टिमनिफ्राय",
  "pt_code": "नोंथांनि रेफारेल कोड",
- "ip_mdone": "✅ इनस्टल जाबाय — होम स्क्रिनआव “Finance Pro” खेव"
+ "ip_mdone": "✅ इनस्टल जाबाय — होम स्क्रिनआव “Finance Pro” खेव",
+ "cl_bk_hold": "⏳ गोख्रैयै आपलड जागोन — बे फोनाव रैखाथि मोनदों",
+ "cl_hold_box": "☁️ क्लाउड बेकआप गावनो गाव फिन जागायजेनगोन। नोंथांनि डेटा बे फोनाव रैखाथि मोनदों — एपनि डेटा क्लियार खालाम नाङा।",
+ "cl_retry": "🔄 फिन नाजा",
+ "cl_hold_login": "✅ लगइन जादों। क्लाउड फोनांजाबानो नोंथांनि डेटा गावनो गाव फैगोन।"
 };
 // </i18n-packs>
 
@@ -16361,7 +16489,8 @@ I18N.brx = {
    ప్రతి ఖాతా "ln:LN-0001" కీలో: లోన్ షరతులు + చెల్లింపుల లాగ్ (lg). ఏ వాయిదాకు ఎంత జమ అయిందో
    లాగ్‌ను మళ్లీ వరుసగా వేసి లెక్కిస్తాం (applyAll) — అందుకే "రద్దు" చేసినా లెక్క తప్పదు.
    =========================================================================== */
-const CFG_DEF = { biz: '', phone: '', addr: '', upi: '', cut: 10, cutU: '%', n: 100, f: 'd', ns: false, pre: 'LN-', seq: 1, lang: 'te', bk: 0, theme: 'emerald', pbUrl: '', grace: 30, reg: '', gcid: '', gd: 0, vlang: '' };
+const DEV_LANG = (() => { try { const v = localStorage.getItem('dfp_lang'); if (v && LANGS.some(x => x.code === v)) return v; } catch (e) {} return 'en'; })();   // v4.6
+const CFG_DEF = { biz: '', phone: '', addr: '', upi: '', cut: 10, cutU: '%', n: 100, f: 'd', ns: false, pre: 'LN-', seq: 1, lang: DEV_LANG, bk: 0, theme: 'emerald', pbUrl: '', grace: 30, reg: '', gcid: '', gd: 0, vlang: '' };
 const cfg = () => Object.assign({}, CFG_DEF, DB.get('cfg') || {});
 const setCfg = p => DB.put('cfg', Object.assign(cfg(), p));
 const bizName = () => String(cfg().biz || '').trim() || 'Finance Pro';
@@ -16954,6 +17083,8 @@ function renderSettings() {
   $('s-info').innerHTML = clInfoHtml(c, all, act);
   try { ptnPaint(); } catch (e) {}
   try { psPaint(); } catch (e) {}   // భాష మార్చగానే 📖 Passbook కార్డ్ కూడా అదే భాషలో
+  try { if (toolsShown()) snapPaint(); } catch (e) {}   // "0 ఖాతాలు / వెనక్కి" English లోనూ తెలుగులో వచ్చేది
+  try { accTag(); accBadge(); } catch (e) {}
 }
 function saveCfgField(el) {
   const k = el.dataset.cfg; let v = el.value;
@@ -16967,7 +17098,7 @@ function saveCfgField(el) {
   setCfg({ [k]: v });
   hdrPaint(); $('s-next').textContent = tt('next_loan', peekLoanNo());
 }
-function setLang(l) { const bc = langInfo(l).bcp; setCfg({ lang: l, vlang: bc }); applyI18n(l); $('v-lang').value = bc; refreshAll(); paintNewForm(); }
+function setLang(l) { const bc = langInfo(l).bcp; setCfg({ lang: l, vlang: bc }); applyI18n(l); devLangSave(l); $('v-lang').value = bc; refreshAll(); paintNewForm(); }
 
 // ---------------------------------------------------------------- ట్యాబ్‌లు / రిఫ్రెష్
 function switchTab(tab) {
@@ -17031,7 +17162,8 @@ async function boot() {
   await DB.init();
   let imp = 0;
   if (!DB.get('cfg')) { DB.put('cfg', CFG_DEF); applyI18n(cfg().lang); imp = legacyImport(); }
-  applyI18n(cfg().lang);
+  try { if (!localStorage.getItem('dfp_lang') && !agentOK() && !lvOn() && !loans().length && cfg().lang !== DEV_LANG) setCfg({ lang: DEV_LANG, vlang: '' }); } catch (e) {}   // ఇంకా ఖాతా లేని ఫోన్ (పాత డిఫాల్ట్ తెలుగు) → English
+  applyI18n(cfg().lang); devLangSave(LANG);
 
   applyTheme(cfg().theme);
   try { lkBoot(); } catch (e) {}
@@ -18666,20 +18798,17 @@ const LV_RULES = `{
   }
 }`;
 // 🔒 కనెక్ట్ అయ్యాక: rules ను ఈ ఏజెంట్ uid కే లాక్ చేసిన వెర్షన్ (మరెవరూ తమ uid కింద డేటా నింపలేరు). కనెక్ట్ కాకపోతే సాధారణ rules.
-function lvRulesText() {
-  let uid = ''; try { const c = lvCfg(); uid = c && /^[A-Za-z0-9]{10,40}$/.test(String(c.uid || '')) ? c.uid : ''; } catch (e) {}
-  return uid ? LV_RULES.split('auth.uid === $aid').join("auth.uid === $aid && $aid === '" + uid + "'")
-    .split("\"auth != null && (!data.exists()").join("\"auth != null && auth.uid === '" + uid + "' && (!data.exists()") : LV_RULES;
-}
+function lvRulesText() { return LV_RULES; }   // v4.6: uid లాక్ లేదు → ప్రతి ఏజెంట్ తన డేటా మాత్రమే చదవగలడు / రాయగలడు; సబ్‌స్క్రైబ్ చేసిన అందరికీ సింక్
 const lvErrTxt = m => ({ BAD_CFG: tt('lv_bad_cfg'), BAD_PW: tt('lv_bad_pw'), BAD_EMAIL: tt('ag_bad_em'), WRONG_PASSWORD: tt('lv_wrong_pw'), PERMISSION_DENIED: 'Firebase rules', NEEDS_LOGIN: tt('cl_relogin') }[m] || String(m));
 function lvPaint() {   // 🟢 లైవ్ · 🟠 ఆఫ్‌లైన్ (ఇంటర్నెట్ లేదు — తర్వాత పంపుతుంది) · 🔴 చర్య కావాలి (rules / మళ్లీ లాగిన్)
   const on = lvOn();
   try { syDot(); } catch (e) {}   // హెడర్ స్థితి చుక్క (🟢 సేవ్ · 🟠 ఆఫ్‌లైన్/సేవ్ అవుతోంది · 🔴 చర్య కావాలి · ⚪ ఖాతా లేదు)
   const el = $('s-lvst');
   if (el) {
-    el.innerHTML = !on ? `<span>${tt('lv_st_none')}</span>` : LV.err && !clNet(LV.err) ? `<span class="er">${tt('lv_st_err', esc(lvErrTxt(LV.err)))}</span>` :
+    el.innerHTML = !on ? `<span>${tt('lv_st_none')}</span>` : (CL.err === 'RULES' || LV.err === 'PERMISSION_DENIED') ? `<span class="er">${tt('lv_st_rules')}</span>` : RP.st === 'locked' ? `<span class="er">${tt('rp_locked')}</span>` : LV.err && !clNet(LV.err) ? `<span class="er">${tt('lv_st_err', esc(lvErrTxt(LV.err)))}</span>` :
       LV.st === 'on' ? `<span class="ok">${tt('lv_st_ok', LV.sync ? bdi(hm(LV.sync)) : '…')}</span>` : `<span>${tt('lv_st_off')}</span>`;
     if ($('s-lvoff')) $('s-lvoff').hidden = !on;
+    const gs = $('s-gdst'); if (gs) gs.innerHTML = gdDiagTxt();
     if ($('s-lvgo')) $('s-lvgo').textContent = tt('lv_connect');
   }
   try { clCard(); } catch (e) {}
@@ -18695,7 +18824,7 @@ function bindLvSettings() {
     b.disabled = false; lvPaint();
   };
   $('s-lvoff').onclick = () => { lvDisconnect(); toast(tt('lv_st_none')); };
-  $('s-lvrules').onclick = async () => { const t = lvRulesText(), locked = t !== LV_RULES; try { await navigator.clipboard.writeText(t); toast(tt(locked ? 'lv_rules_lock' : 'lv_rules_ok'), true, 9000); } catch (e) { prompt('', t); } };
+  $('s-lvrules').onclick = () => rpCopy();
   lvPaint();
 }
 // 📥 ఇన్‌బాక్స్ (కస్టమర్ నుండి వచ్చిన "చెల్లించాను / ఈరోజు కట్టలేను / ఈ తేదీన కడతాను")
@@ -18873,6 +19002,7 @@ async function clFlush(keep) {
     await lvDb('agent', c, 'PATCH', 'bk/' + c.uid, upd, false, { silent: true, keepalive: !!keep && size < 60000 });
     for (const k of keys) { const v = DB.get(k), s = v === undefined ? null : JSON.stringify(v); if (s === sent[k]) CL.dirty.delete(k); }   // అప్‌లోడ్ అవుతుండగా మళ్లీ మారితే — మళ్లీ పంపుతాం
     CL.at = at; CL.seen[clDev()] = at; CL.err = ''; CL.fail = 0; clSave();
+    try { clDirFix(); rpSoon(); } catch (e) {}
   } catch (e) {
     CL.fail++; CL.err = e.message === 'PERMISSION_DENIED' ? 'RULES' : clNet(e.message) ? 'NET' : String(e.message || e);
     clFlushSoon(Math.min(120000, 5000 * 2 ** Math.min(CL.fail, 5)));
@@ -18973,8 +19103,9 @@ async function clFetchAll(c, uid) {
 }
 function clStart() {
   if (!clOn()) { clPaint(); return; }
-  clLoad(); clPaint();
+  clLoad(); try { RP.st = rpCached(); } catch (e) {} clPaint();
   clCheck(true).catch(() => {});
+  try { rpSoon(6000); } catch (e) {}
   const ag = DB.get('agent') || {};
   if (phone10(ag.ph).length === 10 && lvCfg().ph !== phone10(ag.ph)) clDirPut().catch(() => {});
 }
@@ -19161,7 +19292,7 @@ const clErrTxt = m => ({
   INVALID_LOGIN_CREDENTIALS: tt('li_bad'), INVALID_PASSWORD: tt('li_bad'), EMAIL_NOT_FOUND: tt('li_bad'), INVALID_EMAIL: tt('ag_bad_em'),
   NO_USER: tt('li_nouser'), TOO_MANY_ATTEMPTS_TRY_LATER: tt('li_many'), NET: tt('li_net'), BAD_CFG: tt('lv_bad_cfg'), BAD_PH: tt('ag_bad_ph'), BAD_EMAIL: tt('ag_bad_em'),
   BAD_PIN: tt('li_need_pin'), EMAIL_EXISTS: tt('ag_acc_exists'), WEAK_PASSWORD: tt('ag_pin_bad'), OPERATION_NOT_ALLOWED: tt('li_auth_off'), CONFIGURATION_NOT_FOUND: tt('li_auth_off'),
-  PERMISSION_DENIED: tt('cl_rules'), RULES: tt('cl_rules'), USER_DISABLED: tt('li_bad')
+  PERMISSION_DENIED: tt('cl_bk_hold'), RULES: tt('cl_bk_hold'), USER_DISABLED: tt('li_bad')
 }[String(m || '').split(/[\s:]/)[0]] || (clNet(m) ? tt('li_net') : '⚠️ ' + esc(String(m || 'ERROR'))));
 // </cloud>
 
@@ -19202,7 +19333,7 @@ function liBusy(on) {
 }
 // లాగిన్ అయ్యాక: యాప్ రీలోడ్ లేకుండా అక్కడికక్కడే సిద్ధం (భాష, థీమ్, లిస్ట్‌లు, సింక్) → నేరుగా వసూలు ట్యాబ్
 function clEnter() {
-  try { applyI18n(cfg().lang); applyTheme(cfg().theme); newFormReset(); } catch (e) {}
+  try { applyI18n(cfg().lang); devLangSave(LANG); applyTheme(cfg().theme); newFormReset(); } catch (e) {}
   LI.m = 'm'; try { sessionStorage.removeItem('dfp_lo'); } catch (e) {}
   hdrPaint(); lvStart(); clStart();
   switchTab(agentOK() ? homeTab() : 'agent');
@@ -19222,7 +19353,7 @@ async function liLogin() {
   $('li-pin').value = '';
   crdStore(id, pin);                                  // బ్రౌజర్ పాస్‌వర్డ్ మేనేజర్ (యూజర్ అనుమతితో) — యాప్ PIN ని ఎక్కడా దాచదు
   liBusy(false);
-  if (r.st === 'rules') toast(tt('st_fix'), false, 9000);
+  if (r.st === 'rules') toast(tt('cl_hold_login'), true, 9000);
   clEnter();
   if (wantLock) lkEnroll().catch(() => {});
 }
@@ -19307,7 +19438,7 @@ async function saveAgent() {
   if (!wasOK) switchTab(homeTab()); else fillAgentForm();
 }
 // 🔒 సెక్యూరిటీ & బ్యాకప్ కార్డ్ (సెట్టింగ్స్) — మామూలు పదాలే; టెక్నికల్ వివరాలు "Setup & tools" లో
-const clBkTxt = () => !clOn() ? tt('cl_bk_off') : CL.err && CL.err !== 'NET' ? '⚠️ ' + (CL.err === 'NEEDS_LOGIN' ? tt('cl_relogin') : tt('st_fix')) :
+const clBkTxt = () => !clOn() ? tt('cl_bk_off') : CL.err === 'NEEDS_LOGIN' ? tt('cl_relogin') : CL.err && !clNet(CL.err) ? tt('cl_bk_hold') :
   CL.busy ? tt('cl_bk_wait') : CL.dirty.size ? tt('cl_bk_pend', CL.dirty.size) : CL.at ? tt('cl_bk_ok', bdi(hm(CL.at) + (ymd(CL.at) === ymd(Date.now()) ? '' : ' · ' + dmy(CL.at)))) : tt('cl_bk_wait');
 function clPaint() { lvPaint(); try { if (curTab === 'agent') clAccPaint(); } catch (e) {} }   // హెడర్ చుక్క + ఈ కార్డ్ (lvPaint చివర్లో clCard)
 function clCard() {
@@ -19316,7 +19447,7 @@ function clCard() {
   const who = [c.ph || phone10(ag.ph), clMask(c.e)].filter(Boolean).join(' · ');
   st.innerHTML = (on ? `<div class="row"><span>${tt('cl_acc')}</span><b dir="ltr">${esc(who)}</b></div>` : '') + `<div class="row"><span>${tt('cl_bk')}</span><b>${clBkTxt()}</b></div>` + (typeof drRow === 'function' ? drRow() : '');
   const w = [];
-  if (on && (CL.err === 'RULES' || LV.err === 'PERMISSION_DENIED')) w.push(`<div class="warnbox">${tt('st_fix')}<button type="button" class="btn btn-p full mt8" data-go="clfix">${tt('st_fixbtn')}</button></div>`);
+  if (on) { const rb = rpBox(), hb = clHoldBox(); if (rb) w.push(rb); if (hb) w.push(hb); }   // యజమానికి: rules లాక్ · ఏజెంట్‌కు: వేచి ఉంది + మళ్లీ ప్రయత్నించు
   if (on && [CL.err, LV.err].includes('NEEDS_LOGIN')) w.push(`<div class="warnbox">${tt('cl_relogin')}<button type="button" class="btn btn-p full mt8" data-go="relogin">🔑 ${tt('li_go')}</button></div>`);
   if (on && c.pin !== 1) w.push(`<div class="banner warn">${tt('cl_setpin_box')}<br><button type="button" class="btn btn-p btn-sm" data-go="clpin">${tt('cl_setpin')}</button></div>`);
   $('s-clwarn').innerHTML = w.join('');
@@ -19324,19 +19455,20 @@ function clCard() {
   $('s-clpin').textContent = tt(c.pin === 1 ? 'cl_chpin' : 'cl_setpin');
   if ($('s-clnote')) { $('s-clnote').hidden = !on; $('iso-note').hidden = on; }
   try { lkPaint(); } catch (e) {}
+  try { accBadge(); } catch (e) {}
   try { toolsPaint(); } catch (e) {}
   try { if (curTab === 'coll') $('c-inbox').innerHTML = lvBannerHtml(); } catch (e) {}
 }
 function clInfoHtml(c, all, act) {
   const row = (a, b) => `<div class="row"><span>${a}</span><b>${b}</b></div>`;
   return (clOn() ? row(tt('cl_bk'), clBkTxt()) : row(tt('bk_last'), c.bk ? dmyhm(c.bk) : tt('bk_never'))) +
-    `<div class="row"><span>${tt('info_counts', all.length, act)}</span></div>` + (c.gd ? row(tt('gd_last'), dmyhm(c.gd)) : '') + row(tt('info_store'), storeInfo());
+    `<div class="row"><span>${tt('info_counts', all.length, act)}</span></div>` + (drOn() && DR.at ? row(tt('dr_row'), bdi(dmyhm(DR.at))) : '') + row(tt('info_store'), storeInfo());
 }
 // కలెక్ట్ ట్యాబ్ పైన: నిజంగా చర్య అవసరమైనప్పుడు మాత్రమే (మళ్లీ లాగిన్ / బ్యాకప్ ఆగిపోయింది) — సాధారణ సూచనలు / నాగ్ లేవు
 function clBannerHtml() {
   const on = lvOn();
   if (on && [LV.err, CL.err].includes('NEEDS_LOGIN')) return `<div class="banner err">${tt('cl_relogin')}<br><button type="button" class="btn btn-p btn-sm" data-go="relogin">🔑 ${tt('li_go')}</button></div>`;
-  if (on && CL.err === 'RULES') return `<div class="banner err">${tt('st_fix')}<br><button type="button" class="btn btn-sm" data-go="clfix">${tt('st_fixbtn')}</button></div>`;
+  if (on && RP.st === 'locked' && !CL.err) return `<div class="banner err">${tt('rp_locked')}<br><button type="button" class="btn btn-p btn-sm" data-go="rulescopy">${tt('rp_copy')}</button></div>`;   // యజమాని ఫోన్‌లో మాత్రమే
   if (on && typeof drOn === 'function' && drOn() && DR.err === 'AUTH') return `<div class="banner err">☁️ ${tt('gx_re_msg')}<br><button type="button" class="btn btn-p btn-sm" data-go="gdon">${tt('gx_re')}</button></div>`;
   if (typeof gdAsk === 'function' && gdAsk()) return `<div class="banner gd">☁️ ${tt('gx_ask')}<br><button type="button" class="btn btn-p btn-sm" data-go="gdon">${tt('gx_allow')}</button> <button type="button" class="btn btn-sec btn-sm" data-go="gdlater">${tt('gx_later')}</button></div>`;
   return '';
@@ -19346,6 +19478,8 @@ function clGo(g) {
   else if (g === 'clpin') clPinModal();
   else if (g === 'cllogin') { setCfg({ offline: 0 }); liPrefill(phone10((DB.get('agent') || {}).ph)); closeModal(); switchTab('login'); }
   else if (g === 'clfix') { closeModal(); toolsOpen('s-fb'); }
+  else if (g === 'clretry') { closeModal(); clRetry(); }
+  else if (g === 'rulescopy') { closeModal(); rpCopy(); }
   else if (g === 'gdon') { closeModal(); gdConnect(); }
   else if (g === 'gdlater') { lvLS.set('dfp_gd_no', Date.now() + 14 * 864e5); renderIfColl(); }
   else if (g === 'gdoff') { closeModal(); drOff(); }
@@ -21286,7 +21420,7 @@ function ptnLoad(cb) {
   if (PTN.st === 1) return;
   PTN.st = 1;
   const s = document.createElement('script');
-  s.src = 'partners.js'; s.async = true; s.setAttribute('data-app', 'finance');   // data-fab లేదు: యాప్ సెట్టింగ్స్‌లోనే బటన్ (కింద 🎙️ బటన్‌తో ఢీకొనదు)
+  s.src = 'partners.js'; s.async = true; s.setAttribute('data-app', 'finance'); s.setAttribute('data-install-bottom', '84');   // v4.6: 📲 ఇన్‌స్టాల్ బటన్ కింది మెనూ పైన   // data-fab లేదు: యాప్ సెట్టింగ్స్‌లోనే బటన్ (కింద 🎙️ బటన్‌తో ఢీకొనదు)
   s.onload = () => { PTN.st = window.Partners ? 2 : 3; if (PTN.st === 2) { try { Partners.lang(LANG); } catch (e) {} ptnUser(); } ptnFlush(PTN.st === 2); ptnPaint(); };
   s.onerror = () => { PTN.st = 3; s.remove(); ptnFlush(false); ptnPaint(); };
   document.body.appendChild(s);
@@ -21391,6 +21525,115 @@ document.addEventListener('click', e => {
   setTimeout(() => { a.setAttribute('href', u); a.setAttribute('target', '_blank'); }, 0);
 }, true);
 // </v44open>
+// <v46>
+// ---------------------------------------------------------------- v4.6 ☁️ అందరికీ ఆటో సింక్ · 🔎 rules తనిఖీ (యజమాని ఫోన్‌లో మాత్రమే) · 🌐 లాగిన్ భాష · ⚙️ మూసి-తెరిచే సెట్టింగ్స్
+// 1) Firebase rules ఒక్క ఖాతాకే లాక్ అయితే (పాత "Copy rules" అలా చేసేది) — సబ్‌స్క్రైబ్ చేసిన ఏజెంట్ల బ్యాకప్ ఆగిపోతుంది.
+//    ఆ ఒక్క ఖాతా (= యజమాని) ఫోన్ దాన్ని తనంతట తానే కనిపెడుతుంది: ఒక తాత్కాలిక (anonymous) ఖాతాతో దాని సొంత bk/ చదవగలదా అని చూస్తుంది.
+//    చదవలేకపోతే → యజమానికి మాత్రమే "కొత్త rules కాపీ చేయండి" బాక్స్. ఏజెంట్లకు ఎప్పుడూ Firebase / rules మాటలు కనిపించవు.
+var RP = { st: '', busy: false };
+function rpTtl(st) { return st === 'locked' ? 10 * 60000 : 3 * 864e5; }
+function rpCached() { const o = lvLS.get('dfp_rp'), c = lvCfg(); return o && o.u === c.uid && Date.now() - num(o.at) < rpTtl(o.st) ? o.st : ''; }
+async function rpProbe(force) {
+  if (RP.busy || !clOn() || CL.err || !CL.at) return;   // మన సొంత బ్యాకప్ పనిచేస్తేనే (లేకపోతే ఏజెంట్ ఫోన్ — తనిఖీ అక్కర్లేదు)
+  const c = lvCfg(), hit = force ? '' : rpCached();
+  if (hit) { if (RP.st !== hit) { RP.st = hit; try { clPaint(); renderIfColl(); } catch (e) {} } return; }
+  RP.busy = true;
+  try {
+    const t = await lvToken('anon', c);
+    if (!t || !t.uid || t.uid === c.uid) return;
+    let st = 'open';
+    try { await lvDb('anon', c, 'GET', 'bk/' + t.uid + '/m'); } catch (e) { if (e.message === 'PERMISSION_DENIED') st = 'locked'; else return; }
+    const ch = RP.st !== st; RP.st = st; lvLS.set('dfp_rp', { st, u: c.uid, at: Date.now() });
+    if (ch) { try { clPaint(); renderIfColl(); } catch (e) {} }
+  } catch (e) {} finally { RP.busy = false; }
+}
+function rpSoon(ms, force) { return setTimeout(() => { rpProbe(force).catch(() => {}); }, ms == null ? 4000 : ms); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && RP.st === 'locked') rpSoon(2500, true); });   // Firebase లో Publish చేసి తిరిగి వచ్చాక వెంటనే మళ్లీ చూడు
+async function rpCopy() {
+  const t = lvRulesText();
+  try { await navigator.clipboard.writeText(t); toast(tt('rp_copied'), true, 14000); } catch (e) { prompt('', t); }
+  lvLS.set('dfp_rp', null); rpSoon(45000, true); rpSoon(120000, true);
+}
+function rpBox() { return RP.st === 'locked' && clOn() && !CL.err ? `<div class="warnbox">${tt('rp_locked')}<button type="button" class="btn btn-p full mt8" data-go="rulescopy">${tt('rp_copy')}</button></div>` : ''; }
+// ఏజెంట్ కోసం: "క్లౌడ్ కోసం వేచి ఉంది — డేటా ఈ ఫోన్‌లో భద్రం" + మళ్లీ ప్రయత్నించు (Fix / rules / Firebase మాటలు లేవు)
+function clHold() { return clOn() && (CL.err === 'RULES' || LV.err === 'PERMISSION_DENIED' || (!!CL.err && !clNet(CL.err) && CL.err !== 'NEEDS_LOGIN')); }
+function clHoldBox() { return clHold() ? `<div class="infobox">${tt('cl_hold_box')}<button type="button" class="btn btn-sec full mt8" data-go="clretry">${tt('cl_retry')}</button></div>` : ''; }
+async function clRetry() {
+  CL.fail = 0; CL.cfail = 0; CL.nxt = 0; LV.q.fail = 0;
+  try { if (LV.es) LV.es.reopen(); } catch (e) {}
+  busy(true, '☁️ …');
+  try { await clCheck(true); await clFlush(); lvFlushSoon(0); } catch (e) {} finally { busy(false); clPaint(); renderIfColl(); }
+  toast(CL.err && !clNet(CL.err) ? tt('cl_bk_hold') : clNet(CL.err) ? tt('li_net') : tt('cl_bk_ok', bdi(hm(CL.at || Date.now()))), !CL.err, 6000);
+}
+// 📇 మొబైల్ నంబర్‌తో లాగిన్ కోసం డైరెక్టరీ ఎంట్రీ — ముందు విఫలమైతే (rules లాక్ ఉన్నప్పుడు) బ్యాకప్ పనిచేయగానే నిశ్శబ్దంగా మళ్లీ
+var clDirAt = 0;
+function clDirFix() {
+  if (Date.now() - clDirAt < 10 * 60000) return;
+  const ag = DB.get('agent') || {}, m = phone10(ag.ph);
+  if (m.length !== 10 || lvCfg().ph === m) return;
+  clDirAt = Date.now(); clDirPut(m).catch(() => {});
+}
+
+// ---------------------------------------------------------------- 🌐 పరికర భాష: లాగౌట్ తర్వాత లాగిన్ పేజీ కూడా చివరిగా వాడిన భాషలోనే (లేకపోతే English)
+function devLangSave(l) { try { if (!SITE.pb && LANGS.some(x => x.code === l)) localStorage.setItem('dfp_lang', l); } catch (e) {} }
+
+
+// ---------------------------------------------------------------- ⚙️ సెట్టింగ్స్: ప్రతి విభాగం మూసి ఉంటుంది — పేరు నొక్కితే తెరుచుకుంటుంది (ఒకసారి ఒక్కటే)
+var ACC = { open: '' };
+function accKey(card, h) {
+  if (card.id) return card.id;
+  const i = h.matches('[data-i18n]') ? h : h.querySelector('[data-i18n]');
+  return i ? 'k:' + i.dataset.i18n : 'x:' + [...card.parentNode.children].indexOf(card);
+}
+function accTag() {
+  const root = $('t-set'); if (!root) return;
+  root.querySelectorAll('.card').forEach(card => {
+    if (card.id === 's-prof' || card.querySelector('#tl-hide')) return;
+    const h = card.firstElementChild; if (!h || !h.matches('h2, .ch')) return;
+    card.classList.add('acc');
+    if (!h.classList.contains('acc-hd')) { h.classList.add('acc-hd'); h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0'); }
+    const k = accKey(card, h); card.dataset.acc = k;
+    const on = ACC.open === k;
+    if (card.classList.contains('acc-open') !== on) card.classList.toggle('acc-open', on);
+    if (h.getAttribute('aria-expanded') !== String(on)) h.setAttribute('aria-expanded', String(on));
+  });
+}
+function accSet(card, open) {
+  if (!card) return;
+  accTag();
+  const k = card.dataset.acc; if (!k) return;
+  ACC.open = open ? k : (ACC.open === k ? '' : ACC.open);
+  accTag();
+  if (open) requestAnimationFrame(() => { try { const r = card.getBoundingClientRect(); if (r.top < 64 || r.top > innerHeight * 0.55) card.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} });
+}
+function accOpen(id) { const c = $(id); if (c) accSet(c.classList.contains('card') ? c : c.closest('.card'), true); }
+document.addEventListener('click', e => {
+  const h = e.target.closest && e.target.closest('#t-set .acc-hd'); if (!h) return;
+  const ctl = e.target.closest('button, a, select, input, textarea, label, summary');
+  if (ctl && h.contains(ctl)) return;   // "తెరవండి ›" లాంటి బటన్ నొక్కితే అదే పని (మూసి-తెరవడం కాదు)
+  const card = h.closest('.card'); accSet(card, !card.classList.contains('acc-open'));
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('#t-set .acc-hd')) { e.preventDefault(); const card = e.target.closest('.card'); accSet(card, !card.classList.contains('acc-open')); }
+});
+(function accWatch() {
+  const root = $('t-set'); if (!root || !window.MutationObserver) return;
+  let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; accTag(); }); }).observe(root, { childList: true, subtree: true });
+  accTag();
+})();
+// ఖాతా కార్డ్ మూసి ఉన్నా స్థితి కనిపించాలి: పేరు పక్కన ✅ / ⏳ / ⚠️
+function gdDiagTxt() {   // యజమానికి (Setup & tools): Google Drive సెటప్ స్థితి
+  const d = (GD && GD.diag) || (gdOk() ? 'ok' : '');
+  return d === 'ok' ? tt('gd_st_ok') : d === 'nocfg' ? tt('gd_st_nocfg') : d === 'px' ? tt('gd_st_px') : tt('gd_st_wait');
+}
+function accBadge() {
+  const h = document.querySelector('#s-lv > h2'); if (!h) return;
+  const st = clOn() ? syState() : '', b = RP.st === 'locked' ? '⚠️' : st === 'ok' ? '✅' : st === 'err' ? '⚠️' : st ? '⏳' : '';
+  if (h.dataset.badge !== b) h.dataset.badge = b;
+}
+// 📲 partners.js ఇన్‌స్టాల్ బటన్ నొక్కితే మన సొంత పాపప్ (Chrome లో ఒక్క నొక్కు · వేరే యాప్ లోపల → Chrome లో తెరిచి · iPhone స్టెప్స్ · ఇప్పటికే ఉంటే "యాప్ తెరవండి")
+window.PTNK_INSTALL = function () { try { ipShow(true); return true; } catch (e) { return false; } };
+// </v46>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
@@ -21454,7 +21697,8 @@ document.addEventListener('pointerdown', () => { SY.touch = true; }, { capture: 
 function syState() {
   if (!clOn()) return 'none';
   const bad = m => m && !clNet(m);
-  if (bad(CL.err) || bad(LV.err)) return 'err';
+  if ([CL.err, LV.err].includes('NEEDS_LOGIN')) return 'err';
+  if (bad(CL.err) || bad(LV.err)) return 'wait';   // ఏజెంట్ చేయాల్సింది ఏమీ లేదు — యాప్ తనే మళ్లీ ప్రయత్నిస్తుంది (నారింజ)
   if (CL.err === 'NET' || !navigator.onLine) return 'off';
   if (CL.busy || CL.dirty.size) return 'wait';
   return 'ok';
@@ -21473,7 +21717,7 @@ function syStatusSheet() {
   else {
     h += `<div class="kv"><div class="row"><span>${tt('cl_acc')}</span><b dir="ltr">${esc(who)}</b></div><div class="row"><span>${tt('cl_bk')}</span><b>${clBkTxt()}</b></div>${drRow()}</div>`;
     if ([CL.err, LV.err].includes('NEEDS_LOGIN')) h += `<button type="button" class="btn btn-p full mt12" data-go="relogin">🔑 ${tt('li_go')}</button>`;
-    else if (st === 'err') h += `<button type="button" class="btn btn-p full mt12" data-go="clfix">${tt('st_fixbtn')}</button>`;
+    else h += `<div class="mt12">${rpBox()}${clHoldBox()}</div>`;
     if (c.pin !== 1) h += `<button type="button" class="btn btn-sec full mt8" data-go="clpin">${tt('cl_setpin')}</button>`;
   }
   openModal(h + '</div>');
@@ -21721,7 +21965,7 @@ function drRow() {   // స్థితి వరుస (ఖాతా కార�
   if (!gdOk() && !drOn()) return '';
   const btn = (go, k) => `<button type="button" class="btn btn-p btn-sm" data-go="${go}">${tt(k)}</button>`;
   if (!drOn()) return `<div class="row"><span>${tt('dr_row')}</span>${btn('gdon', 'gx_allow')}</div>`;
-  const t = DR.err === 'AUTH' ? btn('gdon', 'gx_re') : DR.err ? '⚠️ ' + tt('st_fix') : DR.at ? tt('cl_bk_ok', bdi(hm(DR.at) + (ymd(DR.at) === ymd(Date.now()) ? '' : ' · ' + dmy(DR.at)))) : tt('cl_bk_wait');
+  const t = DR.err === 'AUTH' ? btn('gdon', 'gx_re') : DR.err ? tt('cl_bk_hold') : DR.at ? tt('cl_bk_ok', bdi(hm(DR.at) + (ymd(DR.at) === ymd(Date.now()) ? '' : ' · ' + dmy(DR.at)))) : tt('cl_bk_wait');
   return `<div class="row"><span>${tt('dr_row')}</span><b>${t}</b></div>` + (DR.err === 'AUTH' ? '' : `<div class="row"><span></span><button type="button" class="lnk" data-go="gdoff">${tt('gx_off')}</button></div>`);
 }
 // ---- app-config.json (యజమాని పెట్టేది): { "drive": { "proxy": "https://script.google.com/macros/s/…/exec" } } → proxy నుంచి Client ID తెచ్చుకుంటాం
@@ -21736,9 +21980,12 @@ function gdCfgRefresh(force) {
   if (GD.cp) return GD.cp;
   GD.cp = (async () => {
     try {
-      const r = await lvFetch('app-config.json', {}, 8000); if (!r.ok) return;
-      const j = await r.json(), p = j && j.drive && j.drive.proxy; if (!gdUrlOk(p)) return;
-      const o = await gdCall(p, null, 'cfg');
+      let r; try { r = await lvFetch('app-config.json', {}, 8000); } catch (e) { return; }
+      if (!r.ok) { GD.diag = 'nocfg'; return; }
+      let j = null; try { j = await r.json(); } catch (e) {}
+      const p = j && j.drive && j.drive.proxy; if (!gdUrlOk(p)) { GD.diag = 'nocfg'; return; }
+      let o = null; try { o = await gdCall(p, null, 'cfg'); } catch (e) {}
+      GD.diag = o && o.ok && gdCidOk(o.cid) ? 'ok' : 'px';
       if (o && o.ok && gdCidOk(o.cid)) { GD.proxy = p; GD.cid = o.cid; GD.t = Date.now(); try { localStorage.setItem('dfp_gcfg', JSON.stringify({ p, c: o.cid, t: GD.t })); } catch (e) {} try { clPaint(); renderIfColl(); } catch (e) {} }
     } catch (e) {} finally { GD.cp = null; }
   })();
@@ -21920,7 +22167,7 @@ function toolsPaint() {
 function toolsOpen(focus) {
   try { sessionStorage.setItem('dfp_tools', '1'); } catch (e) {}
   switchTab('set'); toolsPaint();
-  setTimeout(() => { const f = $(focus || 's-tools'); if (f) { f.scrollIntoView({ block: 'start' }); flash(f); } }, 150);
+  setTimeout(() => { const f = $(focus || 's-tools'); if (f) { try { if (focus) accOpen(focus); } catch (e) {} f.scrollIntoView({ block: 'start' }); flash(f); } }, 150);
 }
 function toolsHide() { try { sessionStorage.removeItem('dfp_tools'); } catch (e) {} toolsPaint(); window.scrollTo(0, 0); }
 async function snapPaint() {

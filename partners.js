@@ -22,6 +22,7 @@
   if (window.Partners) return;
   var me = document.currentScript;
   var APP = (me && me.getAttribute('data-app')) || '', FAB = !!(me && me.getAttribute('data-fab') === '1');
+  var INST = !(me && me.getAttribute('data-install') === '0'), INSTB = Math.max(0, parseInt((me && me.getAttribute('data-install-bottom')) || '0', 10) || 0);   // v4.6: 📲 ఇన్‌స్టాల్ బటన్ అన్ని యాప్‌లలో (data-install="0" తో ఆపొచ్చు)
   var LIST = [
     { id: 'pharmacy', n: 'Pharmacy Suite', u: 'https://medical-pos-suite.vercel.app/', ic: '💊', c: '#b3261e', who: 'For medical shops and pharmacies' },
     { id: 'lab', n: 'LabFlow', u: 'https://labflow-lb2p.vercel.app/', ic: '🧪', c: '#0e7490', who: 'For diagnostic labs' },
@@ -104,30 +105,52 @@
     return '<a class="' + cls + '" href="' + esc(i || u) + '"' + (i ? ' data-web="' + esc(u) + '"' : ' target="_blank" rel="noopener"') + (extra || '') + '>' + inner + '</a>';
   }
   function inApp() { return /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || ''); }
+  // వేరే యాప్ నుంచి తెరిస్తే (Chrome Custom Tab — పైన ✕) Chrome ఇన్‌స్టాల్ ఇవ్వదు → అదే పేజీ పూర్తి Chrome లో, install=1 తో (అక్కడ ఒక్క నొక్కు)
+  function chromeIntent() {
+    var u = new URL(location.href); u.hash = ''; u.searchParams.set('install', '1');
+    var r = S.get('ref'); if (r && r.c && !u.searchParams.has('ref')) u.searchParams.set('ref', r.c);
+    return 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+  }
   function install() {
+    if (typeof window.PTNK_INSTALL === 'function') { try { if (window.PTNK_INSTALL() !== false) return; } catch (e) { /* own popup failed — ours below */ } }
     if (BIP) {
       var p = BIP; BIP = null;
-      try { p.prompt(); p.userChoice.then(chip, chip); } catch (e) { help(); }
+      try { p.prompt(); p.userChoice.then(function (r) { if (r && r.outcome === 'accepted') S.set('inst', Date.now()); chip(); }, chip); } catch (e) { help(); }
+      return;
+    }
+    if (isAndroid() && !want() && !inApp()) {
+      var a = document.createElement('a'); a.href = chromeIntent(); a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { if (!document.hidden) help(true); }, 1800);   // Chrome తెరుచుకోకపోతే: ⋮ → Open in Chrome
       return;
     }
     help();
   }
-  function help() {
+  function help(inTab) {
     css(); close('ptnk-help');
     var d = el('div', 'ptnk-ov ptnk-mid'); d.id = 'ptnk-help'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); dir(d);
-    var how = isIOS() ? t('On iPhone: tap the Share button in Safari, then “Add to Home Screen”.') : inApp() ? t('Open this page in Chrome first: tap ⋮, then “Open in Chrome”.') : t('In Chrome: open the ⋮ menu, then “Install app” or “Add to Home screen”.');
+    var how = isIOS() ? t('On iPhone: tap the Share button in Safari, then “Add to Home Screen”.') : (inTab === true || inApp()) ? t('Open this page in Chrome first: tap ⋮, then “Open in Chrome”.') : t('In Chrome: open the ⋮ menu, then “Install app” or “Add to Home screen”.');
     d.innerHTML = '<div class="ptnk-box"><b>📲 ' + esc(t('Install app')) + '</b><p>' + esc(how) + '</p><button type="button" class="ptnk-btn" data-k="x">' + esc(t('Close')) + '</button></div>';
     d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('[data-k="x"]'))) d.remove(); });
     document.body.appendChild(d);
   }
+  // 📲 ఎప్పుడు చూపాలి: యాప్‌గా తెరవనప్పుడు (బ్రౌజర్ / వేరే యాప్ లోపల) — ఫోన్‌లో ఎప్పుడూ; కంప్యూటర్‌లో Chrome ఇన్‌స్టాల్ ఇస్తేనే
+  function chipOn() {
+    if (standalone()) return false;
+    if (BIP) return true;
+    if (S.get('inst')) return false;
+    if (want()) return true;
+    if (!INST || (S.get('instoff') || 0) > Date.now()) return false;
+    return isAndroid() || isIOS();
+  }
   function chip() {
     ready(function () {
       close('ptnk-chip');
-      if (!want() || standalone() || (installed() && !BIP)) return;
+      if (!chipOn()) return;
       css();
       var d = el('div', 'ptnk-chip'); d.id = 'ptnk-chip'; dir(d);
       d.innerHTML = '<button type="button" data-k="i">📲 ' + esc(t('Install app')) + '</button><button type="button" class="x" data-k="x" aria-label="' + esc(t('Close')) + '">×</button>';
-      d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (!b) return; if (b.getAttribute('data-k') === 'i') install(); else { try { sessionStorage.removeItem('ptn_inst'); } catch (x) { /* ignore */ } d.remove(); } });
+      if (INSTB) d.style.bottom = 'calc(' + INSTB + 'px + env(safe-area-inset-bottom))';
+      d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (!b) return; if (b.getAttribute('data-k') === 'i') install(); else { try { sessionStorage.removeItem('ptn_inst'); } catch (x) { /* ignore */ } S.set('instoff', Date.now() + 864e5); d.remove(); } });
       document.body.appendChild(d);
     });
   }
@@ -254,14 +277,14 @@
   }
 
   window.Partners = {
-    open: open, install: install, myCode: myCode, list: LIST, strip: strip,
+    open: open, install: install, installButton: chip, myCode: myCode, list: LIST, strip: strip,
     setUser: function (u) { if (u && u.phone) S.set('me', { name: String(u.name || '').slice(0, 60), phone: String(u.phone).replace(/\D/g, '').slice(-10) }); fillSoon(); },
     refIn: function () { var o = S.get('ref'); return o && o.c && o.c !== myCode() ? o.c : ''; },
     refDone: function () { S.del('ref'); },
     lang: function (c) { lang = String(c || ''); fillSoon(); }
   };
   ready(function () {
-    if (want()) chip();
+    if (want()) chip(); else if (INST) setTimeout(chip, 1200);
     fill();
     try { new MutationObserver(function () { if (document.querySelector('[data-ptnk-strip]:not([data-on])')) fillSoon(); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* old browser */ }
     if (FAB) { css(); var f = el('button', 'ptnk-fab'); f.type = 'button'; f.textContent = '🤝'; f.setAttribute('aria-label', t('Our Partners')); f.onclick = open; document.body.appendChild(f); }
