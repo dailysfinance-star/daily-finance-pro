@@ -23,6 +23,7 @@
   var me = document.currentScript;
   var APP = (me && me.getAttribute('data-app')) || '', FAB = !!(me && me.getAttribute('data-fab') === '1');
   var INST = !(me && me.getAttribute('data-install') === '0'), INSTB = Math.max(0, parseInt((me && me.getAttribute('data-install-bottom')) || '0', 10) || 0);   // v4.6: 📲 ఇన్‌స్టాల్ బటన్ అన్ని యాప్‌లలో (data-install="0" తో ఆపొచ్చు)
+  var QRME = (me && me.getAttribute('data-qr-self')) || '';   // v4.8: data-qr-self="0" → 'ఈ యాప్ QR' బటన్ వద్దు
   var LIST = [
     { id: 'pharmacy', n: 'Pharmacy Suite', u: 'https://medical-pos-suite.vercel.app/', ic: '💊', c: '#b3261e', who: 'For medical shops and pharmacies' },
     { id: 'lab', n: 'LabFlow', u: 'https://labflow-lb2p.vercel.app/', ic: '🧪', c: '#0e7490', who: 'For diagnostic labs' },
@@ -54,6 +55,25 @@
     "te": {"Apps for every kind of shop, from our team:":"ప్రతి రకం షాపుకు యాప్స్, మా టీమ్ నుండి:","Apps from our team for other kinds of shops. Send one to a friend on WhatsApp, or install it on your phone.":"వేరే రకాల షాపుల కోసం మా టీమ్ యాప్స్. ఒకదాన్ని WhatsApp లో మిత్రుడికి పంపండి, లేదా మీ ఫోన్‌లో ఇన్‌స్టాల్ చేసుకోండి.","Backed up to your Google Drive by itself":"మీ Google Drive కి తనంతట అదే backup","Billing, stock and GST in one place":"బిల్లింగ్, స్టాక్, GST అన్నీ ఒకే చోట","Close":"మూసివేయి","Copied":"కాపీ అయింది","Copy":"కాపీ","For daily finance, chits and loans":"డైలీ ఫైనాన్స్, చిట్స్, లోన్ల కోసం","For diagnostic labs":"డయాగ్నస్టిక్ ల్యాబ్స్ కోసం","For medical shops and pharmacies":"మెడికల్ షాపులు, ఫార్మసీల కోసం","For permit rooms and bars":"పర్మిట్ రూమ్స్, బార్ల కోసం","For tiffin centres and food shops":"టిఫిన్ సెంటర్లు, ఫుడ్ షాపుల కోసం","Full name":"పూర్తి పేరు","In Chrome: open the ⋮ menu, then “Install app” or “Add to Home screen”.":"Chrome లో: ⋮ మెనూ తెరిచి, “Install app” లేదా “Add to Home screen” నొక్కండి.","Install":"ఇన్‌స్టాల్","Install app":"యాప్ ఇన్‌స్టాల్ చేయండి","Installed":"ఇన్‌స్టాల్ అయింది","Log in with your mobile number and PIN":"మొబైల్ నంబర్, PIN తో లాగిన్","Mobile number":"మొబైల్ నంబర్","My referral code: {0}":"నా రిఫరల్ కోడ్: {0}","On iPhone: tap the Share button in Safari, then “Add to Home Screen”.":"iPhone లో: Safari లో Share బటన్ నొక్కి, “Add to Home Screen” ఎంచుకోండి.","Open this page in Chrome first: tap ⋮, then “Open in Chrome”.":"ముందు ఈ పేజీని Chrome లో తెరవండి: ⋮ నొక్కి, “Open in Chrome” ఎంచుకోండి.","Our Partners":"మా పార్ట్‌నర్ యాప్స్","Save":"సేవ్","Share all apps on WhatsApp":"అన్ని యాప్స్ WhatsApp లో షేర్ చేయండి","Tap the link to open the app. Install it from there, no Play Store needed:":"లింక్ నొక్కి యాప్ తెరవండి. అక్కడే ఇన్‌స్టాల్ చేసుకోండి, Play Store అవసరం లేదు:","This app":"ఈ యాప్","Works on mobile and computer":"మొబైల్, కంప్యూటర్ రెండింటిలో పనిచేస్తుంది","Works without internet":"ఇంటర్నెట్ లేకపోయినా పనిచేస్తుంది","Your code goes with every link you send, so we know who invited them.":"మీరు పంపే ప్రతి లింక్‌తో మీ కోడ్ వెళ్తుంది, దాంతో ఎవరిని మీరు పిలిచారో మాకు తెలుస్తుంది.","Your data stays safe on your phone and in the cloud":"మీ డేటా మీ ఫోన్‌లో, క్లౌడ్‌లో భద్రంగా ఉంటుంది","Your referral code":"మీ రిఫరల్ కోడ్"},
     "ur": {"Apps for every kind of shop, from our team:":"ہر قسم کی دکان کے لیے ایپس، ہماری ٹیم کی طرف سے:","Apps from our team for other kinds of shops. Send one to a friend on WhatsApp, or install it on your phone.":"دوسری قسم کی دکانوں کے لیے ہماری ٹیم کی ایپس۔ کسی دوست کو WhatsApp پر بھیجیں، یا اپنے فون پر انسٹال کریں۔","Backed up to your Google Drive by itself":"آپ کی Google Drive میں خود بخود بیک اپ","Billing, stock and GST in one place":"بلنگ، اسٹاک اور GST ایک جگہ","Close":"بند کریں","Copied":"کاپی ہو گیا","Copy":"کاپی کریں","For daily finance, chits and loans":"ڈیلی فنانس، کمیٹی اور قرضوں کے لیے","For diagnostic labs":"ڈائیگنوسٹک لیبز کے لیے","For medical shops and pharmacies":"میڈیکل دکانوں اور فارمیسیوں کے لیے","For permit rooms and bars":"پرمٹ رومز اور بارز کے لیے","For tiffin centres and food shops":"ٹفن سینٹرز اور کھانے کی دکانوں کے لیے","Full name":"پورا نام","In Chrome: open the ⋮ menu, then “Install app” or “Add to Home screen”.":"Chrome میں: ⋮ مینو کھولیں، پھر “Install app” یا “Add to Home screen” دبائیں۔","Install":"انسٹال کریں","Install app":"ایپ انسٹال کریں","Installed":"انسٹال ہو گئی","Log in with your mobile number and PIN":"موبائل نمبر اور PIN سے لاگ اِن","Mobile number":"موبائل نمبر","My referral code: {0}":"میرا ریفرل کوڈ: {0}","On iPhone: tap the Share button in Safari, then “Add to Home Screen”.":"iPhone پر: Safari میں Share بٹن دبائیں، پھر “Add to Home Screen” منتخب کریں۔","Open this page in Chrome first: tap ⋮, then “Open in Chrome”.":"پہلے یہ صفحہ Chrome میں کھولیں: ⋮ دبائیں، پھر “Open in Chrome”۔","Our Partners":"ہمارے پارٹنر ایپس","Save":"محفوظ کریں","Share all apps on WhatsApp":"سب ایپس WhatsApp پر شیئر کریں","Tap the link to open the app. Install it from there, no Play Store needed:":"ایپ کھولنے کے لیے لنک دبائیں۔ وہیں سے انسٹال کریں، Play Store کی ضرورت نہیں:","This app":"یہ ایپ","Works on mobile and computer":"موبائل اور کمپیوٹر دونوں پر چلتی ہے","Works without internet":"انٹرنیٹ کے بغیر بھی چلتا ہے","Your code goes with every link you send, so we know who invited them.":"آپ جو بھی لنک بھیجتے ہیں اس کے ساتھ آپ کا کوڈ جاتا ہے، تاکہ ہمیں پتا چلے کہ کس نے بلایا۔","Your data stays safe on your phone and in the cloud":"آپ کا ڈیٹا فون اور کلاؤڈ میں محفوظ رہتا ہے","Your referral code":"آپ کا ریفرل کوڈ"}
   };
+  (function (A) { for (var c in A) { I18N[c] = I18N[c] || {}; for (var k in A[c]) I18N[c][k] = A[c][k]; } })({   // v4.8: 📷 QR
+    te: { 'Scan this QR with your phone camera to get the app': 'ఈ QR ని ఫోన్ కెమెరాతో స్కాన్ చేస్తే యాప్ వస్తుంది', 'Open app': 'యాప్ తెరవండి', 'QR code of this app': 'ఈ యాప్ QR కోడ్', 'No Play Store needed': 'Play Store అక్కర్లేదు' },
+    hi: { 'Scan this QR with your phone camera to get the app': 'ऐप पाने के लिए फ़ोन कैमरे से यह QR स्कैन करें', 'Open app': 'ऐप खोलें', 'QR code of this app': 'इस ऐप का QR कोड', 'No Play Store needed': 'Play Store की ज़रूरत नहीं' },
+    ta: { 'Scan this QR with your phone camera to get the app': 'ஆப்பைப் பெற இந்த QR-ஐ போன் கேமராவால் ஸ்கேன் செய்யுங்கள்', 'Open app': 'ஆப்பைத் திற', 'QR code of this app': 'இந்த ஆப்பின் QR குறியீடு', 'No Play Store needed': 'Play Store தேவையில்லை' },
+    kn: { 'Scan this QR with your phone camera to get the app': 'ಆ್ಯಪ್ ಪಡೆಯಲು ಈ QR ಅನ್ನು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', 'Open app': 'ಆ್ಯಪ್ ತೆರೆಯಿರಿ', 'QR code of this app': 'ಈ ಆ್ಯಪ್‌ನ QR ಕೋಡ್', 'No Play Store needed': 'Play Store ಬೇಕಿಲ್ಲ' },
+    ml: { 'Scan this QR with your phone camera to get the app': 'ആപ്പ് ലഭിക്കാൻ ഈ QR ഫോൺ ക്യാമറ കൊണ്ട് സ്കാൻ ചെയ്യുക', 'Open app': 'ആപ്പ് തുറക്കുക', 'QR code of this app': 'ഈ ആപ്പിന്റെ QR കോഡ്', 'No Play Store needed': 'Play Store വേണ്ട' },
+    mr: { 'Scan this QR with your phone camera to get the app': 'ॲप मिळवण्यासाठी हा QR फोनच्या कॅमेऱ्याने स्कॅन करा', 'Open app': 'ॲप उघडा', 'QR code of this app': 'या ॲपचा QR कोड', 'No Play Store needed': 'Play Store ची गरज नाही' },
+    bn: { 'Scan this QR with your phone camera to get the app': 'অ্যাপ পেতে ফোনের ক্যামেরা দিয়ে এই QR স্ক্যান করুন', 'Open app': 'অ্যাপ খুলুন', 'QR code of this app': 'এই অ্যাপের QR কোড', 'No Play Store needed': 'Play Store লাগবে না' },
+    gu: { 'Scan this QR with your phone camera to get the app': 'ઍપ મેળવવા ફોનના કૅમેરાથી આ QR સ્કૅન કરો', 'Open app': 'ઍપ ખોલો', 'QR code of this app': 'આ ઍપનો QR કોડ', 'No Play Store needed': 'Play Store ની જરૂર નથી' },
+    pa: { 'Scan this QR with your phone camera to get the app': 'ਐਪ ਲੈਣ ਲਈ ਫ਼ੋਨ ਕੈਮਰੇ ਨਾਲ ਇਹ QR ਸਕੈਨ ਕਰੋ', 'Open app': 'ਐਪ ਖੋਲ੍ਹੋ', 'QR code of this app': 'ਇਸ ਐਪ ਦਾ QR ਕੋਡ', 'No Play Store needed': 'Play Store ਦੀ ਲੋੜ ਨਹੀਂ' },
+    ur: { 'Scan this QR with your phone camera to get the app': 'ایپ حاصل کرنے کے لیے فون کیمرے سے یہ QR اسکین کریں', 'Open app': 'ایپ کھولیں', 'QR code of this app': 'اس ایپ کا QR کوڈ', 'No Play Store needed': 'Play Store کی ضرورت نہیں' },
+    or: { 'Scan this QR with your phone camera to get the app': 'ଆପ୍ ପାଇଁ ଫୋନ୍ କ୍ୟାମେରାରେ ଏହି QR ସ୍କାନ୍ କରନ୍ତୁ', 'Open app': 'ଆପ୍ ଖୋଲନ୍ତୁ', 'QR code of this app': 'ଏହି ଆପ୍‌ର QR କୋଡ୍', 'No Play Store needed': 'Play Store ଦରକାର ନାହିଁ' },
+    as: { 'Scan this QR with your phone camera to get the app': 'এপ পাবলৈ ফোনৰ কেমেৰাৰে এই QR স্কেন কৰক', 'Open app': 'এপ খোলক', 'QR code of this app': 'এই এপৰ QR ক\'ড', 'No Play Store needed': 'Play Store নালাগে' },
+    ne: { 'Scan this QR with your phone camera to get the app': 'एप पाउन फोनको क्यामेराले यो QR स्क्यान गर्नुहोस्', 'Open app': 'एप खोल्नुहोस्', 'QR code of this app': 'यो एपको QR कोड', 'No Play Store needed': 'Play Store चाहिँदैन' },
+    kok: { 'Scan this QR with your phone camera to get the app': 'ॲप मेळोवपाक फोनाच्या कॅमेऱ्यान हो QR स्कॅन करात', 'Open app': 'ॲप उगडात', 'QR code of this app': 'ह्या ॲपाचो QR कोड', 'No Play Store needed': 'Play Store नाका' },
+    doi: { 'Scan this QR with your phone camera to get the app': 'ऐप लैने आस्तै फोन कैमरे कन्नै एह् QR स्कैन करो', 'Open app': 'ऐप खोह्लो', 'QR code of this app': 'इस ऐप दा QR कोड', 'No Play Store needed': 'Play Store दी लोड़ नेईं' },
+    mai: { 'Scan this QR with your phone camera to get the app': 'ऐप पाबाक लेल फोनक कैमरासँ ई QR स्कैन करू', 'Open app': 'ऐप खोलू', 'QR code of this app': 'एहि ऐपक QR कोड', 'No Play Store needed': 'Play Store क जरूरति नहि' },
+    sa: { 'Scan this QR with your phone camera to get the app': 'एप्-प्राप्त्यर्थं दूरभाष-छायाचित्रयन्त्रेण इदं QR स्कैन् कुरुत', 'Open app': 'एप् उद्घाटयतु', 'QR code of this app': 'अस्य एप् इत्यस्य QR सङ्केतः', 'No Play Store needed': 'Play Store न आवश्यकम्' }
+  });
   var RTL = { ur: 1, sd: 1, ks: 1 };
   var S = {
     get: function (k) { try { return JSON.parse(localStorage.getItem('ptn_' + k)); } catch (e) { return null; } },
@@ -178,7 +198,7 @@
       var second = isMe ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install')) + '</button>')
         : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')));
       return '<div class="ptnk-card" style="--pc:' + p.c + '" data-ptn="' + p.id + '"><span class="ptnk-ic" aria-hidden="true">' + p.ic + '</span><div class="ptnk-t"><b>' + esc(p.n) + '</b>' + (isMe ? '<span class="ptnk-me">' + esc(t('This app')) + '</span>' : '') + '<span>' + esc(t(p.who)) + '</span></div>'
-        + '<div class="ptnk-b"><a class="ptnk-btn ptnk-wa" href="' + esc(wa(msg(p, code))) + '" target="_blank" rel="noopener">WhatsApp</a>' + second + '</div></div>';
+        + '<div class="ptnk-b"><a class="ptnk-btn ptnk-wa" href="' + esc(wa(msg(p, code))) + '" target="_blank" rel="noopener">WhatsApp</a>' + second + '<button type="button" class="ptnk-btn ptnk-qb" data-k="qr" data-ptn="' + p.id + '">📷 QR</button></div></div>';
     }).join('');
     return '<div class="ptnk-sh" role="dialog" aria-modal="true" aria-labelledby="ptnk-h"><div class="ptnk-hd"><b id="ptnk-h">🤝 ' + esc(t('Our Partners')) + '</b><button type="button" class="ptnk-x" data-k="x" aria-label="' + esc(t('Close')) + '">×</button></div>'
       + '<p class="ptnk-sub">' + esc(t('Apps from our team for other kinds of shops. Send one to a friend on WhatsApp, or install it on your phone.')) + '</p>' + codeBox + cards
@@ -194,6 +214,7 @@
         var k = b.getAttribute('data-k');
         if (k === 'x') d.remove();
         else if (k === 'inst') install();
+        else if (k === 'qr') qrOpen(b.getAttribute('data-ptn'));
         else if (k === 'copy') { var c = myCode(), done = function () { b.textContent = t('Copied'); setTimeout(function () { b.textContent = t('Copy'); }, 1600); };
           try { navigator.clipboard.writeText(c).then(done, function () { prompt(t('Copy'), c); }); } catch (x) { prompt(t('Copy'), c); } }
       });
@@ -201,6 +222,120 @@
         e.preventDefault(); var f = e.target, ph = String(f.p.value || '').replace(/\D/g, '').slice(-10);
         if (!f.n.value.trim() || !/^[6-9]\d{9}$/.test(ph)) return;
         S.set('me', { name: f.n.value.trim().slice(0, 60), phone: ph }); d.innerHTML = sheetHTML(); fillSoon();
+      });
+      document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { d.remove(); document.removeEventListener('keydown', k); } });
+      document.body.appendChild(d);
+      var f0 = d.querySelector('.ptnk-x'); if (f0) f0.focus();
+    });
+  }
+
+  /* ── 📷 QR code (offline, no library): byte mode, level M, versions 1–10 ── */
+  function qrMx(txt, fm) {
+    var b = unescape(encodeURIComponent(String(txt))), d = [], i, j;
+    for (i = 0; i < b.length; i++) d.push(b.charCodeAt(i));
+    var RAW = [26, 44, 70, 100, 134, 172, 196, 242, 292, 346], EC = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26], NB = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+    var v = 0; while (v < 10 && (RAW[v] - EC[v] * NB[v]) * 8 < 4 + (v < 9 ? 8 : 16) + d.length * 8) v++;
+    if (v >= 10) throw new Error('QR too long');
+    var cap = RAW[v] - EC[v] * NB[v], bits = [];
+    function put(x, n) { for (var k = n - 1; k >= 0; k--) bits.push((x >>> k) & 1); }
+    put(4, 4); put(d.length, v < 9 ? 8 : 16); for (i = 0; i < d.length; i++) put(d[i], 8);
+    put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    var cw = []; for (i = 0; i < bits.length; i += 8) { var x = 0; for (j = 0; j < 8; j++) x = x << 1 | bits[i + j]; cw.push(x); }
+    for (i = 0; cw.length < cap; i++) cw.push(i & 1 ? 0x11 : 0xEC);
+    function mul(x, y) { var z = 0; for (var k = 7; k >= 0; k--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> k) & 1) * x; } return z; }
+    var ne = EC[v], dv = [], root = 1; for (i = 0; i < ne - 1; i++) dv.push(0); dv.push(1);
+    for (i = 0; i < ne; i++) { for (j = 0; j < dv.length; j++) { dv[j] = mul(dv[j], root); if (j + 1 < dv.length) dv[j] ^= dv[j + 1]; } root = mul(root, 2); }
+    function rem(data) { var r = dv.map(function () { return 0; }); data.forEach(function (c) { var f = c ^ r.shift(); r.push(0); dv.forEach(function (co, k) { r[k] ^= mul(co, f); }); }); return r; }
+    var nb = NB[v], nsh = nb - RAW[v] % nb, shl = Math.floor(RAW[v] / nb), blocks = [], p = 0;
+    for (i = 0; i < nb; i++) { var dl = shl - ne + (i < nsh ? 0 : 1), blk = cw.slice(p, p + dl); p += dl; var e = rem(blk); if (i < nsh) blk.push(0); blocks.push(blk.concat(e)); }
+    var all = []; for (i = 0; i < blocks[0].length; i++) for (j = 0; j < nb; j++) if (i !== shl - ne || j >= nsh) all.push(blocks[j][i]);
+    var V = v + 1, n = 17 + 4 * V, M = [], F = [];
+    for (i = 0; i < n; i++) { M.push(new Array(n).fill(false)); F.push(new Array(n).fill(false)); }
+    function sf(x, y, c) { M[y][x] = c; F[y][x] = true; }
+    for (i = 0; i < n; i++) { sf(6, i, i % 2 === 0); sf(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) { for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var xx = c[0] + dx, yy = c[1] + dy, di = Math.max(Math.abs(dx), Math.abs(dy)); if (xx >= 0 && xx < n && yy >= 0 && yy < n) sf(xx, yy, di !== 2 && di !== 4); } });
+    var AL = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]][v];
+    for (i = 0; i < AL.length; i++) for (j = 0; j < AL.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === AL.length - 1) || (i === AL.length - 1 && j === 0)) continue;
+      for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) sf(AL[i] + ax, AL[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+    }
+    function fmt(mask) {
+      var dd = mask, r = dd; for (var k = 0; k < 10; k++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var bb = (dd << 10 | r) ^ 0x5412, g = function (q) { return ((bb >>> q) & 1) === 1; };
+      for (k = 0; k <= 5; k++) sf(8, k, g(k));
+      sf(8, 7, g(6)); sf(8, 8, g(7)); sf(7, 8, g(8));
+      for (k = 9; k < 15; k++) sf(14 - k, 8, g(k));
+      for (k = 0; k < 8; k++) sf(n - 1 - k, 8, g(k));
+      for (k = 8; k < 15; k++) sf(8, n - 15 + k, g(k));
+      sf(8, n - 8, true);
+    }
+    fmt(0);
+    if (V >= 7) { var r7 = V; for (i = 0; i < 12; i++) r7 = (r7 << 1) ^ ((r7 >>> 11) * 0x1F25); var vb = V << 12 | r7;
+      for (i = 0; i < 18; i++) { var c7 = ((vb >>> i) & 1) === 1, a7 = n - 11 + i % 3, b7 = Math.floor(i / 3); sf(a7, b7, c7); sf(b7, a7, c7); } }
+    var bi = 0;
+    for (var right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vt = 0; vt < n; vt++) for (j = 0; j < 2; j++) {
+        var xx = right - j, y = ((right + 1) & 2) === 0 ? n - 1 - vt : vt;
+        if (!F[y][xx] && bi < all.length * 8) { M[y][xx] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1; bi++; }
+      }
+    }
+    function mk(m, x, y) { switch (m) { case 0: return (x + y) % 2 === 0; case 1: return y % 2 === 0; case 2: return x % 3 === 0; case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; case 5: return x * y % 2 + x * y % 3 === 0; case 6: return (x * y % 2 + x * y % 3) % 2 === 0; default: return ((x + y) % 2 + x * y % 3) % 2 === 0; } }
+    function flip(m) { for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!F[y][x] && mk(m, x, y)) M[y][x] = !M[y][x]; }
+    function score() {
+      var s = 0, x, y, dark = 0;
+      for (var pass = 0; pass < 2; pass++) for (y = 0; y < n; y++) { var run = 1; for (x = 1; x <= n; x++) {
+        var a = x < n ? (pass ? M[x][y] : M[y][x]) : null, b0 = pass ? M[x - 1][y] : M[y][x - 1];
+        if (a === b0) run++; else { if (run >= 5) s += run - 2; run = 1; } } }
+      for (y = 0; y < n - 1; y++) for (x = 0; x < n - 1; x++) { var c = M[y][x]; if (c === M[y][x + 1] && c === M[y + 1][x] && c === M[y + 1][x + 1]) s += 3; }
+      for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (M[y][x]) dark++;
+      return s + 10 * Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n));
+    }
+    var best = 0, bs = Infinity;
+    for (var m = 0; m < 8; m++) { flip(m); fmt(m); var sc = score(); if (sc < bs) { bs = sc; best = m; } flip(m); }
+    if (fm != null) best = fm;
+    flip(best); fmt(best);
+    return M;
+  }
+  function qrSvgP(txt) {
+    var M = qrMx(txt), n = M.length, q = 4, pth = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (M[y][x]) pth += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * q) + ' ' + (n + 2 * q) + '" shape-rendering="crispEdges" role="img"><rect width="100%" height="100%" fill="#fff"/><path d="' + pth + '" fill="#000"/></svg>';
+  }
+
+  // 📷 యాప్ నొక్కితే: పెద్ద QR + "యాప్ తెరవండి" + WhatsApp (RailOne లాగా)
+  function selfUrl() { try { var q = new URLSearchParams(location.search), a = q.get('app'); return location.origin + location.pathname + (a ? '?app=' + encodeURIComponent(a) : ''); } catch (e) { return location.href.split('#')[0]; } }
+  function qrInfo(id) {
+    var p = null; for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) p = LIST[i];
+    var isMe = !id || id === APP || !p, code = myCode();
+    if (isMe) {
+      var ti = document.querySelector('meta[name="application-name"]'), base = selfUrl();
+      var qn = me && me.getAttribute('data-qr-name'), qi = me && me.getAttribute('data-qr-icon');
+      p = { id: APP || 'me', n: qn || (p && p.n) || (ti && ti.content) || document.title || '', ic: qi || (p && p.ic) || '📲', c: (p && p.c) || accent(), who: qn ? '' : ((p && p.who) || ''), u: base.split('?')[0] };
+      var a = []; if (base.indexOf('?') > 0) a.push(base.split('?')[1]); if (code) a.push('ref=' + encodeURIComponent(code)); a.push('install=1');
+      return { p: p, me: true, u: p.u + '?' + a.join('&'), share: p.u + (a.length > 1 ? '?' + a.slice(0, -1).join('&') : '') };
+    }
+    return { p: p, me: false, u: link(p, code, true), share: link(p, code) };
+  }
+  function qrOpen(id) {
+    ready(function () {
+      css(); close('ptnk-qr');
+      var o = qrInfo(id), p = o.p, svg = '';
+      try { svg = qrSvgP(o.u); } catch (e) { svg = ''; }
+      var go = o.me ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install app')) + '</button>')
+        : aOpen(o.u, 'ptnk-btn ptnk-in', '📲 ' + esc(t('Open app')));
+      var waTxt = o.me ? (p.ic + ' *' + p.n + '*' + (p.who ? ' — ' + t(p.who) : '') + '\n👇 ' + t('Tap the link to open the app. Install it from there, no Play Store needed:') + '\n' + o.share) : msg(p, myCode());
+      var d = el('div', 'ptnk-ov ptnk-mid'); d.id = 'ptnk-qr'; dir(d);
+      d.innerHTML = '<div class="ptnk-box ptnk-qrb" role="dialog" aria-modal="true" aria-labelledby="ptnk-qh" style="--pc:' + esc(p.c) + '">'
+        + '<div class="ptnk-hd"><span class="ptnk-ic" aria-hidden="true">' + esc(p.ic) + '</span><div class="ptnk-t"><b id="ptnk-qh" dir="ltr">' + esc(p.n) + '</b>' + (p.who ? '<span>' + esc(t(p.who)) + '</span>' : '') + '</div><button type="button" class="ptnk-x" data-k="x" aria-label="' + esc(t('Close')) + '">×</button></div>'
+        + (svg ? '<div class="ptnk-qri" aria-label="' + esc(t('QR code of this app')) + '">' + svg + '</div><p class="ptnk-qrs">📷 ' + esc(t('Scan this QR with your phone camera to get the app')) + '</p>' : '')
+        + go + '<a class="ptnk-btn ptnk-wa" href="' + esc(wa(waTxt)) + '" target="_blank" rel="noopener">WhatsApp</a>'
+        + '<small class="ptnk-qrn">✅ ' + esc(t('No Play Store needed')) + '</small></div>';
+      d.addEventListener('click', function (e) {
+        if (e.target === d) return d.remove();
+        var b = e.target.closest && e.target.closest('[data-k]'); if (!b) return;
+        var k = b.getAttribute('data-k'); if (k === 'x') d.remove(); else if (k === 'inst') install();
       });
       document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { d.remove(); document.removeEventListener('keydown', k); } });
       document.body.appendChild(d);
@@ -218,15 +353,19 @@
     return '<div class="ptnk-st-h">🤝 ' + esc(t('Our Partners')) + '</div><div class="ptnk-st-g">' + L.map(function (p) {
       var isMe = p.id === APP;
       var inner = '<span class="ptnk-st-i" aria-hidden="true">' + p.ic + '</span><b dir="ltr">' + esc(p.n) + '</b><small>' + esc(isMe ? t('This app') : t(p.who)) + '</small>';
-      return isMe ? '<a class="ptnk-st-a" style="--pc:' + p.c + '" data-ptn="' + p.id + '" href="#" data-k="me">' + inner + '</a>'
-        : aOpen(link(p, code), 'ptnk-st-a', inner, ' style="--pc:' + p.c + '" data-ptn="' + p.id + '"');
-    }).join('') + '</div><p class="ptnk-st-s">' + esc(t('Apps for every kind of shop, from our team:').replace(/\s*[:：]\s*$/, '')) + '</p>';
+      return isMe ? '<a class="ptnk-st-a" style="--pc:' + p.c + '" data-ptn="' + p.id + '" href="#" data-k="qr">' + inner + '</a>'
+        : aOpen(link(p, code), 'ptnk-st-a', inner, ' style="--pc:' + p.c + '" data-ptn="' + p.id + '" data-k="qr"');
+    }).join('') + '</div><p class="ptnk-st-s">' + esc(t('Apps for every kind of shop, from our team:').replace(/\s*[:：]\s*$/, '')) + '</p>'
+      + (showAll || QRME === '0' ? '' : '<button type="button" class="ptnk-st-q" data-k="qrme">📷 ' + esc(t('QR code of this app')) + '</button>');
   }
   function strip(el, showAll) {
     if (!el || !el.nodeType) return; css();
     if (showAll == null) showAll = el.getAttribute('data-ptnk-strip') === 'all';
     el.classList.add('ptnk-st'); dir(el); el.setAttribute('data-on', L() + (myCode() || '-') + (appHref('https://x/') ? 'a' : '')); el.innerHTML = stripHTML(showAll);
-    if (!el._ptnk) { el._ptnk = 1; el.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-k="me"]'); if (a) { e.preventDefault(); open(); } }); }
+    if (!el._ptnk) { el._ptnk = 1; el.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-k]'); if (!a || !el.contains(a)) return;
+      var k = a.getAttribute('data-k'); if (k === 'qr' || k === 'qrme' || k === 'me') { e.preventDefault(); qrOpen(k === 'qrme' ? APP : a.getAttribute('data-ptn')); }
+    }); }
   }
   function fill() {   // every [data-ptnk-strip] on the page (new ones too, language / code changes)
     var want = L() + (myCode() || '-') + (appHref('https://x/') ? 'a' : ''), q = document.querySelectorAll('[data-ptnk-strip]');
@@ -255,9 +394,13 @@
       + '.ptnk-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;font-weight:800;color:#fff;background:var(--pc)}'
       + '.ptnk-t{display:flex;flex-direction:column;gap:2px;min-width:0}.ptnk-t b{font-size:16.5px}.ptnk-t span{color:#5b6472;font-size:13.5px}'
       + '.ptnk-t .ptnk-me{align-self:flex-start;font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:999px;background:#eef1f6;color:#1c2533}'
-      + '.ptnk-b{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}'
+      + '.ptnk-b{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}'
       + '.ptnk-wa{background:#128C7E;border-color:#128C7E;color:#fff}.ptnk-in{background:var(--pc);border-color:var(--pc);color:#fff}.ptnk-ok{color:#15803d;border-style:dashed;cursor:default}'
       + '.ptnk-all{width:100%;margin-top:4px}'
+      + '#ptnk-qr{z-index:2147483001}.ptnk-qrb{gap:12px;max-height:94vh;overflow:auto}.ptnk-qrb .ptnk-hd{gap:12px}.ptnk-qrb .ptnk-t b{font-size:19px}'
+      + '.ptnk-qri{align-self:center;width:min(260px,72vw);aspect-ratio:1;padding:6px;border:3px solid var(--pc);border-radius:16px;background:#fff}.ptnk-qri svg{display:block;width:100%;height:100%}'
+      + '.ptnk-qrs{text-align:center;font-weight:700;color:#1c2533}.ptnk-qrb .ptnk-btn{width:100%;font-size:16.5px;min-height:50px}.ptnk-qrn{text-align:center;color:#15803d;font-weight:700}'
+      + '.ptnk-st-q{margin:10px auto 0;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--ptnk);background:transparent;color:var(--ptnk);font:inherit;font-weight:800;cursor:pointer}'
       + '.ptnk-f{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:13px;color:#5b6472}.ptnk-f input{min-height:46px;border:1px solid #d5dbe5;border-radius:10px;padding:8px 12px;font:16px system-ui,sans-serif;color:#1c2533}'
       + '.ptnk-box{background:#fff;border-radius:22px;padding:22px 20px;width:min(400px,100%);display:flex;flex-direction:column;gap:10px;box-shadow:0 22px 48px rgba(0,0,0,.3)}.ptnk-box b{font-size:19px}.ptnk-box p{margin:0;line-height:1.5}'
       + '.ptnk-chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:2147482999;display:flex;align-items:center;background:var(--ptnk);color:#fff;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:800 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:2px 4px 2px 14px;animation:ptnkp 1.4s ease-in-out 4;max-width:calc(100vw - 24px)}'
@@ -277,7 +420,7 @@
   }
 
   window.Partners = {
-    open: open, install: install, installButton: chip, myCode: myCode, list: LIST, strip: strip,
+    open: open, install: install, installButton: chip, qr: qrOpen, qrSvg: qrSvgP, myCode: myCode, list: LIST, strip: strip,
     setUser: function (u) { if (u && u.phone) S.set('me', { name: String(u.name || '').slice(0, 60), phone: String(u.phone).replace(/\D/g, '').slice(-10) }); fillSoon(); },
     refIn: function () { var o = S.get('ref'); return o && o.c && o.c !== myCode() ? o.c : ''; },
     refDone: function () { S.del('ref'); },

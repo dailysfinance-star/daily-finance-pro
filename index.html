@@ -725,7 +725,7 @@ body.noscroll #ptnk-chip{display:none!important}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.7 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v4.8 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -21420,7 +21420,7 @@ function ptnLoad(cb) {
   if (PTN.st === 1) return;
   PTN.st = 1;
   const s = document.createElement('script');
-  s.src = 'partners.js'; s.async = true; s.setAttribute('data-app', 'finance'); s.setAttribute('data-install-bottom', '84');   // v4.6: 📲 ఇన్‌స్టాల్ బటన్ కింది మెనూ పైన   // data-fab లేదు: యాప్ సెట్టింగ్స్‌లోనే బటన్ (కింద 🎙️ బటన్‌తో ఢీకొనదు)
+  s.src = 'partners.js'; s.async = true; s.setAttribute('data-app', 'finance'); s.setAttribute('data-install-bottom', '84'); if (window.DFP_SITE === 'pb') { s.setAttribute('data-qr-name', 'Passbook'); s.setAttribute('data-qr-icon', '📒'); }   // v4.8: Passbook QR   // v4.6: 📲 ఇన్‌స్టాల్ బటన్ కింది మెనూ పైన   // data-fab లేదు: యాప్ సెట్టింగ్స్‌లోనే బటన్ (కింద 🎙️ బటన్‌తో ఢీకొనదు)
   s.onload = () => { PTN.st = window.Partners ? 2 : 3; if (PTN.st === 2) { try { Partners.lang(LANG); } catch (e) {} ptnUser(); } ptnFlush(PTN.st === 2); ptnPaint(); };
   s.onerror = () => { PTN.st = 3; s.remove(); ptnFlush(false); ptnPaint(); };
   document.body.appendChild(s);
