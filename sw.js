@@ -4,7 +4,7 @@
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
 const SC = new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, '-');   // ఒకే ఆరిజిన్‌లో Main + Passbook సైట్లు ఉంటే కాష్‌లు కలవవు
-const V = 'dfp' + SC + 'v55a';
+const V = 'dfp' + SC + 'v56a';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png', 'hostel.html', 'hostel.webmanifest', 'icon-hs-192.png'];
 const HS = u => /\/hostel(\.html)?$/.test(new URL(u).pathname), NAV = u => HS(u) ? 'hostel.html' : 'index.html';   // 🏨 హాస్టల్ పేజీ వేరే ఫైల్
 self.addEventListener('install', e => {
