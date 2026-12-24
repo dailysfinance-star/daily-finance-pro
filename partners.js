@@ -95,6 +95,7 @@
     if (q.get('install') === '1') try { sessionStorage.setItem('ptn_inst', '1'); } catch (e) { /* private window */ }
     if (q.has('ref') || q.has('install')) { q.delete('ref'); q.delete('install'); var qs = q.toString(); history.replaceState(history.state, '', u.pathname + (qs ? '?' + qs : '') + u.hash); }
   } catch (e) { /* old browser */ }
+  function okd() { S.set(IK, Date.now()); try { sessionStorage.removeItem('ptn_inst'); } catch (e) { /* ignore */ } }
   function want() { try { return sessionStorage.getItem('ptn_inst') === '1'; } catch (e) { return false; } }
 
   /* ── the user's own code: 3 letters of the name + the last 4 digits of the number (SUS8003), the same in all our apps ── */
@@ -106,11 +107,11 @@
   function myCode() { var m = S.get('me'); return m ? codeOf(m.name, m.phone) : ''; }
 
   /* ── install ── */
-  var BIP = null;
-  window.addEventListener('beforeinstallprompt', function (e) { if (want()) e.preventDefault(); BIP = e; chip(); });   // Chrome's own small bar stays, except after an Install link
-  window.addEventListener('appinstalled', function () { BIP = null; S.set('inst', Date.now()); chip(); });
+  var BIP = null, IK = 'inst_' + (APP || 'me');
+  window.addEventListener('beforeinstallprompt', function (e) { if (want()) e.preventDefault(); BIP = e; S.del(IK); chip(); });   // Chrome's own small bar stays, except after an Install link
+  window.addEventListener('appinstalled', function () { BIP = null; okd(); chip(); });
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
-  function installed() { return standalone() || (!BIP && !!S.get('inst')); }
+  function installed() { return standalone() || (!BIP && !!S.get(IK)); }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   // 📲 ఇన్‌స్టాల్ అయిన యాప్ లోపల (Android) మామూలు లింక్ Chrome "Custom Tab" (పైన X + అడ్రస్) లో తెరుచుకుంటుంది.
   // intent:// లింక్ అయితే Android ఆ వెబ్‌సైట్ యాప్ (ఇన్‌స్టాల్ అయి ఉంటే) నేరుగా తెరుస్తుంది — Chrome బార్ లేకుండా.
@@ -136,7 +137,7 @@
     if (typeof window.PTNK_INSTALL === 'function') { try { if (window.PTNK_INSTALL() !== false) return; } catch (e) { /* own popup failed — ours below */ } }
     if (BIP) {
       var p = BIP; BIP = null;
-      try { p.prompt(); p.userChoice.then(function (r) { if (r && r.outcome === 'accepted') S.set('inst', Date.now()); chip(); }, chip); } catch (e) { help(); }
+      try { p.prompt(); p.userChoice.then(function (r) { if (r && r.outcome === 'accepted') okd(); chip(); }, chip); } catch (e) { help(); }
       return;
     }
     if (isAndroid() && !want() && !inApp()) {
@@ -158,8 +159,8 @@
   function chipOn() {
     if (standalone()) return false;
     if (BIP) return true;
-    if (S.get('inst')) return false;
     if (want()) return true;
+    if (S.get(IK)) return false;
     if (!INST || (S.get('instoff') || 0) > Date.now()) return false;
     return isAndroid() || isIOS();
   }
