@@ -1,0 +1,36 @@
+{
+  "id": "./hostel.html",
+  "name": "Hostel Pro — PG and hostel manager",
+  "short_name": "Hostel Pro",
+  "description": "Rooms, tenants, rent, current bills, mess, gate pass and reports for PGs and hostels",
+  "start_url": "./hostel.html",
+  "scope": "./hostel.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "icon-hs-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-hs-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-hs-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity"
+  ]
+}

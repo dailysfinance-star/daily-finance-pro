@@ -4,8 +4,9 @@
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
 const SC = new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, '-');   // ఒకే ఆరిజిన్‌లో Main + Passbook సైట్లు ఉంటే కాష్‌లు కలవవు
-const V = 'dfp' + SC + 'v53a';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png'];
+const V = 'dfp' + SC + 'v55a';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png', 'hostel.html', 'hostel.webmanifest', 'icon-hs-192.png'];
+const HS = u => /\/hostel(\.html)?$/.test(new URL(u).pathname), NAV = u => HS(u) ? 'hostel.html' : 'index.html';   // 🏨 హాస్టల్ పేజీ వేరే ఫైల్
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
@@ -22,13 +23,13 @@ async function same(a, b) {                        // ఫైల్ నిజం�
   return true;
 }
 async function refresh(r) {                         // నెట్ నుంచి తాజాది తెచ్చి కాపీ మార్చు; మారితే పేజీలకు చెప్పు
-  const cache = await caches.open(V), nav = r.mode === 'navigate', key = nav ? 'index.html' : r;
+  const cache = await caches.open(V), nav = r.mode === 'navigate', key = nav ? NAV(r.url) : r;
   const old = await cache.match(key, { ignoreSearch: true });
-  const res = await fetch(nav ? 'index.html' : r, { cache: 'no-cache' });
+  const res = await fetch(nav ? key : r, { cache: 'no-cache' });
   if (!res || !res.ok) return res;
   const changed = old ? !(await same(old, res)) : false;
   await cache.put(key, res.clone());
-  if (changed && (nav || /\/index\.html$/.test(new URL(r.url).pathname))) { const cs = await self.clients.matchAll({ type: 'window' }); cs.forEach(c => c.postMessage({ upd: 1 })); }
+  if (changed && (nav || /\/index\.html$/.test(new URL(r.url).pathname))) { const cs = await self.clients.matchAll({ type: 'window' }), hs = nav && HS(r.url); cs.forEach(c => { if (HS(c.url) === hs) c.postMessage({ upd: 1 }); }); }
   return res;
 }
 self.addEventListener('fetch', e => {
@@ -40,10 +41,10 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith((async () => {
-    const hit = await caches.match(r.mode === 'navigate' ? 'index.html' : r, { ignoreSearch: true });
+    const hit = await caches.match(r.mode === 'navigate' ? NAV(r.url) : r, { ignoreSearch: true });
     const net = refresh(r);
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }       // కాపీ ఉంది → వెంటనే చూపు, వెనుక అప్‌డేట్
     try { const res = await net; if (res) return res; } catch (err) {}
-    return (r.mode === 'navigate' ? (await caches.match('index.html')) || (await caches.match('./')) : undefined) || Response.error();
+    return (r.mode === 'navigate' && !HS(r.url) ? (await caches.match('index.html')) || (await caches.match('./')) : undefined) || Response.error();
   })());
 });
