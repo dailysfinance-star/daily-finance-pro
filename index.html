@@ -531,6 +531,36 @@ body.noscroll #ptnk-chip{display:none!important}
 #t-set .card.acc-open>.acc-hd::after{transform:translateY(-25%) rotate(-135deg)}
 #t-set .card.acc>.acc-hd[data-badge]:not([data-badge=""])::before{content:attr(data-badge);position:absolute;right:38px;top:50%;transform:translateY(-50%);font-size:14px;line-height:1}
 </style>
+<style id="v49-css">
+#sub-bar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.4}
+#sub-bar[hidden]{display:none}#sub-bar>span,#sub-bar>b{flex:1}
+#sub-bar.soon{background:#fff7e6;color:#8a4b00;border:1.5px solid #f6c46a}#sub-bar.exp{background:#fdecec;color:#9b1c1c;border:1.5px solid #f19a9a}
+.sb-pay{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:#b91c1c;color:#fff;font:inherit;font-weight:800;cursor:pointer}#sub-bar.soon .sb-pay{background:#b45309}
+.sb-x{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.sbw{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}.sbw[hidden]{display:none}
+.sbw-box{background:#fff;color:#1c2533;width:min(480px,100%);max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;text-align:center}
+.sbw-top{display:flex;align-items:center;gap:8px}.sbw-top h3{flex:1;margin:0;text-align:start;font-size:18px}
+.sbw-x{width:40px;height:40px;border-radius:50%;border:0;background:#eef1f6;font-size:22px;cursor:pointer}
+.sbw-st{font-weight:700;font-size:14px;line-height:1.5;padding:8px 10px;border-radius:10px;background:#f1f5f9}.sbw-st.exp{background:#fdecec;color:#9b1c1c}
+.sbw-fee{font-size:30px;font-weight:900;color:var(--p)}.sbw-fee small{font-size:14px;color:#64748b;font-weight:700}
+.sbw-qr{align-self:center}.sbw-box label{text-align:start;font-size:13px;font-weight:700}.sbw-n{color:#15803d;font-weight:700}
+.sb-ok{background:#ecfdf5;border:1.5px solid #86efac;color:#166534;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.5;text-align:start}
+.sb-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e2e8f0;color:#334155}
+.sb-pill.trial{background:#e0f2fe;color:#075985}.sb-pill.ok{background:#dcfce7;color:#166534}.sb-pill.soon{background:#fef3c7;color:#92400e}.sb-pill.exp{background:#fee2e2;color:#991b1b}
+.sb-sw{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14.5px;min-height:44px}.sb-sw input{width:24px;height:24px}
+.sb-sep{border-top:1.5px solid #e2e8f0;margin:12px 0 8px}.sb-fl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#sb-q{width:100%;margin-bottom:8px}.sb-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0}
+.sb-i{flex:1 1 200px;min-width:0;line-height:1.45}.sb-a{display:flex;gap:6px;flex-wrap:wrap}.sb-a .btn{min-height:42px;padding:6px 12px;font-size:13px}
+.sb-dim{color:#64748b}.sb-cl{margin-top:4px;color:#166534;font-weight:800;font-size:13px}
+body.sub-lock #n-save,body.sub-lock [data-act="quick"],body.sub-lock [data-act="pay"]{opacity:.5}
+</style>
+<style id="v50-css">
+.sb-row .sb-a{flex:1 1 100%}.sb-a .btn{width:auto;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.sb-a .btn-p{flex:1 0 100%}
+.sbw-st.ok{background:#ecfdf5;color:#166534}.sbw-st small{font-weight:500}
+#ot-code{font-size:30px;font-weight:800;letter-spacing:10px;text-align:center;min-height:60px}
+.ot-msg{padding:9px 12px;border-radius:10px;background:#fdecec;color:#9b1c1c;font-size:13.5px;font-weight:700;line-height:1.5;text-align:start}.ot-msg[hidden]{display:none}.ot-msg.ok{background:#ecfdf5;color:#166534}
+</style>
+<style id="v51-css">body.ptn-vis .float-mic:not(.listening){visibility:hidden;pointer-events:none}</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
@@ -550,6 +580,7 @@ body.noscroll #ptnk-chip{display:none!important}
 </header>
 
 <main class="wrap">
+  <div id="sub-bar" hidden role="status"></div>
   <!-- ============ 1. వసూలు ============ -->
   <section id="t-coll" class="tab on">
     <div class="mic-hero">
@@ -639,6 +670,7 @@ body.noscroll #ptnk-chip{display:none!important}
         <label class="chk lg-bio" id="li-biow" hidden><input type="checkbox" id="li-bio" checked> <span data-i18n="li_bio">🔒 Open the app with fingerprint</span></label>
         <button type="submit" class="btn btn-p full mt12" id="li-go" data-i18n="li_go">🔐 Login</button>
         <button type="button" class="btn btn-sec full mt8" id="li-saved" hidden data-i18n="li_saved">🔑 Use saved login</button>
+        <button type="button" class="btn btn-sec full mt8" id="li-otp" hidden data-i18n="ot_login">📩 Login with OTP</button>
         <button type="button" class="lnk lg-forgot" id="li-forgot" data-i18n="li_forgot">Forgot PIN?</button>
         <div class="lg-or"></div>
         <button type="button" class="btn btn-sec full" id="li-new" data-i18n="li_new">➕ New account</button>
@@ -680,6 +712,7 @@ body.noscroll #ptnk-chip{display:none!important}
   <section id="t-set" class="tab">
     <div class="card" id="s-prof"><div class="ch"><h2 data-i18n="prof_h">👤 ప్రొఫైల్ & నడిపే విభాగాలు</h2><button type="button" class="lnk" data-gotab="agent" data-i18n="prof_open">తెరవండి ›</button></div><div id="s-prof-b" class="note left"></div></div>
     <div class="card" id="s-ptn" hidden><div class="ch"><h2>🤝 <span data-i18n="pt_h">మా పార్ట్‌నర్ యాప్స్</span></h2><button type="button" class="lnk" data-ptn-go="" data-i18n="prof_open">తెరవండి ›</button></div><div class="note left" data-i18n="pt_sub">ప్రతి రకం షాపుకు యాప్స్, మా టీమ్ నుండి</div><div class="ptn-row" id="s-ptn-row"></div><div id="s-ptn-code"></div></div>
+    <div class="card" id="s-sub" hidden><div class="ch"><h2>💳 <span id="sb-h">Plan</span></h2></div><div id="sb-body"></div></div>
     <div class="card" id="s-ads" hidden></div>
     <div class="card" id="s-pbs" hidden></div>
     <div class="card">
@@ -725,13 +758,14 @@ body.noscroll #ptnk-chip{display:none!important}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v4.8 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v5.1 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
         <h2 data-i18n="fb_h">☁️ Firebase (cloud)</h2>
         <div class="kv"><div class="row"><span id="s-lvst"></span></div><div class="row"><span id="s-gdst"></span></div></div>
       <button type="button" class="btn btn-sec full mt8" id="s-lvrules" data-i18n="lv_rules">📋 Copy Firebase rules</button>
+      <div class="infobox mt8" id="sb-rules" hidden data-i18n="sb_rules_note">💳 To charge agents a monthly fee: copy the rules from YOUR phone and Publish.</div>
       <details class="adv" id="s-lvadv"><summary data-i18n="lv_adv">⚙️ Advanced: Firebase project / sync password</summary>
       <div class="note left" data-i18n="lv_help"></div>
       <label for="s-lvcfg" data-i18n="lv_cfg">Firebase config</label>
@@ -1866,7 +1900,100 @@ const I18N = {
     gd_st_ok: '✅ Google Drive: సిద్ధం — ప్రతి ఏజెంట్ ఒక్కసారి “Allow” నొక్కితే చాలు',
     gd_st_nocfg: '⚪ Google Drive: సెటప్ కాలేదు (మెయిన్ repo లో app-config.json లేదు)',
     gd_st_px: '⚠️ Google Drive: drive-proxy చేరడం లేదు — Apps Script → Deploy → Manage deployments → Who has access: Anyone',
-    gd_st_wait: '⏳ Google Drive: చూస్తోంది…'
+    gd_st_wait: '⏳ Google Drive: చూస్తోంది…',
+    sb_h: 'నా ప్లాన్',
+    sb_adm_h: 'సబ్‌స్క్రిప్షన్లు (యజమాని)',
+    sb_plan: 'ప్లాన్',
+    sb_fee_row: 'ఫీజు',
+    sb_month: 'నెల',
+    sb_st_trial: 'ఉచిత ట్రయల్',
+    sb_st_ok: 'యాక్టివ్',
+    sb_st_soon: 'త్వరలో ముగుస్తుంది',
+    sb_st_exp: 'గడువు ముగిసింది',
+    sb_till: '{0} వరకు',
+    sb_left: 'ఇంకా {0} రోజులు',
+    sb_paid_last: 'చివరి చెల్లింపు {0}',
+    sb_bar_exp: '⛔ ప్లాన్ గడువు ముగిసింది — చూడటం మాత్రమే. కొత్త ఎంట్రీలు ఆగాయి.',
+    sb_bar_soon: '⏳ మీ ప్లాన్ ఇంకా {0} రోజుల్లో ముగుస్తుంది — {1}',
+    sb_bar_today: '⏳ మీ ప్లాన్ ఈరోజు ముగుస్తుంది',
+    sb_pay: '{0} కట్టండి',
+    sb_pay_app: 'UPI యాప్‌తో {0} కట్టండి',
+    sb_wall_exp: 'మీ ప్లాన్ {0} న ముగిసింది. మీ డేటా అంతా భద్రం, చూడొచ్చు — కానీ ఫీజు కట్టే వరకు కొత్త ఎంట్రీలు ఆగుతాయి.',
+    sb_wall_soon: 'మీ ప్లాన్ {0} వరకు ఉంది. పని ఆగకుండా ఇప్పుడే కట్టండి.',
+    sb_scan: 'ఏ UPI యాప్‌తోనైనా స్కాన్ చేయండి (GPay / PhonePe / Paytm)',
+    sb_no_upi: 'ఎలా కట్టాలో యజమానిని అడగండి.',
+    sb_ref: 'కట్టిన తర్వాత: UPI రెఫ్ నంబర్ (UTR) — ఐచ్ఛికం',
+    sb_paid_btn: 'కట్టాను — యజమానికి చెప్పండి',
+    sb_claimed: '✅ కట్టానని యజమానికి చెప్పారు ({0}). యజమాని నిర్ధారించగానే యాప్ తెరుచుకుంటుంది.',
+    sb_owner: 'యజమాని',
+    sb_view_only: 'చూడటం మాత్రమే',
+    sb_note: '✅ SMS లేదు. మీ డేటా ఈ ఫోన్‌లో, క్లౌడ్‌లో భద్రం.',
+    sb_paid_ok: '✅ పంపాం. యజమాని నిర్ధారించగానే యాప్ తెరుచుకుంటుంది.',
+    sb_err: 'పంపలేకపోయాం — ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.',
+    sb_paid_msg: 'నమస్తే, Finance Pro కోసం {2} కట్టాను.\nపేరు: {0}\nమొబైల్: {1}\nUPI రెఫ్: {3}',
+    sb_own_msg: 'నమస్తే, నేను Finance Pro నుంచి {0} ({1}). నా ప్లాన్ గురించి అడగాలి.',
+    sb_adm_note: 'ఏజెంట్లు మీకు నెల ఫీజు కడతారు. ఉచిత ట్రయల్ → గడువుకు 3 రోజుల ముందు బ్యానర్ → గడువు దాటితే యాప్ "చూడటం మాత్రమే" + UPI Pay బటన్. SMS లేదు, ₹0 ఖర్చు. మీరు ఆన్ చేసే వరకు ఏజెంట్లకు ఏమీ మారదు.',
+    sb_on: 'ఏజెంట్ల నుంచి నెల ఫీజు తీసుకోండి',
+    sb_fee: 'నెల ఫీజు (₹)',
+    sb_trial: 'ఉచిత ట్రయల్ (రోజులు)',
+    sb_upi: 'మీ UPI ID (ఏజెంట్లు ఇక్కడ కడతారు)',
+    sb_pn: 'UPI లో కనిపించే పేరు',
+    sb_wa: 'మీ WhatsApp నంబర్',
+    sb_save: 'సేవ్ చేయండి',
+    sb_saved: '✅ సేవ్ అయింది',
+    sb_fee_bad: 'ఫీజు ఇవ్వండి (₹1 లేదా ఎక్కువ)',
+    sb_trial_bad: 'ట్రయల్ రోజులు: 0 నుంచి 365',
+    sb_upi_need: 'ముందు మీ UPI ID ఇవ్వండి',
+    sb_on_cf: 'నెల ఫీజు ఆన్ చేయాలా?\nప్రతి ఏజెంట్‌కు ఈరోజు నుంచి {0} రోజులు ఉచితం, తర్వాత నెలకు {1}.',
+    sb_loading: 'లోడ్ అవుతోంది…',
+    sb_load_err: 'జాబితా రాలేదు — ఇంటర్నెట్ చూసి "మళ్లీ ప్రయత్నించండి" నొక్కండి.',
+    sb_nobill: 'ఫీజు ఆఫ్‌లో ఉంది — ఏజెంట్లు ఉచితంగా వాడుతున్నారు. సిద్ధమైనప్పుడు పైన ఆన్ చేయండి.',
+    sb_sum: '{0} ఏజెంట్లు · {1} ట్రయల్ · {2} యాక్టివ్ · {3} త్వరలో ముగిసేవి · {4} గడువు దాటినవి',
+    sb_none: 'ఇక్కడ ఏజెంట్లు లేరు.',
+    sb_q: 'పేరు / మొబైల్',
+    sb_seen: 'చివరిసారి వాడింది {0}',
+    sb_claim_row: '💰 కట్టానంటున్నారు {0} · UTR {1}',
+    sb_ext: '✓ {0} వచ్చింది · +30 రోజులు',
+    sb_call: 'కాల్',
+    sb_ext_cf: '{0} నుంచి {1} వచ్చిందా?\n{2} వరకు పొడిగిస్తాం.',
+    sb_ext_ok: '✅ {0} — {1} వరకు',
+    sb_wa_soon: 'నమస్తే {0} గారు 🙏\nమీ Finance Pro ప్లాన్ {1} న ముగుస్తుంది.\nదయచేసి {2} ని UPI ID: {3} కు పంపండి.\nఇక్కడ కట్టండి: {4}',
+    sb_wa_exp: 'నమస్తే {0} గారు 🙏\nమీ Finance Pro ప్లాన్ {1} న ముగిసింది. మీ డేటా భద్రం, కానీ కొత్త ఎంట్రీలు ఆగాయి.\nకొనసాగించడానికి {2} ని UPI ID: {3} కు పంపండి.\nఇక్కడ కట్టండి: {4}',
+    sb_rules_note: '💳 కొత్తది: ఏజెంట్ల నుంచి నెల ఫీజు తీసుకోవాలంటే, మీ ఫోన్ నుంచి (మీ Gmail తో లాగిన్ అయి) rules మళ్లీ కాపీ చేసి Publish చేయండి. ఆ Gmail సబ్‌స్క్రిప్షన్ Admin అవుతుంది.',
+    sb_f_todo: 'చేయాల్సినవి',
+    sb_f_claim: '💰 కట్టామన్నవారు',
+    sb_f_soon: '≤3 రోజుల్లో ముగిసేవి',
+    sb_f_exp: 'గడువు దాటినవి',
+    sb_f_all: 'అందరూ',
+    ot_login: '📩 OTP తో లాగిన్ (Gmail)',
+    ot_h_login: 'OTP తో లాగిన్',
+    ot_h_reset: 'OTP తో కొత్త PIN',
+    ot_sent: 'మీ Gmail {0} కు OTP పంపాం',
+    ot_enter: 'మీకు వచ్చిన 6 అంకెల OTP టైప్ చేయండి',
+    ot_spam: 'కనిపించకపోతే Spam ఫోల్డర్ కూడా చూడండి.',
+    ot_code: '6 అంకెల OTP',
+    ot_verify: 'సరిచూడండి',
+    ot_again_in: '{0} సెకన్లలో మళ్లీ పంపొచ్చు',
+    ot_again: 'OTP మళ్లీ పంపండి',
+    ot_resent: 'కొత్త OTP పంపాం',
+    ot_need6: '6 అంకెలూ టైప్ చేయండి',
+    ot_wrong: 'OTP తప్పు. ఇంకా {0} సార్లు ప్రయత్నించవచ్చు.',
+    ot_expired: 'ఈ OTP గడువు అయిపోయింది. "OTP మళ్లీ పంపండి" నొక్కండి.',
+    ot_wait: '{0} సెకన్లు ఆగి మళ్లీ ప్రయత్నించండి',
+    ot_many: 'చాలాసార్లు OTP అడిగారు. కొంతసేపు ఆగండి, లేదా కింది దారి వాడండి.',
+    ot_quota: 'OTP మెయిల్ ఇప్పుడు వెళ్లలేదు. కింది దారి వాడండి (ఇదీ ఉచితం).',
+    ot_fail: 'OTP సర్వీస్ స్పందించట్లేదు. ఒక నిమిషం తర్వాత ప్రయత్నించండి.',
+    ot_sent_before: 'ఇప్పుడే ఒక OTP పంపాం. అదే ఇక్కడ టైప్ చేయండి.',
+    ot_ok_pin: 'OTP సరైనది. ఇప్పుడు కొత్త PIN పెట్టుకోండి.',
+    ot_pin_ok: '✅ కొత్త PIN సేవ్ అయింది. ఇకపై ఇదే వాడండి.',
+    ot_wa: 'Gmail తెరవలేరా? WhatsApp లో యజమానిని అడగండి',
+    ot_wa_msg: 'నమస్తే, Finance Pro లాగిన్ కోసం OTP పంపండి.\nనా లాగిన్: {0}',
+    ot_have: 'నా దగ్గర OTP ఉంది',
+    ot_link: 'PIN రీసెట్ లింక్ Gmail కు పంపండి',
+    ot_denied: 'ఈ OTP యజమాని మాత్రమే పంపగలరు.',
+    ot_own_cf: '{0} కు WhatsApp ({1}) లో లాగిన్ OTP పంపాలా?\nవాళ్లే నిజంగా అడిగారని నిర్ధారించుకోండి.',
+    ot_own_msg: 'మీ Finance Pro OTP: {0}\n30 నిమిషాలు పనిచేస్తుంది. ఎవరికీ చెప్పకండి.\n\nయాప్‌లో "PIN మర్చిపోయారా?" నొక్కి ఈ OTP టైప్ చేయండి.',
+    ot_own_ok: 'OTP {0} (30 నిమిషాలు). WhatsApp తెరుచుకోకపోతే: {1}'
   },
   en: {
     hdr_sub: 'Daily & Weekly Finance Collection',
@@ -2597,7 +2724,100 @@ const I18N = {
     gd_st_ok: '✅ Google Drive: ready — each agent taps “Allow” once',
     gd_st_nocfg: '⚪ Google Drive: not set up (app-config.json missing in the main repo)',
     gd_st_px: '⚠️ Google Drive: drive-proxy not reachable — Apps Script → Deploy → Manage deployments → Who has access: Anyone',
-    gd_st_wait: '⏳ Google Drive: checking…'
+    gd_st_wait: '⏳ Google Drive: checking…',
+    sb_h: 'My plan',
+    sb_adm_h: 'Subscriptions (owner)',
+    sb_plan: 'Plan',
+    sb_fee_row: 'Fee',
+    sb_month: 'month',
+    sb_st_trial: 'Free trial',
+    sb_st_ok: 'Active',
+    sb_st_soon: 'Ends soon',
+    sb_st_exp: 'Expired',
+    sb_till: 'Valid till {0}',
+    sb_left: '{0} days left',
+    sb_paid_last: 'Last paid {0}',
+    sb_bar_exp: '⛔ Plan expired — view only. New entries are paused.',
+    sb_bar_soon: '⏳ Your plan ends in {0} day(s) — {1}',
+    sb_bar_today: '⏳ Your plan ends today',
+    sb_pay: 'Pay {0}',
+    sb_pay_app: 'Pay {0} with a UPI app',
+    sb_wall_exp: 'Your plan ended on {0}. All your data is safe and you can still see it, but new entries are paused until you pay.',
+    sb_wall_soon: 'Your plan is valid till {0}. Pay now so your work never stops.',
+    sb_scan: 'Scan with any UPI app (GPay / PhonePe / Paytm)',
+    sb_no_upi: 'Please ask the owner how to pay.',
+    sb_ref: 'After paying: UPI ref no. (UTR) — optional',
+    sb_paid_btn: 'I have paid — tell the owner',
+    sb_claimed: '✅ You told the owner you paid ({0}). The app unlocks as soon as the owner confirms.',
+    sb_owner: 'owner',
+    sb_view_only: 'View only',
+    sb_note: '✅ No SMS. Your data stays safe on this phone and in the cloud.',
+    sb_paid_ok: '✅ Sent. The app unlocks when the owner confirms.',
+    sb_err: 'Could not send — check the internet and try again.',
+    sb_paid_msg: 'Hello, I have paid {2} for Finance Pro.\nName: {0}\nMobile: {1}\nUPI ref: {3}',
+    sb_own_msg: 'Hello, this is {0} ({1}) from Finance Pro. I have a question about my plan.',
+    sb_adm_note: 'Agents pay you a monthly fee. Free trial → reminder banner 3 days before → after the date the app becomes view-only with a UPI Pay button. No SMS, ₹0 cost. Nothing changes for agents until you switch it on.',
+    sb_on: 'Charge agents a monthly fee',
+    sb_fee: 'Fee per month (₹)',
+    sb_trial: 'Free trial (days)',
+    sb_upi: 'Your UPI ID (agents pay here)',
+    sb_pn: 'Name shown in UPI',
+    sb_wa: 'Your WhatsApp number',
+    sb_save: 'Save',
+    sb_saved: '✅ Saved',
+    sb_fee_bad: 'Enter the fee (₹1 or more)',
+    sb_trial_bad: 'Trial days: 0 to 365',
+    sb_upi_need: 'Enter your UPI ID first',
+    sb_on_cf: 'Switch on the monthly fee?\nEvery agent gets {0} days free from today, then {1} per month.',
+    sb_loading: 'Loading…',
+    sb_load_err: 'Could not load the list — check the internet and tap Try again.',
+    sb_nobill: 'Fee is OFF — agents use the app free. Switch it on above when you are ready.',
+    sb_sum: '{0} agents · {1} trial · {2} active · {3} ending soon · {4} expired',
+    sb_none: 'No agents here.',
+    sb_q: 'Name / mobile',
+    sb_seen: 'Last used {0}',
+    sb_claim_row: '💰 Says paid {0} · UTR {1}',
+    sb_ext: '✓ Paid {0} · +30 days',
+    sb_call: 'Call',
+    sb_ext_cf: 'Mark {0} as paid ({1})?\nValid till {2}.',
+    sb_ext_ok: '✅ {0} — valid till {1}',
+    sb_wa_soon: 'Hello {0} 🙏\nYour Finance Pro plan ends on {1}.\nPlease pay {2} to UPI ID: {3}\nPay here: {4}',
+    sb_wa_exp: 'Hello {0} 🙏\nYour Finance Pro plan ended on {1}. Your data is safe, but new entries are paused.\nPay {2} to UPI ID: {3} to continue.\nPay here: {4}',
+    sb_rules_note: '💳 New: to charge agents a monthly fee, copy the rules again from YOUR phone (logged in with your Gmail) and Publish. That Gmail becomes the subscription admin.',
+    sb_f_todo: 'To do',
+    sb_f_claim: '💰 Says paid',
+    sb_f_soon: 'Ends ≤3 days',
+    sb_f_exp: 'Expired',
+    sb_f_all: 'All',
+    ot_login: '📩 Login with OTP (Gmail)',
+    ot_h_login: 'Login with OTP',
+    ot_h_reset: 'New PIN with OTP',
+    ot_sent: 'OTP sent to your Gmail {0}',
+    ot_enter: 'Type the 6-digit OTP you received',
+    ot_spam: 'Not there? Look in the Spam folder too.',
+    ot_code: '6-digit OTP',
+    ot_verify: 'Verify',
+    ot_again_in: 'Send again in {0} sec',
+    ot_again: 'Send OTP again',
+    ot_resent: 'New OTP sent',
+    ot_need6: 'Type all 6 digits',
+    ot_wrong: 'Wrong OTP. {0} tries left.',
+    ot_expired: 'This OTP is over. Tap "Send OTP again".',
+    ot_wait: 'Wait {0} seconds and try again',
+    ot_many: 'Too many OTPs asked. Try again after some time, or use a way below.',
+    ot_quota: 'The OTP email could not be sent now. Use a way below (also free).',
+    ot_fail: 'OTP service is not answering. Try again in a minute.',
+    ot_sent_before: 'An OTP was sent just now. Type it here.',
+    ot_ok_pin: 'OTP is correct. Now set your new PIN.',
+    ot_pin_ok: '✅ New PIN saved. Use this PIN from now on.',
+    ot_wa: 'Cannot open Gmail? Ask the owner on WhatsApp',
+    ot_wa_msg: 'Hello, please send me an OTP to log in to Finance Pro.\nMy login: {0}',
+    ot_have: 'I have an OTP',
+    ot_link: 'Send a PIN reset link to Gmail',
+    ot_denied: 'Only the owner can send this OTP.',
+    ot_own_cf: 'Send a login OTP to {0} on WhatsApp ({1})?\nMake sure this person really asked for it.',
+    ot_own_msg: 'Your Finance Pro OTP: {0}\nValid for 30 minutes. Never share it with anyone.\n\nIn the app: tap "Forgot PIN?" and type this OTP.',
+    ot_own_ok: 'OTP {0} (30 minutes). If WhatsApp did not open: {1}'
   }
 };
 // <i18n-packs>
@@ -3534,7 +3754,100 @@ I18N.hi = {
  "rp_locked": "⚠️ दूसरे एजेंटों का बैकअप रुका है: आपके Firebase rules सिर्फ़ आपके खाते को अनुमति देते हैं। “नए rules कॉपी” दबाएँ → Firebase console → Realtime Database → Rules → पुराना टेक्स्ट हटाएँ → पेस्ट → Publish। सिर्फ़ एक बार — फिर हर एजेंट अपने-आप सिंक होगा।",
  "rp_copy": "📋 नए rules कॉपी",
  "rp_copied": "✅ नए rules कॉपी हो गए। Firebase console → Realtime Database → Rules → पुराना टेक्स्ट हटाएँ → पेस्ट → Publish।",
- "lv_st_rules": "🔒 Firebase rules इस खाते को रोक रहे हैं। ऐप मालिक को नए rules एक बार Publish करने होंगे।"
+ "lv_st_rules": "🔒 Firebase rules इस खाते को रोक रहे हैं। ऐप मालिक को नए rules एक बार Publish करने होंगे।",
+ "sb_h": "मेरा प्लान",
+ "sb_adm_h": "सब्सक्रिप्शन (मालिक)",
+ "sb_plan": "प्लान",
+ "sb_fee_row": "फीस",
+ "sb_month": "महीना",
+ "sb_st_trial": "फ्री ट्रायल",
+ "sb_st_ok": "चालू",
+ "sb_st_soon": "जल्द खत्म",
+ "sb_st_exp": "खत्म",
+ "sb_till": "{0} तक",
+ "sb_left": "{0} दिन बाकी",
+ "sb_paid_last": "आखिरी भुगतान {0}",
+ "sb_bar_exp": "⛔ प्लान खत्म — सिर्फ देख सकते हैं। नई एंट्री रुकी है।",
+ "sb_bar_soon": "⏳ आपका प्लान {0} दिन में खत्म होगा — {1}",
+ "sb_bar_today": "⏳ आपका प्लान आज खत्म होगा",
+ "sb_pay": "{0} भरें",
+ "sb_pay_app": "UPI ऐप से {0} भरें",
+ "sb_wall_exp": "आपका प्लान {0} को खत्म हुआ। आपका सारा डेटा सुरक्षित है और दिखता रहेगा, पर फीस भरने तक नई एंट्री रुकी रहेगी।",
+ "sb_wall_soon": "आपका प्लान {0} तक है। काम न रुके, इसलिए अभी भरें।",
+ "sb_scan": "किसी भी UPI ऐप से स्कैन करें (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "कैसे भरना है, मालिक से पूछें।",
+ "sb_ref": "भरने के बाद: UPI रेफ नंबर (UTR) — वैकल्पिक",
+ "sb_paid_btn": "मैंने भर दिया — मालिक को बताएं",
+ "sb_claimed": "✅ आपने मालिक को भुगतान बताया ({0})। मालिक की पुष्टि होते ही ऐप खुल जाएगा।",
+ "sb_owner": "मालिक",
+ "sb_view_only": "सिर्फ देखें",
+ "sb_note": "✅ कोई SMS नहीं। आपका डेटा इस फ़ोन और क्लाउड में सुरक्षित है।",
+ "sb_paid_ok": "✅ भेज दिया। मालिक की पुष्टि होते ही ऐप खुल जाएगा।",
+ "sb_err": "भेज नहीं पाए — इंटरनेट देखकर फिर कोशिश करें।",
+ "sb_paid_msg": "नमस्ते, मैंने Finance Pro के लिए {2} भर दिए।\nनाम: {0}\nमोबाइल: {1}\nUPI रेफ: {3}",
+ "sb_own_msg": "नमस्ते, मैं Finance Pro से {0} ({1})। मेरे प्लान के बारे में पूछना है।",
+ "sb_adm_note": "एजेंट आपको महीने की फीस देते हैं। फ्री ट्रायल → 3 दिन पहले बैनर → तारीख के बाद ऐप सिर्फ देखने लायक + UPI Pay बटन। कोई SMS नहीं, ₹0 खर्च। आपके चालू करने तक एजेंटों के लिए कुछ नहीं बदलता।",
+ "sb_on": "एजेंटों से महीने की फीस लें",
+ "sb_fee": "महीने की फीस (₹)",
+ "sb_trial": "फ्री ट्रायल (दिन)",
+ "sb_upi": "आपका UPI ID (एजेंट यहां भरेंगे)",
+ "sb_pn": "UPI में दिखने वाला नाम",
+ "sb_wa": "आपका WhatsApp नंबर",
+ "sb_save": "सेव करें",
+ "sb_saved": "✅ सेव हो गया",
+ "sb_fee_bad": "फीस डालें (₹1 या ज़्यादा)",
+ "sb_trial_bad": "ट्रायल दिन: 0 से 365",
+ "sb_upi_need": "पहले अपना UPI ID डालें",
+ "sb_on_cf": "महीने की फीस चालू करें?\nहर एजेंट को आज से {0} दिन फ्री, फिर {1} प्रति महीना।",
+ "sb_loading": "लोड हो रहा है…",
+ "sb_load_err": "सूची नहीं आई — इंटरनेट देखकर \"फिर कोशिश करें\" दबाएं।",
+ "sb_nobill": "फीस बंद है — एजेंट मुफ़्त इस्तेमाल कर रहे हैं। तैयार होने पर ऊपर चालू करें।",
+ "sb_sum": "{0} एजेंट · {1} ट्रायल · {2} चालू · {3} जल्द खत्म · {4} खत्म",
+ "sb_none": "यहां कोई एजेंट नहीं।",
+ "sb_q": "नाम / मोबाइल",
+ "sb_seen": "आखिरी बार {0}",
+ "sb_claim_row": "💰 भरने का कहा {0} · UTR {1}",
+ "sb_ext": "✓ {0} मिला · +30 दिन",
+ "sb_call": "कॉल",
+ "sb_ext_cf": "{0} से {1} मिला?\n{2} तक बढ़ा देंगे।",
+ "sb_ext_ok": "✅ {0} — {1} तक",
+ "sb_wa_soon": "नमस्ते {0} जी 🙏\nआपका Finance Pro प्लान {1} को खत्म होगा।\nकृपया {2} UPI ID: {3} पर भेजें।\nयहां भरें: {4}",
+ "sb_wa_exp": "नमस्ते {0} जी 🙏\nआपका Finance Pro प्लान {1} को खत्म हुआ। डेटा सुरक्षित है, पर नई एंट्री रुकी है।\nजारी रखने के लिए {2} UPI ID: {3} पर भेजें।\nयहां भरें: {4}",
+ "sb_rules_note": "💳 नया: एजेंटों से महीने की फीस लेने के लिए अपने फ़ोन से (अपने Gmail से लॉगिन होकर) rules फिर कॉपी करके Publish करें। वही Gmail सब्सक्रिप्शन Admin बनेगा।",
+ "sb_f_todo": "करने हैं",
+ "sb_f_claim": "💰 भरने का कहा",
+ "sb_f_soon": "≤3 दिन में खत्म",
+ "sb_f_exp": "खत्म",
+ "sb_f_all": "सभी",
+ "ot_login": "📩 OTP से लॉगिन (Gmail)",
+ "ot_h_login": "OTP से लॉगिन",
+ "ot_h_reset": "OTP से नया PIN",
+ "ot_sent": "आपके Gmail {0} पर OTP भेजा",
+ "ot_enter": "मिला हुआ 6 अंकों का OTP लिखें",
+ "ot_spam": "न दिखे तो Spam फ़ोल्डर भी देखें।",
+ "ot_code": "6 अंकों का OTP",
+ "ot_verify": "जांचें",
+ "ot_again_in": "{0} सेकंड में फिर भेज सकते हैं",
+ "ot_again": "OTP फिर भेजें",
+ "ot_resent": "नया OTP भेजा",
+ "ot_need6": "पूरे 6 अंक लिखें",
+ "ot_wrong": "OTP गलत है। {0} मौके बाकी।",
+ "ot_expired": "यह OTP खत्म हो गया। \"OTP फिर भेजें\" दबाएं।",
+ "ot_wait": "{0} सेकंड रुककर फिर कोशिश करें",
+ "ot_many": "बहुत बार OTP मांगा गया। कुछ देर रुकें या नीचे का तरीका अपनाएं।",
+ "ot_quota": "OTP मेल अभी नहीं गया। नीचे का तरीका अपनाएं (यह भी मुफ़्त है)।",
+ "ot_fail": "OTP सेवा जवाब नहीं दे रही। एक मिनट बाद कोशिश करें।",
+ "ot_sent_before": "अभी एक OTP भेजा गया था। वही यहां लिखें।",
+ "ot_ok_pin": "OTP सही है। अब नया PIN बनाएं।",
+ "ot_pin_ok": "✅ नया PIN सेव हो गया। अब से यही इस्तेमाल करें।",
+ "ot_wa": "Gmail नहीं खुलता? WhatsApp पर मालिक से मांगें",
+ "ot_wa_msg": "नमस्ते, Finance Pro लॉगिन के लिए OTP भेजें।\nमेरा लॉगिन: {0}",
+ "ot_have": "मेरे पास OTP है",
+ "ot_link": "PIN रीसेट लिंक Gmail पर भेजें",
+ "ot_denied": "यह OTP सिर्फ मालिक भेज सकते हैं।",
+ "ot_own_cf": "{0} को WhatsApp ({1}) पर लॉगिन OTP भेजें?\nपक्का करें कि उन्होंने ही मांगा है।",
+ "ot_own_msg": "आपका Finance Pro OTP: {0}\n30 मिनट तक चलेगा। किसी को न बताएं।\n\nऐप में \"PIN भूल गए?\" दबाकर यह OTP लिखें।",
+ "ot_own_ok": "OTP {0} (30 मिनट)। WhatsApp न खुले तो: {1}"
 };
 I18N.mr = {
  "hdr_sub": "दैनिक व साप्ताहिक फायनान्स वसुली",
@@ -4273,7 +4586,60 @@ I18N.mr = {
  "cl_bk_hold": "⏳ लवकरच अपलोड होईल — या फोनमध्ये सुरक्षित आहे",
  "cl_hold_box": "☁️ क्लाउड बॅकअप आपोआप पुन्हा सुरू होईल. तुमचा डेटा या फोनमध्ये सुरक्षित आहे — ॲपचा डेटा क्लिअर करू नका.",
  "cl_retry": "🔄 पुन्हा प्रयत्न करा",
- "cl_hold_login": "✅ लॉगिन झाले. क्लाउड जोडले जाताच तुमचा डेटा आपोआप येईल."
+ "cl_hold_login": "✅ लॉगिन झाले. क्लाउड जोडले जाताच तुमचा डेटा आपोआप येईल.",
+ "sb_h": "माझा प्लॅन",
+ "sb_plan": "प्लॅन",
+ "sb_fee_row": "फी",
+ "sb_month": "महिना",
+ "sb_st_trial": "मोफत ट्रायल",
+ "sb_st_ok": "चालू",
+ "sb_st_soon": "लवकरच संपेल",
+ "sb_st_exp": "संपला",
+ "sb_till": "{0} पर्यंत",
+ "sb_left": "{0} दिवस बाकी",
+ "sb_paid_last": "शेवटचे पेमेंट {0}",
+ "sb_bar_exp": "⛔ प्लॅन संपला — फक्त पाहता येईल. नवीन नोंदी थांबल्या.",
+ "sb_bar_soon": "⏳ तुमचा प्लॅन {0} दिवसांत संपेल — {1}",
+ "sb_bar_today": "⏳ तुमचा प्लॅन आज संपतो",
+ "sb_pay": "{0} भरा",
+ "sb_pay_app": "UPI ॲपने {0} भरा",
+ "sb_wall_exp": "तुमचा प्लॅन {0} रोजी संपला. तुमचा डेटा सुरक्षित आहे, पाहता येईल — पण फी भरेपर्यंत नवीन नोंदी थांबतील.",
+ "sb_wall_soon": "तुमचा प्लॅन {0} पर्यंत आहे. काम थांबू नये म्हणून आत्ताच भरा.",
+ "sb_scan": "कोणत्याही UPI ॲपने स्कॅन करा (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "कसे भरायचे ते मालकाला विचारा.",
+ "sb_ref": "भरल्यानंतर: UPI रेफ नंबर (UTR) — ऐच्छिक",
+ "sb_paid_btn": "मी भरले — मालकाला कळवा",
+ "sb_claimed": "✅ भरल्याचे मालकाला कळवले ({0}). मालकाने खात्री करताच ॲप उघडेल.",
+ "sb_owner": "मालक",
+ "sb_view_only": "फक्त पाहा",
+ "sb_note": "✅ SMS नाही. तुमचा डेटा या फोनवर आणि क्लाउडमध्ये सुरक्षित.",
+ "sb_paid_ok": "✅ पाठवले. मालकाने खात्री करताच ॲप उघडेल.",
+ "sb_err": "पाठवता आले नाही — इंटरनेट तपासून पुन्हा प्रयत्न करा.",
+ "ot_login": "📩 OTP ने लॉगिन (Gmail)",
+ "ot_h_login": "OTP ने लॉगिन",
+ "ot_h_reset": "OTP ने नवीन PIN",
+ "ot_sent": "तुमच्या Gmail {0} वर OTP पाठवला",
+ "ot_enter": "आलेला 6 अंकी OTP टाका",
+ "ot_spam": "दिसत नसेल तर Spam फोल्डरही पाहा.",
+ "ot_code": "6 अंकी OTP",
+ "ot_verify": "तपासा",
+ "ot_again_in": "{0} सेकंदांत पुन्हा पाठवता येईल",
+ "ot_again": "OTP पुन्हा पाठवा",
+ "ot_resent": "नवीन OTP पाठवला",
+ "ot_need6": "सर्व 6 अंक टाका",
+ "ot_wrong": "OTP चुकीचा. अजून {0} वेळा प्रयत्न करता येईल.",
+ "ot_expired": "हा OTP संपला. \"OTP पुन्हा पाठवा\" दाबा.",
+ "ot_wait": "{0} सेकंद थांबून पुन्हा प्रयत्न करा",
+ "ot_many": "खूप वेळा OTP मागितला. थोडा वेळ थांबा किंवा खालील मार्ग वापरा.",
+ "ot_quota": "OTP मेल आत्ता गेला नाही. खालील मार्ग वापरा (हाही मोफत).",
+ "ot_fail": "OTP सेवा प्रतिसाद देत नाही. एका मिनिटाने प्रयत्न करा.",
+ "ot_sent_before": "आत्ताच एक OTP पाठवला आहे. तोच इथे टाका.",
+ "ot_ok_pin": "OTP बरोबर आहे. आता नवीन PIN ठेवा.",
+ "ot_pin_ok": "✅ नवीन PIN सेव्ह झाला. आता हाच वापरा.",
+ "ot_wa": "Gmail उघडत नाही? WhatsApp वर मालकाला विचारा",
+ "ot_wa_msg": "नमस्ते, Finance Pro लॉगिनसाठी OTP पाठवा.\nमाझे लॉगिन: {0}",
+ "ot_have": "माझ्याकडे OTP आहे",
+ "ot_link": "PIN रीसेट लिंक Gmail वर पाठवा"
 };
 I18N.ta = {
  "hdr_sub": "தினசரி & வாராந்திர நிதி வசூல்",
@@ -5012,7 +5378,60 @@ I18N.ta = {
  "cl_bk_hold": "⏳ விரைவில் பதிவேறும் — இந்த ஃபோனில் பாதுகாப்பாக உள்ளது",
  "cl_hold_box": "☁️ கிளவுட் காப்புப்பிரதி தானாகவே மீண்டும் தொடங்கும். உங்கள் தரவு இந்த ஃபோனில் பாதுகாப்பாக உள்ளது — ஆப் தரவை அழிக்க வேண்டாம்.",
  "cl_retry": "🔄 மீண்டும் முயலுங்கள்",
- "cl_hold_login": "✅ உள்நுழைந்தது. கிளவுட் இணைந்தவுடன் உங்கள் தரவு தானாக வரும்."
+ "cl_hold_login": "✅ உள்நுழைந்தது. கிளவுட் இணைந்தவுடன் உங்கள் தரவு தானாக வரும்.",
+ "sb_h": "என் திட்டம்",
+ "sb_plan": "திட்டம்",
+ "sb_fee_row": "கட்டணம்",
+ "sb_month": "மாதம்",
+ "sb_st_trial": "இலவச சோதனை",
+ "sb_st_ok": "செயலில்",
+ "sb_st_soon": "விரைவில் முடியும்",
+ "sb_st_exp": "காலாவதி",
+ "sb_till": "{0} வரை",
+ "sb_left": "{0} நாட்கள் மீதம்",
+ "sb_paid_last": "கடைசி கட்டணம் {0}",
+ "sb_bar_exp": "⛔ திட்டம் முடிந்தது — பார்க்க மட்டும். புதிய பதிவுகள் நிறுத்தப்பட்டுள்ளன.",
+ "sb_bar_soon": "⏳ உங்கள் திட்டம் {0} நாட்களில் முடியும் — {1}",
+ "sb_bar_today": "⏳ உங்கள் திட்டம் இன்று முடிகிறது",
+ "sb_pay": "{0} செலுத்துங்கள்",
+ "sb_pay_app": "UPI ஆப் மூலம் {0} செலுத்துங்கள்",
+ "sb_wall_exp": "உங்கள் திட்டம் {0} அன்று முடிந்தது. உங்கள் தரவு பாதுகாப்பாக உள்ளது, பார்க்கலாம் — ஆனால் கட்டணம் செலுத்தும் வரை புதிய பதிவுகள் நிறுத்தப்படும்.",
+ "sb_wall_soon": "உங்கள் திட்டம் {0} வரை உள்ளது. வேலை நிற்காமல் இருக்க இப்போதே செலுத்துங்கள்.",
+ "sb_scan": "எந்த UPI ஆப்பிலும் ஸ்கேன் செய்யுங்கள் (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "எப்படி செலுத்துவது என உரிமையாளரிடம் கேளுங்கள்.",
+ "sb_ref": "செலுத்திய பின்: UPI ref எண் (UTR) — விருப்பம்",
+ "sb_paid_btn": "செலுத்தினேன் — உரிமையாளருக்குத் தெரிவி",
+ "sb_claimed": "✅ செலுத்தியதை உரிமையாளருக்குச் சொன்னீர்கள் ({0}). அவர் உறுதி செய்ததும் ஆப் திறக்கும்.",
+ "sb_owner": "உரிமையாளர்",
+ "sb_view_only": "பார்க்க மட்டும்",
+ "sb_note": "✅ SMS இல்லை. உங்கள் தரவு இந்த போனிலும் கிளவுடிலும் பாதுகாப்பு.",
+ "sb_paid_ok": "✅ அனுப்பப்பட்டது. உரிமையாளர் உறுதி செய்ததும் ஆப் திறக்கும்.",
+ "sb_err": "அனுப்ப முடியவில்லை — இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
+ "ot_login": "📩 OTP மூலம் உள்நுழை (Gmail)",
+ "ot_h_login": "OTP மூலம் உள்நுழை",
+ "ot_h_reset": "OTP மூலம் புதிய PIN",
+ "ot_sent": "உங்கள் Gmail {0}-க்கு OTP அனுப்பினோம்",
+ "ot_enter": "வந்த 6 இலக்க OTP-ஐ உள்ளிடுங்கள்",
+ "ot_spam": "இல்லையென்றால் Spam-லும் பாருங்கள்.",
+ "ot_code": "6 இலக்க OTP",
+ "ot_verify": "சரிபார்",
+ "ot_again_in": "{0} வினாடிகளில் மீண்டும் அனுப்பலாம்",
+ "ot_again": "OTP மீண்டும் அனுப்பு",
+ "ot_resent": "புதிய OTP அனுப்பினோம்",
+ "ot_need6": "6 இலக்கங்களையும் உள்ளிடுங்கள்",
+ "ot_wrong": "OTP தவறு. இன்னும் {0} முறை முயலலாம்.",
+ "ot_expired": "இந்த OTP காலாவதி. \"OTP மீண்டும் அனுப்பு\" அழுத்துங்கள்.",
+ "ot_wait": "{0} வினாடிகள் காத்து மீண்டும் முயலுங்கள்",
+ "ot_many": "பல முறை OTP கேட்டுள்ளீர்கள். சிறிது நேரம் காத்திருங்கள் அல்லது கீழுள்ள வழியைப் பயன்படுத்துங்கள்.",
+ "ot_quota": "OTP மெயில் இப்போது செல்லவில்லை. கீழுள்ள வழியைப் பயன்படுத்துங்கள் (இதுவும் இலவசம்).",
+ "ot_fail": "OTP சேவை பதிலளிக்கவில்லை. ஒரு நிமிடம் கழித்து முயலுங்கள்.",
+ "ot_sent_before": "இப்போதுதான் OTP அனுப்பினோம். அதை இங்கே உள்ளிடுங்கள்.",
+ "ot_ok_pin": "OTP சரி. இப்போது புதிய PIN அமைக்கவும்.",
+ "ot_pin_ok": "✅ புதிய PIN சேமிக்கப்பட்டது. இனி இதையே பயன்படுத்துங்கள்.",
+ "ot_wa": "Gmail திறக்க முடியவில்லையா? WhatsApp-ல் உரிமையாளரிடம் கேளுங்கள்",
+ "ot_wa_msg": "வணக்கம், Finance Pro உள்நுழைய OTP அனுப்புங்கள்.\nஎன் உள்நுழைவு: {0}",
+ "ot_have": "என்னிடம் OTP உள்ளது",
+ "ot_link": "PIN மாற்று இணைப்பை Gmail-க்கு அனுப்பு"
 };
 I18N.kn = {
  "hdr_sub": "ದಿನನಿತ್ಯ & ವಾರದ ಫೈನಾನ್ಸ್ ವಸೂಲಿ",
@@ -5751,7 +6170,60 @@ I18N.kn = {
  "cl_bk_hold": "⏳ ಶೀಘ್ರದಲ್ಲೇ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತದೆ — ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ",
  "cl_hold_box": "☁️ ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್ ತಾನಾಗಿಯೇ ಮತ್ತೆ ಆರಂಭವಾಗುತ್ತದೆ. ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿದೆ — ಆ್ಯಪ್ ಡೇಟಾ ಕ್ಲಿಯರ್ ಮಾಡಬೇಡಿ.",
  "cl_retry": "🔄 ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
- "cl_hold_login": "✅ ಲಾಗಿನ್ ಆಯಿತು. ಕ್ಲೌಡ್ ಸಂಪರ್ಕವಾದ ತಕ್ಷಣ ನಿಮ್ಮ ಡೇಟಾ ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ."
+ "cl_hold_login": "✅ ಲಾಗಿನ್ ಆಯಿತು. ಕ್ಲೌಡ್ ಸಂಪರ್ಕವಾದ ತಕ್ಷಣ ನಿಮ್ಮ ಡೇಟಾ ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ.",
+ "sb_h": "ನನ್ನ ಪ್ಲಾನ್",
+ "sb_plan": "ಪ್ಲಾನ್",
+ "sb_fee_row": "ಶುಲ್ಕ",
+ "sb_month": "ತಿಂಗಳು",
+ "sb_st_trial": "ಉಚಿತ ಟ್ರಯಲ್",
+ "sb_st_ok": "ಸಕ್ರಿಯ",
+ "sb_st_soon": "ಶೀಘ್ರದಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ",
+ "sb_st_exp": "ಅವಧಿ ಮುಗಿದಿದೆ",
+ "sb_till": "{0} ವರೆಗೆ",
+ "sb_left": "ಇನ್ನೂ {0} ದಿನ",
+ "sb_paid_last": "ಕೊನೆಯ ಪಾವತಿ {0}",
+ "sb_bar_exp": "⛔ ಪ್ಲಾನ್ ಮುಗಿದಿದೆ — ನೋಡಲು ಮಾತ್ರ. ಹೊಸ ನಮೂದುಗಳು ನಿಂತಿವೆ.",
+ "sb_bar_soon": "⏳ ನಿಮ್ಮ ಪ್ಲಾನ್ {0} ದಿನದಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ — {1}",
+ "sb_bar_today": "⏳ ನಿಮ್ಮ ಪ್ಲಾನ್ ಇಂದು ಮುಗಿಯುತ್ತದೆ",
+ "sb_pay": "{0} ಪಾವತಿಸಿ",
+ "sb_pay_app": "UPI ಆ್ಯಪ್‌ನಿಂದ {0} ಪಾವತಿಸಿ",
+ "sb_wall_exp": "ನಿಮ್ಮ ಪ್ಲಾನ್ {0} ರಂದು ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತ, ನೋಡಬಹುದು — ಆದರೆ ಪಾವತಿಸುವವರೆಗೆ ಹೊಸ ನಮೂದುಗಳು ನಿಲ್ಲುತ್ತವೆ.",
+ "sb_wall_soon": "ನಿಮ್ಮ ಪ್ಲಾನ್ {0} ವರೆಗೆ ಇದೆ. ಕೆಲಸ ನಿಲ್ಲದಂತೆ ಈಗಲೇ ಪಾವತಿಸಿ.",
+ "sb_scan": "ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "ಹೇಗೆ ಪಾವತಿಸಬೇಕು ಎಂದು ಮಾಲೀಕರನ್ನು ಕೇಳಿ.",
+ "sb_ref": "ಪಾವತಿಸಿದ ನಂತರ: UPI ref ಸಂಖ್ಯೆ (UTR) — ಐಚ್ಛಿಕ",
+ "sb_paid_btn": "ಪಾವತಿಸಿದೆ — ಮಾಲೀಕರಿಗೆ ತಿಳಿಸಿ",
+ "sb_claimed": "✅ ಪಾವತಿಸಿದ್ದನ್ನು ಮಾಲೀಕರಿಗೆ ತಿಳಿಸಿದ್ದೀರಿ ({0}). ಅವರು ದೃಢೀಕರಿಸಿದ ತಕ್ಷಣ ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ.",
+ "sb_owner": "ಮಾಲೀಕ",
+ "sb_view_only": "ನೋಡಲು ಮಾತ್ರ",
+ "sb_note": "✅ SMS ಇಲ್ಲ. ನಿಮ್ಮ ಡೇಟಾ ಈ ಫೋನ್ ಮತ್ತು ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತ.",
+ "sb_paid_ok": "✅ ಕಳುಹಿಸಲಾಗಿದೆ. ಮಾಲೀಕರು ದೃಢೀಕರಿಸಿದಾಗ ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ.",
+ "sb_err": "ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ — ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+ "ot_login": "📩 OTP ಮೂಲಕ ಲಾಗಿನ್ (Gmail)",
+ "ot_h_login": "OTP ಮೂಲಕ ಲಾಗಿನ್",
+ "ot_h_reset": "OTP ಮೂಲಕ ಹೊಸ PIN",
+ "ot_sent": "ನಿಮ್ಮ Gmail {0} ಗೆ OTP ಕಳುಹಿಸಿದ್ದೇವೆ",
+ "ot_enter": "ಬಂದ 6 ಅಂಕಿಯ OTP ಟೈಪ್ ಮಾಡಿ",
+ "ot_spam": "ಕಾಣದಿದ್ದರೆ Spam ಫೋಲ್ಡರ್ ಕೂಡ ನೋಡಿ.",
+ "ot_code": "6 ಅಂಕಿಯ OTP",
+ "ot_verify": "ಪರಿಶೀಲಿಸಿ",
+ "ot_again_in": "{0} ಸೆಕೆಂಡಿನಲ್ಲಿ ಮತ್ತೆ ಕಳುಹಿಸಬಹುದು",
+ "ot_again": "OTP ಮತ್ತೆ ಕಳುಹಿಸಿ",
+ "ot_resent": "ಹೊಸ OTP ಕಳುಹಿಸಿದ್ದೇವೆ",
+ "ot_need6": "6 ಅಂಕಿಗಳನ್ನೂ ಟೈಪ್ ಮಾಡಿ",
+ "ot_wrong": "OTP ತಪ್ಪು. ಇನ್ನೂ {0} ಬಾರಿ ಪ್ರಯತ್ನಿಸಬಹುದು.",
+ "ot_expired": "ಈ OTP ಅವಧಿ ಮುಗಿದಿದೆ. \"OTP ಮತ್ತೆ ಕಳುಹಿಸಿ\" ಒತ್ತಿ.",
+ "ot_wait": "{0} ಸೆಕೆಂಡು ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+ "ot_many": "ಹಲವು ಬಾರಿ OTP ಕೇಳಿದ್ದೀರಿ. ಸ್ವಲ್ಪ ಕಾಯಿರಿ ಅಥವಾ ಕೆಳಗಿನ ದಾರಿ ಬಳಸಿ.",
+ "ot_quota": "OTP ಮೇಲ್ ಈಗ ಹೋಗಲಿಲ್ಲ. ಕೆಳಗಿನ ದಾರಿ ಬಳಸಿ (ಇದೂ ಉಚಿತ).",
+ "ot_fail": "OTP ಸೇವೆ ಸ್ಪಂದಿಸುತ್ತಿಲ್ಲ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
+ "ot_sent_before": "ಈಗಷ್ಟೇ OTP ಕಳುಹಿಸಿದ್ದೇವೆ. ಅದನ್ನೇ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.",
+ "ot_ok_pin": "OTP ಸರಿ. ಈಗ ಹೊಸ PIN ಇಡಿ.",
+ "ot_pin_ok": "✅ ಹೊಸ PIN ಉಳಿಸಲಾಗಿದೆ. ಇನ್ನು ಇದನ್ನೇ ಬಳಸಿ.",
+ "ot_wa": "Gmail ತೆರೆಯಲಾಗುತ್ತಿಲ್ಲವೇ? WhatsApp ನಲ್ಲಿ ಮಾಲೀಕರನ್ನು ಕೇಳಿ",
+ "ot_wa_msg": "ನಮಸ್ತೆ, Finance Pro ಲಾಗಿನ್‌ಗೆ OTP ಕಳುಹಿಸಿ.\nನನ್ನ ಲಾಗಿನ್: {0}",
+ "ot_have": "ನನ್ನ ಬಳಿ OTP ಇದೆ",
+ "ot_link": "PIN ರೀಸೆಟ್ ಲಿಂಕ್ Gmail ಗೆ ಕಳುಹಿಸಿ"
 };
 I18N.ml = {
  "hdr_sub": "ദിവസ & ആഴ്ച ഫിനാൻസ് പിരിവ്",
@@ -6490,7 +6962,60 @@ I18N.ml = {
  "cl_bk_hold": "⏳ ഉടൻ അപ്‌ലോഡ് ആകും — ഈ ഫോണിൽ സുരക്ഷിതം",
  "cl_hold_box": "☁️ ക്ലൗഡ് ബാക്കപ്പ് സ്വയം വീണ്ടും തുടങ്ങും. നിങ്ങളുടെ ഡാറ്റ ഈ ഫോണിൽ സുരക്ഷിതമാണ് — ആപ്പ് ഡാറ്റ ക്ലിയർ ചെയ്യരുത്.",
  "cl_retry": "🔄 വീണ്ടും ശ്രമിക്കുക",
- "cl_hold_login": "✅ ലോഗിൻ ചെയ്തു. ക്ലൗഡ് കണക്റ്റ് ആയാലുടൻ നിങ്ങളുടെ ഡാറ്റ സ്വയം വരും."
+ "cl_hold_login": "✅ ലോഗിൻ ചെയ്തു. ക്ലൗഡ് കണക്റ്റ് ആയാലുടൻ നിങ്ങളുടെ ഡാറ്റ സ്വയം വരും.",
+ "sb_h": "എന്റെ പ്ലാൻ",
+ "sb_plan": "പ്ലാൻ",
+ "sb_fee_row": "ഫീസ്",
+ "sb_month": "മാസം",
+ "sb_st_trial": "സൗജന്യ ട്രയൽ",
+ "sb_st_ok": "സജീവം",
+ "sb_st_soon": "ഉടൻ അവസാനിക്കും",
+ "sb_st_exp": "കാലാവധി കഴിഞ്ഞു",
+ "sb_till": "{0} വരെ",
+ "sb_left": "{0} ദിവസം ബാക്കി",
+ "sb_paid_last": "അവസാന പേയ്‌മെന്റ് {0}",
+ "sb_bar_exp": "⛔ പ്ലാൻ കാലാവധി കഴിഞ്ഞു — കാണാൻ മാത്രം. പുതിയ എൻട്രികൾ നിർത്തി.",
+ "sb_bar_soon": "⏳ നിങ്ങളുടെ പ്ലാൻ {0} ദിവസത്തിൽ അവസാനിക്കും — {1}",
+ "sb_bar_today": "⏳ നിങ്ങളുടെ പ്ലാൻ ഇന്ന് അവസാനിക്കും",
+ "sb_pay": "{0} അടയ്ക്കുക",
+ "sb_pay_app": "UPI ആപ്പിലൂടെ {0} അടയ്ക്കുക",
+ "sb_wall_exp": "നിങ്ങളുടെ പ്ലാൻ {0} ന് അവസാനിച്ചു. ഡേറ്റ സുരക്ഷിതമാണ്, കാണാം — പക്ഷേ പണം അടയ്ക്കുന്നതുവരെ പുതിയ എൻട്രികൾ നിർത്തും.",
+ "sb_wall_soon": "നിങ്ങളുടെ പ്ലാൻ {0} വരെ ഉണ്ട്. ജോലി നിൽക്കാതിരിക്കാൻ ഇപ്പോൾ അടയ്ക്കുക.",
+ "sb_scan": "ഏത് UPI ആപ്പിലും സ്കാൻ ചെയ്യുക (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "എങ്ങനെ അടയ്ക്കണമെന്ന് ഉടമയോട് ചോദിക്കുക.",
+ "sb_ref": "അടച്ച ശേഷം: UPI ref നമ്പർ (UTR) — ഐച്ഛികം",
+ "sb_paid_btn": "ഞാൻ അടച്ചു — ഉടമയെ അറിയിക്കുക",
+ "sb_claimed": "✅ അടച്ചതായി ഉടമയെ അറിയിച്ചു ({0}). ഉടമ സ്ഥിരീകരിച്ചാൽ ആപ്പ് തുറക്കും.",
+ "sb_owner": "ഉടമ",
+ "sb_view_only": "കാണാൻ മാത്രം",
+ "sb_note": "✅ SMS ഇല്ല. നിങ്ങളുടെ ഡേറ്റ ഈ ഫോണിലും ക്ലൗഡിലും സുരക്ഷിതം.",
+ "sb_paid_ok": "✅ അയച്ചു. ഉടമ സ്ഥിരീകരിച്ചാൽ ആപ്പ് തുറക്കും.",
+ "sb_err": "അയക്കാനായില്ല — ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.",
+ "ot_login": "📩 OTP ഉപയോഗിച്ച് ലോഗിൻ (Gmail)",
+ "ot_h_login": "OTP ഉപയോഗിച്ച് ലോഗിൻ",
+ "ot_h_reset": "OTP വഴി പുതിയ PIN",
+ "ot_sent": "നിങ്ങളുടെ Gmail {0} ലേക്ക് OTP അയച്ചു",
+ "ot_enter": "ലഭിച്ച 6 അക്ക OTP ടൈപ്പ് ചെയ്യുക",
+ "ot_spam": "കണ്ടില്ലെങ്കിൽ Spam ഫോൾഡറും നോക്കുക.",
+ "ot_code": "6 അക്ക OTP",
+ "ot_verify": "പരിശോധിക്കുക",
+ "ot_again_in": "{0} സെക്കൻഡിൽ വീണ്ടും അയയ്ക്കാം",
+ "ot_again": "OTP വീണ്ടും അയയ്ക്കുക",
+ "ot_resent": "പുതിയ OTP അയച്ചു",
+ "ot_need6": "6 അക്കവും ടൈപ്പ് ചെയ്യുക",
+ "ot_wrong": "OTP തെറ്റാണ്. {0} തവണ കൂടി ശ്രമിക്കാം.",
+ "ot_expired": "ഈ OTP കാലാവധി കഴിഞ്ഞു. \"OTP വീണ്ടും അയയ്ക്കുക\" അമർത്തുക.",
+ "ot_wait": "{0} സെക്കൻഡ് കാത്ത് വീണ്ടും ശ്രമിക്കുക",
+ "ot_many": "പലതവണ OTP ചോദിച്ചു. കുറച്ചു കാത്തിരിക്കുക, അല്ലെങ്കിൽ താഴെയുള്ള വഴി ഉപയോഗിക്കുക.",
+ "ot_quota": "OTP മെയിൽ ഇപ്പോൾ പോയില്ല. താഴെയുള്ള വഴി ഉപയോഗിക്കുക (ഇതും സൗജന്യം).",
+ "ot_fail": "OTP സേവനം പ്രതികരിക്കുന്നില്ല. ഒരു മിനിറ്റ് കഴിഞ്ഞ് ശ്രമിക്കുക.",
+ "ot_sent_before": "ഇപ്പോൾ ഒരു OTP അയച്ചിരുന്നു. അത് ഇവിടെ ടൈപ്പ് ചെയ്യുക.",
+ "ot_ok_pin": "OTP ശരിയാണ്. ഇനി പുതിയ PIN വയ്ക്കുക.",
+ "ot_pin_ok": "✅ പുതിയ PIN സേവ് ചെയ്തു. ഇനി ഇത് ഉപയോഗിക്കുക.",
+ "ot_wa": "Gmail തുറക്കാനാകുന്നില്ലേ? WhatsApp ൽ ഉടമയോട് ചോദിക്കുക",
+ "ot_wa_msg": "നമസ്തേ, Finance Pro ലോഗിൻ ചെയ്യാൻ OTP അയയ്ക്കൂ.\nഎന്റെ ലോഗിൻ: {0}",
+ "ot_have": "എന്റെ കൈയിൽ OTP ഉണ്ട്",
+ "ot_link": "PIN റീസെറ്റ് ലിങ്ക് Gmail ലേക്ക് അയയ്ക്കുക"
 };
 I18N.bn = {
  "hdr_sub": "দৈনিক ও সাপ্তাহিক ফাইন্যান্স আদায়",
@@ -7155,7 +7680,60 @@ I18N.bn = {
  "cl_bk_hold": "⏳ শিগগির আপলোড হবে — এই ফোনে নিরাপদ",
  "cl_hold_box": "☁️ ক্লাউড ব্যাকআপ নিজে থেকেই আবার শুরু হবে। আপনার ডেটা এই ফোনে নিরাপদ — অ্যাপের ডেটা ক্লিয়ার করবেন না।",
  "cl_retry": "🔄 আবার চেষ্টা করুন",
- "cl_hold_login": "✅ লগইন হয়েছে। ক্লাউড যুক্ত হলেই আপনার ডেটা নিজে থেকে চলে আসবে।"
+ "cl_hold_login": "✅ লগইন হয়েছে। ক্লাউড যুক্ত হলেই আপনার ডেটা নিজে থেকে চলে আসবে।",
+ "sb_h": "আমার প্ল্যান",
+ "sb_plan": "প্ল্যান",
+ "sb_fee_row": "ফি",
+ "sb_month": "মাস",
+ "sb_st_trial": "ফ্রি ট্রায়াল",
+ "sb_st_ok": "চালু",
+ "sb_st_soon": "শীঘ্রই শেষ",
+ "sb_st_exp": "মেয়াদ শেষ",
+ "sb_till": "{0} পর্যন্ত",
+ "sb_left": "{0} দিন বাকি",
+ "sb_paid_last": "শেষ পেমেন্ট {0}",
+ "sb_bar_exp": "⛔ প্ল্যানের মেয়াদ শেষ — শুধু দেখা যাবে। নতুন এন্ট্রি বন্ধ।",
+ "sb_bar_soon": "⏳ আপনার প্ল্যান {0} দিনে শেষ হবে — {1}",
+ "sb_bar_today": "⏳ আপনার প্ল্যান আজ শেষ হচ্ছে",
+ "sb_pay": "{0} দিন",
+ "sb_pay_app": "UPI অ্যাপে {0} দিন",
+ "sb_wall_exp": "আপনার প্ল্যান {0} তারিখে শেষ হয়েছে। আপনার ডেটা নিরাপদ, দেখা যাবে — কিন্তু ফি না দেওয়া পর্যন্ত নতুন এন্ট্রি বন্ধ থাকবে।",
+ "sb_wall_soon": "আপনার প্ল্যান {0} পর্যন্ত। কাজ যাতে না থামে, এখনই দিন।",
+ "sb_scan": "যেকোনো UPI অ্যাপে স্ক্যান করুন (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "কীভাবে দেবেন মালিককে জিজ্ঞেস করুন।",
+ "sb_ref": "দেওয়ার পর: UPI রেফ নম্বর (UTR) — ঐচ্ছিক",
+ "sb_paid_btn": "দিয়েছি — মালিককে জানান",
+ "sb_claimed": "✅ মালিককে জানিয়েছেন ({0})। মালিক নিশ্চিত করলেই অ্যাপ খুলবে।",
+ "sb_owner": "মালিক",
+ "sb_view_only": "শুধু দেখুন",
+ "sb_note": "✅ কোনো SMS নেই। আপনার ডেটা এই ফোনে ও ক্লাউডে নিরাপদ।",
+ "sb_paid_ok": "✅ পাঠানো হয়েছে। মালিক নিশ্চিত করলেই অ্যাপ খুলবে।",
+ "sb_err": "পাঠানো যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।",
+ "ot_login": "📩 OTP দিয়ে লগইন (Gmail)",
+ "ot_h_login": "OTP দিয়ে লগইন",
+ "ot_h_reset": "OTP দিয়ে নতুন PIN",
+ "ot_sent": "আপনার Gmail {0} এ OTP পাঠানো হয়েছে",
+ "ot_enter": "পাওয়া 6 সংখ্যার OTP লিখুন",
+ "ot_spam": "না পেলে Spam ফোল্ডারও দেখুন।",
+ "ot_code": "6 সংখ্যার OTP",
+ "ot_verify": "যাচাই করুন",
+ "ot_again_in": "{0} সেকেন্ডে আবার পাঠানো যাবে",
+ "ot_again": "OTP আবার পাঠান",
+ "ot_resent": "নতুন OTP পাঠানো হয়েছে",
+ "ot_need6": "6টি সংখ্যাই লিখুন",
+ "ot_wrong": "OTP ভুল। আর {0} বার চেষ্টা করা যাবে।",
+ "ot_expired": "এই OTP শেষ। \"OTP আবার পাঠান\" চাপুন।",
+ "ot_wait": "{0} সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন",
+ "ot_many": "অনেকবার OTP চাওয়া হয়েছে। কিছুক্ষণ অপেক্ষা করুন বা নিচের উপায় নিন।",
+ "ot_quota": "OTP মেল এখন যায়নি। নিচের উপায় নিন (এটাও ফ্রি)।",
+ "ot_fail": "OTP পরিষেবা সাড়া দিচ্ছে না। এক মিনিট পরে চেষ্টা করুন।",
+ "ot_sent_before": "এইমাত্র একটি OTP পাঠানো হয়েছে। সেটাই এখানে লিখুন।",
+ "ot_ok_pin": "OTP সঠিক। এবার নতুন PIN দিন।",
+ "ot_pin_ok": "✅ নতুন PIN সেভ হয়েছে। এখন থেকে এটাই ব্যবহার করুন।",
+ "ot_wa": "Gmail খুলছে না? WhatsApp এ মালিককে বলুন",
+ "ot_wa_msg": "নমস্কার, Finance Pro লগইনের জন্য OTP পাঠান।\nআমার লগইন: {0}",
+ "ot_have": "আমার কাছে OTP আছে",
+ "ot_link": "PIN রিসেট লিংক Gmail এ পাঠান"
 };
 I18N.gu = {
  "hdr_sub": "દૈનિક અને સાપ્તાહિક ફાઇનાન્સ ઉઘરાણી",
@@ -7820,7 +8398,60 @@ I18N.gu = {
  "cl_bk_hold": "⏳ જલ્દી અપલોડ થશે — આ ફોનમાં સુરક્ષિત છે",
  "cl_hold_box": "☁️ ક્લાઉડ બેકઅપ આપમેળે ફરી શરૂ થશે. તમારો ડેટા આ ફોનમાં સુરક્ષિત છે — એપનો ડેટા ક્લિયર કરશો નહીં.",
  "cl_retry": "🔄 ફરી પ્રયાસ કરો",
- "cl_hold_login": "✅ લૉગિન થયું. ક્લાઉડ જોડાતાં જ તમારો ડેટા આપમેળે આવી જશે."
+ "cl_hold_login": "✅ લૉગિન થયું. ક્લાઉડ જોડાતાં જ તમારો ડેટા આપમેળે આવી જશે.",
+ "sb_h": "મારો પ્લાન",
+ "sb_plan": "પ્લાન",
+ "sb_fee_row": "ફી",
+ "sb_month": "મહિનો",
+ "sb_st_trial": "ફ્રી ટ્રાયલ",
+ "sb_st_ok": "ચાલુ",
+ "sb_st_soon": "જલ્દી પૂરો",
+ "sb_st_exp": "પૂરો થયો",
+ "sb_till": "{0} સુધી",
+ "sb_left": "{0} દિવસ બાકી",
+ "sb_paid_last": "છેલ્લી ચુકવણી {0}",
+ "sb_bar_exp": "⛔ પ્લાન પૂરો — ફક્ત જોઈ શકાય. નવી એન્ટ્રી બંધ.",
+ "sb_bar_soon": "⏳ તમારો પ્લાન {0} દિવસમાં પૂરો થશે — {1}",
+ "sb_bar_today": "⏳ તમારો પ્લાન આજે પૂરો થાય છે",
+ "sb_pay": "{0} ભરો",
+ "sb_pay_app": "UPI ઍપથી {0} ભરો",
+ "sb_wall_exp": "તમારો પ્લાન {0} એ પૂરો થયો. તમારો ડેટા સુરક્ષિત છે, જોઈ શકાય — પણ ફી ભરો ત્યાં સુધી નવી એન્ટ્રી બંધ રહેશે.",
+ "sb_wall_soon": "તમારો પ્લાન {0} સુધી છે. કામ ન અટકે માટે હમણાં ભરો.",
+ "sb_scan": "કોઈપણ UPI ઍપથી સ્કૅન કરો (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "કેવી રીતે ભરવું તે માલિકને પૂછો.",
+ "sb_ref": "ભર્યા પછી: UPI રેફ નંબર (UTR) — વૈકલ્પિક",
+ "sb_paid_btn": "મેં ભર્યા — માલિકને જણાવો",
+ "sb_claimed": "✅ તમે માલિકને જણાવ્યું ({0}). માલિક પુષ્ટિ કરે એટલે ઍપ ખુલશે.",
+ "sb_owner": "માલિક",
+ "sb_view_only": "ફક્ત જુઓ",
+ "sb_note": "✅ કોઈ SMS નહીં. તમારો ડેટા આ ફોન અને ક્લાઉડમાં સુરક્ષિત.",
+ "sb_paid_ok": "✅ મોકલ્યું. માલિક પુષ્ટિ કરે એટલે ઍપ ખુલશે.",
+ "sb_err": "મોકલી ન શકાયું — ઇન્ટરનેટ તપાસી ફરી પ્રયત્ન કરો.",
+ "ot_login": "📩 OTP થી લૉગિન (Gmail)",
+ "ot_h_login": "OTP થી લૉગિન",
+ "ot_h_reset": "OTP થી નવો PIN",
+ "ot_sent": "તમારા Gmail {0} પર OTP મોકલ્યો",
+ "ot_enter": "આવેલો 6 અંકનો OTP લખો",
+ "ot_spam": "ન દેખાય તો Spam ફોલ્ડર પણ જુઓ.",
+ "ot_code": "6 અંકનો OTP",
+ "ot_verify": "ચકાસો",
+ "ot_again_in": "{0} સેકન્ડમાં ફરી મોકલી શકાશે",
+ "ot_again": "OTP ફરી મોકલો",
+ "ot_resent": "નવો OTP મોકલ્યો",
+ "ot_need6": "બધા 6 અંક લખો",
+ "ot_wrong": "OTP ખોટો છે. હજી {0} વાર પ્રયત્ન કરી શકાય.",
+ "ot_expired": "આ OTP પૂરો થયો. \"OTP ફરી મોકલો\" દબાવો.",
+ "ot_wait": "{0} સેકન્ડ રાહ જોઈ ફરી પ્રયત્ન કરો",
+ "ot_many": "ઘણી વાર OTP માંગ્યો. થોડી વાર રાહ જુઓ અથવા નીચેની રીત વાપરો.",
+ "ot_quota": "OTP મેલ હમણાં ગયો નહીં. નીચેની રીત વાપરો (આ પણ મફત).",
+ "ot_fail": "OTP સેવા જવાબ આપતી નથી. એક મિનિટ પછી પ્રયત્ન કરો.",
+ "ot_sent_before": "હમણાં જ OTP મોકલ્યો છે. એ જ અહીં લખો.",
+ "ot_ok_pin": "OTP સાચો છે. હવે નવો PIN રાખો.",
+ "ot_pin_ok": "✅ નવો PIN સેવ થયો. હવેથી આ જ વાપરો.",
+ "ot_wa": "Gmail ખૂલતું નથી? WhatsApp પર માલિકને પૂછો",
+ "ot_wa_msg": "નમસ્તે, Finance Pro લૉગિન માટે OTP મોકલો.\nમારું લૉગિન: {0}",
+ "ot_have": "મારી પાસે OTP છે",
+ "ot_link": "PIN રીસેટ લિંક Gmail પર મોકલો"
 };
 I18N.pa = {
  "hdr_sub": "ਰੋਜ਼ਾਨਾ ਤੇ ਹਫ਼ਤਾਵਾਰੀ ਫਾਈਨੈਂਸ ਵਸੂਲੀ",
@@ -8471,7 +9102,60 @@ I18N.pa = {
  "cl_bk_hold": "⏳ ਜਲਦੀ ਅੱਪਲੋਡ ਹੋਵੇਗਾ — ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ",
  "cl_hold_box": "☁️ ਕਲਾਊਡ ਬੈਕਅੱਪ ਆਪਣੇ-ਆਪ ਫਿਰ ਸ਼ੁਰੂ ਹੋਵੇਗਾ। ਤੁਹਾਡਾ ਡਾਟਾ ਇਸ ਫ਼ੋਨ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ — ਐਪ ਦਾ ਡਾਟਾ ਕਲੀਅਰ ਨਾ ਕਰੋ।",
  "cl_retry": "🔄 ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
- "cl_hold_login": "✅ ਲੌਗਇਨ ਹੋ ਗਿਆ। ਕਲਾਊਡ ਜੁੜਦੇ ਹੀ ਤੁਹਾਡਾ ਡਾਟਾ ਆਪਣੇ-ਆਪ ਆ ਜਾਵੇਗਾ।"
+ "cl_hold_login": "✅ ਲੌਗਇਨ ਹੋ ਗਿਆ। ਕਲਾਊਡ ਜੁੜਦੇ ਹੀ ਤੁਹਾਡਾ ਡਾਟਾ ਆਪਣੇ-ਆਪ ਆ ਜਾਵੇਗਾ।",
+ "sb_h": "ਮੇਰਾ ਪਲਾਨ",
+ "sb_plan": "ਪਲਾਨ",
+ "sb_fee_row": "ਫੀਸ",
+ "sb_month": "ਮਹੀਨਾ",
+ "sb_st_trial": "ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ",
+ "sb_st_ok": "ਚਾਲੂ",
+ "sb_st_soon": "ਜਲਦੀ ਖਤਮ",
+ "sb_st_exp": "ਖਤਮ",
+ "sb_till": "{0} ਤੱਕ",
+ "sb_left": "{0} ਦਿਨ ਬਾਕੀ",
+ "sb_paid_last": "ਆਖਰੀ ਭੁਗਤਾਨ {0}",
+ "sb_bar_exp": "⛔ ਪਲਾਨ ਖਤਮ — ਸਿਰਫ਼ ਦੇਖ ਸਕਦੇ ਹੋ। ਨਵੀਆਂ ਐਂਟਰੀਆਂ ਰੁਕੀਆਂ।",
+ "sb_bar_soon": "⏳ ਤੁਹਾਡਾ ਪਲਾਨ {0} ਦਿਨਾਂ ਵਿੱਚ ਖਤਮ — {1}",
+ "sb_bar_today": "⏳ ਤੁਹਾਡਾ ਪਲਾਨ ਅੱਜ ਖਤਮ ਹੁੰਦਾ ਹੈ",
+ "sb_pay": "{0} ਭਰੋ",
+ "sb_pay_app": "UPI ਐਪ ਨਾਲ {0} ਭਰੋ",
+ "sb_wall_exp": "ਤੁਹਾਡਾ ਪਲਾਨ {0} ਨੂੰ ਖਤਮ ਹੋਇਆ। ਡੇਟਾ ਸੁਰੱਖਿਅਤ ਹੈ, ਦੇਖ ਸਕਦੇ ਹੋ — ਪਰ ਫੀਸ ਭਰਨ ਤੱਕ ਨਵੀਆਂ ਐਂਟਰੀਆਂ ਰੁਕੀਆਂ ਰਹਿਣਗੀਆਂ।",
+ "sb_wall_soon": "ਤੁਹਾਡਾ ਪਲਾਨ {0} ਤੱਕ ਹੈ। ਕੰਮ ਨਾ ਰੁਕੇ, ਹੁਣੇ ਭਰੋ।",
+ "sb_scan": "ਕਿਸੇ ਵੀ UPI ਐਪ ਨਾਲ ਸਕੈਨ ਕਰੋ (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "ਕਿਵੇਂ ਭਰਨਾ ਹੈ, ਮਾਲਕ ਨੂੰ ਪੁੱਛੋ।",
+ "sb_ref": "ਭਰਨ ਤੋਂ ਬਾਅਦ: UPI ਰੈਫ ਨੰਬਰ (UTR) — ਵਿਕਲਪਿਕ",
+ "sb_paid_btn": "ਮੈਂ ਭਰ ਦਿੱਤਾ — ਮਾਲਕ ਨੂੰ ਦੱਸੋ",
+ "sb_claimed": "✅ ਤੁਸੀਂ ਮਾਲਕ ਨੂੰ ਦੱਸਿਆ ({0})। ਮਾਲਕ ਦੀ ਪੁਸ਼ਟੀ ਹੁੰਦੇ ਹੀ ਐਪ ਖੁੱਲ੍ਹੇਗੀ।",
+ "sb_owner": "ਮਾਲਕ",
+ "sb_view_only": "ਸਿਰਫ਼ ਦੇਖੋ",
+ "sb_note": "✅ ਕੋਈ SMS ਨਹੀਂ। ਤੁਹਾਡਾ ਡੇਟਾ ਇਸ ਫ਼ੋਨ ਅਤੇ ਕਲਾਊਡ ਵਿੱਚ ਸੁਰੱਖਿਅਤ।",
+ "sb_paid_ok": "✅ ਭੇਜ ਦਿੱਤਾ। ਮਾਲਕ ਦੀ ਪੁਸ਼ਟੀ ਹੁੰਦੇ ਹੀ ਐਪ ਖੁੱਲ੍ਹੇਗੀ।",
+ "sb_err": "ਭੇਜ ਨਹੀਂ ਸਕੇ — ਇੰਟਰਨੈੱਟ ਦੇਖ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+ "ot_login": "📩 OTP ਨਾਲ ਲੌਗਇਨ (Gmail)",
+ "ot_h_login": "OTP ਨਾਲ ਲੌਗਇਨ",
+ "ot_h_reset": "OTP ਨਾਲ ਨਵਾਂ PIN",
+ "ot_sent": "ਤੁਹਾਡੇ Gmail {0} ਤੇ OTP ਭੇਜਿਆ",
+ "ot_enter": "ਮਿਲਿਆ 6 ਅੰਕਾਂ ਦਾ OTP ਲਿਖੋ",
+ "ot_spam": "ਨਾ ਦਿਸੇ ਤਾਂ Spam ਫੋਲਡਰ ਵੀ ਦੇਖੋ।",
+ "ot_code": "6 ਅੰਕਾਂ ਦਾ OTP",
+ "ot_verify": "ਜਾਂਚੋ",
+ "ot_again_in": "{0} ਸਕਿੰਟਾਂ ਵਿੱਚ ਫਿਰ ਭੇਜ ਸਕਦੇ ਹੋ",
+ "ot_again": "OTP ਫਿਰ ਭੇਜੋ",
+ "ot_resent": "ਨਵਾਂ OTP ਭੇਜਿਆ",
+ "ot_need6": "ਸਾਰੇ 6 ਅੰਕ ਲਿਖੋ",
+ "ot_wrong": "OTP ਗਲਤ ਹੈ। {0} ਵਾਰ ਹੋਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।",
+ "ot_expired": "ਇਹ OTP ਖਤਮ ਹੋ ਗਿਆ। \"OTP ਫਿਰ ਭੇਜੋ\" ਦਬਾਓ।",
+ "ot_wait": "{0} ਸਕਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+ "ot_many": "ਬਹੁਤ ਵਾਰ OTP ਮੰਗਿਆ। ਥੋੜ੍ਹਾ ਰੁਕੋ ਜਾਂ ਹੇਠਲਾ ਤਰੀਕਾ ਵਰਤੋ।",
+ "ot_quota": "OTP ਮੇਲ ਹੁਣ ਨਹੀਂ ਗਈ। ਹੇਠਲਾ ਤਰੀਕਾ ਵਰਤੋ (ਇਹ ਵੀ ਮੁਫ਼ਤ ਹੈ)।",
+ "ot_fail": "OTP ਸੇਵਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਹੀ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+ "ot_sent_before": "ਹੁਣੇ ਇੱਕ OTP ਭੇਜਿਆ ਸੀ। ਉਹੀ ਇੱਥੇ ਲਿਖੋ।",
+ "ot_ok_pin": "OTP ਸਹੀ ਹੈ। ਹੁਣ ਨਵਾਂ PIN ਰੱਖੋ।",
+ "ot_pin_ok": "✅ ਨਵਾਂ PIN ਸੇਵ ਹੋ ਗਿਆ। ਹੁਣ ਤੋਂ ਇਹੀ ਵਰਤੋ।",
+ "ot_wa": "Gmail ਨਹੀਂ ਖੁੱਲ੍ਹਦਾ? WhatsApp ਤੇ ਮਾਲਕ ਤੋਂ ਮੰਗੋ",
+ "ot_wa_msg": "ਨਮਸਤੇ, Finance Pro ਲੌਗਇਨ ਲਈ OTP ਭੇਜੋ।\nਮੇਰਾ ਲੌਗਇਨ: {0}",
+ "ot_have": "ਮੇਰੇ ਕੋਲ OTP ਹੈ",
+ "ot_link": "PIN ਰੀਸੈੱਟ ਲਿੰਕ Gmail ਤੇ ਭੇਜੋ"
 };
 I18N.or = {
  "hdr_sub": "ଦୈନିକ ଓ ସାପ୍ତାହିକ ଫାଇନାନ୍ସ ଆଦାୟ",
@@ -9122,7 +9806,60 @@ I18N.or = {
  "cl_bk_hold": "⏳ ଶୀଘ୍ର ଅପଲୋଡ୍ ହେବ — ଏହି ଫୋନରେ ସୁରକ୍ଷିତ",
  "cl_hold_box": "☁️ କ୍ଲାଉଡ୍ ବ୍ୟାକଅପ୍ ନିଜେ ନିଜେ ପୁଣି ଆରମ୍ଭ ହେବ। ଆପଣଙ୍କ ଡାଟା ଏହି ଫୋନରେ ସୁରକ୍ଷିତ — ଆପ୍ ଡାଟା କ୍ଲିୟର କରନ୍ତୁ ନାହିଁ।",
  "cl_retry": "🔄 ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
- "cl_hold_login": "✅ ଲଗଇନ୍ ହେଲା। କ୍ଲାଉଡ୍ ଯୋଡ଼ି ହେବା ମାତ୍ରେ ଆପଣଙ୍କ ଡାଟା ନିଜେ ଆସିଯିବ।"
+ "cl_hold_login": "✅ ଲଗଇନ୍ ହେଲା। କ୍ଲାଉଡ୍ ଯୋଡ଼ି ହେବା ମାତ୍ରେ ଆପଣଙ୍କ ଡାଟା ନିଜେ ଆସିଯିବ।",
+ "sb_h": "ମୋ ପ୍ଲାନ୍",
+ "sb_plan": "ପ୍ଲାନ୍",
+ "sb_fee_row": "ଫି",
+ "sb_month": "ମାସ",
+ "sb_st_trial": "ମାଗଣା ଟ୍ରାଏଲ୍",
+ "sb_st_ok": "ସକ୍ରିୟ",
+ "sb_st_soon": "ଶୀଘ୍ର ଶେଷ",
+ "sb_st_exp": "ଶେଷ ହୋଇଛି",
+ "sb_till": "{0} ପର୍ଯ୍ୟନ୍ତ",
+ "sb_left": "{0} ଦିନ ବାକି",
+ "sb_paid_last": "ଶେଷ ପେମେଣ୍ଟ {0}",
+ "sb_bar_exp": "⛔ ପ୍ଲାନ୍ ଶେଷ — କେବଳ ଦେଖିପାରିବେ। ନୂଆ ଏଣ୍ଟ୍ରି ବନ୍ଦ।",
+ "sb_bar_soon": "⏳ ଆପଣଙ୍କ ପ୍ଲାନ୍ {0} ଦିନରେ ଶେଷ ହେବ — {1}",
+ "sb_bar_today": "⏳ ଆପଣଙ୍କ ପ୍ଲାନ୍ ଆଜି ଶେଷ ହେଉଛି",
+ "sb_pay": "{0} ଦିଅନ୍ତୁ",
+ "sb_pay_app": "UPI ଆପ୍‌ରେ {0} ଦିଅନ୍ତୁ",
+ "sb_wall_exp": "ଆପଣଙ୍କ ପ୍ଲାନ୍ {0} ରେ ଶେଷ ହେଲା। ଡାଟା ସୁରକ୍ଷିତ, ଦେଖିପାରିବେ — କିନ୍ତୁ ଫି ଦେବା ପର୍ଯ୍ୟନ୍ତ ନୂଆ ଏଣ୍ଟ୍ରି ବନ୍ଦ ରହିବ।",
+ "sb_wall_soon": "ଆପଣଙ୍କ ପ୍ଲାନ୍ {0} ପର୍ଯ୍ୟନ୍ତ ଅଛି। କାମ ନ ଅଟକିବା ପାଇଁ ଏବେ ଦିଅନ୍ତୁ।",
+ "sb_scan": "ଯେକୌଣସି UPI ଆପ୍‌ରେ ସ୍କାନ୍ କରନ୍ତୁ (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "କିପରି ଦେବେ ମାଲିକଙ୍କୁ ପଚାରନ୍ତୁ।",
+ "sb_ref": "ଦେବା ପରେ: UPI ରେଫ୍ ନମ୍ବର (UTR) — ଇଚ୍ଛାଧୀନ",
+ "sb_paid_btn": "ଦେଇଛି — ମାଲିକଙ୍କୁ କୁହନ୍ତୁ",
+ "sb_claimed": "✅ ମାଲିକଙ୍କୁ କହିଲେ ({0})। ମାଲିକ ନିଶ୍ଚିତ କଲେ ଆପ୍ ଖୋଲିବ।",
+ "sb_owner": "ମାଲିକ",
+ "sb_view_only": "କେବଳ ଦେଖନ୍ତୁ",
+ "sb_note": "✅ SMS ନାହିଁ। ଆପଣଙ୍କ ଡାଟା ଏହି ଫୋନ୍ ଓ କ୍ଲାଉଡ୍‌ରେ ସୁରକ୍ଷିତ।",
+ "sb_paid_ok": "✅ ପଠାଗଲା। ମାଲିକ ନିଶ୍ଚିତ କଲେ ଆପ୍ ଖୋଲିବ।",
+ "sb_err": "ପଠାଇ ହେଲା ନାହିଁ — ଇଣ୍ଟରନେଟ୍ ଦେଖି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+ "ot_login": "📩 OTP ସହ ଲଗଇନ୍ (Gmail)",
+ "ot_h_login": "OTP ସହ ଲଗଇନ୍",
+ "ot_h_reset": "OTP ସହ ନୂଆ PIN",
+ "ot_sent": "ଆପଣଙ୍କ Gmail {0} କୁ OTP ପଠାଗଲା",
+ "ot_enter": "ଆସିଥିବା 6 ଅଙ୍କର OTP ଲେଖନ୍ତୁ",
+ "ot_spam": "ନ ଦେଖାଗଲେ Spam ଫୋଲ୍ଡର୍ ମଧ୍ୟ ଦେଖନ୍ତୁ।",
+ "ot_code": "6 ଅଙ୍କର OTP",
+ "ot_verify": "ଯାଞ୍ଚ କରନ୍ତୁ",
+ "ot_again_in": "{0} ସେକେଣ୍ଡରେ ପୁଣି ପଠାଇହେବ",
+ "ot_again": "OTP ପୁଣି ପଠାନ୍ତୁ",
+ "ot_resent": "ନୂଆ OTP ପଠାଗଲା",
+ "ot_need6": "ସବୁ 6 ଅଙ୍କ ଲେଖନ୍ତୁ",
+ "ot_wrong": "OTP ଭୁଲ୍। ଆଉ {0} ଥର ଚେଷ୍ଟା କରିପାରିବେ।",
+ "ot_expired": "ଏହି OTP ଶେଷ ହୋଇଗଲା। \"OTP ପୁଣି ପଠାନ୍ତୁ\" ଦବାନ୍ତୁ।",
+ "ot_wait": "{0} ସେକେଣ୍ଡ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+ "ot_many": "ବହୁତ ଥର OTP ମଗାଗଲା। କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ କିମ୍ବା ତଳ ଉପାୟ ନିଅନ୍ତୁ।",
+ "ot_quota": "OTP ମେଲ୍ ଏବେ ଗଲା ନାହିଁ। ତଳ ଉପାୟ ନିଅନ୍ତୁ (ଏହା ମଧ୍ୟ ମାଗଣା)।",
+ "ot_fail": "OTP ସେବା ଉତ୍ତର ଦେଉନାହିଁ। ଏକ ମିନିଟ୍ ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।",
+ "ot_sent_before": "ଏବେ ଏକ OTP ପଠାଯାଇଛି। ତାହା ଏଠାରେ ଲେଖନ୍ତୁ।",
+ "ot_ok_pin": "OTP ଠିକ୍ ଅଛି। ଏବେ ନୂଆ PIN ରଖନ୍ତୁ।",
+ "ot_pin_ok": "✅ ନୂଆ PIN ସେଭ୍ ହେଲା। ଏଣିକି ଏହା ବ୍ୟବହାର କରନ୍ତୁ।",
+ "ot_wa": "Gmail ଖୋଲୁନାହିଁ? WhatsApp ରେ ମାଲିକଙ୍କୁ ମାଗନ୍ତୁ",
+ "ot_wa_msg": "ନମସ୍କାର, Finance Pro ଲଗଇନ୍ ପାଇଁ OTP ପଠାନ୍ତୁ।\nମୋ ଲଗଇନ୍: {0}",
+ "ot_have": "ମୋ ପାଖରେ OTP ଅଛି",
+ "ot_link": "PIN ରିସେଟ୍ ଲିଙ୍କ୍ Gmail କୁ ପଠାନ୍ତୁ"
 };
 I18N.ur = {
  "hdr_sub": "روزانہ اور ہفتہ وار فائنانس وصولی",
@@ -9773,7 +10510,60 @@ I18N.ur = {
  "cl_bk_hold": "⏳ جلد اپ لوڈ ہوگا — اس فون میں محفوظ ہے",
  "cl_hold_box": "☁️ کلاؤڈ بیک اپ خود بخود دوبارہ شروع ہوگا۔ آپ کا ڈیٹا اس فون میں محفوظ ہے — ایپ کا ڈیٹا کلیئر نہ کریں۔",
  "cl_retry": "🔄 پھر کوشش کریں",
- "cl_hold_login": "✅ لاگ اِن ہو گیا۔ کلاؤڈ جڑتے ہی آپ کا ڈیٹا خود بخود آ جائے گا۔"
+ "cl_hold_login": "✅ لاگ اِن ہو گیا۔ کلاؤڈ جڑتے ہی آپ کا ڈیٹا خود بخود آ جائے گا۔",
+ "sb_h": "میرا پلان",
+ "sb_plan": "پلان",
+ "sb_fee_row": "فیس",
+ "sb_month": "مہینہ",
+ "sb_st_trial": "مفت ٹرائل",
+ "sb_st_ok": "فعال",
+ "sb_st_soon": "جلد ختم",
+ "sb_st_exp": "ختم",
+ "sb_till": "{0} تک",
+ "sb_left": "{0} دن باقی",
+ "sb_paid_last": "آخری ادائیگی {0}",
+ "sb_bar_exp": "⛔ پلان ختم — صرف دیکھ سکتے ہیں۔ نئی اندراجات رکی ہیں۔",
+ "sb_bar_soon": "⏳ آپ کا پلان {0} دن میں ختم ہوگا — {1}",
+ "sb_bar_today": "⏳ آپ کا پلان آج ختم ہو رہا ہے",
+ "sb_pay": "{0} ادا کریں",
+ "sb_pay_app": "UPI ایپ سے {0} ادا کریں",
+ "sb_wall_exp": "آپ کا پلان {0} کو ختم ہوا۔ آپ کا ڈیٹا محفوظ ہے، دیکھ سکتے ہیں — مگر فیس ادا کرنے تک نئی اندراجات رکی رہیں گی۔",
+ "sb_wall_soon": "آپ کا پلان {0} تک ہے۔ کام نہ رکے، ابھی ادا کریں۔",
+ "sb_scan": "کسی بھی UPI ایپ سے اسکین کریں (GPay / PhonePe / Paytm)",
+ "sb_no_upi": "ادائیگی کا طریقہ مالک سے پوچھیں۔",
+ "sb_ref": "ادائیگی کے بعد: UPI ریف نمبر (UTR) — اختیاری",
+ "sb_paid_btn": "میں نے ادا کر دیا — مالک کو بتائیں",
+ "sb_claimed": "✅ آپ نے مالک کو بتا دیا ({0})۔ مالک کی تصدیق ہوتے ہی ایپ کھل جائے گی۔",
+ "sb_owner": "مالک",
+ "sb_view_only": "صرف دیکھیں",
+ "sb_note": "✅ کوئی SMS نہیں۔ آپ کا ڈیٹا اس فون اور کلاؤڈ میں محفوظ ہے۔",
+ "sb_paid_ok": "✅ بھیج دیا۔ مالک کی تصدیق ہوتے ہی ایپ کھل جائے گی۔",
+ "sb_err": "بھیج نہیں سکے — انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔",
+ "ot_login": "📩 OTP سے لاگ اِن (Gmail)",
+ "ot_h_login": "OTP سے لاگ اِن",
+ "ot_h_reset": "OTP سے نیا PIN",
+ "ot_sent": "آپ کے Gmail {0} پر OTP بھیج دیا",
+ "ot_enter": "ملا ہوا 6 ہندسوں کا OTP لکھیں",
+ "ot_spam": "نظر نہ آئے تو Spam فولڈر بھی دیکھیں۔",
+ "ot_code": "6 ہندسوں کا OTP",
+ "ot_verify": "تصدیق کریں",
+ "ot_again_in": "{0} سیکنڈ میں دوبارہ بھیج سکتے ہیں",
+ "ot_again": "OTP دوبارہ بھیجیں",
+ "ot_resent": "نیا OTP بھیج دیا",
+ "ot_need6": "پورے 6 ہندسے لکھیں",
+ "ot_wrong": "OTP غلط ہے۔ {0} مواقع باقی ہیں۔",
+ "ot_expired": "یہ OTP ختم ہو گیا۔ \"OTP دوبارہ بھیجیں\" دبائیں۔",
+ "ot_wait": "{0} سیکنڈ رک کر دوبارہ کوشش کریں",
+ "ot_many": "بہت بار OTP مانگا گیا۔ کچھ دیر رکیں یا نیچے کا طریقہ استعمال کریں۔",
+ "ot_quota": "OTP میل ابھی نہیں گئی۔ نیچے کا طریقہ استعمال کریں (یہ بھی مفت ہے)۔",
+ "ot_fail": "OTP سروس جواب نہیں دے رہی۔ ایک منٹ بعد کوشش کریں۔",
+ "ot_sent_before": "ابھی ایک OTP بھیجا گیا تھا۔ وہی یہاں لکھیں۔",
+ "ot_ok_pin": "OTP درست ہے۔ اب نیا PIN بنائیں۔",
+ "ot_pin_ok": "✅ نیا PIN محفوظ ہو گیا۔ اب سے یہی استعمال کریں۔",
+ "ot_wa": "Gmail نہیں کھلتا؟ WhatsApp پر مالک سے مانگیں",
+ "ot_wa_msg": "سلام، Finance Pro لاگ اِن کے لیے OTP بھیجیں۔\nمیرا لاگ اِن: {0}",
+ "ot_have": "میرے پاس OTP ہے",
+ "ot_link": "PIN ری سیٹ لنک Gmail پر بھیجیں"
 };
 I18N.as = {
  "hdr_sub": "দৈনিক আৰু সাপ্তাহিক ফাইনেন্স আদায়",
@@ -16634,7 +17424,8 @@ function pcPayQr(l, c) {
 }
 
 // ---------------------------------------------------------------- వసూలు (జమ / రద్దు / స్కిప్)
-function collect(id, amount, k, mode, extra) {   // extra: { r: UPI రెఫ్ నంబర్, c: కస్టమర్ క్లెయిమ్ సమయం } (ఐచ్ఛికం)
+function collect(id, amount, k, mode, extra) {
+  if (subStop()) return null;   // 💳 గడువు దాటితే Read-only   // extra: { r: UPI రెఫ్ నంబర్, c: కస్టమర్ క్లెయిమ్ సమయం } (ఐచ్ఛికం)
   const l = loanCopy(id); if (!l) return null;
   const c = calc(l), a = r2(amount);
   if (!(a > 0)) { toast(tt('v_amt'), false); return null; }
@@ -16953,6 +17744,7 @@ function newFormReset(keepDefaults) {
   paintNewForm();
 }
 function saveNew() {
+  if (subStop()) return;   // 💳
   const v = nfVals();
   if (!v.name) { toast(tt('v_name'), false); $('n-name').focus(); return; }
   if (digits(v.ph) && phone10(v.ph).length !== 10) { toast(tt('v_phone'), false); $('n-ph').focus(); return; }
@@ -17085,6 +17877,7 @@ function renderSettings() {
   try { psPaint(); } catch (e) {}   // భాష మార్చగానే 📖 Passbook కార్డ్ కూడా అదే భాషలో
   try { if (toolsShown()) snapPaint(); } catch (e) {}   // "0 ఖాతాలు / వెనక్కి" English లోనూ తెలుగులో వచ్చేది
   try { accTag(); accBadge(); } catch (e) {}
+  try { subPaint(); } catch (e) {}
 }
 function saveCfgField(el) {
   const k = el.dataset.cfg; let v = el.value;
@@ -17098,7 +17891,7 @@ function saveCfgField(el) {
   setCfg({ [k]: v });
   hdrPaint(); $('s-next').textContent = tt('next_loan', peekLoanNo());
 }
-function setLang(l) { const bc = langInfo(l).bcp; setCfg({ lang: l, vlang: bc }); applyI18n(l); devLangSave(l); $('v-lang').value = bc; refreshAll(); paintNewForm(); }
+function setLang(l) { const bc = langInfo(l).bcp; setCfg({ lang: l, vlang: bc }); applyI18n(l); devLangSave(l); try { subPaint(); } catch (e) {} $('v-lang').value = bc; refreshAll(); paintNewForm(); }
 
 // ---------------------------------------------------------------- ట్యాబ్‌లు / రిఫ్రెష్
 function switchTab(tab) {
@@ -18794,11 +19587,47 @@ const LV_RULES = `{
         "t": { ".validate": "newData.isNumber()" },
         "$other": { ".validate": false }
       }
+    },
+    "subcfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === '__ADMIN__'",
+      ".validate": "newData.hasChildren(['on','fee','trial'])",
+      "on": { ".validate": "newData.isBoolean()" },
+      "fee": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+      "trial": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 365" },
+      "upi": { ".validate": "newData.isString() && newData.val().length <= 80" },
+      "pn": { ".validate": "newData.isString() && newData.val().length <= 80" },
+      "wa": { ".validate": "newData.isString() && newData.val().length <= 15" },
+      "url": { ".validate": "newData.isString() && newData.val().length <= 300" },
+      "adm": { ".validate": "newData.isString() && newData.val().length <= 120" },
+      "t": { ".validate": "newData.isNumber()" },
+      "$other": { ".validate": false }
+    },
+    "sub": {
+      ".read": "auth != null && auth.token.email === '__ADMIN__'",
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        ".write": "auth != null && auth.token.email === '__ADMIN__'",
+        "n": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "b": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "tn": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "m": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().matches(/^[0-9]{10}$/)" },
+        "e": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 120" },
+        "s": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isNumber()" },
+        "p": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isNumber()" },
+        "pr": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 40" },
+        "t0": { ".write": "auth != null && auth.uid === $aid && !data.exists() && newData.isNumber() && newData.val() <= now + 86400000 && newData.val() >= now - 86400000", ".validate": "newData.isNumber()" },
+        "u": { ".validate": "newData.isNumber()" },
+        "lp": { ".validate": "newData.isNumber()" },
+        "la": { ".validate": "newData.isNumber()" },
+        "nt": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "$other": { ".validate": false }
+      }
     }
   }
 }`;
 // 🔒 కనెక్ట్ అయ్యాక: rules ను ఈ ఏజెంట్ uid కే లాక్ చేసిన వెర్షన్ (మరెవరూ తమ uid కింద డేటా నింపలేరు). కనెక్ట్ కాకపోతే సాధారణ rules.
-function lvRulesText() { return LV_RULES; }   // v4.6: uid లాక్ లేదు → ప్రతి ఏజెంట్ తన డేటా మాత్రమే చదవగలడు / రాయగలడు; సబ్‌స్క్రైబ్ చేసిన అందరికీ సింక్
+function lvRulesText() { const e = String((lvCfg() || {}).e || '').trim().toLowerCase(); return /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(e) ? LV_RULES.split('__ADMIN__').join(e) : LV_RULES; }   // v4.9: 💳 Admin = మీ Gmail; ఏజెంట్ల సింక్ rules అందరికీ ఒకటే   // v4.6: uid లాక్ లేదు → ప్రతి ఏజెంట్ తన డేటా మాత్రమే చదవగలడు / రాయగలడు; సబ్‌స్క్రైబ్ చేసిన అందరికీ సింక్
 const lvErrTxt = m => ({ BAD_CFG: tt('lv_bad_cfg'), BAD_PW: tt('lv_bad_pw'), BAD_EMAIL: tt('ag_bad_em'), WRONG_PASSWORD: tt('lv_wrong_pw'), PERMISSION_DENIED: 'Firebase rules', NEEDS_LOGIN: tt('cl_relogin') }[m] || String(m));
 function lvPaint() {   // 🟢 లైవ్ · 🟠 ఆఫ్‌లైన్ (ఇంటర్నెట్ లేదు — తర్వాత పంపుతుంది) · 🔴 చర్య కావాలి (rules / మళ్లీ లాగిన్)
   const on = lvOn();
@@ -19102,6 +19931,7 @@ async function clFetchAll(c, uid) {
   return Object.keys(data).length ? { data, m: b.m && typeof b.m === 'object' ? b.m : {} } : null;
 }
 function clStart() {
+  try { subLoad(); subPaint(); subSoon(1200); } catch (e) {}   // 💳 v4.9
   if (!clOn()) { clPaint(); return; }
   clLoad(); try { RP.st = rpCached(); } catch (e) {} clPaint();
   clCheck(true).catch(() => {});
@@ -19153,11 +19983,11 @@ async function clSignup(email, pin) {
 }
 // లాగిన్ → క్లౌడ్ డేటా ఉంటే ఈ ఫోన్‌లో నిశ్శబ్దంగా పెడుతుంది (ప్రశ్నలు / పాపప్‌లు లేవు): ఈ ఫోన్‌లో డేటా ఉంటే కలుపుతుంది (ఏదీ పోదు);
 // వేరే ఖాతా మిగిల్చిన డేటా అయితే క్లౌడ్ డేటాతో మార్చేస్తుంది (ముందు "మునుపటి కాపీలు" లో భద్రపరుస్తుంది)
-async function clLoginFlow(id, pin) {
+async function clLoginFlow(id, pin, pre) {   // pre (v5.0): OTP తో ఇప్పటికే సైన్-ఇన్ అయింది { email, a }
   const c = fbCfg(); if (!c) throw new Error('BAD_CFG');
-  if (String(pin || '').length < 6) throw new Error('BAD_PIN');
-  let email = await clEmailFor(id, c), j;
-  try { j = await clAuth(c, 'accounts:signInWithPassword', { email, password: String(pin), returnSecureToken: true }); }
+  if (!pre && String(pin || '').length < 6) throw new Error('BAD_PIN');
+  let email = pre ? pre.email : await clEmailFor(id, c), j;
+  if (pre) j = pre.a; else try { j = await clAuth(c, 'accounts:signInWithPassword', { email, password: String(pin), returnSecureToken: true }); }
   catch (e) {   // ఈ ఫోన్‌లో గుర్తుంచుకున్న ఈమెయిల్ పాతదైతే ఒకసారి డైరెక్టరీ నుంచి తాజాది తీసుకుని మళ్లీ
     if (!/INVALID_LOGIN|EMAIL_NOT_FOUND/.test(e.message) || String(id).includes('@')) throw e;
     const e2 = await clEmailFor(id, c, true); if (e2 === email) throw e;
@@ -19166,7 +19996,7 @@ async function clLoginFlow(id, pin) {
   const t = lvSaveTok(c, j);
   let cloud = null, rules = false;
   try { cloud = await clFetchAll(c, t.uid); } catch (e) { if (e.message === 'PERMISSION_DENIED') rules = true; else if (clNet(e.message)) throw new Error('NET'); else throw e; }
-  const live = { on: 1, k: c.k, d: c.d, e: email, uid: t.uid, at: Date.now(), pin: /^\d{6,12}$/.test(String(pin)) ? 1 : 0 };   // పాత సింక్ పాస్‌వర్డ్‌తో వస్తే PIN పెట్టమని అడుగుతాం
+  const live = { on: 1, k: c.k, d: c.d, e: email, uid: t.uid, at: Date.now(), pin: pre || /^\d{6,12}$/.test(String(pin)) ? 1 : 0 };   // పాత సింక్ పాస్‌వర్డ్‌తో వస్తే PIN పెట్టమని అడుగుతాం
   const prev = lvCfg(), other = !!(prev.uid && prev.uid !== t.uid);
   const nLocal = loans().length, mine = Object.keys(DB.dump()).filter(k => !CL_SKIP.has(k) && k !== 'cfg' && k !== 'meta').length;
   const hasLocal = nLocal > 0 || (mine > 0 && agentOK());
@@ -19311,6 +20141,7 @@ function liPaint() {
   $('li-cfgw').hidden = !!fbCfg();
   $('li-saved').hidden = !(crdOK() && lvLS.get('dfp_crd'));   // ఇంతకు ముందు ఈ బ్రౌజర్‌లో సేవ్ చేసిన లాగిన్ ఉంటేనే బటన్; లేకపోతే ఆటో-చూజర్ + కీబోర్డ్ ఆటోఫిల్
   lkSupported().then(ok => { $('li-biow').hidden = !ok || lkOn(); }).catch(() => {});
+  otpBtn(); if (curTab === 'login') otpCfg().catch(() => {});
 }
 function liPrefill(v) { v = String(v || ''); LI.m = v.includes('@') ? 'g' : 'm'; $('li-id').value = v; liPaint(); }
 const liId = () => { const v = $('li-id').value.trim(); return LI.m === 'm' ? phone10(v) : v.toLowerCase(); };
@@ -19371,15 +20202,14 @@ function liAutoSoon() { clearTimeout(liAutoT); liAutoT = setTimeout(async () => 
 async function liForgot() {
   const id = liCheckId(); if (!id) return;
   if (!liUseCfg()) return;
-  busy(true, '📧 …');
-  try { const em = await clForgot(id); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); }
-  catch (e) { toast(clErrTxt(e.message), false, 9000); } finally { busy(false); }
+  otpStart(id, 'reset');
 }
 function bindLogin() {
   $('li-mode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === LI.m) return; LI.m = b.dataset.m; $('li-id').value = ''; liPaint(); $('li-id').focus(); });
   $('li-form').addEventListener('submit', e => { e.preventDefault(); liLogin(); });
   $('li-saved').onclick = () => liSaved('required');
   $('li-forgot').onclick = liForgot;
+  $('li-otp').onclick = () => { const id = liCheckId(); if (id && liUseCfg()) otpStart(id, 'login'); };
   $('li-new').onclick = () => { setCfg({ offline: 0 }); switchTab('agent'); setTimeout(() => { const f = $('a-name'), a = document.activeElement; if (f && (!a || a === document.body)) f.focus(); }, 120); };   // ఈలోగా వేరే ఫీల్డ్‌లో టైప్ చేస్తుంటే ఫోకస్ లాక్కోదు
   $('li-off').onclick = () => { setCfg({ offline: 1 }); switchTab('agent'); };
   $('a-login').onclick = () => { liPrefill(phone10($('a-ph').value) || ''); switchTab('login'); };
@@ -19501,7 +20331,7 @@ function clPinModal() {
     try { await clChangePin(o, n); closeModal(); toast(tt('cl_pin_ok', esc(lvCfg().ph || phone10((DB.get('agent') || {}).ph) || clMask(lvCfg().e))), true, 9000); renderIfColl(); }
     catch (e) { toast(clErrTxt(e.message), false, 9000); } finally { busy(false); clPaint(); }
   };
-  $('cp-forgot').onclick = async () => { busy(true, '📧 …'); try { const em = await clForgot(lvCfg().e); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); } catch (e) { toast(clErrTxt(e.message), false); } finally { busy(false); } };
+  $('cp-forgot').onclick = () => otpStart(lvCfg().e, 'reset', true);
 }
 function clReloginModal() {
   const c = lvCfg();
@@ -19513,7 +20343,7 @@ function clReloginModal() {
     busy(true, '🔑 …');
     try { await clRelogin(p); closeModal(); renderIfColl(); crdStore(c.ph || (DB.get('agent') || {}).ph || c.e, p); } catch (e) { toast(clErrTxt(e.message), false, 9000); } finally { busy(false); clPaint(); }
   };
-  $('rl-forgot').onclick = async () => { busy(true, '📧 …'); try { const em = await clForgot(c.e); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); } catch (e) { toast(clErrTxt(e.message), false); } finally { busy(false); } };
+  $('rl-forgot').onclick = () => otpStart(c.e, 'reset', true);
 }
 // </cloud-ui>
 // <v35chit> 🪙 చిట్టి గ్రూపులు v2 — ఒక్కో గ్రూప్ ఒక `cg:<id>` కీ (క్లౌడ్ సింక్ / ఫోన్ రిజిస్టర్ / Drive బ్యాకప్ అన్నింటిలో ఆటోమేటిక్‌గా).
@@ -20648,7 +21478,7 @@ function mlRender() {
       `<small>${bdi(esc(a.no || ''))} · ${mlRP(s.P + num(s.tops))}${a.pt === 'int' ? ' · ' + tt('ml_pm', mlRP(s.mi)) : ' · ' + mlRP(s.inst) + ' × ' + (s.N || 0)}</small></div>` +
       `<div class="rt" style="text-align:end">${mlDueH(s)}<br><small>${s.done ? '' : s.due > 0 ? tt('ml_due_now') : s.adv > 0 ? tt('ch_adv') : ''}</small></div></div>` +
       (a.pt === 'int' ? '' : `<div class="chbar"><i style="width:${pct}%"></i></div>`) +
-      `<small class="chsub"${late ? ' style="color:var(--er);font-weight:700"' : ''}>${s.done ? tt('ml_closed') : late ? '⚠️ ' + tt('ml_ov', s.ovN, bdi(dmy(s.ovSince))) : s.nx && s.nxa > 0 ? tt('ml_next', bdi(dmy(s.nx)), mlRP(s.nxa)) : ''}</small></div>`;
+      `<small class="chsub"${late ? ' style="color:var(--er);font-weight:700"' : ''}>${s.done ? tt('ml_closed') : late ? '⚠️ ' + (s.ovN ? tt('ml_ov', s.ovN, bdi(dmy(s.ovSince))) : tt('ml_due_now') + ': ' + mlRP(s.due)) : s.nx && s.nxa > 0 ? tt('ml_next', bdi(dmy(s.nx)), mlRP(s.nxa)) : ''}</small></div>`;
   };
   const fl = [['all', tt('fl_all')], ['g', '⬇️ ' + tt('ml_dir_g_l')], ['t', '⬆️ ' + tt('ml_dir_t_l')], ['ov', tt('ml_f_ov')], ['soon', tt('ml_f_soon')], ['done', tt('ml_closed')], ['arch', '📦']];
   el.innerHTML = `<div class="card"><div class="ch"><h2>${tt('ml_h')}</h2><button type="button" class="lnk" data-ml="new">${tt('ml_new')}</button></div>` +
@@ -21634,6 +22464,479 @@ function accBadge() {
 // 📲 partners.js ఇన్‌స్టాల్ బటన్ నొక్కితే మన సొంత పాపప్ (Chrome లో ఒక్క నొక్కు · వేరే యాప్ లోపల → Chrome లో తెరిచి · iPhone స్టెప్స్ · ఇప్పటికే ఉంటే "యాప్ తెరవండి")
 window.PTNK_INSTALL = function () { try { ipShow(true); return true; } catch (e) { return false; } };
 // </v46>
+// <sub49> 💳 నెల ఫీజు (సబ్‌స్క్రిప్షన్) — ₹0 ఖర్చు: SMS లేదు, Firebase Phone Auth లేదు.
+// Firebase: subcfg = మీ సెట్టింగ్స్ (ఫీజు, ట్రయల్, UPI) · sub/<uid> = ఒక్కో ఏజెంట్ (పేరు, మొబైల్, Gmail, ట్రయల్ మొదలు t0, చెల్లించిన గడువు u).
+// ఏజెంట్: ఉచిత ట్రయల్ → గడువుకు 3 రోజుల ముందు బ్యానర్ → గడువు దాటితే Read-only (డేటా చూడొచ్చు, కొత్త ఎంట్రీ ఆగుతుంది) + UPI Pay + "చెల్లించాను".
+// మీరు (Admin = Firebase rules Publish చేసిన Gmail): ⚙️ "💼 సబ్‌స్క్రిప్షన్లు" — ఫీజు ఆన్/ఆఫ్, +30 రోజులు, 1-ట్యాప్ WhatsApp రిమైండర్.
+// ఫీజు ఆన్ చేసే వరకు ఏజెంట్లకు ఏమీ మారదు. rules పాతవైతే (subcfg చదవలేకపోతే) కూడా ఏమీ మారదు.
+var SUB = { st: '', cfg: null, me: null, admin: false, at: 0, busy: false, na: false, list: null, lat: 0, lerr: '', f: 'todo', q: '' };
+var SUB_DEF = { on: false, fee: 49, trial: 15, upi: '', pn: '', wa: '' };
+function subCust() { return /[?&]app=c(&|$)/.test(location.search) || /^#(pb|lv)=/.test(location.hash); }
+function subC() { return Object.assign({}, SUB_DEF, SUB.cfg || {}); }
+function subUntil(me, c) { me = me || {}; c = c || subC(); var t0 = num(me.t0); return Math.max(num(me.u), t0 > 0 ? t0 + Math.max(0, num(c.trial)) * 864e5 : 0); }
+function subDays(u) { return Math.ceil((u - Date.now()) / 864e5); }
+function subStOf(me, c, admin) {
+  c = c || subC();
+  if (admin) return 'admin';
+  if (!c.on || !me) return 'off';
+  var u = subUntil(me, c); if (!u) return 'off';
+  if (Date.now() > u) return 'exp';
+  if (subDays(u) <= 3) return 'soon';
+  return num(me.u) >= u ? 'ok' : 'trial';
+}
+function subLocked() { return SUB.st === 'exp' && !SUB.admin && !subCust(); }
+function subStop() { if (!subLocked()) return false; subWall(); return true; }
+function subSave() { try { lvLS.set('dfp_sub', { uid: (lvCfg() || {}).uid || '', cfg: SUB.cfg, me: SUB.me, admin: SUB.admin, st: SUB.st, at: Date.now() }); } catch (e) {} }
+function subLoad() {   // ఫోన్‌లో గుర్తున్న స్థితి — ఇంటర్నెట్ లేకపోయినా గడువు దాటిన ఫోన్ Read-only గానే
+  var x = null; try { x = lvLS.get('dfp_sub'); } catch (e) {}
+  var uid = (lvCfg() || {}).uid || '';
+  SUB.cfg = null; SUB.me = null; SUB.admin = false; SUB.st = '';
+  if (!x || typeof x !== 'object') return;
+  if (uid && x.uid !== uid) return;   // వేరే ఖాతా → దాని స్థితి కొత్తగా తెచ్చుకుంటాం
+  if (!uid && x.st !== 'exp') return;   // లాగౌట్ చేసినా గడువు దాటిన ఫోన్ Read-only
+  SUB.cfg = x.cfg || null; SUB.me = x.me || null; SUB.admin = !!x.admin && !!uid;
+  SUB.st = subStOf(SUB.me, subC(), SUB.admin);
+}
+var SUB_T = 0;
+function subSoon(ms) { clearTimeout(SUB_T); SUB_T = setTimeout(function () { subCheck(true); }, ms || 0); }
+async function subCheck(force) {
+  if (subCust()) return;
+  if (!clOn()) { subPaint(); return; }
+  if (SUB.busy) return;
+  var lim = SUB.st === 'exp' || SUB.st === 'soon' ? 60e3 : 10 * 60e3;
+  if (!force && Date.now() - SUB.at < lim) return;
+  SUB.busy = true; SUB.at = Date.now();
+  var c = lvCfg(), em = String(c.e || '').toLowerCase();
+  try {
+    var cf = null;
+    try { cf = await lvDb('agent', c, 'GET', 'subcfg'); SUB.na = false; }
+    catch (e) {
+      if (e.message !== 'PERMISSION_DENIED') throw e;
+      SUB.na = true; SUB.cfg = null; SUB.me = null; SUB.admin = false; SUB.st = 'off'; subSave(); return;   // పాత rules → ఫీజు సిస్టమ్ లేదు
+    }
+    SUB.cfg = cf && typeof cf === 'object' ? cf : null;
+    var adm = false;
+    if (!cf || !cf.adm || String(cf.adm).toLowerCase() === em) {   // Admin మాత్రమే sub/ మొత్తం చదవగలడు
+      try { await lvDb('agent', c, 'GET', 'sub/_a'); adm = true; } catch (e) { if (e.message !== 'PERMISSION_DENIED') throw e; }
+    }
+    SUB.admin = adm;
+    if (!adm) {
+      var me = await lvDb('agent', c, 'GET', 'sub/' + c.uid); me = me && typeof me === 'object' ? me : {};
+      var ag = DB.get('agent') || {}, m = phone10(c.ph || ag.ph);
+      var pf = { n: String(ag.name || '').slice(0, 80), b: String(cfg().biz || '').trim().slice(0, 80), tn: String(ag.town || '').slice(0, 80), e: String(c.e || ag.em || '').slice(0, 120) };
+      if (m.length === 10) pf.m = m;
+      Object.keys(pf).forEach(function (k) { if (!pf[k]) delete pf[k]; });
+      var diff = Object.keys(pf).some(function (k) { return me[k] !== pf[k]; });
+      if (diff || Date.now() - num(me.s) > 12 * 36e5) {   // మీ జాబితాలో పేరు / మొబైల్ / చివరిసారి వాడిన సమయం
+        pf.s = Date.now();
+        try { await lvDb('agent', c, 'PATCH', 'sub/' + c.uid, pf, false, { silent: true }); Object.assign(me, pf); } catch (e) {}
+      }
+      if (SUB.cfg && SUB.cfg.on && !(num(me.t0) > 0)) {   // ఫీజు ఆన్ అయ్యాక మొదటిసారి → ఉచిత ట్రయల్ ఈరోజు నుంచి
+        var t0 = Date.now();
+        try { await lvDb('agent', c, 'PUT', 'sub/' + c.uid + '/t0', t0, false, { silent: true }); me.t0 = t0; } catch (e) {}
+      }
+      SUB.me = me;
+    } else SUB.me = null;
+    SUB.st = subStOf(SUB.me, subC(), SUB.admin); subSave();
+  } catch (e) { /* ఇంటర్నెట్ లేదు → ఫోన్‌లో గుర్తున్న స్థితే */ }
+  finally {
+    SUB.busy = false; subPaint();
+    if (/[?&]sub=pay(&|$)/.test(location.search)) {   // WhatsApp / Gmail లోని "ఇక్కడ చెల్లించండి" లింక్
+      try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])sub=pay(&|$)/, function (x, a, b) { return b ? a : ''; }).replace(/[?&]$/, '') + location.hash); } catch (e) {}
+      if (SUB.st && SUB.st !== 'off' && SUB.st !== 'admin') subWall();
+    }
+  }
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') setTimeout(function () { try { subCheck(); } catch (e) {} }, 800 + Math.random() * 1500); });
+
+// ---------------------------------------------------------------- 🎨 బ్యానర్ + ఏజెంట్ కార్డ్
+function subPaint() {
+  var st = subCust() ? '' : SUB.st, lock = subLocked();
+  document.body.classList.toggle('sub-lock', lock);
+  var bar = $('sub-bar');
+  if (bar) {
+    var c = subC(), u = subUntil(SUB.me, c), d = subDays(u), hid = false;
+    try { hid = st === 'soon' && lvLS.get('dfp_subx') === ymd(Date.now()); } catch (e) {}
+    var h = '';
+    if (lock) h = '<b>' + tt('sb_bar_exp') + '</b><button type="button" class="sb-pay" data-sb="wall">' + tt('sb_pay', rs(c.fee)) + '</button>';
+    else if (st === 'soon' && !hid) h = '<span>' + (d <= 0 ? tt('sb_bar_today') : tt('sb_bar_soon', d, bdi(dmy(u)))) + '</span><button type="button" class="sb-pay" data-sb="wall">' + tt('sb_pay', rs(c.fee)) + '</button><button type="button" class="sb-x" data-sb="barx" aria-label="' + tt('x_close') + '">×</button>';
+    bar.innerHTML = h; bar.hidden = !h; bar.className = lock ? 'exp' : 'soon';
+  }
+  if ($('sb-rules')) $('sb-rules').hidden = !(SUB.na && clOn());
+  var w = $('sub-wall'); if (w && !w.hidden) { if (st === 'off' || st === 'admin' || st === 'ok' || st === 'trial') w.hidden = true; }
+  subCard();
+}
+function subStTxt(st) { return tt({ trial: 'sb_st_trial', ok: 'sb_st_ok', soon: 'sb_st_soon', exp: 'sb_st_exp' }[st] || 'sb_st_ok'); }
+function subCard() {
+  var card = $('s-sub'); if (!card) return;
+  var show = !subCust() && clOn() && (SUB.admin || (SUB.st && SUB.st !== 'off'));
+  card.hidden = !show; if (!show) return;
+  $('sb-h').textContent = tt(SUB.admin ? 'sb_adm_h' : 'sb_h');
+  var b = $('sb-body');
+  if (SUB.admin) {
+    if (b.dataset.adm !== LANG) { b.dataset.adm = LANG; b.innerHTML = subAdmHtml(); subAdmFill(); if (SUB.list) subAdmList(); }
+    if (!SUB.list || Date.now() - SUB.lat > 30e3) subAdmLoad();   // సెట్టింగ్స్ తెరిచిన ప్రతిసారి తాజా జాబితా
+    return;
+  }
+  delete b.dataset.adm;
+  var c = subC(), me = SUB.me || {}, u = subUntil(me, c), d = subDays(u), st = SUB.st;
+  var claimed = num(me.p) > num(me.lp);
+  b.innerHTML = '<div class="kv"><div class="row"><span>' + tt('sb_plan') + '</span><b><span class="sb-pill ' + st + '">' + subStTxt(st) + '</span></b></div>' +
+    '<div class="row"><span>' + tt('sb_fee_row') + '</span><b>' + rs(c.fee) + ' / ' + tt('sb_month') + '</b></div>' +
+    '<div class="row"><span>' + tt('sb_till', '') + '</span><b>' + bdi(dmy(u)) + (d > 0 ? ' · ' + tt('sb_left', d) : '') + '</b></div>' +
+    (num(me.lp) > 0 ? '<div class="row"><span>' + tt('sb_paid_last', '') + '</span><b>' + bdi(dmy(me.lp)) + '</b></div>' : '') + '</div>' +
+    (claimed ? '<div class="okbox sb-ok">' + tt('sb_claimed', bdi(dmyhm(me.p))) + '</div>' : '') +
+    '<button type="button" class="btn ' + (st === 'exp' || st === 'soon' ? 'btn-p' : 'btn-sec') + ' full mt8" data-sb="wall">💳 ' + tt('sb_pay', rs(c.fee)) + '</button>';
+}
+
+// ---------------------------------------------------------------- 💳 చెల్లించండి (సొంత పాపప్ — ఏ మోడల్ మూసినా ఇది ఉంటుంది)
+function subName() { var ag = DB.get('agent') || {}; return String(ag.name || cfg().biz || '').trim(); }
+function subMob() { return phone10((lvCfg() || {}).ph || (DB.get('agent') || {}).ph); }
+function subWall() {
+  var c = subC(), me = SUB.me || {}, u = subUntil(me, c), exp = SUB.st === 'exp', m = subMob();
+  var vpa = UPI_RE.test(String(c.upi || '').trim()) ? String(c.upi).trim() : '';
+  var link = vpa && num(c.fee) > 0 ? upiUrl(vpa, String(c.pn || 'Finance Pro').slice(0, 40), c.fee, 'Finance Pro ' + (m || subName()).slice(0, 30)) : '';
+  var claimed = num(me.p) > num(me.lp);
+  var d = $('sub-wall'); if (!d) { d = document.createElement('div'); d.id = 'sub-wall'; d.className = 'sbw'; document.body.appendChild(d); }
+  d.innerHTML = '<div class="sbw-box" role="dialog" aria-modal="true" aria-labelledby="sbw-h">' +
+    '<div class="sbw-top"><h3 id="sbw-h">💳 ' + tt('sb_h') + '</h3><button type="button" class="sbw-x" data-sb="wallx" aria-label="' + tt('x_close') + '">×</button></div>' +
+    '<div class="sbw-st' + (exp ? ' exp' : '') + '">' + (u ? (exp ? tt('sb_wall_exp', bdi(dmy(u))) : tt('sb_wall_soon', bdi(dmy(u)))) : '') + '</div>' +
+    '<div class="sbw-fee">' + rs(c.fee) + ' <small>/ ' + tt('sb_month') + '</small></div>' +
+    (link ? '<div class="qr-frame sbw-qr">' + qrSvg(link) + '</div><div class="note">' + tt('sb_scan') + '<br>UPI ID: <b dir="ltr">' + esc(vpa) + '</b></div>' +
+      '<a class="btn btn-p full" id="sbw-upi" href="' + esc(link) + '">📲 ' + tt('sb_pay_app', rs(c.fee)) + '</a>' : '<div class="note">' + tt('sb_no_upi') + '</div>') +
+    (claimed ? '<div class="okbox sb-ok">' + tt('sb_claimed', bdi(dmyhm(me.p))) + '</div>' :
+      '<label for="sbw-ref">' + tt('sb_ref') + '</label><input id="sbw-ref" type="text" maxlength="40" autocomplete="off" placeholder="UTR">' +
+      '<button type="button" class="btn btn-sec full" data-sb="paid">✅ ' + tt('sb_paid_btn') + '</button>') +
+    (phone10(c.wa).length === 10 ? '<button type="button" class="btn btn-wa full" data-sb="waown">WhatsApp · ' + tt('sb_owner') + '</button>' : '') +
+    '<button type="button" class="btn btn-sec full" data-sb="wallx">' + (exp ? '👁️ ' + tt('sb_view_only') : tt('x_close')) + '</button>' +
+    '<small class="sbw-n">' + tt('sb_note') + '</small></div>';
+  d.hidden = false;
+  setTimeout(function () { try { hideToast(); } catch (e) {} }, 0);   // వెనకాల "✅" టోస్ట్ తప్పుదారి పట్టించకుండా
+  var f = d.querySelector('.sbw-x'); if (f) f.focus();
+}
+async function subPaid() {
+  var ref = String(($('sbw-ref') || {}).value || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40), c = lvCfg(), now = Date.now();
+  if (!clOn()) { toast(tt('sb_err'), false); return; }
+  var body = { p: now }; if (ref) body.pr = ref;
+  busy(true, '…');
+  try { await lvDb('agent', c, 'PATCH', 'sub/' + c.uid, body, false, { silent: true }); }
+  catch (e) { busy(false); toast(tt('sb_err'), false, 7000); return; }
+  busy(false);
+  SUB.me = Object.assign({}, SUB.me || {}, body); subSave();
+  var cf = subC();
+  toast(tt('sb_paid_ok'), true, 8000);
+  if (phone10(cf.wa).length === 10) waOpen(cf.wa, tt('sb_paid_msg', subName(), subMob(), rs(cf.fee), ref || '-'));
+  subWall(); subCard();
+  SUB.at = 0;
+}
+
+// ---------------------------------------------------------------- 🔒 Read-only: కొత్త ఎంట్రీ / మార్పులు ఆపుతాం, చూడటం / ప్రింట్ / రిమైండర్ / కాల్ పని చేస్తాయి
+var SUB_CH_OK = new Set('open back x calc fplan plan led lcsv lprint lwa arch gprint mprint csv inbox pb mem rem remcopy wa wa1 wa2 copy rcpt'.split(' '));
+var SUB_ML_OK = new Set('open back x calc led lcsv lprint lwa inbox wa copy csv log pb print rcpt rem sched'.split(' '));
+var SUB_ACT_W = new Set('pay psave pskip edit esave undo del quick ucrec pqrec lvrec lvmatch lvall lvdec lvreset'.split(' '));
+document.addEventListener('click', function (e) {
+  if (!subLocked() || !e.target || !e.target.closest) return;
+  var t = e.target, x, bad = false;
+  if (t.closest('#sub-wall, #sub-bar')) return;
+  if ((x = t.closest('[data-ch]'))) bad = !SUB_CH_OK.has(x.dataset.ch);
+  else if ((x = t.closest('[data-ml]'))) bad = !SUB_ML_OK.has(x.dataset.ml);
+  else if ((x = t.closest('[data-act]'))) bad = SUB_ACT_W.has(x.dataset.act);
+  else if (t.closest('#n-save')) bad = true;
+  if (bad) { e.preventDefault(); e.stopImmediatePropagation(); subWall(); }
+}, true);
+
+// ---------------------------------------------------------------- 💼 Admin (మీరు): సెట్టింగ్స్ + ఏజెంట్ల జాబితా
+function subAdmHtml() {
+  var F = [['todo', 'sb_f_todo'], ['claim', 'sb_f_claim'], ['soon', 'sb_f_soon'], ['exp', 'sb_f_exp'], ['all', 'sb_f_all']];
+  return '<div class="note left">' + tt('sb_adm_note') + '</div>' +
+    '<div class="g2 mt8">' +
+    '<div class="full2"><label class="sb-sw"><input type="checkbox" id="sb-on"> <span>' + tt('sb_on') + '</span></label></div>' +
+    '<div><label for="sb-fee">' + tt('sb_fee') + '</label><input id="sb-fee" type="number" inputmode="numeric" min="0" max="100000"></div>' +
+    '<div><label for="sb-trial">' + tt('sb_trial') + '</label><input id="sb-trial" type="number" inputmode="numeric" min="0" max="365"></div>' +
+    '<div class="full2"><label for="sb-upi">' + tt('sb_upi') + '</label><input id="sb-upi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@upi" dir="ltr"></div>' +
+    '<div><label for="sb-pn">' + tt('sb_pn') + '</label><input id="sb-pn" type="text" maxlength="40"></div>' +
+    '<div><label for="sb-wa">' + tt('sb_wa') + '</label><input id="sb-wa" type="tel" inputmode="tel" maxlength="15"></div>' +
+    '</div><button type="button" class="btn btn-p full mt8" data-sb="save">' + tt('sb_save') + '</button>' +
+    '<div class="sb-sep"></div><div id="sb-sum" class="note left"></div>' +
+    '<div class="sb-fl" id="sb-f">' + F.map(function (f) { return '<button type="button" class="cat-btn' + (SUB.f === f[0] ? ' on' : '') + '" data-sbf="' + f[0] + '">' + tt(f[1]) + '</button>'; }).join('') + '</div>' +
+    '<input id="sb-q" type="search" placeholder="🔍 ' + esc(tt('sb_q')) + '" value="' + esc(SUB.q) + '">' +
+    '<div id="sb-list" aria-live="polite"></div>' +
+    '<button type="button" class="btn btn-sec full mt8" data-sb="reload">' + tt('cl_retry') + '</button>';
+}
+function subAdmFill() {
+  var c = subC(), ag = DB.get('agent') || {};
+  $('sb-on').checked = !!c.on;
+  $('sb-fee').value = num(c.fee) > 0 ? c.fee : 49;
+  $('sb-trial').value = c.trial == null ? 15 : c.trial;
+  $('sb-upi').value = c.upi || myUpi() || '';
+  $('sb-pn').value = c.pn || String(cfg().biz || '').trim() || 'Finance Pro';
+  $('sb-wa').value = c.wa || phone10(cfg().phone) || phone10(ag.ph) || '';
+}
+async function subAdmSave() {
+  var on = $('sb-on').checked, fee = Math.round(num($('sb-fee').value)), trial = Math.round(num($('sb-trial').value));
+  var upi = $('sb-upi').value.trim(), pn = $('sb-pn').value.trim().slice(0, 40), wa = phone10($('sb-wa').value);
+  if (!(fee > 0) || fee > 100000) { toast(tt('sb_fee_bad'), false); $('sb-fee').focus(); return; }
+  if (!(trial >= 0) || trial > 365) { toast(tt('sb_trial_bad'), false); $('sb-trial').focus(); return; }
+  if (upi && !UPI_RE.test(upi)) { toast(tt('upi_bad'), false); $('sb-upi').focus(); return; }
+  if (on && !upi) { toast(tt('sb_upi_need'), false); $('sb-upi').focus(); return; }
+  if (on && !subC().on && !confirm(tt('sb_on_cf', trial, rs(fee)))) return;
+  var c = lvCfg(), nu = { on: on, fee: fee, trial: trial, upi: upi, pn: pn, wa: wa, url: (location.origin + location.pathname).slice(0, 300), adm: String(c.e || '').toLowerCase(), t: Date.now() };
+  busy(true, '…');
+  try { await lvDb('agent', c, 'PUT', 'subcfg', nu, false, { silent: true }); }
+  catch (e) { busy(false); toast(tt('sb_err'), false, 7000); return; }
+  busy(false); SUB.cfg = nu; subSave(); toast(tt('sb_saved'), true); subAdmList();
+}
+async function subAdmLoad() {
+  if (!SUB.admin || !clOn() || SUB.lbusy) return;
+  otpCfg().then(function () { if (SUB.list) subAdmList(); }).catch(function () {});
+  SUB.lbusy = true; SUB.lat = Date.now();
+  SUB.lerr = ''; if ($('sb-list') && !SUB.list) $('sb-list').innerHTML = '<div class="note">' + tt('sb_loading') + '</div>';
+  try { var j = await lvDb('agent', lvCfg(), 'GET', 'sub'); SUB.list = j && typeof j === 'object' ? j : {}; }
+  catch (e) { SUB.lerr = e.message || 'x'; }
+  SUB.lbusy = false; subAdmList();
+}
+function subRows() {
+  var c = subC(), L = SUB.list || {};
+  return Object.keys(L).filter(function (k) { return L[k] && typeof L[k] === 'object' && k !== '_a'; }).map(function (aid) {
+    var me = L[aid], u = subUntil(me, c), st = c.on ? subStOf(me, c, false) : 'off';
+    return { aid: aid, me: me, u: u, st: st, d: subDays(u), cl: num(me.p) > num(me.lp) };
+  });
+}
+function subAdmList() {
+  var box = $('sb-list'); if (!box) return;
+  var c = subC();
+  if (SUB.lerr && !SUB.list) { box.innerHTML = '<div class="warnbox">' + tt('sb_load_err') + '</div>'; return; }
+  if (!SUB.list) return;
+  var R = subRows(), cnt = { trial: 0, ok: 0, soon: 0, exp: 0, cl: 0 };
+  R.forEach(function (r) { if (cnt[r.st] != null) cnt[r.st]++; if (r.cl) cnt.cl++; });
+  if ($('sb-sum')) $('sb-sum').innerHTML = (c.on ? '' : '<div class="warnbox">' + tt('sb_nobill') + '</div>') + tt('sb_sum', R.length, cnt.trial, cnt.ok, cnt.soon, cnt.exp) + (cnt.cl ? ' · <b>💰 ' + cnt.cl + '</b>' : '');
+  var q = normTxt(SUB.q || ''), qd = String(SUB.q || '').replace(/\D/g, ''), f = c.on ? SUB.f : 'all';   // ఫీజు ఆఫ్‌లో అందరినీ చూపిస్తాం
+  var L = R.filter(function (r) {
+    if (f === 'todo' && !(r.cl || r.st === 'soon' || r.st === 'exp')) return false;
+    if (f === 'claim' && !r.cl) return false;
+    if (f === 'soon' && r.st !== 'soon') return false;
+    if (f === 'exp' && r.st !== 'exp') return false;
+    if (!q && !qd) return true;
+    return normTxt([r.me.n, r.me.b, r.me.tn, r.me.e].join(' ')).includes(q) || (qd.length >= 3 && String(r.me.m || '').includes(qd));
+  }).sort(function (a, b) { return (b.cl - a.cl) || ((a.u || 9e15) - (b.u || 9e15)); });
+  if (!L.length) { box.innerHTML = '<div class="note">' + tt('sb_none') + '</div>'; return; }
+  box.innerHTML = L.slice(0, 300).map(function (r) {
+    var me = r.me, m = phone10(me.m), nm = String(me.n || me.b || m || '—');
+    var info = [me.b && me.b !== me.n ? me.b : '', m, me.tn].filter(Boolean).map(esc).join(' · ');
+    var when = r.u ? tt('sb_till', bdi(dmy(r.u))) + (r.st === 'exp' ? '' : ' · ' + tt('sb_left', Math.max(0, r.d))) : '';
+    return '<div class="sb-row">' +
+      '<div class="sb-i"><b dir="auto">' + esc(nm) + '</b> ' + (r.st !== 'off' ? '<span class="sb-pill ' + r.st + '">' + subStTxt(r.st) + '</span>' : '') +
+      '<br><small dir="auto">' + info + '</small>' + (when ? '<br><small>' + when + '</small>' : '') +
+      (num(me.s) > 0 ? '<br><small class="sb-dim">' + tt('sb_seen', bdi(dmy(me.s))) + '</small>' : '') +
+      (r.cl ? '<div class="sb-cl">' + tt('sb_claim_row', bdi(dmyhm(me.p)), esc(me.pr || '-')) + '</div>' : '') + '</div>' +
+      '<div class="sb-a"><button type="button" class="btn btn-p" data-sb="ext" data-aid="' + esc(r.aid) + '">' + tt('sb_ext', rs(c.fee)) + '</button>' +
+      (m ? '<a class="btn btn-wa" href="' + esc('https://wa.me/' + waNum(m) + '?text=' + encodeURIComponent(subWaTxt(r))) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-sec" href="tel:+91' + m + '" aria-label="' + esc(tt('sb_call')) + '">📞</a>' + (OTP.url ? '<button type="button" class="btn btn-sec" data-ot="own" data-aid="' + esc(r.aid) + '">🔑 OTP</button>' : '') : '') +
+      '</div></div>';
+  }).join('') + (L.length > 300 ? '<div class="note">+' + (L.length - 300) + '</div>' : '');
+}
+function subWaTxt(r) {
+  var c = subC(), link = c.url ? c.url + '?sub=pay' : '', nm = String(r.me.n || r.me.b || '').trim();
+  return tt(r.st === 'exp' ? 'sb_wa_exp' : 'sb_wa_soon', nm, dmy(r.u), rs(c.fee), c.upi || '-', link || '-');
+}
+async function subExt(aid) {
+  var c = subC(), L = SUB.list || {}, me = L[aid]; if (!me) return;
+  var from = Math.max(subUntil(me, c), Date.now()), nu = from + 30 * 864e5, nm = String(me.n || me.b || me.m || '');
+  if (!confirm(tt('sb_ext_cf', nm, rs(c.fee), dmy(nu)))) return;
+  var old = { u: me.u == null ? null : me.u, lp: me.lp == null ? null : me.lp, la: me.la == null ? null : me.la, p: me.p == null ? null : me.p, pr: me.pr == null ? null : me.pr };
+  var body = { u: nu, lp: Date.now(), la: num(c.fee), p: null, pr: null };
+  busy(true, '…');
+  try { await lvDb('agent', lvCfg(), 'PATCH', 'sub/' + aid, body, false, { silent: true }); }
+  catch (e) { busy(false); toast(tt('sb_err'), false, 7000); return; }
+  busy(false);
+  var apply = function (o) { Object.keys(o).forEach(function (k) { if (o[k] == null) delete me[k]; else me[k] = o[k]; }); };
+  apply(body); subAdmList();
+  toast(tt('sb_ext_ok', esc(nm), bdi(dmy(nu))) + '<br><button type="button" class="mbtn" data-tact="undo">' + tt('btn_undo') + '</button>', true, 9000, {
+    undo: async function () { try { await lvDb('agent', lvCfg(), 'PATCH', 'sub/' + aid, old, false, { silent: true }); apply(old); subAdmList(); toast('↩️'); } catch (e) { toast(tt('sb_err'), false); } }
+  });
+}
+
+// ---------------------------------------------------------------- క్లిక్‌లు
+document.addEventListener('click', function (e) {
+  if (!e.target || !e.target.closest) return;
+  var fb = e.target.closest('[data-sbf]');
+  if (fb) { SUB.f = fb.dataset.sbf; $$('#sb-f [data-sbf]').forEach(function (b) { b.classList.toggle('on', b === fb); }); subAdmList(); return; }
+  var b = e.target.closest('[data-sb]'); if (!b) return;
+  var k = b.dataset.sb;
+  if (k === 'wall') subWall();
+  else if (k === 'wallx') { var w = $('sub-wall'); if (w) w.hidden = true; }
+  else if (k === 'barx') { try { lvLS.set('dfp_subx', ymd(Date.now())); } catch (x) {} subPaint(); }
+  else if (k === 'paid') subPaid();
+  else if (k === 'waown') { var c = subC(); waOpen(c.wa, tt('sb_own_msg', subName(), subMob())); }
+  else if (k === 'save') subAdmSave();
+  else if (k === 'reload') { SUB.lat = 0; subAdmLoad(); SUB.at = 0; subCheck(true); }
+  else if (k === 'ext') subExt(b.dataset.aid);
+});
+document.addEventListener('input', function (e) { if (e.target && e.target.id === 'sb-q') { SUB.q = e.target.value; subAdmList(); } });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var w = $('sub-wall'); if (w && !w.hidden) w.hidden = true; } });
+document.addEventListener('click', function (e) { var w = $('sub-wall'); if (w && e.target === w) w.hidden = true; });
+// </sub49>
+// <otp50> 🔑 ఉచిత OTP (Gmail, ₹0): "OTP తో లాగిన్" + "PIN మర్చిపోయారా?" → కొత్త PIN. యజమాని otp.gs పెట్టే వరకు పాత పద్ధతే (Firebase రీసెట్ లింక్).
+// స్క్రిప్ట్ URL: dir/0000000000/otp (otp.gs తనంతట తానే రాస్తుంది — ఎవరూ మార్చలేరు: rules ప్రకారం ఆ ఎంట్రీ ఏ ఖాతాదీ కాదు)
+var OTP = { url: '', at: 0, id: '', mode: 'login', live: false, to: '', wa: '', next: 0, tm: 0, busy: false, s: null };
+function otpOk(u) { return /^https:\/\/script\.google\.com\/[^\s"'<>]+\/exec$/.test(String(u)) || /^http:\/\/127\.0\.0\.1:\d+\/[^\s"'<>]*$/.test(String(u)); }
+async function otpCfg(force) {
+  if (subCust()) return '';
+  var L = null; try { L = lvLS.get('dfp_otp'); } catch (e) {}
+  if (L && otpOk(L.u)) OTP.url = L.u;
+  var c = fbCfg();
+  if (c && (force || Date.now() - OTP.at > 10 * 60e3)) {
+    OTP.at = Date.now();
+    try {
+      var r = await lvFetch(lvBase(c.d) + '/dir/0000000000.json', {}, 8000);
+      if (r.ok) { var j = await r.json(); OTP.url = j && otpOk(j.otp) ? j.otp : ''; lvLS.set('dfp_otp', OTP.url ? { u: OTP.url } : null); }
+      else OTP.at = 0;
+    } catch (e) { OTP.at = 0; }
+  }
+  otpBtn(); return OTP.url;
+}
+function otpBtn() { var b = $('li-otp'); if (b) b.hidden = !OTP.url; }
+function otpErr(e) {
+  var k = { WAIT: 'ot_wait', MANY: 'ot_many', QUOTA: 'ot_quota', MAIL: 'ot_quota', WRONG: 'ot_wrong', EXPIRED: 'ot_expired', DENIED: 'ot_denied', FAIL: 'ot_fail', SETUP: 'ot_fail', BAD: 'ot_fail', LINK: 'ot_fail', INVALID_CUSTOM_TOKEN: 'ot_fail', CREDENTIAL_MISMATCH: 'ot_fail' }[e.message];
+  return k ? tt(k, e.n == null ? '' : e.n) : clErrTxt(e.message);
+}
+async function otpApi(body) {
+  var j; try { j = await gdCall(OTP.url, body); } catch (e) { throw new Error(e.message === 'LINK' ? 'LINK' : 'NET'); }
+  if (j && j.wa) OTP.wa = phone10(j.wa);
+  if (!j || !j.ok) { var x = new Error((j && j.e) || 'FAIL'); x.n = j && (j.s != null ? j.s : j.left); throw x; }
+  return j;
+}
+// id: మొబైల్ / Gmail · mode: 'login' | 'reset' · live: ఇప్పటికే లాగిన్ అయిన ఫోన్ (సెట్టింగ్స్ నుంచి PIN మార్పు)
+async function otpStart(id, mode, live) {
+  if (OTP.busy) return;
+  busy(true, '📧 …');
+  try {
+    if (!(await otpCfg(!OTP.url))) {   // OTP సెటప్ కాలేదు → Firebase రీసెట్ లింక్ (ఇదీ ఉచితం)
+      var em = await clForgot(id); toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); return;
+    }
+    OTP.id = id; OTP.mode = mode; OTP.live = !!live; OTP.s = null; OTP.to = ''; OTP.wa = '';
+    try { var j = await otpApi({ a: 'send', id: id }); OTP.to = j.to; OTP.next = Date.now() + num(j.gap) * 1000; otpView('code'); }
+    catch (e) {
+      if (/^(QUOTA|MAIL|MANY)$/.test(e.message)) otpView('alt', otpErr(e));
+      else if (e.message === 'WAIT') { OTP.next = Date.now() + num(e.n) * 1000; otpView('code', tt('ot_sent_before')); }   // ఇప్పుడే పంపిన OTP ఇంకా పనిచేస్తుంది
+      else throw e;
+    }
+  } catch (e) { toast(otpErr(e), false, 9000); }
+  finally { busy(false); }
+}
+function otpBox() { var d = $('otp-w'); if (!d) { d = document.createElement('div'); d.id = 'otp-w'; d.className = 'sbw'; document.body.appendChild(d); } return d; }
+function otpClose() { clearInterval(OTP.tm); OTP.s = null; var d = $('otp-w'); if (d) { d.hidden = true; d.innerHTML = ''; } }
+function otpMsg(t, ok) { var m = $('ot-msg'); if (m) { m.innerHTML = t || ''; m.hidden = !t; m.className = 'ot-msg' + (ok ? ' ok' : ''); } }
+function otpView(step, msg) {
+  var d = otpBox(), reset = OTP.mode === 'reset', h;
+  clearInterval(OTP.tm);
+  var top = '<div class="sbw-top"><h3 id="ot-h">🔑 ' + tt(step === 'pin' ? 'cl_newpin' : reset ? 'ot_h_reset' : 'ot_h_login') + '</h3><button type="button" class="sbw-x" data-ot="x" aria-label="' + tt('x_close') + '">×</button></div>';
+  var help = (OTP.wa.length === 10 ? '<button type="button" class="btn btn-wa full" data-ot="wa">' + tt('ot_wa') + '</button>' : '');
+  if (step === 'code') {
+    h = '<div class="sbw-st">' + (OTP.to ? tt('ot_sent', '<b dir="ltr">' + esc(OTP.to) + '</b>') : tt('ot_enter')) + '<br><small>' + tt('ot_spam') + '</small></div>' +
+      '<div id="ot-msg" class="ot-msg" role="status" aria-live="polite" hidden></div>' +
+      '<label for="ot-code">' + tt('ot_code') + '</label><input id="ot-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="one-time-code" placeholder="••••••" dir="ltr">' +
+      '<button type="submit" class="btn btn-p full" id="ot-go">✅ ' + tt('ot_verify') + '</button>' +
+      '<button type="button" class="btn btn-sec full" id="ot-re" data-ot="re"></button>' + help;
+  } else if (step === 'pin') {
+    h = '<div class="sbw-st ok">✅ ' + tt('ot_ok_pin') + '</div><div id="ot-msg" class="ot-msg" role="status" aria-live="polite" hidden></div>' +
+      '<input type="text" name="username" autocomplete="username" value="' + esc(OTP.id) + '" hidden>' +
+      '<label for="ot-p1">' + tt('cl_newpin') + '</label><input id="ot-p1" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">' +
+      '<label for="ot-p2">' + tt('ag_pin2') + '</label><input id="ot-p2" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password">' +
+      '<button type="submit" class="btn btn-p full" id="ot-go">' + tt('cl_pin_save') + '</button>';
+  } else {   // Gmail పరిమితి అయిపోయింది / మెయిల్ వెళ్లలేదు → వేరే ఉచిత దారులు
+    h = '<div class="sbw-st exp">' + msg + '</div>' + help +
+      (help ? '<button type="button" class="btn btn-sec full" data-ot="have">' + tt('ot_have') + '</button>' : '') +
+      '<button type="button" class="btn btn-sec full" data-ot="link">📧 ' + tt('ot_link') + '</button>'; msg = '';
+  }
+  d.innerHTML = '<form class="sbw-box" id="ot-f" data-step="' + step + '" novalidate role="dialog" aria-modal="true" aria-labelledby="ot-h">' + top + h + '</form>';
+  d.hidden = false;
+  if (msg) otpMsg(msg);
+  if (step === 'code') { otpTick(); OTP.tm = setInterval(otpTick, 1000); }
+  var f = $(step === 'pin' ? 'ot-p1' : 'ot-code'); if (f) setTimeout(function () { f.focus(); }, 60);
+}
+function otpTick() {
+  var b = $('ot-re'); if (!b) { clearInterval(OTP.tm); return; }
+  var s = Math.ceil((OTP.next - Date.now()) / 1000);
+  b.disabled = s > 0; b.textContent = s > 0 ? tt('ot_again_in', s) : '🔄 ' + tt('ot_again');
+}
+function otpBusy(on) { OTP.busy = on; var b = $('ot-go'); if (b) { b.disabled = on; b.classList.toggle('ld', on); } }
+async function otpResend() {
+  if (OTP.busy) return; otpBusy(true); var b = $('ot-re'); if (b) b.disabled = true;
+  try { var j = await otpApi({ a: 'send', id: OTP.id }); OTP.to = j.to; OTP.next = Date.now() + num(j.gap) * 1000; OTP.busy = false; otpView('code'); otpMsg('📧 ' + tt('ot_resent'), true); }
+  catch (e) { OTP.busy = false; if (/^(QUOTA|MAIL|MANY)$/.test(e.message)) otpView('alt', otpErr(e)); else { if (e.message === 'WAIT') OTP.next = Date.now() + num(e.n) * 1000; otpBusy(false); otpMsg(otpErr(e)); } }
+}
+async function otpVerify() {
+  if (OTP.busy) return;
+  var code = digits($('ot-code').value);
+  if (code.length !== 6) { otpMsg(tt('ot_need6')); $('ot-code').focus(); return; }
+  otpBusy(true); otpMsg('');
+  try {
+    if (OTP.s) { await otpEnter(''); return; }   // OTP సరైనదే, డేటా తెచ్చేటప్పుడు నెట్ పోయింది → మళ్లీ OTP అడగం
+    var j = await otpApi({ a: 'verify', id: OTP.id, code: code }), c = fbCfg();
+    if (OTP.live && lvCfg().uid && j.uid !== lvCfg().uid) throw new Error('OTHER_ACCOUNT');
+    var a = await clAuth(c, 'accounts:signInWithCustomToken', { token: j.ct, returnSecureToken: true });
+    OTP.s = { email: String(j.em).toLowerCase(), a: Object.assign({}, a, { localId: j.uid }) };
+    if (OTP.mode === 'reset') { OTP.busy = false; otpView('pin'); return; }
+    await otpEnter('');
+  } catch (e) {
+    otpBusy(false);
+    if (e.message === 'EXPIRED') OTP.next = Math.min(OTP.next, Date.now());
+    otpMsg(otpErr(e)); var f = $('ot-code'); if (f && !OTP.s && e.message !== 'NET') { f.value = ''; f.focus(); }
+  }
+}
+async function otpPin() {
+  if (OTP.busy || !OTP.s) return;
+  var p = $('ot-p1').value, pe = clPinErr(p, $('ot-p2').value);
+  if (pe) { otpMsg(tt(pe)); return; }
+  otpBusy(true); otpMsg('');
+  try {
+    var c = fbCfg(), s = OTP.s;
+    if (!s.done) {   // PIN మారాక ఇంటర్నెట్ పోతే: మళ్లీ నొక్కితే లాగిన్ మాత్రమే మళ్లీ జరుగుతుంది
+      var a = await clAuth(c, 'accounts:update', { idToken: s.a.idToken, password: String(p), returnSecureToken: true });
+      s.a = Object.assign({}, s.a, { idToken: a.idToken || s.a.idToken, refreshToken: a.refreshToken || s.a.refreshToken, expiresIn: a.expiresIn || s.a.expiresIn }); s.done = p;
+    }
+    await otpEnter(s.done);
+  } catch (e) { otpBusy(false); otpMsg(otpErr(e)); }
+}
+async function otpEnter(pin) {
+  var c = fbCfg(), s = OTP.s, id = OTP.id;
+  if (OTP.live) {   // ఇదే ఫోన్, ఇదే ఖాతా: డేటా ముట్టుకోం, లాగిన్ మాత్రమే తాజా
+    lvSaveTok(lvCfg(), s.a); if (pin) DB.put('live', Object.assign({}, lvCfg(), { pin: 1 }));
+    LV.err = ''; CL.err = ''; CL.fail = 0; lvStart(); clStart(); OTP.busy = false; otpClose(); closeModal(); renderIfColl(); clPaint();
+  } else {
+    var lockEl = $('li-biow'), want = !!lockEl && !lockEl.hidden && $('li-bio').checked;
+    var r = await clLoginFlow(id, pin, s);
+    OTP.busy = false; otpClose(); $('li-pin').value = '';
+    clEnter(); if (r.st === 'rules') toast(tt('st_fix'), false, 9000);
+    if (want) lkEnroll().catch(function () {});
+  }
+  if (pin) { crdStore(lvCfg().ph || (DB.get('agent') || {}).ph || id, pin); toast(tt('ot_pin_ok'), true, 7000); }
+}
+// ---------------------------------------------------------------- 💼 యజమాని: ఏజెంట్‌కు WhatsApp లో OTP (Gmail తెరవలేని వాళ్లకు — ఇదీ ₹0)
+async function otpOwn(aid) {
+  var me = (SUB.list || {})[aid], m = phone10(me && me.m); if (m.length !== 10) return;
+  if (!confirm(tt('ot_own_cf', String(me.n || m), m))) return;
+  busy(true, '🔑 …');
+  try {
+    if (!(await otpCfg(!OTP.url))) throw new Error('SETUP');
+    var j = await otpApi({ a: 'own', u: aid, t: (await lvToken('agent', lvCfg())).idt });
+    waOpen(m, tt('ot_own_msg', j.code));
+    toast(tt('ot_own_ok', '<b dir="ltr">' + esc(j.code) + '</b>', '<a class="mbtn" target="_blank" rel="noopener" href="' + esc('https://wa.me/' + waNum(m) + '?text=' + encodeURIComponent(tt('ot_own_msg', j.code))) + '">WhatsApp</a>'), true, 60000);
+  } catch (e) { toast(otpErr(e), false, 8000); } finally { busy(false); }
+}
+document.addEventListener('submit', function (e) { if (e.target && e.target.id === 'ot-f') { e.preventDefault(); var s = e.target.dataset.step; if (s === 'code') otpVerify(); else if (s === 'pin') otpPin(); } });
+document.addEventListener('input', function (e) { if (e.target && e.target.id === 'ot-code' && digits(e.target.value).length === 6) otpVerify(); });   // 6 అంకెలు పడగానే
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest && e.target.closest('[data-ot]'); if (!b) return;
+  var k = b.dataset.ot;
+  if (k === 'x') { if (!OTP.busy) otpClose(); }
+  else if (k === 're') otpResend();
+  else if (k === 'have') { OTP.to = ''; OTP.next = 0; otpView('code'); }
+  else if (k === 'wa') waOpen(OTP.wa, tt('ot_wa_msg', OTP.id));
+  else if (k === 'link') { otpClose(); busy(true, '📧 …'); clForgot(OTP.id).then(function (em) { toast(tt('li_reset_sent', esc(clMask(em))), true, 14000); }, function (x) { toast(clErrTxt(x.message), false, 9000); }).then(function () { busy(false); }); }
+  else if (k === 'own') otpOwn(b.dataset.aid);
+});
+// </otp50>
 
 // 👤 సెట్టింగ్స్ పైన ప్రొఫైల్ సారాంశం
 function setProfPaint() { const el = $('s-prof-b'); if (!el) return; const ag = DB.get('agent') || {}, M = modsOf(); el.innerHTML = `<b>${esc(ag.name || '')}</b>${ag.ph ? ' · ' + esc(ag.ph) : ''}<br>${M.map(m => m === 'c' ? tt('ch_k_c') : m === 'm' ? tt('ml_k') : tt('mods_f')).map(esc).join(' · ')}`; }
@@ -22584,6 +23887,12 @@ function toggleMic() {
 $('mic-btn').onclick = toggleMic;
 $('mic-btn').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMic(); } };
 $('float-mic-btn').onclick = toggleMic;
+// v5.1: Our Partners కనిపిస్తున్నప్పుడు తేలే మైక్ దాగుతుంది (వింటున్నప్పుడు తప్ప)
+if ('IntersectionObserver' in window) {
+  const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); }); document.body.classList.toggle('ptn-vis', seen.size > 0); });
+  const watch = () => document.querySelectorAll('.ptn-ft').forEach(el => io.observe(el));
+  watch(); setTimeout(watch, 1500);
+}
 $('v-lang').onchange = () => setCfg({ vlang: vLang() });
 $('btn-read-summary').onclick = () => {
   const t0 = today0(), t1 = t0 + 864e5; let tot = 0;
