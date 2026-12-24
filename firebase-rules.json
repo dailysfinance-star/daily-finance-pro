@@ -56,6 +56,126 @@
         "t": { ".validate": "newData.isNumber()" },
         "$other": { ".validate": false }
       }
+    },
+    "subcfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'YOUR-GMAIL@gmail.com'",
+      ".validate": "newData.hasChildren(['on','fee','trial'])",
+      "on": { ".validate": "newData.isBoolean()" },
+      "fee": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+      "trial": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 365" },
+      "upi": { ".validate": "newData.isString() && newData.val().length <= 80" },
+      "pn": { ".validate": "newData.isString() && newData.val().length <= 80" },
+      "wa": { ".validate": "newData.isString() && newData.val().length <= 15" },
+      "url": { ".validate": "newData.isString() && newData.val().length <= 300" },
+      "adm": { ".validate": "newData.isString() && newData.val().length <= 120" },
+      "t": { ".validate": "newData.isNumber()" },
+      "$other": { ".validate": false }
+    },
+    "sub": {
+      ".read": "auth != null && auth.token.email === 'YOUR-GMAIL@gmail.com'",
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        ".write": "auth != null && auth.token.email === 'YOUR-GMAIL@gmail.com'",
+        "n": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "b": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "tn": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 80" },
+        "m": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().matches(/^[0-9]{10}$/)" },
+        "e": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 120" },
+        "s": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isNumber()" },
+        "p": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isNumber()" },
+        "pr": { ".write": "auth != null && auth.uid === $aid", ".validate": "newData.isString() && newData.val().length <= 40" },
+        "t0": { ".write": "auth != null && auth.uid === $aid && !data.exists() && newData.isNumber() && newData.val() <= now + 86400000 && newData.val() >= now - 86400000", ".validate": "newData.isNumber()" },
+        "u": { ".validate": "newData.isNumber()" },
+        "lp": { ".validate": "newData.isNumber()" },
+        "la": { ".validate": "newData.isNumber()" },
+        "nt": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "$other": { ".validate": false }
+      }
+    },
+    "hs": {
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        ".write": "auth != null && auth.uid === $aid",
+        "b": { ".validate": "newData.isNumber()" },
+        "d": {
+          ".indexOn": ["t"],
+          "$k": {
+            ".validate": "$k.matches(/^[A-Za-z0-9:_-]{2,120}$/) && newData.child('t').isNumber() && newData.child('t').val() <= now && (newData.child('v').isString() || newData.child('x').val() === 1)",
+            "v": { ".validate": "newData.isString() && newData.val().length < 400000" },
+            "x": { ".validate": "newData.isNumber()" },
+            "t": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "ph": { "$id": { ".validate": "$id.matches(/^[A-Za-z0-9_-]{4,40}$/) && newData.isString() && newData.val().length < 700000" } },
+        "$other": { ".validate": false }
+      }
+    },
+    "hsb": {
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        ".write": "auth != null && auth.uid === $aid",
+        "$bid": {
+          ".validate": "$bid.matches(/^[a-z0-9]{3,12}$/)",
+          "b": { ".validate": "newData.isNumber()" },
+          "d": {
+            ".indexOn": ["t"],
+            "$k": {
+              ".validate": "$k.matches(/^[A-Za-z0-9:_-]{2,120}$/) && newData.child('t').isNumber() && newData.child('t').val() <= now && (newData.child('v').isString() || newData.child('x').val() === 1)",
+              "v": { ".validate": "newData.isString() && newData.val().length < 400000" },
+              "x": { ".validate": "newData.isNumber()" },
+              "t": { ".validate": "newData.isNumber()" },
+              "$other": { ".validate": false }
+            }
+          },
+          "ph": { "$id": { ".validate": "$id.matches(/^[A-Za-z0-9_-]{4,40}$/) && newData.isString() && newData.val().length < 700000" } },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "hsl": {
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        "$bid": {
+          ".indexOn": ["t"],
+          "$id": {
+            ".write": "auth != null && auth.uid === $aid && !data.exists() && newData.exists()",
+            ".validate": "$bid.matches(/^[a-z0-9]{1,12}$/) && $id.matches(/^[a-z0-9]{6,30}$/) && newData.hasChildren(['v','t'])",
+            "v": { ".validate": "newData.isString() && newData.val().length < 2000" },
+            "t": { ".validate": "newData.isNumber() && newData.val() <= now && newData.val() > now - 60000" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    },
+    "hsp": {
+      "$aid": {
+        ".write": "auth != null && auth.uid === $aid",
+        "$tok": {
+          ".read": true,
+          ".validate": "$tok.matches(/^[A-Za-z0-9_-]{16,40}$/) && newData.hasChildren(['s','u'])",
+          "s": { ".validate": "newData.isString() && newData.val().length < 400000" },
+          "u": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "hsr": {
+      "$aid": {
+        ".read": "auth != null && auth.uid === $aid",
+        ".write": "auth != null && auth.uid === $aid",
+        "$tok": {
+          "$cid": {
+            ".write": "!data.exists() && newData.exists() && root.child('hsp').child($aid).child($tok).exists()",
+            ".validate": "$cid.matches(/^[A-Za-z0-9_-]{8,40}$/) && newData.hasChildren(['k','t','j'])",
+            "k": { ".validate": "newData.isString() && newData.val().matches(/^(paid|skip|vote|leave|cmp)$/)" },
+            "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+            "j": { ".validate": "newData.isString() && newData.val().length < 1500" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,36 @@
+{
+  "drive": {
+    "proxy": "https://script.google.com/macros/s/…/exec"
+  },
+  "promo": {
+    "ads": [
+      {
+        "id": "pharmacy",
+        "icon": "💊",
+        "title": "Pharmacy Billing",
+        "text": "Billing + stock for medical shops",
+        "cta": "Open",
+        "url": "",
+        "where": ["agent", "customer"],
+        "i18n": { "te": { "title": "ఫార్మసీ బిల్లింగ్", "text": "మెడికల్ షాప్ బిల్లింగ్ + స్టాక్", "cta": "తెరవండి" } }
+      },
+      {
+        "id": "lab",
+        "icon": "🧪",
+        "title": "Lab Flow",
+        "text": "Lab tests, reports and patients",
+        "url": "",
+        "where": ["agent"]
+      },
+      {
+        "id": "tiffin",
+        "icon": "🍛",
+        "title": "Tiffin Center POS",
+        "text": "Fast billing for tiffin centers and hotels",
+        "url": "",
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      }
+    ]
+  }
+}
