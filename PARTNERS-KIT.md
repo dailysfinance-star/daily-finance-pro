@@ -1,6 +1,6 @@
 # Our Partners kit: మిగతా 4 యాప్స్ కోసం (LabFlow, Finance Pro, Quick Tiffin POS, Permit Room)
 
-ఇది ఒకే ఫైల్: `partners.js`. Pharmacy Suite లో ఉన్న ఫీచర్ అంతా దీనితో ఏ యాప్‌లోనైనా వస్తుంది: 5 యాప్స్ లిస్ట్, రిఫరల్ కోడ్, WhatsApp షేర్, ఒక్క ట్యాప్ Install. యాప్ index.html లో ఒక్క లైన్ పెడితే చాలు. sa-sync.js లాగానే.
+ఇది ఒకే ఫైల్: `partners.js`. Pharmacy Suite లో ఉన్న ఫీచర్ అంతా దీనితో ఏ యాప్‌లోనైనా వస్తుంది: 6 యాప్స్ లిస్ట్, రిఫరల్ కోడ్, WhatsApp షేర్, ఒక్క ట్యాప్ Install. యాప్ index.html లో ఒక్క లైన్ పెడితే చాలు. sa-sync.js లాగానే.
 
 ## 1. ఫైల్ పెట్టండి
 ప్రతి యాప్ GitHub repo లో `index.html` పక్కనే `partners.js` upload చేయండి.
@@ -35,23 +35,6 @@
 - రంగు: హెడింగ్ యాప్ `theme-color` రంగులో. మార్చాలంటే CSS: `.ptnk-st-h{color:#c2410c}`.
 - JS తో పెట్టాలంటే: `Partners.strip(document.getElementById('xyz'))`.
 - ఉదాహరణ (Quick Tiffin POS హోమ్ కింద): పాత `Our Partners` స్లైడర్ HTML/JS తీసేసి, అదే చోట `<div data-ptnk-strip></div>`. index.html లో `partners.js` script లైన్ ఇప్పటికే ఉండాలి (పైన స్టెప్ 2).
-
-## 🆕 📲 "Install app" బటన్ — అన్ని యాప్‌లలో ఆటోమేటిక్‌గా (v4.7)
-కొత్త `partners.js` పెడితే చాలు (పైన స్టెప్ 2 లైన్ ఇప్పటికే ఉంటే **ఏ కోడ్ మార్పూ అక్కర్లేదు**):
-- యాప్‌ను బ్రౌజర్‌లో / వేరే యాప్ లోపల (పైన ✕ ఉన్న Chrome Custom Tab) తెరిచినప్పుడు, ఫ్రంట్ పేజీ కింద **"📲 Install app"** బటన్ కనిపిస్తుంది. ఇన్‌స్టాల్ అయిన యాప్‌గా తెరిస్తే రాదు.
-- నొక్కితే:
-  - Chrome ఇన్‌స్టాల్‌కు సిద్ధంగా ఉంటే → వెంటనే Chrome "Install" డైలాగ్ → యాప్ ఫోన్‌లోకి.
-  - వేరే యాప్ లోపల (Custom Tab, అక్కడ Chrome ఇన్‌స్టాల్ ఇవ్వదు) → అదే పేజీ **పూర్తి Chrome లో** తెరుచుకుంటుంది, అక్కడ బటన్ మెరుస్తుంది → ఒక్క నొక్కు → Install. (రిఫరల్ కోడ్ కూడా వెంట వెళ్తుంది.)
-  - Chrome తెరుచుకోకపోతే → "⋮ → Open in Chrome" అని చూపిస్తుంది.
-  - iPhone → "Share → Add to Home Screen" స్టెప్స్.
-- × నొక్కితే ఒక రోజు దాగుతుంది. ఇన్‌స్టాల్ అయ్యాక ఇక రాదు.
-- కింద మెనూ బార్ ఉన్న యాప్‌లో బటన్ పైకి: `data-install-bottom="84"` (పిక్సెల్స్). వద్దనుకుంటే: `data-install="0"`.
-- యాప్‌కు సొంత ఇన్‌స్టాల్ పాపప్ ఉంటే: `window.PTNK_INSTALL = function () { myPopup(); return true; };` (Finance Pro ఇలాగే చేస్తుంది).
-- ఉదాహరణ (Quick Tiffin POS):
-```html
-<script src="partners.js" data-app="tiffin" data-install-bottom="84" defer></script>
-```
-- **ముఖ్యం:** యాప్ ఇన్‌స్టాల్ అవ్వాలంటే ఆ సైట్‌లో `manifest` (+ 192/512 ఐకాన్లు) మరియు `service worker` ఉండాలి — మీ యాప్స్‌లో ఇప్పటికే ఉన్నాయి (WhatsApp లింక్ నుంచి Install వస్తోంది కాబట్టి).
 
 ## 📲 యాప్ నుంచి యాప్ నేరుగా (Chrome బార్ లేకుండా)
 ఫోన్‌లో ఇన్‌స్టాల్ అయిన యాప్ లోపల మామూలు లింక్ నొక్కితే Android దాన్ని Chrome "Custom Tab" లో తెరుస్తుంది (పైన ✕ + వెబ్ అడ్రస్). కొత్త `partners.js` లో:
