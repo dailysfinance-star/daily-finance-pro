@@ -1,0 +1,35 @@
+{
+  "id": "./myhostel.html",
+  "name": "My Hostel",
+  "short_name": "My Hostel",
+  "description": "Days stayed, rent, bills, meals and leave for hostel tenants",
+  "start_url": "./myhostel.html",
+  "scope": "./myhostel.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "icon-me-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-me-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-me-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "lifestyle"
+  ]
+}

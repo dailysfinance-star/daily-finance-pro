@@ -4,9 +4,9 @@
    • ఆఫ్‌లైన్ అయినా చివరిసారి సేవ్ అయిన కాపీతో పనిచేస్తుంది (పాస్‌బుక్ లింక్ కూడా).
    • ఇదే ఆరిజిన్ GET అభ్యర్థనలు మాత్రమే — Firebase / Google / WhatsApp కాల్స్‌ను ఇది ఎప్పుడూ ముట్టుకోదు. */
 const SC = new URL(self.registration.scope).pathname.replace(/[^a-z0-9]+/gi, '-');   // ఒకే ఆరిజిన్‌లో Main + Passbook సైట్లు ఉంటే కాష్‌లు కలవవు
-const V = 'dfp' + SC + 'v56a';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png', 'hostel.html', 'hostel.webmanifest', 'icon-hs-192.png'];
-const HS = u => /\/hostel(\.html)?$/.test(new URL(u).pathname), NAV = u => HS(u) ? 'hostel.html' : 'index.html';   // 🏨 హాస్టల్ పేజీ వేరే ఫైల్
+const V = 'dfp' + SC + 'v57a';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'customer.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-pb-192.png', 'icon-pb-512.png', 'hostel.html', 'hostel.webmanifest', 'icon-hs-192.png', 'myhostel.html', 'myhostel.webmanifest', 'icon-me-192.png'];
+const HP = u => (/\/((?:my)?hostel)(?:\.html)?$/.exec(new URL(u).pathname) || [])[1], HS = u => !!HP(u), NAV = u => HS(u) ? HP(u) + '.html' : 'index.html';   // 🏨 హాస్టల్ పేజీ వేరే ఫైల్
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
@@ -29,7 +29,7 @@ async function refresh(r) {                         // నెట్ నుంచ
   if (!res || !res.ok) return res;
   const changed = old ? !(await same(old, res)) : false;
   await cache.put(key, res.clone());
-  if (changed && (nav || /\/index\.html$/.test(new URL(r.url).pathname))) { const cs = await self.clients.matchAll({ type: 'window' }), hs = nav && HS(r.url); cs.forEach(c => { if (HS(c.url) === hs) c.postMessage({ upd: 1 }); }); }
+  if (changed && (nav || /\/index\.html$/.test(new URL(r.url).pathname))) { const cs = await self.clients.matchAll({ type: 'window' }), pg = nav ? NAV(r.url) : 'index.html'; cs.forEach(c => { if (NAV(c.url) === pg) c.postMessage({ upd: 1 }); }); }
   return res;
 }
 self.addEventListener('fetch', e => {
