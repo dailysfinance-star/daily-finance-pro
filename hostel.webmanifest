@@ -32,5 +32,11 @@
   "categories": [
     "business",
     "productivity"
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://dailysfinance-star.github.io/daily-finance-pro/hostel.webmanifest"
+    }
   ]
 }

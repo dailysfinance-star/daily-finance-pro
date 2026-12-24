@@ -107,11 +107,12 @@
   function myCode() { var m = S.get('me'); return m ? codeOf(m.name, m.phone) : ''; }
 
   /* ── install ── */
-  var BIP = null, IK = 'inst_' + (APP || 'me');
+  var BIP = null, IK = 'inst_' + (window.DFP_SITE === 'pb' ? 'passbook' : APP || 'me');
   window.addEventListener('beforeinstallprompt', function (e) { if (want()) e.preventDefault(); BIP = e; S.del(IK); chip(); });   // Chrome's own small bar stays, except after an Install link
   window.addEventListener('appinstalled', function () { BIP = null; okd(); chip(); });
   function standalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } }
-  function installed() { return standalone() || (!BIP && !!S.get(IK)); }
+  function own() { return standalone() && !window.AG_FR; }   // వేరే యాప్ విండో (పైన ✕) అయితే ఇది మన యాప్ కాదు
+  function installed() { return own() || (!BIP && !!S.get(IK)); }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   // 📲 ఇన్‌స్టాల్ అయిన యాప్ లోపల (Android) మామూలు లింక్ Chrome "Custom Tab" (పైన X + అడ్రస్) లో తెరుచుకుంటుంది.
   // intent:// లింక్ అయితే Android ఆ వెబ్‌సైట్ యాప్ (ఇన్‌స్టాల్ అయి ఉంటే) నేరుగా తెరుస్తుంది — Chrome బార్ లేకుండా.
@@ -122,8 +123,19 @@
     var m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';
     return 'intent://' + m[1] + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
   }
-  function aOpen(u, cls, inner, extra) {   // ఇంకో యాప్ లింక్: Android యాప్ లోపల intent (యాప్ నేరుగా), మిగతా చోట్ల కొత్త ట్యాబ్
-    var i = appHref(u);
+  // 📖 Passbook నుంచి మన సొంత సైట్‌లోని యాప్ (Hostel Pro): ఈ ఫోన్‌లో లేకపోతే నేరుగా అసలు Chrome లో ఇన్‌స్టాల్ పేజీ (✕ విండోలో Chrome ఇన్‌స్టాల్ ఇవ్వదు)
+  function hop(u, id) {
+    try {
+      if (!id || window.DFP_SITE !== 'pb' || !isAndroid()) return '';
+      var x = new URL(u); if (x.origin !== location.origin) return '';
+      var o = null; try { o = JSON.parse(localStorage.getItem('app_in')); } catch (e) { /* none */ }
+      if (o && o[id]) return '';
+      x.searchParams.set('install', '1'); x.searchParams.set('in', 'c');
+      return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(x.href) + ';end';
+    } catch (e) { return ''; }
+  }
+  function aOpen(u, cls, inner, extra, id) {   // ఇంకో యాప్ లింక్: Android యాప్ లోపల intent (యాప్ నేరుగా), మిగతా చోట్ల కొత్త ట్యాబ్
+    var i = hop(u, id) || appHref(u);
     return '<a class="' + cls + '" href="' + esc(i || u) + '"' + (i ? ' data-web="' + esc(u) + '"' : ' target="_blank" rel="noopener"') + (extra || '') + '>' + inner + '</a>';
   }
   function inApp() { return /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent || ''); }
@@ -157,7 +169,7 @@
   }
   // 📲 ఎప్పుడు చూపాలి: యాప్‌గా తెరవనప్పుడు (బ్రౌజర్ / వేరే యాప్ లోపల) — ఫోన్‌లో ఎప్పుడూ; కంప్యూటర్‌లో Chrome ఇన్‌స్టాల్ ఇస్తేనే
   function chipOn() {
-    if (standalone()) return false;
+    if (own()) return false;
     if (BIP) return true;
     if (want()) return true;
     if (S.get(IK)) return false;
@@ -198,7 +210,7 @@
     var cards = mine.concat(rest).map(function (p) {
       var isMe = p.id === APP;
       var second = isMe ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install')) + '</button>')
-        : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')));
+        : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')), '', p.id);
       return '<div class="ptnk-card" style="--pc:' + p.c + '" data-ptn="' + p.id + '"><span class="ptnk-ic" aria-hidden="true">' + p.ic + '</span><div class="ptnk-t"><b>' + esc(p.n) + '</b>' + (isMe ? '<span class="ptnk-me">' + esc(t('This app')) + '</span>' : '') + '<span>' + esc(t(p.who)) + '</span></div>'
         + '<div class="ptnk-b"><a class="ptnk-btn ptnk-wa" href="' + esc(wa(msg(p, code))) + '" target="_blank" rel="noopener">WhatsApp</a>' + second + '<button type="button" class="ptnk-btn ptnk-qb" data-k="qr" data-ptn="' + p.id + '">📷 QR</button></div></div>';
     }).join('');
@@ -326,7 +338,7 @@
       var o = qrInfo(id), p = o.p, svg = '';
       try { svg = qrSvgP(o.u); } catch (e) { svg = ''; }
       var go = o.me ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install app')) + '</button>')
-        : aOpen(o.u, 'ptnk-btn ptnk-in', '📲 ' + esc(t('Open app')));
+        : aOpen(o.u, 'ptnk-btn ptnk-in', '📲 ' + esc(t(hop(o.u, p.id) ? 'Install app' : 'Open app')), '', p.id);
       var waTxt = o.me ? (p.ic + ' *' + p.n + '*' + (p.who ? ' — ' + t(p.who) : '') + '\n👇 ' + t('Tap the link to open the app. Install it from there, no Play Store needed:') + '\n' + o.share) : msg(p, myCode());
       var d = el('div', 'ptnk-ov ptnk-mid'); d.id = 'ptnk-qr'; dir(d);
       d.innerHTML = '<div class="ptnk-box ptnk-qrb" role="dialog" aria-modal="true" aria-labelledby="ptnk-qh" style="--pc:' + esc(p.c) + '">'
