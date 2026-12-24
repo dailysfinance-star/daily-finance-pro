@@ -7,12 +7,13 @@
 function vmGet(){try{var v=localStorage.getItem('dfp_vm');return v==='m'||v==='d'?v:'';}catch(e){return '';}}
 function vmApply(){var v=vmGet(),h=document.documentElement,mt=document.querySelector('meta[name=viewport]');
  if(/^#(pb|lv)=/.test(location.hash)||/[?&]app=c(&|$)/.test(location.search)){try{v=localStorage.getItem('dfp_pbvm')||''}catch(e){v=''}if(v!=='m'&&v!=='d')v='';}
- h.classList.toggle('vm-m',v==='m');h.classList.toggle('vm-d',v==='d');h.style.zoom='';
+ h.style.zoom='';
  if(mt)mt.setAttribute('content',v==='d'&&screen.width<768?'width=1200':'width=device-width, initial-scale=1, viewport-fit=cover');
  var W=window.innerWidth,S=Math.min(screen.width,screen.height)||W,ph=S<768&&W>S*1.4;
+ if(v===''&&ph&&W>screen.width*1.25)v='m';h.classList.toggle('vm-m',v==='m');h.classList.toggle('vm-d',v==='d');
  h.classList.toggle('vm-wide',v==='m'&&W>=768&&!ph);
  if(v==='m'&&ph)h.style.zoom=String(Math.round(W/screen.width*100)/100);}
-vmApply();addEventListener('resize',function(){if(vmGet()==='m')vmApply();});
+vmApply();addEventListener('resize',function(){clearTimeout(vmApply.t);vmApply.t=setTimeout(vmApply,60);});
 </script>
 <script>
 (function(){var d=document.documentElement;
@@ -810,7 +811,7 @@ a.btn{display:block}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v5.7 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v5.9 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -7975,7 +7976,7 @@ async function pbsCheck(force) {
   try { psPaint(); } catch (e) {}
 }
 // Android: Chrome లో నేరుగా తెరవడానికి (ఇన్‌స్టాల్ చేసిన యాప్ లోపల నుంచి తెరిస్తే Chrome ట్యాబ్ — ఇన్‌స్టాల్ బటన్ అక్కడ పనిచేస్తుంది)
-function siteHref(u) { if (!/android/i.test(navigator.userAgent)) return u; try { const x = new URL(u); return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; } catch (e) { return u; } }
+function siteHref(u) { if (!(/android/i.test(navigator.userAgent||'')||(/Linux/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900))) return u; try { const x = new URL(u); return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; } catch (e) { return u; } }
 function psPaint() {   // ⚙️ సెట్టింగ్స్ లో 📖 Passbook యాప్ కార్డ్ (Main సైట్ లోనే)
   const el = $('s-pbs'); if (!el) return;
   const o = pbsGet(), act = pbsActive(), cand = o.cfg === 'off' ? '' : siteDir(o.cfg || SITE.pbDef);
@@ -7990,7 +7991,7 @@ function psCust() {   // కస్టమర్ పాస్‌బుక్ / వ
   if (!SITE.main || document.getElementById('ps-main')) return;
   const hx = adHidden(); if (num(hx.psmain) > Date.now()) return;
   const d = document.createElement('div'); d.id = 'ps-main'; d.className = 'wrap';
-  d.innerHTML = `<div class="adslot"><div class="adc"><a href="${esc(siteHref(SITE.main))}" target="_blank" rel="noopener" class="adl"><span class="adi">🏪</span><span class="adt"><b>${esc(tt('ps_main_h'))}</b><small>${esc(tt('ps_main_t'))}</small></span><span class="adgo">${esc(tt('ps_main_go'))}</span></a><button type="button" class="adx" data-adx="psmain" aria-label="✕">✕</button></div></div>`;
+  d.innerHTML = `<div class="adslot"><div class="adc"><a href="${esc(SITE.main)}" target="_blank" rel="noopener" class="adl"><span class="adi">🏪</span><span class="adt"><b>${esc(tt('ps_main_h'))}</b><small>${esc(tt('ps_main_t'))}</small></span><span class="adgo">${esc(tt('ps_main_go'))}</span></a><button type="button" class="adx" data-adx="psmain" aria-label="✕">✕</button></div></div>`;
   const ad = document.getElementById('ad-pb'); if (ad) document.body.insertBefore(d, ad); else document.body.appendChild(d);
 }
 setTimeout(() => pbsCheck(false), 2500);
@@ -8332,7 +8333,7 @@ setTimeout(() => ptnLoad(), 900);   // యాప్ తెరవడం నెమ
 // </v43ptn>
 // <v44open> 📲 Android లో ఇన్‌స్టాల్ అయిన యాప్ (Finance Pro / Passbook) లోపల నుంచి వేరే యాప్ లింక్ (Passbook ↔ Main, ప్రకటనలు, పార్ట్‌నర్ యాప్స్):
 // మామూలు లింక్ Chrome Custom Tab (పైన X + అడ్రస్ బార్) లో తెరుచుకుంటుంది. intent:// అయితే ఆ యాప్ ఫోన్‌లో ఇన్‌స్టాల్ అయి ఉంటే నేరుగా యాప్‌గానే తెరుచుకుంటుంది.
-const APPO = { and: /android/i.test(navigator.userAgent || '') };
+const APPO = { and: (/android/i.test(navigator.userAgent||'')||(/Linux/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900)) };
 function appoStand() { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: minimal-ui)').matches; } catch (e) { return false; } }
 function appoIntent(u) {
   const m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';

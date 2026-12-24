@@ -115,7 +115,7 @@
   // 📲 ఇన్‌స్టాల్ అయిన యాప్ లోపల (Android) మామూలు లింక్ Chrome "Custom Tab" (పైన X + అడ్రస్) లో తెరుచుకుంటుంది.
   // intent:// లింక్ అయితే Android ఆ వెబ్‌సైట్ యాప్ (ఇన్‌స్టాల్ అయి ఉంటే) నేరుగా తెరుస్తుంది — Chrome బార్ లేకుండా.
   // package పెట్టం (పెడితే మన యాప్ పేజీనే మారుస్తుంది); నిజమైన <a> నొక్కుడుతోనే (స్క్రిప్ట్ location కాదు).
-  function isAndroid() { return /android/i.test(navigator.userAgent || ''); }
+  function isAndroid() { return (/android/i.test(navigator.userAgent||'')||(/Linux/.test(navigator.userAgent||'')&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900)); }
   function appHref(u) {
     if (!isAndroid() || !standalone()) return '';
     var m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';
