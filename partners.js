@@ -30,7 +30,7 @@
     { id: 'finance', n: 'Finance Pro', u: 'https://daily-finance-pro-app.vercel.app/', ic: '₹', c: '#15803d', who: 'For daily finance, chits and loans' },
     { id: 'tiffin', n: 'Quick Tiffin POS', u: 'https://quicktiffinposprov7.vercel.app/', ic: '🍱', c: '#c2410c', who: 'For tiffin centres and food shops' },
     { id: 'permit', n: 'Permit Room', u: 'https://permit-room-ten.vercel.app/', ic: '🍺', c: '#6d28d9', who: 'For permit rooms and bars' },
-    { id: 'hostel', n: 'Hostel Pro', u: 'https://dailysfinance-star.github.io/daily-finance-pro/hostel.html', ic: '🏨', c: '#1d4ed8', who: 'For PGs and hostels' }
+    { id: 'hostel', n: 'Hostel Pro', u: 'https://dailysfinance-star.github.io/hostel-pro/index.html', ic: '🏨', c: '#1d4ed8', who: 'For PGs and hostels' }
   ];
   var I18N = {
     "as": {"Apps for every kind of shop, from our team:":"সকলো ধৰণৰ দোকানৰ বাবে এপ, আমাৰ দলৰ পৰা:","Apps from our team for other kinds of shops. Send one to a friend on WhatsApp, or install it on your phone.":"আন ধৰণৰ দোকানৰ বাবে আমাৰ দলৰ এপ। এটা বন্ধুক WhatsApp-ত পঠিয়াওক, বা আপোনাৰ ফোনত ইনষ্টল কৰক।","Backed up to your Google Drive by itself":"আপোনাৰ Google Drive-লৈ নিজে নিজে বেকআপ","Billing, stock and GST in one place":"বিলিং, ষ্টক আৰু GST এঠাইতে","Close":"বন্ধ কৰক","Copied":"কপি হ'ল","Copy":"কপি কৰক","For daily finance, chits and loans":"দৈনিক ফাইনেন্স, চিট আৰু ঋণৰ বাবে","For diagnostic labs":"ডায়াগনষ্টিক লেবৰ বাবে","For medical shops and pharmacies":"ঔষধৰ দোকান আৰু ফাৰ্মেচীৰ বাবে","For permit rooms and bars":"পাৰমিট ৰুম আৰু বাৰৰ বাবে","For PGs and hostels":"PG আৰু হোষ্টেলৰ বাবে","For tiffin centres and food shops":"টিফিন চেণ্টাৰ আৰু খাদ্যৰ দোকানৰ বাবে","Full name":"সম্পূৰ্ণ নাম","In Chrome: open the ⋮ menu, then “Install app” or “Add to Home screen”.":"Chrome ত: ⋮ মেনু খোলক, তাৰ পিছত “Install app” বা “Add to Home screen” টিপক।","Install":"ইনষ্টল কৰক","Install app":"এপ ইনষ্টল কৰক","Installed":"ইনষ্টল হ'ল","Log in with your mobile number and PIN":"মোবাইল নম্বৰ আৰু PIN ৰে লগ ইন","Mobile number":"মোবাইল নম্বৰ","My referral code: {0}":"মোৰ ৰেফাৰেল ক'ড: {0}","On iPhone: tap the Share button in Safari, then “Add to Home Screen”.":"iPhone ত: Safari ত Share বুটাম টিপক, তাৰ পিছত “Add to Home Screen” বাছক।","Open this page in Chrome first: tap ⋮, then “Open in Chrome”.":"প্ৰথমে এই পেজখন Chrome-ত খোলক: ⋮ টিপক, তাৰ পিছত “Open in Chrome”।","Our Partners":"আমাৰ পাৰ্টনাৰ এপ","Save":"সংৰক্ষণ কৰক","Share all apps on WhatsApp":"সকলো এপ WhatsApp-ত শ্বেয়াৰ কৰক","Tap the link to open the app. Install it from there, no Play Store needed:":"এপ খুলিবলৈ লিংক টিপক। তাৰ পৰাই ইনষ্টল কৰক, Play Store নালাগে:","This app":"এই এপ","Works on mobile and computer":"মোবাইল আৰু কম্পিউটাৰ দুয়োটাতে চলে","Works without internet":"ইণ্টাৰনেট নাথাকিলেও চলে","Your code goes with every link you send, so we know who invited them.":"আপুনি পঠোৱা প্ৰতিটো লিংকৰ সৈতে আপোনাৰ ক'ড যায়, যাতে কোনে কাক মাতিলে আমি জানিব পাৰোঁ।","Your data stays safe on your phone and in the cloud":"আপোনাৰ ডেটা ফোন আৰু ক্লাউডত সুৰক্ষিত থাকে","Your referral code":"আপোনাৰ ৰেফাৰেল ক'ড"},
@@ -76,11 +76,20 @@
     sa: { 'Scan this QR with your phone camera to get the app': 'एप्-प्राप्त्यर्थं दूरभाष-छायाचित्रयन्त्रेण इदं QR स्कैन् कुरुत', 'Open app': 'एप् उद्घाटयतु', 'QR code of this app': 'अस्य एप् इत्यस्य QR सङ्केतः', 'No Play Store needed': 'Play Store न आवश्यकम्' }
   });
   var RTL = { ur: 1, sd: 1, ks: 1 };
+  var PX = APP === 'hostel' ? 'hs_ptn_' : window.DFP_SITE === 'pb' ? 'pb_ptn_' : 'ptn_';   // v6.2: ఒకే సైట్‌లోని యాప్‌లు ఒకదాని పేరు / నంబర్ / కోడ్ ఇంకొకటి చూడవు
+  function kx(k) { return (k === 'ref' && APP !== 'hostel' ? 'ptn_' : PX) + k; }
   var S = {
-    get: function (k) { try { return JSON.parse(localStorage.getItem('ptn_' + k)); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem('ptn_' + k, JSON.stringify(v)); } catch (e) { /* storage off */ } },
-    del: function (k) { try { localStorage.removeItem('ptn_' + k); } catch (e) { /* storage off */ } }
+    get: function (k) { try { return JSON.parse(localStorage.getItem(kx(k))); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(kx(k), JSON.stringify(v)); } catch (e) { /* storage off */ } },
+    del: function (k) { try { localStorage.removeItem(kx(k)); } catch (e) { /* storage off */ } }
   };
+  // 🏨 Hostel Pro సొంత సైట్ (/hostel-pro/) ఇంకా పెట్టకపోతే పాత లింక్ (404 పేజీ కనిపించకుండా)
+  (function () {
+    var p = LIST[5], NEW = p.u, OLD = 'https://dailysfinance-star.github.io/daily-finance-pro/hostel.html', o = S.get('hsu');
+    if (o && o.x) p.u = OLD;
+    if (APP === 'hostel' || !window.fetch || (o && Date.now() - o.t < (o.x ? 36e5 : 6048e5))) return;
+    setTimeout(function () { fetch(NEW.replace('index.html', 'hostel.webmanifest'), { cache: 'no-store' }).then(function (r) { if (r.ok || r.status === 404) { S.set('hsu', { t: Date.now(), x: r.ok ? 0 : 1 }); p.u = r.ok ? NEW : OLD; } }).catch(function () { /* offline */ }); }, 1500);
+  })();
   var lang = '';
   function L() { var c = String(lang || document.documentElement.lang || navigator.language || 'en').toLowerCase().split('-')[0]; return I18N[c] ? c : 'en'; }
   function t(k, a) { var d = I18N[L()] || {}, s = d[k] || k; return a == null ? s : s.replace('{0}', a); }
@@ -123,13 +132,13 @@
     var m = /^https:\/\/([^#]+)/.exec(String(u || '')); if (!m) return '';
     return 'intent://' + m[1] + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
   }
-  // 📖 Passbook నుంచి మన సొంత సైట్‌లోని యాప్ (Hostel Pro): ఈ ఫోన్‌లో లేకపోతే నేరుగా అసలు Chrome లో ఇన్‌స్టాల్ పేజీ (✕ విండోలో Chrome ఇన్‌స్టాల్ ఇవ్వదు)
+  // 📖 మన సొంత సైట్‌లోని వేరే యాప్ (Hostel Pro): ఈ యాప్ విండోలో ఎప్పుడూ తెరవం. ఫోన్‌లో ఉంటే ఆ యాప్; లేకపోతే నేరుగా అసలు Chrome లో ఇన్‌స్టాల్ పేజీ (✕ విండోలో Chrome ఇన్‌స్టాల్ ఇవ్వదు)
   function hop(u, id) {
     try {
-      if (!id || window.DFP_SITE !== 'pb' || !isAndroid()) return '';
+      if (!id || id === APP || !isAndroid()) return '';
       var x = new URL(u); if (x.origin !== location.origin) return '';
-      var o = null; try { o = JSON.parse(localStorage.getItem('app_in')); } catch (e) { /* none */ }
-      if (o && o[id]) return '';
+      var o = null, k = id === 'hostel' && /\/hostel-pro\//.test(x.pathname) ? 'hostel-pro' : id; try { o = JSON.parse(localStorage.getItem('app_in')); } catch (e) { /* none */ }
+      if (o && o[k]) { x.searchParams.delete('install'); return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; }
       x.searchParams.set('install', '1'); x.searchParams.set('in', 'c');
       return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(x.href) + ';end';
     } catch (e) { return ''; }
