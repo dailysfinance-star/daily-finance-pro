@@ -3,12 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script id="ios">(function(){   // 🍎 iPhone / iPad మాత్రమే: లాగినా యాప్ మొత్తం కదలదు. పైన బార్, కింద మెనూ స్థిరం; మధ్యలోని లిస్ట్ మాత్రమే కదులుతుంది
+var n=navigator,u=n.userAgent||'',H=document.documentElement,V=window.visualViewport;
+if(!(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&n.maxTouchPoints>1)))return;
+var A=n.standalone===true||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),nst=window.scrollTo.bind(window);
+H.classList.add('ios');if(A)H.classList.add('iosa');   // iosa = హోమ్ స్క్రీన్ యాప్: <html> స్థిరం, <body> లోపలే స్క్రోల్
+if(A){
+ window.scrollTo=window.scroll=function(x,y){var b=document.body,o=x&&typeof x==='object'?x:{top:y};if(!b)return;var t=o.top==null?b.scrollTop:+o.top||0;if(o.behavior==='smooth'&&b.scrollTo)b.scrollTo({top:t,behavior:'smooth'});else b.scrollTop=t};
+ ['scrollY','pageYOffset'].forEach(function(k){try{Object.defineProperty(window,k,{configurable:true,get:function(){return document.body?document.body.scrollTop:0}})}catch(e){}});
+ document.addEventListener('DOMContentLoaded',function(){document.body.addEventListener('scroll',function(){window.dispatchEvent(new Event('scroll'))},{passive:true})});
+ // కీబోర్డ్ మూసుకున్నాక పేజీ పైకి జరిగి ఉండిపోకుండా
+ document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;H.scrollTop=0;nst(0,0)},120)})
+}
+// వేలు కదిపిన దిశలో కదలగలిగేది ఏదీ లేకపోతే ఆ లాగడాన్ని ఆపేయి (యాప్ సాగదు). జూమ్ చేసినప్పుడు, కీబోర్డ్ తెరిచినప్పుడు మాత్రం మామూలుగానే
+var x0=0,y0=0,s=2;
+function can(e,up){var b=document.body,R=A?b:(document.scrollingElement||H),c,h;
+ for(;e&&e.nodeType===1;e=e.parentElement){
+  if(e===R){if(getComputedStyle(b).overflowY==='hidden')continue}
+  else{if(e===b||e===H)continue;c=getComputedStyle(e).overflowY;if(c!=='auto'&&c!=='scroll')continue}
+  h=e===R&&!A?Math.min(e.clientHeight,innerHeight):e.clientHeight;
+  if(up?e.scrollTop>0:e.scrollTop+h<e.scrollHeight-1)return true}
+ return false}
+document.addEventListener('touchstart',function(e){s=e.touches.length===1?0:2;if(!s){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchmove',function(e){if(s===2)return;if(e.touches.length!==1){s=2;return}
+ var dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+ if(!s){if(!dx&&!dy)return;if(V&&(V.scale>1.01||innerHeight-V.height*V.scale>120)){s=2;return}s=Math.abs(dx)>Math.abs(dy)||can(e.target,dy>0)?2:1}
+ if(s===1&&e.cancelable)e.preventDefault()},{passive:false})
+})();</script>
 <script>
 function vmGet(){try{var v=localStorage.getItem('dfp_vm');return v==='m'||v==='d'?v:'';}catch(e){return '';}}
 function vmApply(){var v=vmGet(),h=document.documentElement,mt=document.querySelector('meta[name=viewport]');
  if(/^#(pb|lv)=/.test(location.hash)||/[?&]app=c(&|$)/.test(location.search)){try{v=localStorage.getItem('dfp_pbvm')||''}catch(e){v=''}if(v!=='m'&&v!=='d')v='';}
  h.style.zoom='';
- if(mt)mt.setAttribute('content',v==='d'&&screen.width<768?'width=1200':'width=device-width, initial-scale=1, viewport-fit=cover');
+ if(mt)mt.setAttribute('content',v==='d'&&screen.width<768?'width=1200':'width=device-width, initial-scale=1, viewport-fit=cover'+(document.documentElement.classList.contains('ios')?',maximum-scale=1':''));
  var W=window.innerWidth,S=Math.min(screen.width,screen.height)||W,ph=S<768&&W>S*1.4;
  if(v===''&&ph&&W>screen.width*1.25)v='m';h.classList.toggle('vm-m',v==='m');h.classList.toggle('vm-d',v==='d');
  h.classList.toggle('vm-wide',v==='m'&&W>=768&&!ph);
@@ -28,7 +55,7 @@ setTimeout(function(){var s=document.getElementById('splash');if(s)s.classList.a
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Finance">
-<script>window.DFP_SITE='main';window.DFP_MAIN='';window.DFP_PB='https://dailysfinance-star.github.io/passbook/';
+<script>window.DFP_SITE='main';window.DFP_MAIN='';window.DFP_PB='https://dailysfinance-star.github.io/passbook/';if(window.DFP_SITE==='pb')document.documentElement.classList.add('nosp');
 try{if(window.DFP_SITE==='pb'&&!/[?&](app=c|lv=|pb=)/.test(location.search)&&!/^#(pb|lv)=/.test(location.hash))history.replaceState(null,'',location.pathname+(location.search?location.search+'&app=c':'?app=c')+location.hash)}catch(e){}</script>
 <script>
 (function(){var p=location.pathname,H=/\/hostel(\.html)?$/.test(p);   // 🏨 పాత service worker హాస్టల్ లింక్‌కు కూడా ఈ పేజీనే ఇస్తే: దాన్ని తీసేసి మళ్లీ తెరువు
@@ -564,7 +591,7 @@ html.vm-d body.pbmode #cuh .card{display:grid;grid-template-columns:1fr 1fr;gap:
 .ptn-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px 4px;border:0;background:transparent;border-radius:12px;cursor:pointer;font:inherit;color:var(--tx);min-width:0;-webkit-tap-highlight-color:transparent}
 .ptn-tile:active{background:rgba(0,0,0,.06)}
 .ptn-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:800;color:#fff;background:var(--pc);box-shadow:0 4px 10px rgba(0,0,0,.16)}
-.ptn-nm{font-size:10.5px;line-height:1.2;font-weight:700;text-align:center;color:#475569;overflow-wrap:anywhere}
+.ptn-ic svg{width:33px;height:33px;display:block}.ptn-nm{font-size:10.5px;line-height:1.2;font-weight:700;text-align:center;color:#475569;overflow-wrap:anywhere}
 .ptn-me{position:absolute;top:1px;left:calc(50% + 12px);width:18px;height:18px;border-radius:50%;background:#fff;color:var(--pc);font:900 11px/18px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 #s-ptn-code{margin-top:8px;font-size:13.5px}#s-ptn-code:empty{display:none}
 #s-ptn-code b{font:800 15px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;border:1.5px dashed var(--p);border-radius:8px;padding:1px 8px;margin-inline-start:4px}
@@ -660,6 +687,12 @@ a.btn{display:block}
 </style>
 <style id="v53-css">html,body{overscroll-behavior-y:none}#li-vm{margin:16px auto 0}</style>
 <style id="v54-css"></style>
+<style id="ios-css">
+html.ios{-webkit-text-size-adjust:100%;touch-action:manipulation}html.ios button,html.ios nav,html.ios .bnav,html.ios .btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.iosa{position:fixed;top:0;left:0;width:100%;height:100vh;overflow:hidden}html.iosa body{height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}html.iosa body.noscroll,html.iosa body.on{overflow:hidden}
+html.ios input[type=date],html.ios input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:start}html.ios input::-webkit-date-and-time-value{text-align:start;min-height:1.35em}
+@media print{html.iosa{position:static;height:auto;overflow:visible}html.iosa body{height:auto;overflow:visible}}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="sp-nm" id="sp-nm">Finance Pro</div><div class="sp-tag" id="sp-tag"></div><div class="sp-bar"><i></i></div></div></div>
@@ -715,8 +748,8 @@ a.btn{display:block}
       <div id="n-rn"></div>
       <div class="g2">
         <div class="full2"><label for="n-name" data-i18n="cust_name">కస్టమర్ పేరు *</label><input id="n-name" type="text" autocomplete="off" data-i18n-ph="name_ph" placeholder="ఉదా: రమేష్"></div>
-        <div><label for="n-ph" data-i18n="mobile">మొబైల్ (WhatsApp)</label><input id="n-ph" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
-        <div><label for="n-ph2" data-i18n="ph2">2వ మొబైల్ (ఐచ్ఛికం)</label><input id="n-ph2" type="tel" inputmode="numeric" maxlength="14" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
+        <div><label for="n-ph" data-i18n="mobile">మొబైల్ (WhatsApp)</label><input id="n-ph" type="tel" inputmode="numeric" maxlength="20" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
+        <div><label for="n-ph2" data-i18n="ph2">2వ మొబైల్ (ఐచ్ఛికం)</label><input id="n-ph2" type="tel" inputmode="numeric" maxlength="20" autocomplete="off" data-i18n-ph="ph_10" placeholder="10 అంకెలు"></div>
         <div class="full2" id="n-chk"></div>
         <div><label for="n-start" data-i18n="start_date">ప్రారంభ తేదీ</label><input id="n-start" type="date"></div>
         <div><label for="n-ar" data-i18n="hb_ln">Line / area</label><input id="n-ar" type="text" maxlength="40" autocomplete="off" list="ar-dl"><datalist id="ar-dl"></datalist></div>
@@ -769,7 +802,7 @@ a.btn{display:block}
       <div class="lg-hero"><div class="sp-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#fff"/><text x="32" y="42.5" text-anchor="middle" font-size="29" font-weight="800" font-family="Arial,Helvetica,sans-serif" style="fill:var(--pd)">₹</text></svg></div><div class="lg-app">Finance Pro</div><div class="lg-tag" data-i18n="app_tag">Daily Finance · Chits · Loans</div><div class="lg-sub" data-i18n="li_sub"></div></div>
       <form class="card lg-card" id="li-form" novalidate autocomplete="on">
         <div class="seg" id="li-mode"><button type="button" data-m="m" class="on" data-i18n="li_m">📱 Mobile</button><button type="button" data-m="g" data-i18n="li_g">✉️ Gmail</button></div>
-        <input id="li-id" name="username" type="tel" inputmode="numeric" maxlength="14" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="ID">
+        <input id="li-id" name="username" type="tel" inputmode="numeric" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="ID">
         <label for="li-pin" class="mt12" data-i18n="li_pin">Login PIN</label>
         <input id="li-pin" name="password" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password">
         <label class="chk lg-bio" id="li-biow" hidden><input type="checkbox" id="li-bio" checked> <span data-i18n="li_bio">🔒 Open the app with fingerprint</span></label>
@@ -795,7 +828,7 @@ a.btn{display:block}
       <div id="a-chw" style="margin-bottom:9px"><label for="a-chname" data-i18n="ch_brand">🪙 చిట్టి సంస్థ పేరు (మెసేజ్‌లు, స్టేట్‌మెంట్లు, పాస్‌బుక్‌లో)</label><input id="a-chname" maxlength="60" autocomplete="off"></div>
       <div class="g2">
         <div class="full2"><label for="a-name" data-i18n="ag_name">ఏజెంట్ పేరు *</label><input id="a-name" type="text" autocomplete="name"></div>
-        <div><label for="a-ph" data-i18n="ag_phone">ఫోన్ నంబర్ *</label><input id="a-ph" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel"></div>
+        <div><label for="a-ph" data-i18n="ag_phone">ఫోన్ నంబర్ *</label><input id="a-ph" type="tel" inputmode="numeric" maxlength="20" autocomplete="tel"></div>
         <div><label for="a-em" data-i18n="ag_email">ఈమెయిల్ (Gmail) *</label><input id="a-em" type="email" autocomplete="email" autocapitalize="none"></div>
         <div class="full2 note left" id="a-emn" hidden>📩 <span data-i18n="ot_note"></span></div>
         <div class="full2"><label for="a-st" data-i18n="ag_state">రాష్ట్రం *</label><select id="a-st"></select></div>
@@ -864,7 +897,7 @@ a.btn{display:block}
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v6.2 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v6.3 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -6203,7 +6236,7 @@ const LI = { m: 'm', auto: 0, busy: 0 };
 function liPaint() {
   const m = LI.m, id = $('li-id');
   $$('#li-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  if (m === 'm') { id.type = 'tel'; id.inputMode = 'numeric'; id.maxLength = 14; id.placeholder = '98765 43210'; id.autocomplete = 'username'; }
+  if (m === 'm') { id.type = 'tel'; id.inputMode = 'numeric'; id.maxLength = 20; id.placeholder = '98765 43210'; id.autocomplete = 'username'; }
   else { id.type = 'email'; id.inputMode = 'email'; id.maxLength = 80; id.placeholder = 'name@gmail.com'; id.autocomplete = 'username'; }
   $('li-pin').inputMode = m === 'm' ? 'numeric' : 'text';   // Gmail తో: పాత సింక్ పాస్‌వర్డ్ (అక్షరాలు) కూడా టైప్ చేయొచ్చు
   $('li-cfgw').hidden = !!fbCfg();
@@ -8353,7 +8386,7 @@ function ptnPaint() {   // సెట్టింగ్స్ కార్డ్:
   let code = ''; try { code = Partners.myCode() || ''; } catch (e) {}
   const all = L.filter(p => p.id === 'finance').concat(L.filter(p => p.id !== 'finance'));
   $('s-ptn-row').innerHTML = all.map(p => `<button type="button" class="ptn-tile" data-ptn-go="${esc(p.id)}" style="--pc:${/^#[0-9a-f]{3,8}$/i.test(String(p.c)) ? p.c : 'var(--p)'}">` +
-    `<span class="ptn-ic" aria-hidden="true">${esc(p.ic)}</span><span class="ptn-nm" dir="ltr">${esc(p.n)}</span>${p.id === 'finance' ? '<i class="ptn-me" aria-hidden="true">✓</i>' : ''}</button>`).join('');
+    `<span class="ptn-ic" aria-hidden="true">${Partners.icon ? Partners.icon(p) : esc(p.ic)}</span><span class="ptn-nm" dir="ltr">${esc(p.n)}</span>${p.id === 'finance' ? '<i class="ptn-me" aria-hidden="true">✓</i>' : ''}</button>`).join('');
   $('s-ptn-code').innerHTML = code ? `🎁 ${esc(tt('pt_code'))}: <b dir="ltr">${esc(code)}</b>` : '';
 }
 function ptnOpen(id) {
@@ -8400,6 +8433,7 @@ document.addEventListener('click', e => {
     .catch(() => setTimeout(() => ipShow(true), 350)).then(() => { try { agInstPaint(); } catch (x) {} });
 }, true);
 document.addEventListener('click', e => { const b = e.target.closest('[data-ptn-go]'); if (!b || b.closest('#ptnk-sheet')) return; e.preventDefault(); ptnOpen(b.dataset.ptnGo || ''); });
+window.addEventListener('ptnk-list', () => { try { ptnPaint(); } catch (e) {} });
 window.addEventListener('online', () => { if (PTN.st === 3) { PTN.st = 0; ptnLoad(); } });
 function ptnPbFoot() {   // Passbook: పేజీ కింద (మళ్లీ గీసినా పోదు)
   if (document.getElementById('ptn-pbf')) return;
@@ -9321,7 +9355,7 @@ function dcOpen() {
     `<label class="hb-den" for="dn-ic"><span>${tt('hb_coins')} ₹</span><input id="dn-ic" data-dn="c" type="number" inputmode="decimal" min="0" step="any" value="${esc(DC.den.c == null ? '' : DC.den.c)}"></label></div>` +
     `<div class="mt8">${inp('dc-cnt', tt('hb_cnt') + ' ₹', DC.cnt, N)}</div><div id="dc-df" aria-live="polite"></div>` +
     `<div class="g2 mt8">${inp('dc-ho', tt('hb_ho') + ' ₹', DC.ho, N + ' placeholder="0"')}${inp('dc-hw', tt('hb_hw'), DC.hw, 'maxlength="40"')}` +
-    `<div class="full2">${inp('dc-own', '📲 ' + tt('hb_own'), DC.own == null ? cfg().own || '' : DC.own, 'type="tel" inputmode="numeric" maxlength="14"')}</div><div class="full2">${inp('dc-nt', tt('hb_nt'), DC.nt, 'maxlength="160"')}</div></div>` +
+    `<div class="full2">${inp('dc-own', '📲 ' + tt('hb_own'), DC.own == null ? cfg().own || '' : DC.own, 'type="tel" inputmode="numeric" maxlength="20"')}</div><div class="full2">${inp('dc-nt', tt('hb_nt'), DC.nt, 'maxlength="160"')}</div></div>` +
     `<div class="kv mt8" id="dc-lf"></div><button type="button" class="btn btn-p full" data-hb="dcgo">🔒 ${tt('hb_dc_go')}</button>` +
     (hist.length ? `<details class="adv mt12"><summary>🕘 ${tt('hb_hist')} (${hist.filter(x => !x.x).length})</summary>${hist.slice(0, 60).map(dcHistRow).join('')}</details>` : ''));
   dcPaint();
@@ -9671,7 +9705,7 @@ document.addEventListener('focusin', e => { const w = e.target.closest && e.targ
   const inner = el => { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) if (el.scrollTop > 0) return true; return false; };
   document.addEventListener('touchstart', e => { st = e.touches.length === 1 ? 0 : 2; if (!st) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
   document.addEventListener('touchmove', e => {
-    if (st === 2 || e.touches.length !== 1) return;
+    if (st === 2 || e.touches.length !== 1 || document.documentElement.classList.contains('ios')) return;   // iPhone కు <head> లోని షెల్ చూసుకుంటుంది
     const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
     if (!st) { if (!dy && !dx) return; st = dy > 0 && dy > Math.abs(dx) && (document.scrollingElement || document.documentElement).scrollTop <= 0 && !inner(e.target) && !(e.target.closest && e.target.closest('input[type=range]')) ? 1 : 2; }
     if (st === 1 && dy > 0 && e.cancelable) e.preventDefault();

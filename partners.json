@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "note": "Our Partners list for Finance Pro, Passbook, Hostel Pro and My Hostel. To add an app: add a line, raise v by 1, upload only this file.",
+ "apps": [
+  {"id": "family", "n": "Family Health", "u": "https://labflow-lb2p.vercel.app/family/", "c": "#2239BB", "ic": "🏡", "x": 1, "sv": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 7.5 6.8 21.6c-.9.8-.4 2.3.8 2.3H11V38c0 1.7 1.3 3 3 3h20c1.7 0 3-1.3 3-3V23.9h3.4c1.2 0 1.7-1.5.8-2.3z\" fill=\"#fff\"/><path d=\"M24 35.2c-4.9-3.5-7.6-6.1-7.6-9.3 0-2.3 1.8-4 4-4 1.4 0 2.8.7 3.6 1.9.8-1.2 2.2-1.9 3.6-1.9 2.2 0 4 1.7 4 4 0 3.2-2.7 5.8-7.6 9.3z\" fill=\"#ee4f3a\"/></svg>", "who": "For your family at home", "w": {"en": "For your family at home", "te": "ఇంట్లో మీ కుటుంబం కోసం", "hi": "घर पर आपके परिवार के लिए", "ta": "வீட்டில் உங்கள் குடும்பத்திற்கு", "kn": "ಮನೆಯಲ್ಲಿ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕಾಗಿ", "ml": "വീട്ടിൽ നിങ്ങളുടെ കുടുംബത്തിന്", "mr": "घरी तुमच्या कुटुंबासाठी", "bn": "বাড়িতে আপনার পরিবারের জন্য", "gu": "ઘરે તમારા પરિવાર માટે", "pa": "ਘਰ ਵਿੱਚ ਤੁਹਾਡੇ ਪਰਿਵਾਰ ਲਈ", "or": "ଘରେ ଆପଣଙ୍କ ପରିବାର ପାଇଁ", "ur": "گھر میں آپ کے خاندان کے لیے", "as": "ঘৰত আপোনাৰ পৰিয়ালৰ বাবে", "ne": "घरमा तपाईंको परिवारका लागि", "kok": "घरांत तुमच्या कुटुंबा खातीर", "doi": "घर च तुंदे परिवार आस्तै", "mai": "घरमे अहाँक परिवारक लेल", "sa": "गृहे भवतः कुटुम्बस्य कृते", "sd": "گهر ۾ توهان جي خاندان لاءِ"}},
+  {"id": "pharmacy", "n": "Pharmacy Suite", "u": "https://medical-pos-suite.vercel.app/", "c": "#b3261e", "ic": "💊"},
+  {"id": "lab", "n": "LabFlow", "u": "https://labflow-lb2p.vercel.app/lab/", "c": "#0e7490", "ic": "🧪"},
+  {"id": "finance", "n": "Finance Pro", "u": "https://daily-finance-pro-app.vercel.app/", "c": "#15803d", "ic": "₹"},
+  {"id": "tiffin", "n": "Quick Tiffin POS", "u": "https://quicktiffinposprov7.vercel.app/", "c": "#c2410c", "ic": "🍱"},
+  {"id": "permit", "n": "Permit Room", "u": "https://permit-room-ten.vercel.app/", "c": "#6d28d9", "ic": "🍺"},
+  {"id": "hostel", "n": "Hostel Pro", "u": "https://dailysfinance-star.github.io/hostel-pro/index.html", "c": "#1d4ed8", "ic": "🏨"}
+ ]
+}
