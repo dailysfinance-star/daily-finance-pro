@@ -170,6 +170,7 @@
       return 'intent://' + x.host + x.pathname + x.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(x.href) + ';end';
     } catch (e) { return ''; }
   }
+  function inWin(u, id) { return isAndroid() && standalone() && !hop(u, id); }
   function aOpen(u, cls, inner, extra, id) {   // ఇంకో యాప్ లింక్: Android యాప్ లోపల intent (యాప్ నేరుగా), మిగతా చోట్ల కొత్త ట్యాబ్
     var i = hop(u, id) || appHref(u);
     return '<a class="' + cls + '" href="' + esc(i || u) + '"' + (i ? ' data-web="' + esc(u) + '"' : ' target="_blank" rel="noopener"') + (extra || '') + '>' + inner + '</a>';
@@ -284,7 +285,7 @@
     var cards = mine.concat(rest).map(function (p) {
       var isMe = p.id === APP;
       var second = isMe ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install')) + '</button>')
-        : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')), '', p.id);
+        : inWin(link(p, code, true), p.id) ? '<button type="button" class="ptnk-btn ptnk-in" data-k="qr" data-ptn="' + p.id + '">📲 ' + esc(t('Install')) + '</button>' : aOpen(link(p, code, true), 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install')), '', p.id);
       return '<div class="ptnk-card" style="--pc:' + p.c + '" data-ptn="' + p.id + '"><span class="ptnk-ic" aria-hidden="true">' + icon(p) + '</span><div class="ptnk-t"><b>' + esc(p.n) + '</b>' + (isMe ? '<span class="ptnk-me">' + esc(t('This app')) + '</span>' : '') + '<span>' + esc(wh(p)) + '</span></div>'
         + '<div class="ptnk-b"><a class="ptnk-btn ptnk-wa" href="' + esc(wa(msg(p, code))) + '" target="_blank" rel="noopener">WhatsApp</a>' + second + '<button type="button" class="ptnk-btn ptnk-qb" data-k="qr" data-ptn="' + p.id + '">📷 QR</button></div></div>';
     }).join('');
@@ -412,7 +413,7 @@
       var o = qrInfo(id), p = o.p, svg = '';
       try { svg = qrSvgP(o.u); } catch (e) { svg = ''; }
       var go = o.me ? (installed() ? '<span class="ptnk-btn ptnk-ok">✓ ' + esc(t('Installed')) + '</span>' : '<button type="button" class="ptnk-btn ptnk-in" data-k="inst">📲 ' + esc(t('Install app')) + '</button>')
-        : aOpen(o.u, 'ptnk-btn ptnk-in', '📲 ' + esc(t(hop(o.u, p.id) ? 'Install app' : 'Open app')), '', p.id);
+        : aOpen(o.u, 'ptnk-btn ptnk-in', '📲 ' + esc(t('Install app')), '', p.id) + (inWin(o.u, p.id) ? '<p class="ptnk-way"><i aria-hidden="true">⋮</i><span>' + esc(t('Open this page in Chrome first: tap ⋮, then “Open in Chrome”.')) + '</span></p>' : '');
       var waTxt = o.me ? (p.ic + ' *' + p.n + '*' + (p.who ? ' — ' + wh(p) : '') + '\n👇 ' + t('Tap the link to open the app. Install it from there, no Play Store needed:') + '\n' + o.share) : msg(p, myCode());
       var d = el('div', 'ptnk-ov ptnk-mid'); d.id = 'ptnk-qr'; dir(d);
       d.innerHTML = '<div class="ptnk-box ptnk-qrb" role="dialog" aria-modal="true" aria-labelledby="ptnk-qh" style="--pc:' + esc(p.c) + '">'
@@ -507,6 +508,7 @@
       + '[data-ptnk-inst]:empty{display:none}.ptnk-ib{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:16px;min-height:48px;padding:8px 16px;font:800 15px/1.25 system-ui,-apple-system,Roboto,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.02) 52%),var(--ptnk);box-shadow:0 10px 20px -12px var(--ptnk),inset 0 1px 0 rgba(255,255,255,.4)}[data-ptnk-inst=plain] .ptnk-ib{width:100%;min-height:52px}'
       + '.ptnk-ic2{display:flex;align-items:center;gap:11px;margin:0 0 13px;padding:11px 8px 11px 13px;border-radius:22px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.92);box-shadow:0 14px 30px -20px rgba(15,23,42,.42),inset 0 1px 0 #fff;color:#0f172a}.ptnk-ic2 img{border-radius:12px;flex:none}.ptnk-ic2 b{flex:1;min-width:0;font-size:15.5px;line-height:1.25}.ptnk-ic2 small{display:none;font-size:12px;font-weight:500;color:#526073;line-height:1.35;margin-top:2px}@media(min-width:480px){.ptnk-ic2 small{display:block}}.ptnk-ic2 .ptnk-cx{border:0;background:none;color:#64748b;font-size:22px;width:38px;min-height:44px;cursor:pointer;padding:0}'
       + '.ptnk-chip .x{position:static;float:none;width:44px;height:48px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;display:block;line-height:48px;text-align:center}'
+      + '.ptnk-way{display:flex;gap:10px;align-items:center;margin:8px 0 10px;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;font-size:13.5px;line-height:1.4;font-weight:600;text-align:start}.ptnk-way i{flex:none;width:34px;height:34px;border-radius:50%;background:#7c2d12;color:#fff;font:700 22px/34px system-ui;text-align:center}'
       + '.ptnk-btn.ptnk-in{background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.02) 52%),var(--pc,var(--ptnk));border-color:transparent;box-shadow:0 12px 22px -14px var(--pc,var(--ptnk)),inset 0 1px 0 rgba(255,255,255,.4)}.ptnk-btn.ptnk-wa{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.02) 52%),linear-gradient(135deg,#1fae54,#128040);border-color:transparent;box-shadow:0 12px 22px -14px rgba(22,163,74,.9),inset 0 1px 0 rgba(255,255,255,.4)}.ptnk-qri{border-width:2px;border-radius:22px}.ptnk-box{border-radius:28px}'
       + '.ptnk-g .ptnk-hd img{border-radius:14px;box-shadow:0 6px 14px -6px rgba(15,23,42,.45);flex:none}.ptnk-g .ptnk-hd small{display:block;font-size:13px;font-weight:500;color:#526073;line-height:1.4}.ptnk-g .ptnk-sub{margin:14px 2px 6px;font-size:14.5px;color:#334155}.ptnk-g .ptnk-in{width:100%;background:var(--ptnk);border-color:transparent}'
       + '.ptnk-ol{list-style:none;margin:0;padding:0 0 26px}.ptnk-ol li{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid rgba(100,116,139,.17);font-size:16.5px}.ptnk-ol li:first-child{border-top:0}.ptnk-ol i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ptnk);color:#fff;font:800 14px/28px system-ui,sans-serif;text-align:center}.ptnk-ol .k{flex:none;width:52px;height:46px;border-radius:14px;display:grid;place-items:center;color:#0a6cff;background:#fff;border:1px solid #dbe3ef;box-shadow:0 6px 12px -9px rgba(15,23,42,.45)}.ptnk-ol .k svg{width:27px;height:27px;display:block}.ptnk-ol .k b{font-size:16px}'

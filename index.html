@@ -677,7 +677,7 @@ a.btn{display:block}
 </style>
 <style id="v53-css">html,body{overscroll-behavior-y:none}#li-vm{margin:16px auto 0}</style>
 <style id="v54-css"></style>
-<style id="glass">.chtbl .gpc{display:block;font-size:12px}.cntl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px 10px}.cntl label{margin:0 0 2px}.cntl small{display:block;min-height:17px;font-size:11.5px;font-weight:600;color:var(--ok)}.cntl small.neg{color:var(--er)}
+<style id="glass">.cell.ro{cursor:default}.cell.part .s small{white-space:normal;color:#b91c1c;font-size:9px;opacity:1}.chtbl .gpc{display:block;font-size:12px}.cntl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px 10px}.cntl label{margin:0 0 2px}.cntl small{display:block;min-height:17px;font-size:11.5px;font-weight:600;color:var(--ok)}.cntl small.neg{color:var(--er)}
 
 /* ===== గ్లాస్: మూల పదార్థాలు ===== */
 :root{color-scheme:only light;--r:20px;--gl:rgba(255,255,255,.7);--gl2:rgba(255,255,255,.88);--gb:rgba(255,255,255,.92);--gs:0 1px 1px rgba(15,23,42,.04),0 14px 30px -20px rgba(15,23,42,.42);--gh:inset 0 1px 0 rgba(255,255,255,.95);--ln:rgba(100,116,139,.17);--sheen:radial-gradient(120% 130% at 12% -45%,rgba(255,255,255,.42),transparent 62%),radial-gradient(80% 120% at 104% 130%,rgba(255,255,255,.18),transparent 65%)}
@@ -955,7 +955,7 @@ body.lgn{background:transparent;padding-bottom:20px}body.lgn::before{background:
       <div class="btn-row mt8" id="s-clbtns" hidden><button type="button" class="btn btn-sec" id="s-clpin" data-i18n="cl_chpin">🔑 Change PIN</button><button type="button" class="btn btn-sec" id="s-clout" data-i18n="cl_logout">🚪 Logout</button></div>
       <button type="button" class="btn btn-p full mt8" id="s-cllogin" hidden data-i18n="cl_login_btn">🔐 Login / create account</button>
     </div>
-    <div class="note" id="s-ver">Finance Pro v7.3 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
+    <div class="note" id="s-ver">Finance Pro v7.4 · <span data-i18n="app_tag">Daily Finance · Chits · Loans</span></div>
     <div id="s-tools" hidden>
       <div class="card"><h2 data-i18n="tl_h">⚙️ Setup &amp; tools</h2><button type="button" class="btn btn-sec full" id="tl-hide" data-i18n="tl_hide">Hide tools</button></div>
       <div class="card" id="s-fb">
@@ -7147,7 +7147,8 @@ function chMemModal(gid, mid) {
     `<div class="row"><span>${L.pend < 0 ? tt('ch_adv') : tt('ch_bal')}</span>${chDueH(L.pend, true).replace(tt('ch_adv') + ' ', '')}</div>` +
     (L.fee ? `<div class="row"><span>⏰ ${tt('ch_fee')} (${L.late})</span><b style="color:var(--er)">${chRP(L.fee)}</b></div>` : '') +
     (x.tm ? `<div class="row"><span>🎯 ${tt('ch_taken', esc(chKn(g.per, x.tm)))}</span><b>${chRP(g.cy[x.tm].po)}</b></div>` : '') + `</div>` +
-    `<div class="acts"><button type="button" class="btn btn-p" data-ch="pay" data-g="${esc(gid)}" data-m="${esc(mid)}">💰 ${tt('ch_paid')}</button>` +
+    chCells({ N: g.mem.length, rows: L.rows, up: L.up ? [L.up.k, L.up.a, L.up.on ? 1 : 0] : null, paid: L.paid, fa: x.tm ? chA1(g) : chP(g.mo), tk: x.tm || 0, cm: L.up && L.up.on ? L.up.k : L.cm }).h +
+    `<div class="acts mt12"><button type="button" class="btn btn-p" data-ch="pay" data-g="${esc(gid)}" data-m="${esc(mid)}">💰 ${tt('ch_paid')}</button>` +
     (tel ? `<a class="btn btn-sec" href="tel:${esc(tel)}">📞</a>` : '') + `<button type="button" class="btn btn-wa" data-ch="wa1" data-g="${esc(gid)}" data-m="${esc(mid)}">WhatsApp</button></div>` +
     `<div class="chtools"><button type="button" class="btn btn-sec" data-ch="mprint" data-g="${esc(gid)}" data-m="${esc(mid)}">🖨️ ${tt('ch_stmt')}</button>` +
     (mine.length ? `<button type="button" class="btn btn-sec" data-ch="rcpt" data-g="${esc(gid)}" data-m="${esc(mid)}">🧾 ${tt('ch_rcpt')}</button>` : '') +
@@ -7431,6 +7432,16 @@ function chitLedgerCsv() {
 // కస్టమర్ వైపు: పంపిన తర్వాత తదుపరి వాయిదా తేదీ వచ్చేసినా బాకీలో కలపాలి (ఏజెంట్ మళ్లీ పంపకపోయినా)
 const chUpP = p => { const u = Array.isArray(p.up) && p.up.length === 3 ? p.up.map(num) : null; if (u && !u[2] && p.nd && u[0] === num(p.cm) + 1 && parseIso(p.nd) <= Date.now()) u[2] = 2; return u; };
 const chPend = p => { const u = chUpP(p); return num(p.due) - num(p.paid) + (u && u[2] === 2 ? u[1] : 0); };
+// కట్టిన మొత్తం వరుసగా నెలలకు సర్దుతుంది: పూర్తి = ఆకుపచ్చ, కొంత = పసుపు (కట్టినది · బాకీ), ముందే కట్టినది తర్వాతి నెలలకు
+function chCells(o) {
+  const by = {}, R = {}; let cum = 0, g = ''; o.rows.forEach(r => { by[r[0]] = num(r[1]); }); const u = o.up; if (u && u[2]) by[u[0]] = num(u[1]);
+  for (let k = 1; k <= o.N; k++) {
+    const due = by[k] != null, a = due ? by[k] : u && k === u[0] ? num(u[1]) : o.fa, got = Math.max(0, Math.min(a, num(o.paid) - cum)), part = got > 0 && got < a, full = got >= a && (due || got > 0); cum += a; R[k] = { a, got };
+    g += `<div class="cell ro ${full ? 'paid' : part ? 'part' : due ? 'due' : 'fut'}${k === o.cm ? ' today' : ''}"><b>${esc(tt('ch_m', k))}</b><div class="s">${o.tk === k ? '🎯 ' : ''}${part ? `✓ ${chRP(got)}<small>${esc(tt('ch_bal'))} ${chRP(a - got)}</small>` : chRP(a)}</div></div>`;
+  }
+  return { h: `<div class="grid">${g}</div>`, R };
+}
+const chNow = (R, k) => R[k] && R[k].got > 0 && R[k].got < R[k].a ? `<br><small style="font-weight:600"><span style="color:var(--ok)">${esc(tt('ch_paid'))} ${chRP(R[k].got)}</span> · <span style="color:var(--er)">${esc(tt('ch_bal'))} ${chRP(R[k].a - R[k].got)}</span></small>` : '';
 function chitRender(host, p, env) {
   host.dir = (LANGS.find(x => x.code === LANG) || {}).rtl ? 'rtl' : 'ltr';
   const N = Math.max(1, Math.min(60, Math.floor(num(p.N)))), mo = num(p.mo), rows = Array.isArray(p.rows) ? p.rows : [], per = p.per || '1';
@@ -7450,14 +7461,7 @@ function chitRender(host, p, env) {
   if (Date.now() >= parseIso(p.x) + 864e5) { cuForget(p); host.innerHTML = head + `<div class="card" style="text-align:center"><div style="font-weight:700">${tt('pb_expired')}</div></div>`; bind(); return; }
   cuRemember(p, Math.max(0, pend) / 100);
   const row = (a, b, st) => `<div class="row"${st ? ` style="${st}"` : ''}><span>${a}</span><b>${b}</b></div>`;
-  let cum = 0; const by = {}; rows.forEach(r => { cum += num(r[1]); by[r[0]] = [num(r[1]), cum]; });
-  const up = chUpP(p);   // v3.9: తదుపరి వాయిదా (తేదీ వచ్చి ఉంటే బాకీలో కలిసింది)
-  if (up && up[2]) { cum += up[1]; by[up[0]] = [up[1], cum]; }
-  let grid = '';
-  for (let k = 1; k <= N; k++) {
-    const r = by[k], cls = r ? (num(p.paid) >= r[1] ? 'paid' : 'due') : 'fut';
-    grid += `<div class="cell ${cls}${k === num(p.cm) ? ' today' : ''}"><b>${esc(tt('ch_m', k))}</b><div class="s">${r ? (p.tk && p.tk[0] === k ? '🎯 ' : '') + chRP(r[0]) : chRP(up && (k === up[0] || p.tk) ? up[1] : mo)}</div></div>`;
-  }
+  const up = chUpP(p), CC = chCells({ N, rows, up, paid: p.paid, fa: up && p.tk ? up[1] : mo, tk: p.tk ? p.tk[0] : 0, cm: up && up[2] ? up[0] : num(p.cm) });   // తదుపరి వాయిదా తేదీ వచ్చి ఉంటే బాకీలో కలిసింది
   const last = rows.slice(-1)[0], divs = rows.filter(r => num(r[2]) > 0).map(r => `<div><span>${esc(chKn(per, r[0]))}</span><b>${chRP(r[2])}</b></div>`).join('');
   const hist = (Array.isArray(p.h) ? p.h : []).slice().reverse().map(h => { const t = parseIso(String(h[0] || '')); return `<div><span>${bdi(esc(isFinite(t) ? dmy(t) : String(h[0] || '')))}</span><b>${chRP(h[1])}</b></div>`; }).join('');
   const vpa = typeof p.u === 'string' && UPI_RE.test(p.u) ? p.u : '';
@@ -7470,10 +7474,10 @@ function chitRender(host, p, env) {
     `<div class="card"><h2>🪙 ${bdi(esc(p.gn || p.id))}</h2><div class="pbst-pill"><span class="pill ${pend > 0 ? 'due' : 'ok'}">${pend > 0 ? tt('ch_bal') + ' ' + chRP(pend) : '✅ ' + tt('vo_nodue')}</span></div>` +
     fdBox({ s: parseIso(p.sd), e: parseIso(p.ed), p: num(p.full), N, nx: parseIso(p.nd) }) + `<div class="kv">${row('👤', bdi(esc(p.nm)))}${row(tt('ch_pot'), chRP(mo * N) + ' · ' + esc(tt('ch_mode_' + (p.mt === 't' ? 't' : p.md || 'd'))))}${row(tt('ch_each_inst') + ' · ' + esc(chPerTxt(per)), chRP(mo))}` +
     row(tt('ch_full'), `${num(p.full)} / ${N}`, 'color:var(--ok)') +
-    (up && up[2] ? row(tt('ch_this') + ' (' + esc(chKn(per, up[0])) + ')', chRP(up[1])) : last ? row(tt('ch_this') + ' (' + esc(chKn(per, last[0])) + ')', chRP(last[1])) : '') + (p.nd ? row(tt('ch_next_d'), bdi(dmy(parseIso(p.nd)))) : '') +
+    (up && up[2] ? row(tt('ch_this') + ' (' + esc(chKn(per, up[0])) + ')', chRP(up[1]) + chNow(CC.R, up[0])) : last ? row(tt('ch_this') + ' (' + esc(chKn(per, last[0])) + ')', chRP(last[1]) + chNow(CC.R, last[0])) : '') + (p.nd ? row(tt('ch_next_d'), bdi(dmy(parseIso(p.nd)))) : '') +
     (pend < 0 ? row(tt('ch_adv'), chRP(-pend), 'color:var(--ok)') : '') + (num(p.fee) > 0 ? row('⏰ ' + tt('ch_fee'), chRP(p.fee), 'color:var(--er)') : '') +
     (p.tk ? row('🎯 ' + tt('ch_taken', esc(chKn(per, p.tk[0]))), chRP(p.tk[1])) : '') + row(tt('ch_paid'), chRP(p.paid)) + row(tt('ch_left'), chRP(p.left)) + `</div>` +
-    `<div class="grid">${grid}</div>` + (divs ? `<div class="legend">${tt('ch_divh')}</div><div class="hist">${divs}</div>` : '') +
+    CC.h + (divs ? `<div class="legend">${tt('ch_divh')}</div><div class="hist">${divs}</div>` : '') +
     (hist ? `<div class="legend">${tt('hist_h', (p.h || []).length)}</div><div class="hist">${hist}</div>` : '') +
     `<div class="note left"><span id="lv-st">${lvStLine(env, p)}</span> · ${tt('pb_valid', dmy(parseIso(p.x)))}</div></div>` + pay;
   bind();
